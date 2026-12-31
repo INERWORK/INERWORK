@@ -79,7 +79,9 @@ services:
       resources:
         limits:
           cpus: "2"
-          memory: ${API_MEMORY_LIMIT:-1536M}
+          # Two uvicorn workers do not fit in 1536M: each one that finished
+          # starting got the other killed, over and over.
+          memory: ${API_MEMORY_LIMIT:-2560M}
 
   inerwork-worker:
     <<: *backend
