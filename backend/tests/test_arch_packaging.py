@@ -117,8 +117,7 @@ def test_arch_build_retains_package_manager_ownership_and_real_render_check() ->
     render = (ROOT / "scripts/arch_render_smoke.sh").read_text()
     assert "GDK_BACKEND=x11 inerwork --installation-smoke" in render
     assert (
-        "GDK_BACKEND=wayland WAYLAND_DISPLAY=inerwork-smoke inerwork --installation-smoke"
-        in render
+        "GDK_BACKEND=wayland WAYLAND_DISPLAY=inerwork-smoke inerwork --installation-smoke" in render
     )
     smoke = (ROOT / "desktop/src-tauri/src/native_browser_smoke.rs").read_text()
     assert '"Runtime.evaluate"' in smoke
