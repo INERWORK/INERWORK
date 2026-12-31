@@ -506,7 +506,7 @@ async def test_a_muted_conversation_never_leaves_for_apple() -> None:
 
 @pytest.mark.parametrize("text", ["a" * 5000, "Zażółć 🦊" * 1000, '"\\' * 3000])
 def test_apns_preview_fits_the_encoded_byte_limit(text: str) -> None:
-    message = PushMessage(title="AgenticOS", body=text, url="/chat?id=123", tag="notice")
+    message = PushMessage(title="Inerwork", body=text, url="/chat?id=123", tag="notice")
     raw = apns._payload(message, None)
     assert len(raw) <= apns.MAX_PAYLOAD_BYTES
     value = json.loads(raw)

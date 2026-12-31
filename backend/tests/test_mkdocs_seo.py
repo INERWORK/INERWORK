@@ -37,7 +37,7 @@ class _Page:
 @dataclass
 class _Config:
     site_url: str = "https://example.org/docs/"
-    site_name: str = "AgenticOS"
+    site_name: str = "Inerwork"
     site_description: str = "The site description."
     theme: dict[str, str] = field(default_factory=lambda: {"language": "en"})
 
@@ -48,7 +48,7 @@ def _heading(level: int, anchor: str, text: str) -> str:
 
 
 FAQ_PAGE = (
-    "<html><head><title>AgenticOS vs Dify - AgenticOS</title></head><body>"
+    "<html><head><title>Inerwork vs Dify - Inerwork</title></head><body>"
     '<article class="md-content__inner md-typeset">'
     + _heading(2, "at-a-glance", "At a glance")
     + "<p>Not a question.</p>"
@@ -84,26 +84,26 @@ def test_the_faq_section_stops_at_the_next_section() -> None:
 
 def test_a_page_without_an_faq_section_has_no_structured_data() -> None:
     page = _Page(canonical_url="https://example.org/docs/install/")
-    output = "<html><head><title>Install - AgenticOS</title></head><body><article><p>Text.</p></article></body></html>"
+    output = "<html><head><title>Install - Inerwork</title></head><body><article><p>Text.</p></article></body></html>"
     rendered = hooks.on_post_page(output, page=page, config=_Config())
     assert "application/ld+json" not in rendered
-    assert '<meta property="og:title" content="Install - AgenticOS">' in rendered
+    assert '<meta property="og:title" content="Install - Inerwork">' in rendered
 
 
 def test_an_seo_title_replaces_the_rendered_title_and_names_the_card() -> None:
     page = _Page(
         canonical_url="https://example.org/docs/about/dify/",
         meta={
-            "seo_title": 'AgenticOS vs Dify: "open" & multi-tenant',
+            "seo_title": 'Inerwork vs Dify: "open" & multi-tenant',
             "description": "Compare them.",
         },
     )
     rendered = hooks.on_post_page(FAQ_PAGE, page=page, config=_Config())
 
-    assert "<title>AgenticOS vs Dify: &quot;open&quot; &amp; multi-tenant</title>" in rendered
-    assert "AgenticOS vs Dify - AgenticOS" not in rendered
+    assert "<title>Inerwork vs Dify: &quot;open&quot; &amp; multi-tenant</title>" in rendered
+    assert "Inerwork vs Dify - Inerwork" not in rendered
     assert (
-        '<meta property="og:title" content="AgenticOS vs Dify: &quot;open&quot; &amp; multi-tenant">'
+        '<meta property="og:title" content="Inerwork vs Dify: &quot;open&quot; &amp; multi-tenant">'
         in rendered
     )
     assert '<meta property="og:description" content="Compare them.">' in rendered

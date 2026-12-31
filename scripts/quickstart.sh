@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
-# AgenticOS quickstart: from nothing to an agent you can talk to.
+# Inerwork quickstart: from nothing to an agent you can talk to.
 #
-#   curl -fsSL https://raw.githubusercontent.com/vstorm-co/agenticos/main/scripts/quickstart.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash
 #   ./scripts/quickstart.sh                         # from a clone: builds from source
 #   ./scripts/quickstart.sh --check                 # only say what is missing
 #   ./scripts/quickstart.sh --dry-run               # print the plan, run nothing
@@ -11,7 +11,7 @@
 # It needs Docker and nothing else. Outside a clone it downloads one file -
 # `docker-compose.yml`, at the latest release so the file and the `latest`
 # images it pulls are the same release - into a directory of its own and pulls
-# the published images (`ghcr.io/vstorm-co/agenticos-backend`, `-frontend`);
+# the published images (`ghcr.io/forks-inc/agenticos-backend`, `-frontend`);
 # inside a clone it uses the clone's compose files, which build the same images
 # from the tree. Either way the stack, the migrations and the console are
 # containers, so there is no git, make, python, uv or bun to install first
@@ -23,7 +23,7 @@
 
 set -euo pipefail
 
-REPO="vstorm-co/agenticos"
+REPO="Forks-inc/agenticos"
 INSTALL_DIR_DEFAULT="agenticos"
 # `env_file: { path, required: false }` and `condition: service_completed_successfully`
 # in the compose file; older plugins refuse the schema with a message that names
@@ -62,7 +62,7 @@ die() { printf '\n%sStopped:%s %s\n' "$RED" "$RESET" "$*" >&2; exit 1; }
 
 usage() {
   cat <<'EOF'
-AgenticOS quickstart
+Inerwork quickstart
 
   --check              Report what is missing and stop.
   --dry-run            Print every command this would run, run none of them.
@@ -162,7 +162,7 @@ refuse_podman() {
   For this quickstart, use Docker Engine with Docker Compose ${COMPOSE_MIN_MAJOR}.${COMPOSE_MIN_MINOR}+ (Docker Desktop or OrbStack on macOS).
   If Docker is also installed, make sure 'docker' invokes Docker's CLI and targets the Docker daemon,
   rather than podman-docker or a Podman socket/context.
-  See https://vstorm-co.github.io/agenticos/deploy/#podman-support"
+  See https://inerwork-docs.vercel.app/deploy/#podman-support"
 }
 
 # The CLI may be podman-docker, or a real Docker CLI may target Podman's API.
@@ -229,7 +229,7 @@ check_prerequisites() {
     wsl)   note "Windows, inside WSL2 — the supported way to run this on Windows" ;;
     windows-shell)
       fail "This is Git Bash or MSYS, not WSL2."
-      note "AgenticOS runs on Windows through WSL2. Open PowerShell as administrator:"
+      note "Inerwork runs on Windows through WSL2. Open PowerShell as administrator:"
       say  "    wsl --install"
       note "then run this script again from inside the Ubuntu shell it gives you."
       exit 1
@@ -372,9 +372,9 @@ ENV_FILE_CREATED=0
 # reader is, and a developer's current directory often has a `docker-compose.yml`
 # of some other project in it - adopting that would `up` a stranger's stack,
 # append a token to its `.env`, and `exec` into a service that is not ours. The
-# old script died here (`does not look like an AgenticOS clone`); this one moves
+# old script died here (`does not look like an Inerwork clone`); this one moves
 # on to `$INSTALL_DIR` instead.
-ours() { grep -Eq 'ghcr.io/vstorm-co/agenticos(-|\})' "${1:-.}/docker-compose.yml" 2>/dev/null; }
+ours() { grep -Eq 'ghcr.io/forks-inc/agenticos(-|\})' "${1:-.}/docker-compose.yml" 2>/dev/null; }
 
 # The compose file at the latest release, so that the file and the `latest`
 # images it pulls by default are the same release - the one on `main` can be
@@ -399,7 +399,7 @@ obtain_compose() {
   if in_clone; then
     IN_CLONE=1
     ENV_FILE="backend/.env"
-    ok "in an AgenticOS clone — the images are built from this tree"
+    ok "in an Inerwork clone — the images are built from this tree"
     return 0
   fi
   step "Getting docker-compose.yml"
@@ -416,7 +416,7 @@ obtain_compose() {
     if ours "$INSTALL_DIR"; then
       note "docker-compose.yml already in $INSTALL_DIR — keeping it"
     elif [ -f "$INSTALL_DIR/docker-compose.yml" ]; then
-      die "$INSTALL_DIR has a docker-compose.yml that is not AgenticOS's - pick another directory with --dir"
+      die "$INSTALL_DIR has a docker-compose.yml that is not Inerwork's - pick another directory with --dir"
     else
       run mkdir -p "$INSTALL_DIR"
       run curl -fsSL -o "$INSTALL_DIR/docker-compose.yml" "$(compose_url)"
@@ -431,11 +431,11 @@ obtain_compose() {
     STACK_DIR="$(cd "$(dirname "$INSTALL_DIR")" && pwd -P)/$(basename "$INSTALL_DIR")"
   fi
   ok "compose file in $STACK_DIR"
-  note "The images come from ghcr.io/vstorm-co - pin a release with AGENTICOS_VERSION=x.y.z in .env and that release's docker-compose.yml."
+  note "The images come from ghcr.io/forks-inc - pin a release with AGENTICOS_VERSION=x.y.z in .env and that release's docker-compose.yml."
 }
 
 # Compose names a project after its directory, and nothing else tells two
-# AgenticOS stacks apart: a clone at `~/agenticos` and an install at
+# Inerwork stacks apart: a clone at `~/agenticos` and an install at
 # `./agenticos` are one project to Docker. `up` here would then recreate the
 # clone's containers on these images and start them on the clone's volumes -
 # under a `VAULT_MASTER_KEY` generated a moment ago, which cannot read a secret
@@ -459,13 +459,13 @@ refuse_other_stack() {
     --format '{{.Label "com.docker.compose.project.working_dir"}}' 2>/dev/null \
     | sort -u | grep -vx "$STACK_DIR" | head -1 || true)"
   if [ -n "$other" ]; then
-    die "another AgenticOS stack named '$project' runs on this machine, from $other.
+    die "another Inerwork stack named '$project' runs on this machine, from $other.
   Starting one here would take over its containers and its data. Stop it there first
   (cd $other && docker compose down - its volumes stay), or install this one under
   another name: --dir ~/some-other-name"
   fi
   if [ ! -f "$STACK_DIR/.env" ] && docker volume ls -q --filter "label=com.docker.compose.project=$project" 2>/dev/null | grep -q .; then
-    die "volumes of an earlier AgenticOS named '$project' are on this machine, and there is no .env here.
+    die "volumes of an earlier Inerwork named '$project' are on this machine, and there is no .env here.
   A fresh install would start on that data with a new VAULT_MASTER_KEY, which cannot read what the old
   one sealed. Put the old .env beside docker-compose.yml to continue that install, remove the data with
   'docker compose down -v' from its directory, or install under another name: --dir ~/some-other-name"
@@ -671,7 +671,7 @@ EOF
 
 main() {
   say ""
-  say "${BOLD}AgenticOS${RESET} — build, run and govern your company's AI agents"
+  say "${BOLD}Inerwork${RESET} — build, run and govern your company's AI agents"
   note "Self-hosted, Apache-2.0. This runs entirely on this machine."
 
   detect_platform

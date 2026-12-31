@@ -1,4 +1,4 @@
-"""Copilot remains a distinct model gateway with AgenticOS identity and account catalogs."""
+"""Copilot remains a distinct model gateway with Inerwork identity and account catalogs."""
 
 import json
 from unittest.mock import patch

@@ -806,7 +806,7 @@ class TestPrepare:
             exclude={"instructions"}
         )
         assert spec.instructions == ""
-        assert "## AgenticOS apps and execution environments" in prepared.spec.instructions
+        assert "## Inerwork apps and execution environments" in prepared.spec.instructions
         assert "answering through Slack" in prepared.spec.instructions
         # Streaming surfaces run their own loop and need the deps the agent was
         # built with; re-deriving them there is how the two drift apart.
@@ -10473,7 +10473,7 @@ def _assert_no_member_guidance(instructions: str) -> None:
     """Nothing in what the model is told sends a customer to link, or to tap an approval."""
     for wording in (
         "send plain `link`",
-        "linked AgenticOS identity",
+        "linked Inerwork identity",
         "link an account",
         "connect your account",
         "member taps",
@@ -16140,7 +16140,7 @@ class TestAConversationWithThePerson:
 
 @pytest.mark.anyio
 class TestPreparedRunConversationId:
-    """Every text run of a conversation must carry its AgenticOS conversation id."""
+    """Every text run of a conversation must carry its Inerwork conversation id."""
 
     @staticmethod
     def _instrumented_prepared(

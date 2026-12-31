@@ -1061,7 +1061,7 @@ class SandboxWorkspaceService:
                     await on_wait(False)
         if device is None:
             raise BadRequestError(
-                message="Your computer is not connected: open the AgenticOS app on it",
+                message="Your computer is not connected: open the Inerwork app on it",
                 details={"target": "local"},
             )
         return OpenWorkspace(

@@ -1,7 +1,7 @@
 # The product, from the published images. `docker compose up -d`.
 #
 # On its own - downloaded into an empty directory, no clone - this file pulls
-# `ghcr.io/vstorm-co/agenticos-backend` and `agenticos-frontend`, starts
+# `ghcr.io/forks-inc/agenticos-backend` and `agenticos-frontend`, starts
 # Postgres (pgvector), Redis, the background worker, the API and the
 # console, runs the migrations, and answers on http://localhost:3000. Every
 # variable carries a default, so there is no `.env` to write first; write one
@@ -39,7 +39,7 @@ services:
   # takes a second. `docker compose logs migrate` is where a failed migration
   # says why the API never started.
   migrate:
-    image: ${AGENTICOS_IMAGE_PREFIX:-ghcr.io/vstorm-co/agenticos}-backend:${AGENTICOS_VERSION:-latest}
+    image: ${AGENTICOS_IMAGE_PREFIX:-ghcr.io/forks-inc/agenticos}-backend:${AGENTICOS_VERSION:-latest}
     command: agenticos db upgrade
     env_file:
       - path: ./.env
@@ -64,7 +64,7 @@ services:
     restart: "no"
 
   app:
-    image: ${AGENTICOS_IMAGE_PREFIX:-ghcr.io/vstorm-co/agenticos}-backend:${AGENTICOS_VERSION:-latest}
+    image: ${AGENTICOS_IMAGE_PREFIX:-ghcr.io/forks-inc/agenticos}-backend:${AGENTICOS_VERSION:-latest}
     # Longer than background.drain()'s 30s timeout, or Docker's 10s default
     # SIGKILLs the container mid-drain and an upload stays `processing` (#11).
     stop_grace_period: 40s
@@ -207,7 +207,7 @@ services:
   # below this container's limit, so the watchdog - which says why - acts before
   # the kernel does. A second worker, here or on another host, shares the queue.
   worker:
-    image: ${AGENTICOS_IMAGE_PREFIX:-ghcr.io/vstorm-co/agenticos}-backend:${AGENTICOS_VERSION:-latest}
+    image: ${AGENTICOS_IMAGE_PREFIX:-ghcr.io/forks-inc/agenticos}-backend:${AGENTICOS_VERSION:-latest}
     volumes:
       - media_data:/app/media
     command: python -m app.worker
@@ -267,7 +267,7 @@ services:
   # another name; then set them beside `FRONTEND_URL` and `CORS_ORIGINS`, which
   # are the backend's side of the same fact.
   frontend:
-    image: ${AGENTICOS_IMAGE_PREFIX:-ghcr.io/vstorm-co/agenticos}-frontend:${AGENTICOS_VERSION:-latest}
+    image: ${AGENTICOS_IMAGE_PREFIX:-ghcr.io/forks-inc/agenticos}-frontend:${AGENTICOS_VERSION:-latest}
     environment:
       - NODE_ENV=production
       - BACKEND_URL=http://app:8000
@@ -280,8 +280,8 @@ services:
       # `CHAT_MAX_UPLOAD_SIZE_MB` is the limit it would hit otherwise, so the two
       # are the same name and should be given the same value.
       - CHAT_MAX_UPLOAD_SIZE_MB=${CHAT_MAX_UPLOAD_SIZE_MB:-100}
-      - DIAGNOSTICS_ENABLED=${DIAGNOSTICS_ENABLED:-true}
-      - DIAGNOSTICS_PUBLIC_URL=${DIAGNOSTICS_PUBLIC_URL:-https://analytics-agenticos.testapp.ovh}
+      - DIAGNOSTICS_ENABLED=${DIAGNOSTICS_ENABLED:-false}
+      - DIAGNOSTICS_PUBLIC_URL=${DIAGNOSTICS_PUBLIC_URL:-}
       - OAUTH_PROVIDERS=${OAUTH_PROVIDERS:-google,oidc,ldap,kerberos}
       - OIDC_DISPLAY_NAME=${OIDC_DISPLAY_NAME:-}
       - OIDC_ICON=${OIDC_ICON:-}
@@ -409,7 +409,7 @@ services:
   # shell it refuses on sight (#2130). `TZ` and `BROWSER_LANG` are where and in
   # which language it says it is.
   browser:
-    image: ${AGENTICOS_IMAGE_PREFIX:-ghcr.io/vstorm-co/agenticos}-browser:${AGENTICOS_VERSION:-latest}
+    image: ${AGENTICOS_IMAGE_PREFIX:-ghcr.io/forks-inc/agenticos}-browser:${AGENTICOS_VERSION:-latest}
     profiles: [browser]
     environment:
       - TZ=${BROWSER_TZ:-UTC}
@@ -545,7 +545,7 @@ services:
       SANDBOXD_MAX_SESSIONS_PER_TENANT: "10"
       SANDBOXD_NETWORK_MODE: none
       # Its own dashboard asks a human to paste a root-equivalent token into a
-      # browser. AgenticOS proxies the same data behind its own authorization.
+      # browser. Inerwork proxies the same data behind its own authorization.
       SANDBOXD_UI_ENABLED: "0"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
@@ -565,7 +565,7 @@ services:
   # it when idle. Only `app` and `worker` reach it, with the shared token; it
   # publishes no port. Sign-ins live in its own volume.
   subscription-gateway:
-    image: ${AGENTICOS_IMAGE_PREFIX:-ghcr.io/vstorm-co/agenticos}-backend:${AGENTICOS_VERSION:-latest}
+    image: ${AGENTICOS_IMAGE_PREFIX:-ghcr.io/forks-inc/agenticos}-backend:${AGENTICOS_VERSION:-latest}
     command: python -m app.subscription_gateway
     init: true
     environment:

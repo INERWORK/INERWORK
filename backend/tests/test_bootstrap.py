@@ -406,11 +406,11 @@ class TestModel:
 
 
 class TestStarterAgents:
-    """AgenticOS - what a new organization opens with; the Architect is off by default."""
+    """Inerwork - what a new organization opens with; the Architect is off by default."""
 
     @staticmethod
     def _patches(*, existing=None, assistant_status="ready", publish=None):
-        agent = MagicMock(id=uuid.uuid4(), draft_spec={"name": "AgenticOS"})
+        agent = MagicMock(id=uuid.uuid4(), draft_spec={"name": "Inerwork"})
         install = AsyncMock(return_value=MagicMock(agent_id=agent.id))
         mocks = {
             "state": AsyncMock(return_value=MagicMock(status=assistant_status, name="Architect")),

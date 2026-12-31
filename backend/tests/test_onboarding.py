@@ -196,13 +196,13 @@ async def test_preparation_refuses_a_foreign_or_personal_model(
 
 
 def _agenticos(**fields: object) -> Agent:
-    """The organization's AgenticOS agent as the shipped starter service returns it."""
+    """The organization's Inerwork agent as the shipped starter service returns it."""
     values: dict[str, object] = {
         "id": uuid4(),
-        "name": "AgenticOS",
+        "name": "Inerwork",
         "status": "draft",
         "current_version_id": None,
-        "draft_spec": AgentSpec(name="AgenticOS").model_dump(mode="json"),
+        "draft_spec": AgentSpec(name="Inerwork").model_dump(mode="json"),
     }
     values.update(fields)
     return Agent(**values)
@@ -304,7 +304,7 @@ async def test_preparation_publishes_agenticos_on_the_chosen_model(
         ShippedAgentService, "install_or_refresh_starter", AsyncMock(return_value=agent)
     )
     result = await service.prepare(ctx, shared_model.id)
-    assert (result.id, result.name) == (agent.id, "AgenticOS")
+    assert (result.id, result.name) == (agent.id, "Inerwork")
     saved = AgentRegistryService.save_draft.await_args.args
     assert saved[:2] == (ctx, agent.id) and saved[2].model_profile_id == shared_model.id
     AgentRegistryService.publish.assert_awaited_once_with(ctx, agent.id, note="Prepare first task")
@@ -314,7 +314,7 @@ async def test_preparation_keeps_a_model_somebody_chose_in_the_draft(
     start: StartFixture, monkeypatch: pytest.MonkeyPatch, shared_model: SimpleNamespace
 ) -> None:
     ctx, _, _, service = start
-    chosen = AgentSpec(name="AgenticOS", model_profile_id=uuid4())
+    chosen = AgentSpec(name="Inerwork", model_profile_id=uuid4())
     agent = _agenticos(draft_spec=chosen.model_dump(mode="json"))
     monkeypatch.setattr(
         ShippedAgentService, "install_or_refresh_starter", AsyncMock(return_value=agent)
@@ -384,13 +384,13 @@ async def test_agenticos_leads_the_runnable_agents(
         created_at=datetime.now(UTC),
     )
     agenticos = other.model_copy(
-        update={"id": uuid4(), "name": "AgenticOS", "slug": "agenticos", "is_starter": True}
+        update={"id": uuid4(), "name": "Inerwork", "slug": "agenticos", "is_starter": True}
     )
     monkeypatch.setattr(
         AgentRegistryService, "list_agents", AsyncMock(return_value=([other, agenticos], 2))
     )
     assert [agent.name for agent in (await service.state(ctx)).agents] == [
-        "AgenticOS",
+        "Inerwork",
         "AI Architect",
     ]
 
@@ -413,7 +413,7 @@ async def test_an_answerable_agent_leads_a_starter_that_needs_a_model(
     agenticos = other.model_copy(
         update={
             "id": uuid4(),
-            "name": "AgenticOS",
+            "name": "Inerwork",
             "slug": "agenticos",
             "is_starter": True,
             "setup_required": True,
@@ -424,7 +424,7 @@ async def test_an_answerable_agent_leads_a_starter_that_needs_a_model(
     )
     assert [agent.name for agent in (await service.state(ctx)).agents] == [
         "Support desk",
-        "AgenticOS",
+        "Inerwork",
     ]
 
 
@@ -622,7 +622,7 @@ async def test_member_can_open_trusted_setup_chat_without_becoming_ready_to_run(
     member = AuthContext(
         user_id=ctx.subject_id, organization_id=ctx.organization_id, role=OrgRoleName.MEMBER
     )
-    starter = Agent(id=uuid4(), name="AgenticOS", organization_id=ctx.organization_id)
+    starter = Agent(id=uuid4(), name="Inerwork", organization_id=ctx.organization_id)
     candidate = AsyncMock(return_value=starter)
     monkeypatch.setattr(ShippedAgentService, "setup_candidate", candidate)
     state = await service.state(member)
@@ -819,7 +819,7 @@ async def test_member_can_enter_the_model_independent_starter_with_an_approved_d
         fallback_profile_ids=[],
     )
     org.member_setup = {"hide_models": True, "default_model_profile_id": str(profile.id)}
-    starter = Agent(id=uuid4(), name="AgenticOS", shipped_template={"key": "general/agenticos"})
+    starter = Agent(id=uuid4(), name="Inerwork", shipped_template={"key": "general/agenticos"})
     monkeypatch.setattr(ShippedAgentService, "setup_candidate", AsyncMock(return_value=starter))
     monkeypatch.setattr(credential_repo, "list_profiles", AsyncMock(return_value=[profile]))
     member = AuthContext(

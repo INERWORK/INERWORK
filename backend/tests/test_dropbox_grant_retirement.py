@@ -1,4 +1,4 @@
-"""The job that revokes a Dropbox grant AgenticOS stopped using, and the notice when it cannot."""
+"""The job that revokes a Dropbox grant Inerwork stopped using, and the notice when it cannot."""
 
 import uuid
 from collections.abc import AsyncIterator, Iterator

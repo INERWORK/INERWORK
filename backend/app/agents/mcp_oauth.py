@@ -494,7 +494,7 @@ async def register_client(server: DiscoveredServer, redirect_uri: str) -> tuple[
             # in the log, hand the user a fixed string.
             logger.warning("MCP dynamic client registration failed at %s: %s", request.url, exc)
             raise OAuthError(
-                "The provider could not automatically register AgenticOS for sign-in. "
+                "The provider could not automatically register Inerwork for sign-in. "
                 "Open this server's connection settings > More options and enter a "
                 "Client ID from an app registered with the provider, plus its client "
                 "secret if required. Register the displayed redirect URL exactly. "

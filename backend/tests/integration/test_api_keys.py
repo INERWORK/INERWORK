@@ -957,7 +957,7 @@ class TestTheAssistantsCredential:
 
 
 class TestThePlatformServerAsAnAgentsBinding:
-    """An agent binding AgenticOS's own MCP server acts as whoever it runs for (#2190).
+    """An agent binding Inerwork's own MCP server acts as whoever it runs for (#2190).
 
     Through the very tools a run is handed, called in-process against the real
     API: what a Viewer could not do in the console, their agent cannot do through

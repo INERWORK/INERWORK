@@ -453,7 +453,7 @@ class TestTheTurnsPicture:
                 stranger=stranger,
             )
         assert "could not be attached" in notices[0]
-        assert ("AgenticOS" not in notices[0] and "operator" not in notices[0]) is stranger
+        assert ("Inerwork" not in notices[0] and "operator" not in notices[0]) is stranger
 
     @pytest.mark.anyio
     async def test_a_visual_that_failed_leaves_the_chart_before_it_as_the_picture(self) -> None:

@@ -1,6 +1,6 @@
 # The load and resilience suite
 
-A repeatable measurement of what one AgenticOS deployment does under a stated
+A repeatable measurement of what one Inerwork deployment does under a stated
 workload, and what it does when that workload triples. The reasoning, the
 workload's proportions, the proposed thresholds and the prerequisites are in
 [`docs/load-testing.md`](../docs/load-testing.md); this file is the map of the

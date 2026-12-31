@@ -38,7 +38,7 @@ def native_code_challenge(client: str | None, nonce: str | None) -> str | None:
     if client != "desktop":
         return None
     if nonce is None or re.fullmatch(r"[A-Za-z0-9_-]{43}", nonce) is None:
-        raise AuthenticationError(message="Restart sign-in from an updated AgenticOS app")
+        raise AuthenticationError(message="Restart sign-in from an updated Inerwork app")
     return nonce
 
 

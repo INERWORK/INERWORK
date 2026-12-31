@@ -66,7 +66,7 @@ SWEEP_BATCH = 200
 
 _INSTRUCTIONS = """\
 Read the watched account using its read-only tools. Report useful, evidenced
-findings using publish_inbox_finding, automatically available through AgenticOS MCP.
+findings using publish_inbox_finding, automatically available through Inerwork MCP.
 Read the source successfully before reporting. Exclude the items the owner excluded.
 Use stable source item and revision identifiers so unchanged evidence stays quiet.
 Include the full draft when asked, without sending it. Only mark urgent when the

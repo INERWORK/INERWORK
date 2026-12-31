@@ -1,16 +1,16 @@
 {
   "name": "agenticos",
   "owner": {
-    "name": "AgenticOS"
+    "name": "Inerwork"
   },
   "metadata": {
-    "description": "Claude plugins for working with an AgenticOS deployment"
+    "description": "Claude plugins for working with an Inerwork deployment"
   },
   "plugins": [
     {
       "name": "agenticos",
       "source": "./plugins/agenticos",
-      "description": "Operate an AgenticOS organization from Claude through its MCP server: build and publish agents, diagnose runs and spend, automate with routines and workflows, and manage knowledge, tables and tasks."
+      "description": "Operate an Inerwork organization from Claude through its MCP server: build and publish agents, diagnose runs and spend, automate with routines and workflows, and manage knowledge, tables and tasks."
     }
   ]
 }

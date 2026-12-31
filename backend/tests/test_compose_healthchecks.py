@@ -123,7 +123,7 @@ compose() {{
   echo "$n" > "$count"
   case "{mode}:$n" in
     stale:1) echo "dependency failed to start: container agenticos-redis-1 is unhealthy" >&2; return 1 ;;
-    broken:*) echo "no such image: ghcr.io/vstorm-co/agenticos-backend:sha-deadbee" >&2; return 1 ;;
+    broken:*) echo "no such image: ghcr.io/forks-inc/agenticos-backend:sha-deadbee" >&2; return 1 ;;
     *) echo "Container agenticos-app-1 Started"; return 0 ;;
   esac
 }}

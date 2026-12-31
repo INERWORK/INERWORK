@@ -85,7 +85,7 @@ class CopilotAccountClient:
             return await GitHubCopilotOAuthFlow(client_id=client_id, http_client=self.http).start()
         except (UserError, httpx2.HTTPError) as failed:
             raise BadRequestError(
-                message="GitHub device authorization could not start. Check the AgenticOS OAuth App, device-flow setting and network."
+                message="GitHub device authorization could not start. Check the Inerwork OAuth App, device-flow setting and network."
             ) from failed
 
     async def poll(self, *, client_id: str, device_code: str) -> CopilotGrant | CopilotPending:
@@ -121,7 +121,7 @@ class CopilotAccountClient:
             reason = {
                 "access_denied": "GitHub authorization was denied.",
                 "expired_token": "GitHub device authorization expired.",
-                "device_flow_disabled": "Enable device flow for the AgenticOS OAuth App.",
+                "device_flow_disabled": "Enable device flow for the Inerwork OAuth App.",
             }.get(failure.error, "GitHub refused device authorization. Start sign-in again.")
             raise BadRequestError(message=reason)
         grant = CopilotGrant.model_validate(payload)
@@ -145,7 +145,7 @@ class CopilotAccountClient:
             )
         if response.status_code != 200:
             raise BadRequestError(
-                message="Copilot did not accept this account and AgenticOS application. Check subscription, organization policy and OAuth application access."
+                message="Copilot did not accept this account and Inerwork application. Check subscription, organization policy and OAuth application access."
             )
         try:
             models = _Models.model_validate_json(response.content)

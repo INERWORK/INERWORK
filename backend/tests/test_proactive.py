@@ -542,7 +542,7 @@ class TestThinking:
         )
         run = MagicMock(id=uuid.uuid4())
         stored = MagicMock(id=uuid.uuid4())
-        stored.spec = {"name": "AgenticOS"}
+        stored.spec = {"name": "Inerwork"}
         return (
             patch(f"{THINKER}.agent_repo.get_by_slug", new=AsyncMock(return_value=_agent())),
             patch.object(ProactiveThinker, "allowance", new=AsyncMock(return_value=MODEL)),

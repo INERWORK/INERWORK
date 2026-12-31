@@ -92,7 +92,7 @@ async def auth_client(
     # The branding read is a database call this suite has no database for;
     # what it answers is the product name in an email subject.
     branding = MagicMock()
-    branding.effective_app_name = AsyncMock(return_value="AgenticOS")
+    branding.effective_app_name = AsyncMock(return_value="Inerwork")
     app.dependency_overrides[get_deployment_settings_service] = lambda: branding
     # A session, which `key_needs` admits: the key half is asserted on its own below.
     app.dependency_overrides[get_auth_context] = lambda: AuthContext(
@@ -221,7 +221,7 @@ async def test_the_console_language_is_kept_on_the_account(
 async def test_what_agents_are_told_is_saved_and_nothing_else(
     auth_client: AsyncClient, mock_user: MockUser, mock_user_service: MagicMock
 ):
-    """AgenticOS's welcome interview saves a role through the platform's MCP server
+    """Inerwork's welcome interview saves a role through the platform's MCP server
     (#2301): the two fields named, and only those - an unnamed one stays."""
     mock_user_service.update = ServiceMock(
         return_value=MagicMock(job_title="Head of sales", about="Nordic deals")

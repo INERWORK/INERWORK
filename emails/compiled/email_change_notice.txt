@@ -17,4 +17,4 @@ Then change your password and tell whoever administers this deployment. Somebody
 
 --
 You received this because it is the current address of a [[app_name]] account.
-AgenticOS is open source: https://github.com/vstorm-co/agenticos
+Inerwork is open source: https://github.com/Forks-inc/agenticos

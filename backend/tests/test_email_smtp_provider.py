@@ -145,7 +145,7 @@ async def test_the_message_carries_its_optional_headers(monkeypatch):
             to=["someone@example.com"],
             cc=["watcher@example.com"],
             from_email="noreply@example.com",
-            from_name="AgenticOS",
+            from_name="Inerwork",
             subject="Your invitation",
             html="<p>hello</p>",
             text="hello",
@@ -154,7 +154,7 @@ async def test_the_message_carries_its_optional_headers(monkeypatch):
     )
 
     msg = sent["msg"]
-    assert msg["From"] == "AgenticOS <noreply@example.com>"
+    assert msg["From"] == "Inerwork <noreply@example.com>"
     assert msg["Cc"] == "watcher@example.com"
     assert msg["Reply-To"] == "support@example.com"
 

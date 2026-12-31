@@ -75,7 +75,7 @@ PROBE_MIN_CHUNK_CHARS = 100
 PROBE_SHORT_CHUNKS = 2
 PROBE_ATTEMPTS = 2
 """Tries per base: the first, and one retry if it did not pass."""
-PROBE_WIDTH_TEXT = "AgenticOS embedding width probe."
+PROBE_WIDTH_TEXT = "Inerwork embedding width probe."
 
 
 class ProbeOutcome(StrEnum):

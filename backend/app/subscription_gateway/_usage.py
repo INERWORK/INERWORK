@@ -66,7 +66,7 @@ async def _call(
             "header": {
                 "Authorization": "Bearer $TOKEN$",
                 "Content-Type": "application/json",
-                "User-Agent": "AgenticOS",
+                "User-Agent": "Inerwork",
                 **({"ChatGPT-Account-Id": account_id} if account_id is not None else {}),
                 **(extra_headers or {}),
             },

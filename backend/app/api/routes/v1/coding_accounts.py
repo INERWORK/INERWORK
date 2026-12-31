@@ -90,5 +90,5 @@ async def consent(
 
 @router.delete("/{account_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def disconnect(account_id: UUID, ctx: Auth, service: CodingAccountSvc) -> None:
-    """Remove AgenticOS's credentials and permission to start tasks with this account."""
+    """Remove Inerwork's credentials and permission to start tasks with this account."""
     await service.disconnect(ctx, account_id)

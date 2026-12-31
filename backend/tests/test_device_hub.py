@@ -159,7 +159,7 @@ class TestTheSocketRoute:
         monkeypatch.setattr(
             route.device_hub,
             "admit",
-            AsyncMock(side_effect=AuthorizationError(message="Only the AgenticOS desktop app")),
+            AsyncMock(side_effect=AuthorizationError(message="Only the Inerwork desktop app")),
         )
         monkeypatch.setattr(route, "get_db_context", _no_db)
         socket = self._socket()

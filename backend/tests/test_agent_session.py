@@ -5675,7 +5675,7 @@ class TestStarterSetupReply:
         ctx = AuthContext(
             user_id=session.user.id, organization_id=session.organization_id, role=role
         )
-        agent = SimpleNamespace(id=uuid4(), name="AgenticOS", shipped_template={"key": template})
+        agent = SimpleNamespace(id=uuid4(), name="Inerwork", shipped_template={"key": template})
         prompt = SimpleNamespace(conversation_id=str(uuid4()), newly_created=False, message_id=None)
 
         @contextlib.asynccontextmanager
@@ -5794,7 +5794,7 @@ async def test_explicit_model_bypasses_setup_only_for_trusted_starter(
         patch.object(session, "_chat_context", AsyncMock(return_value=ctx)),
         patch(
             "app.services.agent_session.ShippedAgentService.setup_candidate",
-            AsyncMock(return_value=SimpleNamespace(id=agent_id, name="AgenticOS")),
+            AsyncMock(return_value=SimpleNamespace(id=agent_id, name="Inerwork")),
         ),
         patch(
             "app.services.agent_session.OnboardingService.member_chat_model",

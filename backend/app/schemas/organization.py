@@ -220,7 +220,7 @@ class OrganizationUpdate(MonetaryInputSchema):
     )
     public_agenticos_attribution: bool | None = Field(
         default=None,
-        description="Show the AgenticOS GitHub footer on public pages and shared chats. Needs org:settings.",
+        description="Show the Inerwork GitHub footer on public pages and shared chats. Needs org:settings.",
     )
     rooms_enabled: bool | None = Field(
         default=None,
@@ -349,7 +349,7 @@ class OrganizationRead(BaseSchema, TimestampSchema):
     )
     public_agenticos_attribution: bool = Field(
         default=True,
-        description="Show the AgenticOS GitHub footer on public pages and shared chats",
+        description="Show the Inerwork GitHub footer on public pages and shared chats",
     )
     rooms_enabled: bool = Field(
         default=True, description="Whether Rooms, Global and direct messages are available"

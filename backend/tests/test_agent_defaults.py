@@ -10,7 +10,7 @@ from app.services.agent_defaults import STARTER, baseline, digest, legacy_defaul
 
 @pytest.mark.security
 def test_model_and_budget_changes_keep_receiving_prompt_and_tool_updates() -> None:
-    shipped = AgentSpec(name="AgenticOS", instructions="Old prompt", capabilities=[{"id": "clock"}])
+    shipped = AgentSpec(name="Inerwork", instructions="Old prompt", capabilities=[{"id": "clock"}])
     model = uuid4()
     personal = shipped.model_copy(
         update={"model_profile_id": model, "budget": BudgetSpec(monthly_usd=7)}
@@ -31,20 +31,20 @@ def test_model_and_budget_changes_keep_receiving_prompt_and_tool_updates() -> No
 
 
 def test_old_projects_fingerprint_does_not_pin_the_remaining_defaults() -> None:
-    agent = AgentSpec(name="AgenticOS", capabilities=[{"id": "clock"}])
+    agent = AgentSpec(name="Inerwork", capabilities=[{"id": "clock"}])
     previous = agent.model_copy(
         update={"capabilities": [CapabilityBindingSpec(id="projects"), *agent.capabilities]}
     )
     saved = baseline(STARTER, previous)
-    target = AgentSpec(name="AgenticOS", capabilities=[{"id": "drafts"}])
+    target = AgentSpec(name="Inerwork", capabilities=[{"id": "drafts"}])
     assert merge_defaults(agent, target, saved).capabilities == target.capabilities
-    customized = AgentSpec(name="AgenticOS", capabilities=[])
+    customized = AgentSpec(name="Inerwork", capabilities=[])
     assert not merge_defaults(customized, target, saved).capabilities
 
 
 def test_personal_prompt_and_tool_restrictions_survive_a_refresh() -> None:
     shipped = AgentSpec(
-        name="AgenticOS",
+        name="Inerwork",
         instructions="Old",
         capabilities=[{"id": "clock"}],
         mcp_servers=[{"account": "platform", "approval": "writes"}],
@@ -90,7 +90,7 @@ def test_shipped_workflow_guidance_is_recognized_without_treating_user_edits_as_
 def test_adding_architect_pin_upgrades_old_baselines_but_preserves_custom_delegates() -> None:
     from app.agents.spec import SubagentRef
 
-    spec = AgentSpec(name="AgenticOS")
+    spec = AgentSpec(name="Inerwork")
     previous = baseline(STARTER, spec)
     previous.pop("subagents")
     architect = SubagentRef(agent_id=uuid4(), agent_version_id=uuid4())
@@ -136,7 +136,7 @@ def test_proactive_starter_update_preserves_customized_instructions_and_model() 
 
     template = agent_templates.get(STARTER)
     assert template is not None
-    old = AgentSpec(name="AgenticOS", instructions="Old managed instructions")
+    old = AgentSpec(name="Inerwork", instructions="Old managed instructions")
     target = old.model_copy(update={"instructions": template.instructions})
     previous = baseline(STARTER, old)
     assert merge_defaults(old, target, previous).instructions == template.instructions

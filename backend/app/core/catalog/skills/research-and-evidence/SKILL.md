@@ -7,7 +7,7 @@ category: research
 # Research toward a decision
 
 Define the decision, scope, audience and cutoff date. Inspect the supplied sources
-before widening the search. For AgenticOS behavior use its bundled guide and
+before widening the search. For Inerwork behavior use its bundled guide and
 current tool catalog, not similarly named products. For outside facts, current
 versions, prices or disputed claims, use available web tools and open the primary
 source: official documentation, original study, dataset or repository.

@@ -63,7 +63,7 @@ def build_walk() -> str:
             f'<rect x="{x}" y="17" width="{w}" height="2" fill="{LEG_FILL}"/>' for x, w in pose
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -1 {WALK_W} 20" width="{WALK_W * 6}" height="120" shape-rendering="crispEdges" role="img" aria-label="Amigo, the AgenticOS pet, walking">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -1 {WALK_W} 20" width="{WALK_W * 6}" height="120" shape-rendering="crispEdges" role="img" aria-label="Amigo, the Inerwork pet, walking">
   <title>Amigo</title>
   <style>
     /* A walk, in whole pixels. `steps()` everywhere, because a sprite drawn on a

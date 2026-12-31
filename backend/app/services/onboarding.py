@@ -474,7 +474,7 @@ class OnboardingService:
         agent = await shipped.install_or_refresh_starter(ctx, starter)
         if agent.status == AgentStatus.ARCHIVED.value:
             raise BadRequestError(
-                message="The AgenticOS agent is archived. Restore it under Agents first.",
+                message="The Inerwork agent is archived. Restore it under Agents first.",
                 details={"agent_id": agent.id},
             )
         if agent.current_version_id is None:

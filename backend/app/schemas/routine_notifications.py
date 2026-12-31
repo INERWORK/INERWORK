@@ -52,7 +52,7 @@ class RoutineFinding(BaseModel):
 
 
 ROUTINE_RESULT_INSTRUCTIONS = """\
-Use the automatically available AgenticOS MCP tool publish_inbox_finding when the
+Use the automatically available Inerwork MCP tool publish_inbox_finding when the
 routine finds something worth the owner's attention. Include concrete evidence,
 useful context and any requested complete draft. Use stable source item/thread
 keys and message/revision IDs: the same evidence should not create another card.

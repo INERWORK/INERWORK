@@ -459,7 +459,7 @@ class TestCapabilityDestinations:
         assert section.rows[0][:3] == [
             "agent writer",
             "environment prod v1",
-            "AgenticOS MCP (project tools)",
+            "Inerwork MCP (project tools)",
         ]
         assert "workspace service" in section.rows[0][3]
 

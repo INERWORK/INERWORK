@@ -103,7 +103,7 @@ def _seed() -> dict[str, uuid.UUID]:
             )
             rows = (
                 ("plain", "AI Architect", True),
-                ("fallback", "AI Architect (AgenticOS)", True),
+                ("fallback", "AI Architect (Inerwork)", True),
                 ("renamed", "Helpdesk", True),
                 ("lookalike", "AI Architect", False),
             )
@@ -167,7 +167,7 @@ def test_only_an_assistant_under_an_installed_name_becomes_the_architect() -> No
 
     assert _names(ids) == {
         "plain": ("Architect", "Architect"),
-        "fallback": ("Architect (AgenticOS)", "Architect (AgenticOS)"),
+        "fallback": ("Architect (Inerwork)", "Architect (Inerwork)"),
         "renamed": ("Helpdesk", "Helpdesk"),
         "lookalike": ("AI Architect", "AI Architect"),
     }
@@ -176,7 +176,7 @@ def test_only_an_assistant_under_an_installed_name_becomes_the_architect() -> No
 
     assert _names(ids) == {
         "plain": ("AI Architect", "AI Architect"),
-        "fallback": ("AI Architect (AgenticOS)", "AI Architect (AgenticOS)"),
+        "fallback": ("AI Architect (Inerwork)", "AI Architect (Inerwork)"),
         "renamed": ("Helpdesk", "Helpdesk"),
         "lookalike": ("AI Architect", "AI Architect"),
     }

@@ -20,7 +20,7 @@ class SessionRead(BaseSchema):
     ip_address: str | None = None
     is_current: bool = False
     app_platform: str | None = None
-    """The AgenticOS app this session signed in through (`AppPlatform`), or null
+    """The Inerwork app this session signed in through (`AppPlatform`), or null
     for a browser. Validated where it is written, `SessionAppUpdate`."""
     app_version: str | None = None
     push: bool = False
@@ -30,7 +30,7 @@ class SessionRead(BaseSchema):
 
 
 class SessionAppUpdate(BaseSchema):
-    """What the console tells the server when it is loaded inside an AgenticOS app."""
+    """What the console tells the server when it is loaded inside an Inerwork app."""
 
     platform: AppPlatform
     version: str = Field(min_length=1, max_length=32, pattern=r"^[0-9A-Za-z.+-]+$")

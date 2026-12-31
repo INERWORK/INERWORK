@@ -171,7 +171,7 @@ Tab actions are offered according to live state. Opening, browsing and restorati
 
 ## Built-in browser availability
 
-The shipped AgenticOS uses `connection=built_in` with `max_steps=100`. A blank
+The shipped Inerwork uses `connection=built_in` with `max_steps=100`. A blank
 agent endpoint inherits `BROWSER_SIGN_IN_CDP_URL`; an explicit endpoint still
 wins and must pass the operator host allowlist. Missing deployment configuration
 does not remove the capability or prevent publication. Browser connections open

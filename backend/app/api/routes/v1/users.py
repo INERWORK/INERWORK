@@ -327,7 +327,7 @@ async def set_current_user_agent_context(
 ) -> Any:
     """Set what every agent is told about me: my role and what I work on.
 
-    Public for the same reason as `/me/locale`: AgenticOS saves what somebody
+    Public for the same reason as `/me/locale`: Inerwork saves what somebody
     told it in its welcome interview through the platform's MCP server (#2301).
     The two fields and nothing else on the account, and only for a key issued for
     `agents:run`.

@@ -35,7 +35,7 @@ def _convert(code: str) -> Registration:
         connection.request(
             "POST",
             f"/app-manifests/{code}/conversions",
-            headers={"Accept": "application/vnd.github+json", "User-Agent": "AgenticOS-setup"},
+            headers={"Accept": "application/vnd.github+json", "User-Agent": "Inerwork-setup"},
         )
         response = connection.getresponse()
         body = response.read(65537)
@@ -96,9 +96,9 @@ def _handler(state: str, received: list[str]) -> type[BaseHTTPRequestHandler]:
 
 
 @command("github-app-setup", help="Register a customer-owned GitHub App from a read-only manifest")
-@click.option("--base-url", required=True, help="Your AgenticOS HTTPS origin, reachable by GitHub.")
+@click.option("--base-url", required=True, help="Your Inerwork HTTPS origin, reachable by GitHub.")
 @click.option(
-    "--org", "organization_id", required=True, type=click.UUID, help="AgenticOS organization UUID."
+    "--org", "organization_id", required=True, type=click.UUID, help="Inerwork organization UUID."
 )
 @click.option("--name", required=True, help="App/Vault name, at most 34 characters.")
 @click.option(
@@ -117,7 +117,7 @@ def _handler(state: str, received: list[str]) -> type[BaseHTTPRequestHandler]:
     "--access-token-file",
     type=click.File("r", encoding="utf-8"),
     default=None,
-    help="Protected AgenticOS access-token file; omit for hidden input.",
+    help="Protected Inerwork access-token file; omit for hidden input.",
 )
 @click.option(
     "--callback-port",
@@ -143,7 +143,7 @@ def github_app_setup(
             access_token_file.read(8193)
             if access_token_file
             else click.prompt(
-                "AgenticOS access token (secrets:view + secrets:edit)", hide_input=True
+                "Inerwork access token (secrets:view + secrets:edit)", hide_input=True
             ).strip()
         )
         if access_token_file is not None and len(token) > 8192:
@@ -197,7 +197,7 @@ def github_app_setup(
         click.echo(
             f"Install only on chosen repositories: https://github.com/apps/{registration.slug}/installations/new"
         )
-        click.echo("Then connect GitHub (App) in AgenticOS using its installation ID.")
+        click.echo("Then connect GitHub (App) in Inerwork using its installation ID.")
     except AppException as exc:
         raise click.ClickException(
             exc.message

@@ -60,7 +60,7 @@ class CopilotSignInService:
         self._destination(destination, expected)
         if not self.client_id.strip():
             raise BadRequestError(
-                message="Configure AgenticOS's own GitHub OAuth App client ID with device flow enabled before connecting Copilot."
+                message="Configure Inerwork's own GitHub OAuth App client ID with device flow enabled before connecting Copilot."
             )
         generation = await key_repo.bump_generation(
             self.db,
@@ -182,7 +182,7 @@ class CopilotSignInService:
             models = await self.account.models(result.access_token)
             if pending.destination.model not in {model.id for model in models}:
                 raise BadRequestError(
-                    message="This account and AgenticOS application do not offer the selected model on Chat Completions. No credential was saved."
+                    message="This account and Inerwork application do not offer the selected model on Chat Completions. No credential was saved."
                 )
             self._destination(await self.keys.destination(ctx, agent_id), pending.destination)
             sealed = seal_secret(

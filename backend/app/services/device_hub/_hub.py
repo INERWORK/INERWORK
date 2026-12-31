@@ -243,7 +243,7 @@ async def _dispatch(redis: RedisClient, inbox: str, request: Call) -> None:
     delivered = await redis.raw.publish(inbox, request.model_dump_json())
     if not delivered:
         raise DeviceUnavailable(
-            message="Your computer is not connected: the AgenticOS app is closed or offline",
+            message="Your computer is not connected: the Inerwork app is closed or offline",
             details={"op": request.op},
         )
 
@@ -470,5 +470,5 @@ async def admit(db: AsyncSession, *, auth_token: str, user_id: UUID) -> tuple[UU
         or session.impersonator_user_id is not None
         or session.app_platform not in DESKTOP_PLATFORMS
     ):
-        raise AuthorizationError(message="Only the AgenticOS desktop app can connect as a computer")
+        raise AuthorizationError(message="Only the Inerwork desktop app can connect as a computer")
     return session.id, session.app_platform

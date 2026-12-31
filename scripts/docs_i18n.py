@@ -234,7 +234,7 @@ def _is_language_bar(target: str) -> bool:
 def _localized(target: str, locale: str) -> str:
     """The `locale` counterpart of a link target, where one exists."""
     path, marker, fragment = target.partition("#")
-    site_url = "https://vstorm-co.github.io/agenticos/"
+    site_url = "https://inerwork-docs.vercel.app/"
     if path.startswith(site_url):
         relative = path.removeprefix(site_url)
         if relative.split("/", 1)[0] in LOCALES:

@@ -67,11 +67,34 @@ def test_usage_is_bucketed(count, expected):
     assert usage_bucket(count) == expected
 
 
-def test_missing_env_keeps_diagnostics_enabled_and_explicit_false_disables(monkeypatch):
-    monkeypatch.delenv("DIAGNOSTICS_ENABLED", raising=False)
-    assert Settings(_env_file=None).DIAGNOSTICS_ENABLED is True
-    monkeypatch.setenv("DIAGNOSTICS_ENABLED", "false")
-    assert Settings(_env_file=None).DIAGNOSTICS_ENABLED is False
+def test_nothing_is_reported_until_an_operator_enables_it_and_names_a_collector(monkeypatch):
+    for name in ("DIAGNOSTICS_ENABLED", "DIAGNOSTICS_COLLECTOR_URL", "DIAGNOSTICS_PUBLIC_URL"):
+        monkeypatch.delenv(name, raising=False)
+    defaults = Settings(_env_file=None)
+    assert defaults.DIAGNOSTICS_ENABLED is False
+    assert (defaults.DIAGNOSTICS_COLLECTOR_URL, defaults.DIAGNOSTICS_PUBLIC_URL) == ("", "")
+    assert defaults.diagnostics_active is False
+
+
+@pytest.mark.parametrize(
+    "enabled,collector,public,active",
+    [
+        (True, "https://in.example.com", "https://out.example.com", True),
+        (False, "https://in.example.com", "https://out.example.com", False),
+        (True, "", "https://out.example.com", False),
+        (True, "https://in.example.com", " ", False),
+    ],
+)
+def test_an_empty_collector_address_means_off_rather_than_an_error(
+    enabled, collector, public, active
+):
+    config = Settings(
+        _env_file=None,
+        DIAGNOSTICS_ENABLED=enabled,
+        DIAGNOSTICS_COLLECTOR_URL=collector,
+        DIAGNOSTICS_PUBLIC_URL=public,
+    )
+    assert config.diagnostics_active is active
 
 
 @pytest.mark.parametrize(
@@ -261,6 +284,8 @@ async def test_hourly_job_commits_identity_before_sending(monkeypatch, mock_db_s
         return "sent"
 
     monkeypatch.setattr(settings, "DIAGNOSTICS_ENABLED", True)
+    monkeypatch.setattr(settings, "DIAGNOSTICS_COLLECTOR_URL", "http://localhost:8010")
+    monkeypatch.setattr(settings, "DIAGNOSTICS_PUBLIC_URL", "http://localhost:8010")
     monkeypatch.setattr(diagnostics_tasks, "get_db_context", session)
     monkeypatch.setattr(DiagnosticsService, "initialize", initialize)
     monkeypatch.setattr(DiagnosticsService, "send", send)

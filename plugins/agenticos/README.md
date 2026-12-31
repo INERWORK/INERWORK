@@ -1,4 +1,4 @@
-# AgenticOS plugin for Claude
+# Inerwork plugin for Claude
 
 A Claude plugin for the path from an upstream checkout or fork to a verified deployment, configured organization, tested agent release and reusable solution. The operating skill uses the deployment's own MCP server; installation and host maintenance use an authorized terminal or CI executor.
 
@@ -17,7 +17,7 @@ The full list, with the tool chain behind each one, is in [`skills/operating-age
 
 ## Requirements
 
-The plugin does not bundle a connection, because the address is your own deployment. Connect the AgenticOS MCP server first:
+The plugin does not bundle a connection, because the address is your own deployment. Connect the Inerwork MCP server first:
 
 ```bash
 claude mcp add --transport http agenticos https://<your-deployment>/mcp
@@ -42,7 +42,7 @@ claude plugin install agenticos@agenticos
 Or from GitHub:
 
 ```bash
-claude plugin marketplace add vstorm-co/agenticos
+claude plugin marketplace add Forks-inc/agenticos
 claude plugin install agenticos@agenticos
 ```
 
@@ -76,7 +76,7 @@ plugins/agenticos/
 
 ## How the skill was checked
 
-The tool chains in the use-case catalogue were run against a live deployment (AgenticOS 1.82.2, signed in with OAuth as an organization owner):
+The tool chains in the use-case catalogue were run against a live deployment (Inerwork 1.82.2, signed in with OAuth as an organization owner):
 
 - diagnosing a failed run, the spend report and the organization snapshot
 - drafting, testing, publishing and running an agent, including one that answered from a bound skill

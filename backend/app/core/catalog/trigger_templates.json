@@ -171,8 +171,8 @@
   {
     "key": "weekly_tips",
     "label": "Weekly tips",
-    "description": "What your agents did this week, and one thing in AgenticOS you have not tried yet.",
-    "prompt": "Write my weekly AgenticOS note, in my language. First, in three to five lines, what my agents and routines did this week - the runs, what they cost and anything that failed - using the platform tools you can reach. Then suggest one feature I have not used yet that fits my work, in two sentences with a concrete first step, and do not repeat a suggestion I declined before. Keep it short enough to read in a minute.",
+    "description": "What your agents did this week, and one thing in Inerwork you have not tried yet.",
+    "prompt": "Write my weekly Inerwork note, in my language. First, in three to five lines, what my agents and routines did this week - the runs, what they cost and anything that failed - using the platform tools you can reach. Then suggest one feature I have not used yet that fits my work, in two sentences with a concrete first step, and do not repeat a suggestion I declined before. Keep it short enough to read in a minute.",
     "trigger_type": "schedule",
     "suggested_cadence": {
       "schedule_kind": "cron",

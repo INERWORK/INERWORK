@@ -1,8 +1,8 @@
 # Publish the three images the compose files pull.
 #
-#   ghcr.io/vstorm-co/agenticos-backend    the API, the background worker, the migrations
-#   ghcr.io/vstorm-co/agenticos-frontend   the console
-#   ghcr.io/vstorm-co/agenticos-browser    the browser `browser_use` drives (`browser` profile)
+#   ghcr.io/forks-inc/agenticos-backend    the API, the background worker, the migrations
+#   ghcr.io/forks-inc/agenticos-frontend   the console
+#   ghcr.io/forks-inc/agenticos-browser    the browser `browser_use` drives (`browser` profile)
 #
 # A `v*` tag publishes `<version>` and `latest`; a push to `main` publishes
 # `edge`; both publish `sha-<short>`, which is what `scripts/deploy.sh` pins a
@@ -29,7 +29,7 @@
 # private until somebody opens its settings and changes that, and nobody inside
 # the organization can tell from inside it - every pull they try is
 # authenticated. #1512 found the sandbox image in that state after a month.
-# After the first run: `docker manifest inspect ghcr.io/vstorm-co/agenticos-backend:edge`
+# After the first run: `docker manifest inspect ghcr.io/forks-inc/agenticos-backend:edge`
 # from a shell that is not logged in, and the same for the frontend.
 name: Images
 
@@ -297,11 +297,11 @@ jobs:
         # it says "No description provided".
         include:
           - image: backend
-            description: "AgenticOS API, background worker and migrations. AgenticOS is an open-source, self-hosted workspace for company AI agents. Docs: https://vstorm-co.github.io/agenticos/ · Website: https://vstorm-co.github.io/vstormos-landing/"
+            description: "Inerwork API, background worker and migrations. Inerwork is an open-source, self-hosted workspace for company AI agents. Docs: https://inerwork-docs.vercel.app/ · Source: https://github.com/Forks-inc/agenticos"
           - image: frontend
-            description: "AgenticOS console, the web app members use. AgenticOS is an open-source, self-hosted workspace for company AI agents. Docs: https://vstorm-co.github.io/agenticos/ · Website: https://vstorm-co.github.io/vstormos-landing/"
+            description: "Inerwork console, the web app members use. Inerwork is an open-source, self-hosted workspace for company AI agents. Docs: https://inerwork-docs.vercel.app/ · Source: https://github.com/Forks-inc/agenticos"
           - image: browser
-            description: "The Chromium that AgenticOS agents drive with browser_use (compose's browser profile). AgenticOS is an open-source, self-hosted workspace for company AI agents. Docs: https://vstorm-co.github.io/agenticos/"
+            description: "The Chromium that Inerwork agents drive with browser_use (compose's browser profile). Inerwork is an open-source, self-hosted workspace for company AI agents. Docs: https://inerwork-docs.vercel.app/"
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         if: contains(fromJSON(needs.resolve.outputs.build_images), matrix.image)

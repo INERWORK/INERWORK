@@ -112,7 +112,7 @@ async def _agent(
     spec: dict[str, object] | None = None,
 ) -> Agent:
     agent = Agent(
-        id=uuid.uuid4(), organization_id=org.id, slug=slug, name="AgenticOS", draft_spec={}
+        id=uuid.uuid4(), organization_id=org.id, slug=slug, name="Inerwork", draft_spec={}
     )
     db.add(agent)
     await db.flush()

@@ -144,8 +144,8 @@ def test_quickstart_reports_the_engine_before_compose_compatibility(
 @pytest.mark.parametrize(
     "image",
     [
-        "ghcr.io/vstorm-co/agenticos-backend:1.84.0",
-        "${AGENTICOS_IMAGE_PREFIX:-ghcr.io/vstorm-co/agenticos}-backend:1.84.0",
+        "ghcr.io/forks-inc/agenticos-backend:1.84.0",
+        "${AGENTICOS_IMAGE_PREFIX:-ghcr.io/forks-inc/agenticos}-backend:1.84.0",
         "unrelated/example:latest",
     ],
 )

@@ -32,7 +32,7 @@ TILE_TIMEOUT_SECONDS = 10.0
 CACHE_TILES = 2048
 """How many tiles one process keeps - a few busy maps' worth, a few tens of megabytes."""
 
-USER_AGENT = "AgenticOS map tiles"
+USER_AGENT = "Inerwork map tiles"
 """Tile servers ask a client to say who it is; OpenStreetMap's policy refuses one that does not."""
 
 _RASTER = frozenset({"image/png", "image/jpeg", "image/webp"})

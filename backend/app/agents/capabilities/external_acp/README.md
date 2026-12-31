@@ -23,7 +23,7 @@ The Desktop setup template registers `agy acp` with Google personal sign-in.
 The Desktop process strips inherited Gemini API keys and the server selects the
 advertised `oauth-personal` ACP method before creating or loading a session.
 It never falls back to another method. Google login remains in the CLI; no
-Antigravity token files are imported into AgenticOS.
+Antigravity token files are imported into Inerwork.
 
 `inspect_acp_agent` opens an approved session without an inference prompt and
 reads bounded model/thinking choices from `configOptions`. Missing settings are
@@ -49,7 +49,7 @@ Cline uses direct foreground `cline --acp`, fixes `CLINE_PROVIDER=cline`, and
 separates the `cline` account method from an explicit inherited API key. Key
 mode requires a nonempty Desktop-process `CLINE_API_KEY` before spawning and
 skips account authentication; account mode removes the inherited key. No token
-is stored by AgenticOS or sent through server messages. CLI contract checked at
+is stored by Inerwork or sent through server messages. CLI contract checked at
 [`eff43e19b267`](https://github.com/cline/cline/blob/eff43e19b267e171f597ab03733bfed25090f72d/apps/cli/src/acp/acpAgent.ts):
 provider override cannot change during a session, the environment key wins over
 restored credentials, and the direct ACP process owns its session managers.

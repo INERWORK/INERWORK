@@ -47,7 +47,7 @@ def _authentication(
     token = (
         _read_text(source, 8192, "access-token file").strip()
         if source
-        else click.prompt("AgenticOS access token", hide_input=True).strip()
+        else click.prompt("Inerwork access token", hide_input=True).strip()
     )
     if (
         not token
@@ -167,9 +167,7 @@ def _submit(
 @click.option(
     "--apply", is_flag=True, help="Create a paused routine through the authenticated API."
 )
-@click.option(
-    "--base-url", help="Your AgenticOS HTTPS origin; required with --accounts or --apply."
-)
+@click.option("--base-url", help="Your Inerwork HTTPS origin; required with --accounts or --apply.")
 @click.option(
     "--org",
     type=click.UUID,
@@ -178,7 +176,7 @@ def _submit(
 @click.option(
     "--access-token-file",
     type=click.File("r", encoding="utf-8"),
-    help="Protected AgenticOS access-token file; otherwise hidden input for API access.",
+    help="Protected Inerwork access-token file; otherwise hidden input for API access.",
 )
 def integration_trigger_setup(
     list_presets: bool,

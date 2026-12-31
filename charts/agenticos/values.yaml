@@ -1,7 +1,7 @@
 # Pin a released tag, or set image.backendDigest and image.frontendDigest.
 image:
-  backend: ghcr.io/vstorm-co/agenticos-backend
-  frontend: ghcr.io/vstorm-co/agenticos-frontend
+  backend: ghcr.io/forks-inc/agenticos-backend
+  frontend: ghcr.io/forks-inc/agenticos-frontend
   tag: ""
   backendTag: ""
   frontendTag: ""

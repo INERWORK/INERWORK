@@ -638,7 +638,7 @@ class TestRatingAnAnswer:
         assert attachment["contentType"] == "application/vnd.microsoft.card.adaptive"
         card = attachment["content"]
         assert card["body"][0]["text"] == (
-            "Was this answer helpful? A linked AgenticOS account is required to rate."
+            "Was this answer helpful? A linked Inerwork account is required to rate."
         )
         actions = card["actions"]
         assert [(action["type"], action["title"]) for action in actions] == [

@@ -43,7 +43,7 @@ LEGAL = Participant(agent_id=uuid4(), name="Legal Reviewer", slug="legal")
 
 
 def _passing() -> PassTurn:
-    return PassTurn(participants=[FINANCE, LEGAL], speaker_id=uuid4(), speaker_name="AgenticOS")
+    return PassTurn(participants=[FINANCE, LEGAL], speaker_id=uuid4(), speaker_name="Inerwork")
 
 
 class TestPassTurn:
@@ -64,7 +64,7 @@ class TestPassTurn:
         assert passing.passed is not None
         assert passing.passed.to == LEGAL
         assert passing.passed.note == "Check clause 4."
-        assert passing.passed.from_name == "AgenticOS"
+        assert passing.passed.from_name == "Inerwork"
         assert passing.passed.from_agent_id == passing.speaker_id
 
     async def test_only_one_pass_counts(self) -> None:

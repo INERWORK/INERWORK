@@ -353,8 +353,8 @@ class TestTheSharedLayout:
     def test_the_footer_links_the_project_in_both_parts(self, key: EmailKey) -> None:
         html, text = _compiled(key)
 
-        assert 'href="https://github.com/vstorm-co/agenticos"' in html
-        assert "AgenticOS is open source: https://github.com/vstorm-co/agenticos" in text
+        assert 'href="https://github.com/Forks-inc/agenticos"' in html
+        assert "Inerwork is open source: https://github.com/Forks-inc/agenticos" in text
 
     def test_a_workflows_message_carries_no_project_line(self) -> None:
         """It is its author's mail to their own recipient, often a customer."""
@@ -368,7 +368,7 @@ class TestTheMark:
     def test_it_is_the_deployments_own_touch_icon_at_its_public_origin(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """The console draws it - the AgenticOS mark, or a renamed deployment's
+        """The console draws it - the Inerwork mark, or a renamed deployment's
         initial on its tile - and serves it without a session, as a PNG."""
         monkeypatch.setattr(templates.settings, "FRONTEND_URL", "https://agents.example.com/")
 
@@ -505,7 +505,7 @@ class TestApprovalMailShowsTheCall:
             "asked_by": "",
             "on_behalf_of": "Anna Kowalska",
             "approvals_url": "https://agents.example/runs?tab=approvals",
-            "app_name": "AgenticOS",
+            "app_name": "Inerwork",
             **overrides,
         }
 
@@ -579,7 +579,7 @@ class TestApprovalMailShowsTheCall:
             "tools": "send_email",
             "asked_by": "",
             "approvals_url": "u",
-            "app_name": "AgenticOS",
+            "app_name": "Inerwork",
         }
 
         _, html, text = render_email(key.value, context)
@@ -615,7 +615,7 @@ class TestTheInvitationSaysWhatComesNext:
             custom_role_name=custom_role_name,
             expires_at=expires_at,
             accept_url="https://console.example/invitations/tok",
-            app_name="AgenticOS",
+            app_name="Inerwork",
         )
         return sent[0]
 

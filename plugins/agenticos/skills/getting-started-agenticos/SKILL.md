@@ -1,6 +1,6 @@
 ---
 name: getting-started-agenticos
-description: Chooses an AgenticOS adoption path from a repository, a fork, a local installation or an existing deployment. Use when the user wants to get started, install AgenticOS, connect its MCP server or understand what is needed for their own use case.
+description: Chooses an Inerwork adoption path from a repository, a fork, a local installation or an existing deployment. Use when the user wants to get started, install Inerwork, connect its MCP server or understand what is needed for their own use case.
 ---
 
 # Start from the user's actual position

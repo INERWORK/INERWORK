@@ -389,7 +389,7 @@ class TestLinkingByUsername:
         acr_values: str,
     ) -> None:
         """The manual link is confirmed from a session that passed the factor; the
-        homeserver's sign-in never showed it to AgenticOS."""
+        homeserver's sign-in never showed it to Inerwork."""
         monkeypatch.setattr(settings, "OIDC_REQUIRED_ACR_VALUES", acr_values)
         user = SimpleNamespace(
             id=uuid4(),

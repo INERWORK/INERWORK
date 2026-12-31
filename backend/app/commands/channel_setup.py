@@ -89,7 +89,7 @@ def channel_imessage_check(bot_id: UUID, inspect: bool, org_id: str | None) -> N
                 "Keep your Mac signed into Messages and BlueBubbles online, with its REST API enabled."
             )
             click.echo(
-                "BlueBubbles must reach the callback; localhost on the Mac is not a remote AgenticOS instance."
+                "BlueBubbles must reach the callback; localhost on the Mac is not a remote Inerwork instance."
             )
             if not inspect:
                 click.echo(

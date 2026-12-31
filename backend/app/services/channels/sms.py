@@ -65,7 +65,7 @@ headers instead of the adapter guessing it from a proxied `Host`."""
 MAX_CHARS = 1500
 """Roughly ten segments: enough for a real answer, short of a bill nobody asked for."""
 
-MORE_IN_THE_APP = "… (the rest is in AgenticOS)"
+MORE_IN_THE_APP = "… (the rest is in Inerwork)"
 
 MAX_MEDIA = 10
 _MEDIA = re.compile(

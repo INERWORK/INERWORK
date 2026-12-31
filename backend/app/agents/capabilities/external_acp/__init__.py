@@ -36,7 +36,7 @@ class ExternalAcpConfig(BaseModel):
     model_id: str | None = Field(
         default=None,
         title="External model ID",
-        description="Optional exact ID from inspect_acp_agent on this account. Empty keeps the program's own model. This selects a runtime model, not an AgenticOS model profile.",
+        description="Optional exact ID from inspect_acp_agent on this account. Empty keeps the program's own model. This selects a runtime model, not an Inerwork model profile.",
         min_length=1,
         max_length=256,
         pattern=r"^\S+$",
@@ -62,7 +62,7 @@ class ExternalAcpConfig(BaseModel):
     platform_tools: bool = Field(
         default=False,
         title="Forward platform tools",
-        description="Allow this native runtime to call the tools already admitted to this AgenticOS run. Platform permissions, budgets, approvals and result screening still apply. Requires the initiating member's private approved computer.",
+        description="Allow this native runtime to call the tools already admitted to this Inerwork run. Platform permissions, budgets, approvals and result screening still apply. Requires the initiating member's private approved computer.",
     )
 
     timeout_minutes: int = Field(

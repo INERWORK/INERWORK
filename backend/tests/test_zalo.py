@@ -507,7 +507,7 @@ class TestRegisteringABot:
         "fields", [{"webhook_url": "https://other.example"}, {"webhook_secret": "s" * 16}]
     )
     def test_its_address_and_secret_are_ours(self, fields: dict[str, str]) -> None:
-        with pytest.raises(ValidationError, match="set by AgenticOS"):
+        with pytest.raises(ValidationError, match="set by Inerwork"):
             ChannelBotCreate(platform="zalo", name="Helper", token=TOKEN, **fields)
 
     @pytest.mark.security

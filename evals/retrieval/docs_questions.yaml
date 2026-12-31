@@ -1,4 +1,4 @@
-# Retrieval-evaluation questions over the AgenticOS documentation (docs/).
+# Retrieval-evaluation questions over the Inerwork documentation (docs/).
 # A retrieved chunk is a hit when its page key - the docs-relative path with the
 # locale suffix removed (directory.pl.md -> directory.md) - is in expected_pages;
 # scored as hit@k, recall@k and MRR per category. expected_facts optionally score an answer:
@@ -10,17 +10,17 @@ items:
   - id: saml-single-sign-on
     category: negative
     language: en
-    question: Does AgenticOS support SAML single sign-on?
+    question: Does Inerwork support SAML single sign-on?
     expected_pages: [directory.md]
     expected_facts:
       - ["no", "not", "nie"]
       - [Keycloak*]
-    evidence: "directory.md: **No SAML.** A SAML-only identity provider can reach AgenticOS through Keycloak"
+    evidence: "directory.md: **No SAML.** A SAML-only identity provider can reach Inerwork through Keycloak"
 
   - id: scim-provisioning
     category: negative
     language: en
-    question: Can our identity provider push user accounts to AgenticOS automatically with SCIM?
+    question: Can our identity provider push user accounts to Inerwork automatically with SCIM?
     expected_pages: [directory.md]
     expected_facts:
       - ["no", "not", "isn't", "doesn't"]
@@ -147,7 +147,7 @@ items:
   - id: podman-deployment
     category: factual
     language: en
-    question: Can I deploy AgenticOS on a host that runs Podman instead of Docker?
+    question: Can I deploy Inerwork on a host that runs Podman instead of Docker?
     expected_pages: [deploy.md]
     expected_facts:
       - ["yes", "supported", "can"]
@@ -243,12 +243,12 @@ items:
     category: cross_language
     language: pl
     search_locales: [en]
-    question: Czy da się logować do AgenticOS przez SAML?
+    question: Czy da się logować do Inerwork przez SAML?
     expected_pages: [directory.md]
     expected_facts:
       - ["nie", "no", "not", "brak"]
       - [Keycloak*]
-    evidence: "directory.md: **No SAML.** A SAML-only identity provider can reach AgenticOS through Keycloak"
+    evidence: "directory.md: **No SAML.** A SAML-only identity provider can reach Inerwork through Keycloak"
 
   - id: default-chunk-size-pl
     category: cross_language
@@ -285,7 +285,7 @@ items:
     category: cross_language
     language: pl
     search_locales: [en]
-    question: Czy obrazy Dockera AgenticOS mają w sobie wagi modeli językowych?
+    question: Czy obrazy Dockera Inerwork mają w sobie wagi modeli językowych?
     expected_pages: [licenses.md]
     expected_facts:
       - ["nie", "no", "not", "brak"]
@@ -297,7 +297,7 @@ items:
     category: cross_language
     language: en
     search_locales: [pl]
-    question: Can I run AgenticOS against a sharded Redis cluster?
+    question: Can I run Inerwork against a sharded Redis cluster?
     expected_pages: [scaling.md]
     expected_facts:
       - ["no", "not", "nie", "isn't"]

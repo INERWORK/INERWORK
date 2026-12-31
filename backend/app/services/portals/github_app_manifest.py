@@ -120,7 +120,7 @@ def registration_form(manifest: GithubManifest, *, state: str, owner: str | None
     payload = html.escape(json.dumps(manifest), quote=True)
     return (
         '<!doctype html><html lang="en"><meta charset="utf-8">'
-        '<meta name="referrer" content="no-referrer"><title>AgenticOS GitHub App setup</title>'
+        '<meta name="referrer" content="no-referrer"><title>Inerwork GitHub App setup</title>'
         "<h1>Register your GitHub App</h1><p>This creates a private app owned by your account "
         "or organization, with read-only access on repositories you explicitly install it on.</p>"
         f'<form method="post" action="{html.escape(action, quote=True)}">'

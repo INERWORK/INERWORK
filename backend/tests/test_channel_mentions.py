@@ -781,7 +781,7 @@ class TestTheDeliveryNoticesOfATurn:
             )
 
         [notice] = answered.delivery_notices
-        assert ("AgenticOS" not in notice) is as_agent
+        assert ("Inerwork" not in notice) is as_agent
 
 
 def _serving(*slugs: str) -> AsyncMock:

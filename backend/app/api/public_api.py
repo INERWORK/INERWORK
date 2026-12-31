@@ -75,7 +75,7 @@ PUBLIC_OPENAPI_PATH = "/public/openapi.json"
 """Where the public API's own document is served, under the API prefix."""
 
 STABILITY = """\
-The routes in this document are AgenticOS's public API: what an organization API
+The routes in this document are Inerwork's public API: what an organization API
 key may call, and what an integration may build on.
 
 **Authentication.** Send an organization API key as `Authorization: Bearer aos_…`.

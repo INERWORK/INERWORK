@@ -121,7 +121,7 @@ async def decide_live(
         with anyio.move_on_after(LIVE_APPROVAL_SECONDS):
             response = await questions(
                 RuntimeQuestionRequest(
-                    runtime_name="AgenticOS platform action",
+                    runtime_name="Inerwork platform action",
                     questions=[
                         RuntimeQuestion(
                             id=str(parked.approval_id),

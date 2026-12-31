@@ -70,7 +70,7 @@ from app.services.rag.connectors.web_page import ParsedPage, parse_page
 
 logger = logging.getLogger(__name__)
 
-USER_AGENT = "AgenticOS-Crawler/1.0"
+USER_AGENT = "Inerwork-Crawler/1.0"
 _HEADERS = {"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5"}
 _TIMEOUT = httpx2.Timeout(15.0)
 _MAX_REDIRECTS = 5

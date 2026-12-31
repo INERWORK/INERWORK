@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Copy the documentation pages the Architect answers from into its skill.
 
-The Architect answered "can I use AgenticOS from Claude Code?" by searching the
+The Architect answered "can I use Inerwork from Claude Code?" by searching the
 web, when `docs/mcp.md` has the exact command. Its skill now carries the pages
 that answer most questions about the product itself; the backend image does not
 contain `docs/`, so the skill holds copies - written here, from the one source,
@@ -23,7 +23,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 SKILL = ROOT / "backend/app/core/catalog/skill_gallery/software/agenticos-guide"
-SITE = "https://vstorm-co.github.io/agenticos/"
+SITE = "https://inerwork-docs.vercel.app/"
 
 #: A copy carries a subset of `docs/`, so a relative link to a page it does not
 #: carry would dangle. Those links are pointed at the published page instead.

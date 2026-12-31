@@ -7,7 +7,7 @@ from app.worker.jobs import Tick
 
 
 async def send_diagnostics(_tick: Tick) -> str:
-    if not settings.DIAGNOSTICS_ENABLED:
+    if not settings.diagnostics_active:
         return "disabled"
     # The key must survive a cancelled or partially acknowledged network send.
     async with get_db_context() as db:

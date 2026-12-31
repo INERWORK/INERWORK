@@ -1,7 +1,7 @@
 """Install the optional host updater once on a Linux/systemd Compose server.
 
-Run explicitly as root from a reviewed AgenticOS checkout. This installs a service
-but does not deploy, migrate, restart or update the AgenticOS application itself.
+Run explicitly as root from a reviewed Inerwork checkout. This installs a service
+but does not deploy, migrate, restart or update the Inerwork application itself.
 """
 
 import argparse
@@ -26,7 +26,7 @@ def install(*, app_dir: Path, backend_project: str, api_gid: int, proxy: str) ->
         not (app_dir / "backend/.env").is_file()
         or not (app_dir / "docker-compose-prod.updater.yml").is_file()
     ):
-        raise SystemExit("A configured AgenticOS production checkout is required")
+        raise SystemExit("A configured Inerwork production checkout is required")
     selected = re.findall(
         r"^PROXY=[\"']?([a-z]*)", (app_dir / "backend/.env").read_text(), re.MULTILINE
     )
@@ -57,7 +57,7 @@ def install(*, app_dir: Path, backend_project: str, api_gid: int, proxy: str) ->
     (program / "config.json").write_text(json.dumps(config))
     (program / "config.json").chmod(0o600)
     (Path("/etc/systemd/system") / "agenticos-updater.service").write_text(
-        "[Unit]\nDescription=AgenticOS local Compose updater\nAfter=docker.service\nRequires=docker.service\n"
+        "[Unit]\nDescription=Inerwork local Compose updater\nAfter=docker.service\nRequires=docker.service\n"
         "[Service]\nType=simple\nUser=root\nUMask=0077\nRuntimeDirectory=agenticos-updater\nRuntimeDirectoryMode=0750\nRuntimeDirectoryPreserve=yes\n"
         "ExecStart=/usr/bin/python3 /opt/agenticos-updater/agent.py --config /opt/agenticos-updater/config.json\n"
         "Restart=on-failure\nRestartSec=5\nTimeoutStopSec=1500\nNoNewPrivileges=true\nPrivateTmp=true\n"

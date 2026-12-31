@@ -2479,7 +2479,7 @@ class McpConnectionService:
         elif existing is not None:
             live = _decode_payload(existing, existing.oauth_payload)
             if live is not None and live.bridge_url:
-                raise BadRequestError(message="Reconnect this account through AgenticOS")
+                raise BadRequestError(message="Reconnect this account through Inerwork")
         payload = McpOAuthPayload(
             # The token is spent only at this provider's fixed API endpoint.
             server_url=server_url,

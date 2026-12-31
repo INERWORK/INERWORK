@@ -49,7 +49,7 @@ _AUTHOR_REFERENCES = TypeAdapter(dict[str, UUID])
 
 LINK_ACCOUNT_INSTRUCTION = (
     "To connect your account, open a direct message with this bot and send `link` (without a slash). "
-    "Open the private connection link while signed in to AgenticOS, then return "
+    "Open the private connection link while signed in to Inerwork, then return "
     "here and ask again. Do not post the connection link in a channel."
 )
 
@@ -65,7 +65,7 @@ STRANGER_REFUSAL: Final = "Sorry, I could not answer that. Please try again late
 
 PICTURE_DELIVERY_UNCONFIRMED = (
     "I could not confirm delivery of the image to this channel. "
-    "It may be available in the AgenticOS conversation. Please check before requesting another generation."
+    "It may be available in the Inerwork conversation. Please check before requesting another generation."
 )
 
 PICTURE_DELIVERY_UNCONFIRMED_STRANGER: Final = (
@@ -100,7 +100,7 @@ CHANNEL_BEHAVIOR = f"""Channel conversation guidance:
 - Act on clear requests with available tools. Ask only for missing information or a required approval; do not offer a menu of work you can already do.
 - When reaction tools are available, react as the bot to the current message when that fits. Several emoji may be appropriate on platforms that support them; reactions accompany the text reply. Keep a simple acknowledgement brief; a requested report may still be long. Never delete the bot reply after adding reactions. A bot reaction on the admitted current message or an earlier message actually read in that channel does not need the sender to connect a personal account. Use the tool and its verified IDs; text containing an emoji is not a platform reaction.
 - Only claim an action succeeded after its tool confirms it. Distinguish unavailable tools, missing authentication, network failures and policy refusals.
-- Organization MCP connections may work in channels. Personal services require the sender's linked AgenticOS identity and their own authorized connection to that service. Follow this run's service-specific availability briefing; linking alone does not connect every service. Never borrow the publisher's personal account. {MCP_APPROVAL_GUIDANCE}
+- Organization MCP connections may work in channels. Personal services require the sender's linked Inerwork identity and their own authorized connection to that service. Follow this run's service-specific availability briefing; linking alone does not connect every service. Never borrow the publisher's personal account. {MCP_APPROVAL_GUIDANCE}
 - If identity linking is needed, tell the person to open a direct message with this bot and send plain `link` without a slash, sign in using the private connection link, then return here. Keep personal connection links out of group conversations.
 - Channel and group replies are visible to their participants. Explain the next required step plainly, without exposing credentials or internal implementation details.
 - Use read_channel_history for earlier channel messages, or scope="thread" for this thread. A bounded result or missing history tool does not prove older messages do not exist.
@@ -174,7 +174,7 @@ def runtime_context(
         else "No linked sender identity is available to this run. Personal MCP services are unavailable; organization connections can still be available."
     )
     return (
-        f"You are answering through {platform}, connected to the AgenticOS deployment at {console_url.rstrip('/')}. "
+        f"You are answering through {platform}, connected to the Inerwork deployment at {console_url.rstrip('/')}. "
         "Your tools run in its managed workspace. Files on the person's own device are available only when attached or reached through an authorized connection. "
         + identity
         + (" " + TEST_ENVIRONMENT_GUIDANCE if test_environment else "")

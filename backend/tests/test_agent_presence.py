@@ -196,7 +196,7 @@ def _known(repos: SimpleNamespace, *agents: Any) -> None:
 async def test_a_running_run_is_working_in_a_tool_and_thinking_without_one(
     repos: SimpleNamespace,
 ) -> None:
-    tooling, reasoning = _agent("AgenticOS"), _agent("Architect")
+    tooling, reasoning = _agent("Inerwork"), _agent("Architect")
     _known(repos, tooling, reasoning)
     repos.rows = [
         _row(tooling, RunStatus.RUNNING, step="search_knowledge"),
@@ -206,7 +206,7 @@ async def test_a_running_run_is_working_in_a_tool_and_thinking_without_one(
     result = await AgentPresenceService(AsyncMock()).for_person(_ctx())
 
     by_name = {item.name: item for item in result.items}
-    working = by_name["AgenticOS"].runs[0]
+    working = by_name["Inerwork"].runs[0]
     assert (working.state, working.step, working.place) == ("working", "search_knowledge", "chat")
     assert working.step_started_at == NOW
     assert by_name["Architect"].state == "thinking"
@@ -215,7 +215,7 @@ async def test_a_running_run_is_working_in_a_tool_and_thinking_without_one(
 
 async def test_turns_of_one_chat_are_that_chat_once(repos: SimpleNamespace) -> None:
     """Three answered turns of one chat counted as three and listed the chat three times."""
-    agent = _agent("AgenticOS")
+    agent = _agent("Inerwork")
     _known(repos, agent)
     chat, other = uuid4(), uuid4()
     repos.unread = {chat, other}
@@ -460,7 +460,7 @@ async def test_a_finished_run_without_a_chat_is_not_shown(repos: SimpleNamespace
 
 
 async def test_the_place_names_where_the_work_happens(repos: SimpleNamespace) -> None:
-    coordinator, specialist = _agent("AgenticOS"), _agent("Legal Reviewer")
+    coordinator, specialist = _agent("Inerwork"), _agent("Legal Reviewer")
     _known(repos, coordinator, specialist)
     routine = (uuid4(), "Morning briefing")
     repos.rows = [
@@ -475,9 +475,9 @@ async def test_the_place_names_where_the_work_happens(repos: SimpleNamespace) ->
     by_name = {item.name: item for item in result.items}
     delegated = by_name["Legal Reviewer"].runs[0]
     assert (delegated.place, delegated.for_agent_id) == ("delegation", coordinator.id)
-    places = {(run.place, run.place_label) for run in by_name["AgenticOS"].runs}
+    places = {(run.place, run.place_label) for run in by_name["Inerwork"].runs}
     assert places == {("routine", "Morning briefing"), ("channel", "#support"), ("api", None)}
-    assert all(run.for_agent_id is None for run in by_name["AgenticOS"].runs)
+    assert all(run.for_agent_id is None for run in by_name["Inerwork"].runs)
 
 
 async def test_a_run_in_a_project_names_its_project(repos: SimpleNamespace) -> None:
@@ -522,7 +522,7 @@ async def test_the_most_demanding_agent_comes_first_then_pinned_then_recent(
 async def test_an_agent_lists_its_most_demanding_runs_first_and_only_a_few(
     repos: SimpleNamespace,
 ) -> None:
-    agent = _agent("AgenticOS")
+    agent = _agent("Inerwork")
     _known(repos, agent)
     repos.rows = [
         _row(agent, RunStatus.RUNNING, age=timedelta(minutes=n)) for n in range(RUNS_PER_AGENT + 2)

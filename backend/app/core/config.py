@@ -31,12 +31,15 @@ from app.core.sanitize import (
 SmtpTlsMode = Literal["auto", "implicit", "starttls"]
 """How an encrypted SMTP connection is opened: chosen by the port, or forced."""
 
-PRODUCT_NAME = "AgenticOS"
+PRODUCT_NAME = "Inerwork"
 """The product's own name where the backend shows one, until an operator renames the deployment.
 
 Resolved through `DeploymentSettingsService.app_name_or`, which prefers the name set
 under Admin -> Settings -> Identity.
 """
+
+PRODUCT_SOURCE_URL = "https://github.com/Forks-inc/agenticos"
+"""Where this deployment's source is, which its licences entitle every user to."""
 
 
 def _reaches_host(listed: PrivateAllowlist, host: str, *, suffix_reaches: bool) -> bool:
@@ -114,7 +117,7 @@ class Settings(BaseSettings):
             )
         return self
 
-    PROJECT_NAME: str = "AgenticOS"
+    PROJECT_NAME: str = "Inerwork"
     API_V1_STR: str = "/api/v1"
     UPDATE_AGENT_SOCKET: Path | None = None
     UPDATE_PIPELINE_URL: str | None = None
@@ -140,16 +143,19 @@ class Settings(BaseSettings):
             raise ValueError("Update pipeline must be an HTTPS link without credentials")
         return value
 
-    # Missing from an older .env deliberately means enabled. No UI override.
-    DIAGNOSTICS_ENABLED: bool = True
-    DIAGNOSTICS_COLLECTOR_URL: str = "https://analytics-agenticos.testapp.ovh"
-    DIAGNOSTICS_PUBLIC_URL: str = "https://analytics-agenticos.testapp.ovh"
+    # Off, and with no collector of its own: an operator turns it on *and* names
+    # the collector they run. Read `diagnostics_active`, not the flag. No UI override.
+    DIAGNOSTICS_ENABLED: bool = False
+    DIAGNOSTICS_COLLECTOR_URL: str = ""
+    DIAGNOSTICS_PUBLIC_URL: str = ""
 
     @field_validator("DIAGNOSTICS_COLLECTOR_URL", "DIAGNOSTICS_PUBLIC_URL")
     @classmethod
     def diagnostics_origin(cls, value: str) -> str:
         from urllib.parse import urlsplit
 
+        if not value.strip():
+            return ""
         url = urlsplit(value)
         if url.username or url.password or url.query or url.fragment or url.path not in {"", "/"}:
             raise ValueError("Diagnostics URL must be an origin without credentials or a path")
@@ -162,6 +168,19 @@ class Settings(BaseSettings):
         ):
             raise ValueError("Diagnostics requires HTTPS except for local development")
         return value.rstrip("/")
+
+    @property
+    def diagnostics_active(self) -> bool:
+        """Whether diagnostics are both switched on and have somewhere to go.
+
+        The two addresses are one collector seen from the server and from a browser,
+        so a deployment that names only one of them reports nothing rather than half.
+        """
+        return bool(
+            self.DIAGNOSTICS_ENABLED
+            and self.DIAGNOSTICS_COLLECTOR_URL
+            and self.DIAGNOSTICS_PUBLIC_URL
+        )
 
     DEBUG: bool = False
     LOG_LEVEL: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
@@ -610,7 +629,7 @@ class Settings(BaseSettings):
     # to the app. A setting rather than a query parameter, because the callback
     # builds a redirect out of it: a scheme a caller could choose would be an open
     # redirect into whatever URL handler that machine has registered.
-    DESKTOP_DEEP_LINK_SCHEME: str = "agenticos"
+    DESKTOP_DEEP_LINK_SCHEME: str = "inerwork"
 
     AUTH_PASSWORD_SIGN_IN_FORCE_ENABLED: bool = False
     """Operator recovery override; restart API replicas after changing it."""
@@ -1360,8 +1379,8 @@ class Settings(BaseSettings):
     KNOWLEDGE_GAP_TOPIC_SIMILARITY: float = Field(default=0.55, gt=0.0, le=1.0)
 
     EMAIL_PROVIDER: str = "smtp"
-    EMAIL_FROM: str = "noreply@agenticos.com"
-    EMAIL_FROM_NAME: str = "agenticos"
+    EMAIL_FROM: str = "noreply@example.com"
+    EMAIL_FROM_NAME: str = "Inerwork"
     EMAIL_REPLY_TO: str | None = None
     SMTP_HOST: str = "localhost"
     SMTP_PORT: int = 587

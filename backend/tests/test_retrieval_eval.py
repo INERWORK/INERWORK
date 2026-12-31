@@ -52,7 +52,7 @@ def _item(**overrides: object) -> object:
         "id": "saml",
         "category": "negative",
         "language": "en",
-        "question": "Does AgenticOS support SAML single sign-on?",
+        "question": "Does Inerwork support SAML single sign-on?",
         "expected_pages": ["directory.md"],
         "expected_facts": [["no", "not"], ["Keycloak*"]],
     }

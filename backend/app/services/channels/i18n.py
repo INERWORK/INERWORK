@@ -286,18 +286,18 @@ PHRASES: dict[str, dict[str, str]] = {
     "link.instruction": {
         "en": (
             "To connect your account, open a direct message with this bot and send `link` "
-            "(without a slash). Open the private connection link while signed in to AgenticOS, "
+            "(without a slash). Open the private connection link while signed in to Inerwork, "
             "then return here and ask again. Do not post the connection link in a channel."
         ),
         "fr": (
             "Pour relier votre compte, ouvrez une conversation privée avec ce bot et envoyez "
             "`link` (sans barre oblique). Ouvrez le lien de connexion privé en étant connecté "  # codespell:ignore lien
-            "à AgenticOS, puis revenez ici et reposez votre question. Ne publiez pas ce lien "  # codespell:ignore lien
+            "à Inerwork, puis revenez ici et reposez votre question. Ne publiez pas ce lien "  # codespell:ignore lien
             "dans un canal."
         ),
-        "bg": "За да свържете акаунта си, отворете директно съобщение с този бот и изпратете `link` (без наклонена черта). Отворете личната връзка за свързване, докато сте влезли в AgenticOS, след което се върнете тук и попитайте отново. Не публикувайте връзката за свързване в канал.",  # noqa: RUF001 - Bulgarian Cyrillic
-        "it": "Per collegare il tuo account, apri un messaggio diretto con questo bot e invia `link` (senza barra). Apri il link di connessione privato dopo aver effettuato l'accesso ad AgenticOS, poi torna qui e rifai la domanda. Non pubblicare il link di connessione in un canale.",
-        "ro": "Pentru a-ți conecta contul, deschide un mesaj direct cu acest bot și trimite `link` (fără bară oblică). Deschide linkul privat de conectare în timp ce ești autentificat în AgenticOS, apoi revino aici și întreabă din nou. Nu publica linkul de conectare într-un canal.",
+        "bg": "За да свържете акаунта си, отворете директно съобщение с този бот и изпратете `link` (без наклонена черта). Отворете личната връзка за свързване, докато сте влезли в Inerwork, след което се върнете тук и попитайте отново. Не публикувайте връзката за свързване в канал.",  # noqa: RUF001 - Bulgarian Cyrillic
+        "it": "Per collegare il tuo account, apri un messaggio diretto con questo bot e invia `link` (senza barra). Apri il link di connessione privato dopo aver effettuato l'accesso a Inerwork, poi torna qui e rifai la domanda. Non pubblicare il link di connessione in un canale.",
+        "ro": "Pentru a-ți conecta contul, deschide un mesaj direct cu acest bot și trimite `link` (fără bară oblică). Deschide linkul privat de conectare în timp ce ești autentificat în Inerwork, apoi revino aici și întreabă din nou. Nu publica linkul de conectare într-un canal.",
     },
     "answer.needs_approval": {
         "en": "That needs approval before it can run - decide it here: {url}",
@@ -348,11 +348,11 @@ PHRASES: dict[str, dict[str, str]] = {
         "ro": "Ne pare rău, nu am putut genera un răspuns. Încearcă din nou.",
     },
     "feedback.question": {
-        "en": "Was this answer helpful? A linked AgenticOS account is required to rate.",
-        "fr": "Cette réponse vous a-t-elle aidé ? Un compte AgenticOS relié est nécessaire pour noter.",
-        "bg": "Беше ли полезен този отговор? За оценяване е нужен свързан акаунт в AgenticOS.",  # noqa: RUF001 - Bulgarian Cyrillic
-        "it": "Questa risposta è stata utile? Per valutarla serve un account AgenticOS collegato.",
-        "ro": "A fost util acest răspuns? Este necesar un cont AgenticOS conectat pentru a evalua.",
+        "en": "Was this answer helpful? A linked Inerwork account is required to rate.",
+        "fr": "Cette réponse vous a-t-elle aidé ? Un compte Inerwork relié est nécessaire pour noter.",
+        "bg": "Беше ли полезен този отговор? За оценяване е нужен свързан акаунт в Inerwork.",  # noqa: RUF001 - Bulgarian Cyrillic
+        "it": "Questa risposta è stata utile? Per valutarla serve un account Inerwork collegato.",
+        "ro": "A fost util acest răspuns? Este necesar un cont Inerwork conectat pentru a evalua.",
     },
     "feedback.helpful": {
         "en": "Helpful",

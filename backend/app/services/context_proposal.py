@@ -56,7 +56,7 @@ logger = logging.getLogger(__name__)
 
 
 _PRODUCT_CONTEXT = "agenticos-product-map"
-_PRODUCT_CONTEXT_DESCRIPTION = "Choose the right AgenticOS feature for a task."
+_PRODUCT_CONTEXT_DESCRIPTION = "Choose the right Inerwork feature for a task."
 
 CONTEXT_HIDES_TEXT = (
     "This change holds characters a person cannot see, so it is neither checked nor "
@@ -149,7 +149,7 @@ class ContextProposalService:
             "content": content,
             "description": _PRODUCT_CONTEXT_DESCRIPTION,
             "library_revision": revision,
-            "rationale": "An updated Context file ships with this version of AgenticOS.",
+            "rationale": "An updated Context file ships with this version of Inerwork.",
             "expected_effect": "Apply the new platform guidance to agents using this Context file.",
         }
         pending = await context_proposal_repo.get_pending_for_context(

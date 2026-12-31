@@ -12,7 +12,7 @@ bot trigger, and `WORKFLOW_PLATFORMS` stays without Teams.
 ## The channel
 
 `conversation_id` is the id `GET /api/v1/channels/teams-conversations` lists:
-AgenticOS's record of a team channel the bot has been in, not Teams' own
+Inerwork's record of a team channel the bot has been in, not Teams' own
 `19:…@thread.tacv2` id. A channel appears there once the bot was added to it
 and received an activity from it. It must be a channel of **this step's bot**,
 in the run's organization. Group chats and personal chats are refused, as for a

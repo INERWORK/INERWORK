@@ -276,7 +276,7 @@ class TestProviderCatalog:
     @pytest.mark.anyio
     @pytest.mark.parametrize(
         ("settings", "title"),
-        [(None, "AgenticOS"), ({"extra_headers": {"X-Title": "Mine"}}, "Mine")],
+        [(None, "Inerwork"), ({"extra_headers": {"X-Title": "Mine"}}, "Mine")],
     )
     async def test_trustedrouter_is_told_the_application_name(
         self, settings: ModelSettings | None, title: str

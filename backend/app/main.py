@@ -39,7 +39,7 @@ from app.api.router import api_router
 from app.agents.capabilities import load_builtins
 from app.agents.capabilities.knowledge import reset_retrieval_service
 from app.agents.model_resolver import preload_model_modules
-from app.core.config import settings
+from app.core.config import PRODUCT_NAME, PRODUCT_SOURCE_URL, settings
 from app.core.exceptions import BadRequestError, ConfigurationError
 from app.db.session import claim_pooled_engines, close_db, get_db_context
 from app.core.logfire_setup import instrument_app, setup_logfire
@@ -640,12 +640,12 @@ OS for your agents.
         redoc_url=redoc_url,
         openapi_tags=openapi_tags,
         contact={
-            "name": "DEENUU1",
-            "email": "kacper.wlodarczyk@vstorm.co",
+            "name": PRODUCT_NAME,
+            "url": PRODUCT_SOURCE_URL,
         },
         license_info={
-            "name": "MIT",
-            "identifier": "MIT",
+            "name": "Apache-2.0",
+            "identifier": "Apache-2.0",
         },
         lifespan=lifespan,
     )

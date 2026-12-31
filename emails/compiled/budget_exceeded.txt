@@ -14,4 +14,4 @@ Open the agent:
 
 --
 You received this because you get budget alerts for this agent. They can be turned off in your [[app_name]] notification settings.
-AgenticOS is open source: https://github.com/vstorm-co/agenticos
+Inerwork is open source: https://github.com/Forks-inc/agenticos

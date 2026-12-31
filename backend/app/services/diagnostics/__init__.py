@@ -63,7 +63,7 @@ class DiagnosticsService:
         if row is not None and row.last_error in {"transport", "rejected"}:
             error = "transport" if row.last_error == "transport" else "rejected"
         return DiagnosticsStatusRead(
-            enabled=settings.DIAGNOSTICS_ENABLED,
+            enabled=settings.diagnostics_active,
             collector=settings.DIAGNOSTICS_PUBLIC_URL,
             instance_id=_identity(row).instance_id if row else None,
             last_attempt=int(row.last_attempt.timestamp()) if row and row.last_attempt else None,
@@ -72,7 +72,7 @@ class DiagnosticsService:
         )
 
     async def presence(self, *, user_id: UUID, surface: Surface) -> PresenceRead | None:
-        if not settings.DIAGNOSTICS_ENABLED:
+        if not settings.diagnostics_active:
             return None
         row = await repo.get(self.db)
         if row is None or row.last_success is None:
@@ -94,7 +94,7 @@ class DiagnosticsService:
 
     async def initialize(self) -> None:
         """Commit this operation before contacting the collector for the first time."""
-        if settings.DIAGNOSTICS_ENABLED and await repo.get(self.db) is None:
+        if settings.diagnostics_active and await repo.get(self.db) is None:
             sealed = seal(
                 base64.b64encode(secrets.token_bytes(32)).decode(), scope=VaultScope.deployment()
             )
@@ -105,7 +105,7 @@ class DiagnosticsService:
     async def send(
         self, *, transport: httpx.AsyncBaseTransport | None = None, now: datetime | None = None
     ) -> str:
-        if not settings.DIAGNOSTICS_ENABLED:
+        if not settings.diagnostics_active:
             return "disabled"
         now = now or datetime.now(UTC)
         row = await repo.get(self.db, lock=True)

@@ -93,7 +93,7 @@ Redaction keeps the harness semantics: `replace` rewrites and the run finishes.
   parameterises detectors; it cannot carry a Python function. A detector the config
   cannot express is a follow-up to the detector library, not a hole here.
 - **No `approve` verdict.** The harness tool guard can defer a call for human
-  approval. AgenticOS already has that: the approval gate (`approval/`) parks a run
+  approval. Inerwork already has that: the approval gate (`approval/`) parks a run
   at `AWAITING_APPROVAL` per tool. A second, rule-driven path to the same mechanism
   would be the thing this capability is here to avoid — two ways to do one thing,
   drifting. A guardrail here is automated; the human decision stays with the gate.

@@ -142,7 +142,7 @@ def filtered_message(
         if conversation in muted or focused:
             return None
     if prefs.hide_previews:
-        return replace(message, body="You have a new notification. Open AgenticOS to read it.")
+        return replace(message, body="You have a new notification. Open Inerwork to read it.")
     return message
 
 

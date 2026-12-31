@@ -1,6 +1,6 @@
 ---
 name: releasing-agenticos-resources
-description: Takes an AgenticOS agent through datasets, evals, published versions, staging, promotion and rollback. Use when the user wants a tested agent release, regression checks, promotion guards or a previous agent version restored.
+description: Takes an Inerwork agent through datasets, evals, published versions, staging, promotion and rollback. Use when the user wants a tested agent release, regression checks, promotion guards or a previous agent version restored.
 ---
 
 # Release one measured version

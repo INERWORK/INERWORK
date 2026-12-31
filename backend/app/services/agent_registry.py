@@ -96,7 +96,7 @@ from app.core.field_errors import field_problems, refused_field
 from app.core.permissions import AuthContext, Perm, Scope
 from app.core.secret_kinds import NOT_STORED_FOR_ADDRESS, SecretKind, may_send
 from app.db.locks import LockScope, hold_subject, hold_subject_shared
-from app.db.models.agent import Agent, AgentKind, AgentStatus, AgentVersion
+from app.db.models.agent import STARTER_SLUG, Agent, AgentKind, AgentStatus, AgentVersion
 from app.db.models.agent_environment import AgentEnvironment
 from app.db.models.authoring import BatchStatus
 from app.db.models.credential import ModelProfile
@@ -1317,6 +1317,18 @@ def slugify(name: str) -> str:
     return f"{slug}-agent" if slug in ROOM_HANDLES else slug
 
 
+def template_slug(template: agent_templates.AgentTemplate) -> str:
+    """The handle a template installs under.
+
+    The starter's is fixed rather than read off its name: proactive work, the
+    nightly sweep, statistics and the console's links all look it up by that handle,
+    whatever the product or the deployment is called.
+    """
+    if template.key == agent_templates.STARTER_TEMPLATE:
+        return STARTER_SLUG
+    return slugify(template.name)
+
+
 def _window_of(profile: ModelProfile | None) -> int | None:
     """The context window this profile's model accepts, or `None`.
 
@@ -2104,7 +2116,7 @@ class AgentRegistryService:
                         AgentTemplateRead(
                             key=template.key,
                             name=names[template.key],
-                            slug=slugify(template.name),
+                            slug=template_slug(template),
                             avatar_url=(
                                 "data:image/png;base64,"
                                 + b64encode(template.avatar.read_bytes()).decode("ascii")
@@ -2117,7 +2129,7 @@ class AgentRegistryService:
                             mcp=list(template.mcp),
                             attach=list(template.attach),
                             budget_usd=template.budget_usd,
-                            installed=slugify(template.name) in taken,
+                            installed=template_slug(template) in taken,
                         )
                         for template in industry.templates
                     ],
@@ -2281,7 +2293,7 @@ class AgentRegistryService:
             unattended_approval=template.unattended_approval,
             starters=list(template.starters),
         )
-        agent = await self.create(ctx, spec, visibility=visibility, slug=slugify(template.name))
+        agent = await self.create(ctx, spec, visibility=visibility, slug=template_slug(template))
         if key in ("general/agenticos", "general/platform-assistant"):
             from app.services.agent_defaults import baseline
 
@@ -4443,7 +4455,7 @@ class AgentRegistryService:
                 ctx,
                 agent,
                 canonical,
-                note="Bootstrap model-independent AgenticOS",
+                note="Bootstrap model-independent Inerwork",
                 draft=AgentSpec.model_validate(agent.draft_spec),
                 notify_evals=False,
             )

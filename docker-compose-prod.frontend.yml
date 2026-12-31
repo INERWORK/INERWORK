@@ -38,7 +38,7 @@ x-logging: &logging
 services:
   frontend:
     logging: *logging
-    image: ${AGENTICOS_IMAGE_PREFIX:-ghcr.io/vstorm-co/agenticos}-frontend:${AGENTICOS_VERSION:-latest}
+    image: ${AGENTICOS_IMAGE_PREFIX:-ghcr.io/forks-inc/agenticos}-frontend:${AGENTICOS_VERSION:-latest}
     environment:
       - NODE_ENV=production
       - BACKEND_URL=http://app:8000
@@ -48,8 +48,8 @@ services:
       # Where artifact pages are framed from, when not the API origin above.
       - ARTIFACT_ORIGIN=${ARTIFACT_ORIGIN:-}
       - CHAT_MAX_UPLOAD_SIZE_MB=${CHAT_MAX_UPLOAD_SIZE_MB:-100}
-      - DIAGNOSTICS_ENABLED=${DIAGNOSTICS_ENABLED:-true}
-      - DIAGNOSTICS_PUBLIC_URL=${DIAGNOSTICS_PUBLIC_URL:-https://analytics-agenticos.testapp.ovh}
+      - DIAGNOSTICS_ENABLED=${DIAGNOSTICS_ENABLED:-false}
+      - DIAGNOSTICS_PUBLIC_URL=${DIAGNOSTICS_PUBLIC_URL:-}
       - OAUTH_PROVIDERS=${OAUTH_PROVIDERS:-google,oidc,ldap,kerberos}
       - OIDC_DISPLAY_NAME=${OIDC_DISPLAY_NAME:-}
       - OIDC_ICON=${OIDC_ICON:-}

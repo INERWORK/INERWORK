@@ -446,7 +446,7 @@ class TestTheShippedAgenticOSAgent:
         template = agent_templates.get(agent_templates.STARTER_TEMPLATE)
 
         assert template is not None
-        assert template.name == "AgenticOS"
+        assert template.name == "Inerwork"
         assert template.avatar is not None
         assert template.avatar.read_bytes().startswith(b"\x89PNG")
 
@@ -470,7 +470,7 @@ class TestTheShippedAgenticOSAgent:
             "correct_memory",
             "check_workflow_draft",
             "test_workflow_draft",
-            "https://github.com/vstorm-co/agenticos/blob/main/CHANGELOG.md",
+            "https://github.com/Forks-inc/agenticos/blob/main/CHANGELOG.md",
         ):
             assert text in template.instructions
 
@@ -785,7 +785,7 @@ async def test_starter_greeting_is_personal_without_lookups_or_consent() -> None
     assert "A greeting alone never authorizes creating" in instructions
     assert "without saving language settings, profile changes or memories" in instructions
     assert "conversation-only language request is not permission" in instructions
-    assert "**AgenticOS Table**" in instructions
+    assert "**Inerwork Table**" in instructions
     assert "person supplied it or a read verified it" in instructions
     assert "A news question alone does not authorize `propose_setup`" in instructions
     assert "A blocked call did not display a proposal card" in instructions
@@ -831,7 +831,7 @@ def test_the_shipped_agents_do_not_answer_as_the_serving_tool():
 
 
 def test_the_shipped_agents_call_the_platform_by_the_deployments_name():
-    """Tool and skill text says AgenticOS; a renamed deployment's agents must not repeat it."""
+    """Tool and skill text says Inerwork; a renamed deployment's agents must not repeat it."""
     for key in (agent_templates.STARTER_TEMPLATE, agent_templates.ARCHITECT_KEY):
         instructions = agent_templates.get(key).instructions
         assert "Call this platform {{platform_name}}" in instructions
@@ -843,9 +843,11 @@ def test_the_starters_fixed_handle_is_the_one_it_installs_under():
     The starter is installed under the deployment's own name but keeps the
     template's slug, so the constant they read must stay that slug.
     """
+    from app.core.config import PRODUCT_NAME
     from app.db.models.agent import STARTER_SLUG
-    from app.services.agent_registry import slugify
+    from app.services.agent_registry import template_slug
 
     starter = agent_templates.get(agent_templates.STARTER_TEMPLATE)
     assert starter is not None
-    assert slugify(starter.name) == STARTER_SLUG
+    assert starter.name == PRODUCT_NAME
+    assert template_slug(starter) == STARTER_SLUG

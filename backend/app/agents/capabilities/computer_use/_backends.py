@@ -288,7 +288,7 @@ class LocalComputer:
             return await call(self._session_id, op, dict(args), timeout=LOCAL_SCREEN_SECONDS)
         except DeviceUnavailable as exc:
             raise ComputerError(
-                "Your computer is not connected: open the AgenticOS app on it."
+                "Your computer is not connected: open the Inerwork app on it."
             ) from exc
         except DeviceCallTimedOut as exc:
             raise ComputerError("Your computer did not answer in time.") from exc

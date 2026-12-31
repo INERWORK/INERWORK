@@ -1,6 +1,6 @@
 ---
 name: pydantic-ai-import
-description: Bring an agent written with Pydantic AI into AgenticOS - read its code, map it to a draft, say what did not translate.
+description: Bring an agent written with Pydantic AI into Inerwork - read its code, map it to a draft, say what did not translate.
 category: engineering
 ---
 
