@@ -142,8 +142,15 @@ def linux(folder: Path) -> None:
         if status != "install ok installed":
             raise RuntimeError("The Debian package was not installed")
         paths = run("dpkg-query", "--listfiles", name).splitlines()
-        if not any(p.endswith(".desktop") and Path(p).is_file() for p in paths):
+        launchers = [Path(p) for p in paths if p.endswith(".desktop") and Path(p).is_file()]
+        if not launchers:
             raise RuntimeError("The Linux launcher is missing")
+        # Without %u the desktop starts the app and drops the sign-in link.
+        if not any(
+            line.startswith("Exec=") and line.endswith(" %u")
+            for line in launchers[0].read_text().splitlines()
+        ):
+            raise RuntimeError("The Linux launcher does not pass links to the app")
     finally:
         run("sudo", "dpkg", "--remove", name)
     appimage(folder)

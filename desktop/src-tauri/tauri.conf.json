@@ -34,6 +34,14 @@
       "../../NOTICE": "licenses/NOTICE",
       "../../THIRD_PARTY_NOTICES.md": "licenses/THIRD_PARTY_NOTICES.md"
     },
+    "linux": {
+      "deb": {
+        "desktopTemplate": "linux/launcher.desktop.hbs"
+      },
+      "rpm": {
+        "desktopTemplate": "linux/launcher.desktop.hbs"
+      }
+    },
     "macOS": {
       "dmg": {
         "background": "installers/mac-background.png",
