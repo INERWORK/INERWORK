@@ -139,9 +139,9 @@ def build(root: Path = ROOT) -> Path:
     resources.mkdir()
     config = json.loads((root / "desktop/src-tauri/tauri.conf.json").read_text())
     info = {
-        "CFBundleIdentifier": "co.vstorm.agenticos.widgets",
-        "CFBundleName": "AgenticOSWidgets",
-        "CFBundleDisplayName": "AgenticOS",
+        "CFBundleIdentifier": "app.inerwork.desktop.widgets",
+        "CFBundleName": "InerworkWidgets",
+        "CFBundleDisplayName": "Inerwork",
         "CFBundleExecutable": binary.name,
         "CFBundlePackageType": "XPC!",
         "CFBundleInfoDictionaryVersion": "6.0",

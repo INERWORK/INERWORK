@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Install the AgenticOS desktop app on macOS from the command line. Releases are
-# signed with Vstorm's Developer ID and notarized by Apple; older self-signed
-# releases carried a quarantine flag Gatekeeper refused, which is why the script
-# clears it. This script downloads the DMG, checks it against the SHA-256 published in
-# the release's own `agenticos.rb`, copies the app to /Applications and clears the
-# flag from that one app. `AGENTICOS_INSTALL_DIR` installs somewhere other than
-# /Applications, for example `~/Applications`. Nothing else on the system is touched.
+# Install the Inerwork desktop app on macOS from the command line. Until releases
+# are signed with a Developer ID and notarized by Apple, Gatekeeper refuses one
+# that carries the quarantine flag, which is why the script clears it. It
+# downloads the DMG, checks it against the SHA-256 published in the release's own
+# `inerwork.rb`, copies the app to /Applications and clears the flag from that one
+# app. `AGENTICOS_INSTALL_DIR` installs somewhere other than /Applications, for
+# example `~/Applications`. Nothing else on the system is touched.
 #
-#   curl -fsSL https://raw.githubusercontent.com/vstorm-co/agenticos/main/scripts/install_macos.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/install_macos.sh | bash
 #   ... | bash -s -- v1.33.2     # a specific release
 set -euo pipefail
 
-repo="vstorm-co/agenticos"
+repo="Forks-inc/agenticos"
 pin_url="${AGENTICOS_SIGNING_IDENTITY_URL:-https://raw.githubusercontent.com/$repo/main/scripts/macos_signing_identity.txt}"
 tag="${1:-}"
 dest="${AGENTICOS_INSTALL_DIR:-/Applications}"
@@ -40,14 +40,14 @@ cleanup() {
 }
 trap cleanup EXIT
 
-dmg="AgenticOS_${tag#v}_${arch}.dmg"
+dmg="Inerwork_${tag#v}_${arch}.dmg"
 echo "Downloading $dmg ($tag)..."
 curl -fL --progress-bar -o "$work/$dmg" "$base/$dmg"
-curl -fsSL -o "$work/agenticos.rb" "$base/agenticos.rb"
+curl -fsSL -o "$work/inerwork.rb" "$base/inerwork.rb"
 
 # The cask lists one sha256 per architecture, in on_arm then on_intel order.
 if [ "$arch" = "aarch64" ]; then line=1; else line=2; fi
-expected="$(sed -n 's/^ *sha256 "\([0-9a-f]\{64\}\)".*/\1/p' "$work/agenticos.rb" | sed -n "${line}p")"
+expected="$(sed -n 's/^ *sha256 "\([0-9a-f]\{64\}\)".*/\1/p' "$work/inerwork.rb" | sed -n "${line}p")"
 actual="$(shasum -a 256 "$work/$dmg" | cut -d ' ' -f 1)"
 if [ -z "$expected" ] || [ "$expected" != "$actual" ]; then
   echo "Checksum mismatch for $dmg: expected '$expected', got '$actual'. Nothing was installed." >&2
@@ -56,10 +56,10 @@ fi
 echo "Checksum verified."
 
 mount="$(hdiutil attach "$work/$dmg" -nobrowse -readonly | sed -n 's|.*\(/Volumes/.*\)$|\1|p' | tail -n 1)"
-[ -d "$mount/AgenticOS.app" ] || { echo "AgenticOS.app is not in the disk image." >&2; exit 1; }
+[ -d "$mount/Inerwork.app" ] || { echo "Inerwork.app is not in the disk image." >&2; exit 1; }
 
-if [ -d "$dest/AgenticOS.app" ] && pgrep -x agenticos-desktop >/dev/null; then
-  echo "Quit AgenticOS first, then run this again." >&2
+if [ -d "$dest/Inerwork.app" ] && pgrep -x inerwork >/dev/null; then
+  echo "Quit Inerwork first, then run this again." >&2
   exit 1
 fi
 # A checksum published beside the download proves the download is the one that was
@@ -78,9 +78,9 @@ if [ -n "$pin_lines" ]; then
     || { echo "The publisher pin is malformed. Nothing was installed." >&2; exit 1; }
 fi
 if [ -n "$pinned" ]; then
-  codesign --verify --deep --strict "$mount/AgenticOS.app" \
+  codesign --verify --deep --strict "$mount/Inerwork.app" \
     || { echo "The app's signature does not verify. Nothing was installed." >&2; exit 1; }
-  codesign -d --extract-certificates="$work/signer" "$mount/AgenticOS.app" \
+  codesign -d --extract-certificates="$work/signer" "$mount/Inerwork.app" \
     || { echo "Could not read the signing certificate. Nothing was installed." >&2; exit 1; }
   signer="$(shasum -a 1 "$work/signer0" | cut -d ' ' -f 1)"
   if [ "$signer" != "$pinned" ]; then
@@ -94,7 +94,7 @@ else
 fi
 
 mkdir -p "$dest"
-rm -rf "$dest/AgenticOS.app"
-ditto "$mount/AgenticOS.app" "$dest/AgenticOS.app"
-xattr -dr com.apple.quarantine "$dest/AgenticOS.app"
-echo "Installed $dest/AgenticOS.app. Open it from Launchpad or Spotlight."
+rm -rf "$dest/Inerwork.app"
+ditto "$mount/Inerwork.app" "$dest/Inerwork.app"
+xattr -dr com.apple.quarantine "$dest/Inerwork.app"
+echo "Installed $dest/Inerwork.app. Open it from Launchpad or Spotlight."

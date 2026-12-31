@@ -49,17 +49,17 @@ def manifest(release_file: Path, signatures: Path) -> Manifest:
         url = asset.get("browser_download_url")
         if not isinstance(name, str) or Path(name).name != name or not isinstance(url, str):
             raise ValueError("Invalid release asset")
-        expected = f"https://github.com/vstorm-co/agenticos/releases/download/{tag}/{quote(name)}"
+        expected = f"https://github.com/Forks-inc/agenticos/releases/download/{tag}/{quote(name)}"
         if url != expected or name in downloads:
             raise ValueError(f"Invalid or duplicate download URL for {name}")
         downloads[name] = url
     version = tag[1:]
     # Match the pinned action's default: MSI is the default Windows updater.
     bundles = {
-        "darwin-aarch64": (f"AgenticOS_{version}_aarch64.app.tar.gz", "app"),
-        "darwin-x86_64": (f"AgenticOS_{version}_x64.app.tar.gz", "app"),
-        "linux-x86_64": (f"AgenticOS_{version}_amd64.AppImage", "appimage"),
-        "windows-x86_64": (f"AgenticOS_{version}_x64_en-US.msi", "msi"),
+        "darwin-aarch64": (f"Inerwork_{version}_aarch64.app.tar.gz", "app"),
+        "darwin-x86_64": (f"Inerwork_{version}_x64.app.tar.gz", "app"),
+        "linux-x86_64": (f"Inerwork_{version}_amd64.AppImage", "appimage"),
+        "windows-x86_64": (f"Inerwork_{version}_x64_en-US.msi", "msi"),
     }
     platforms: dict[str, Platform] = {}
     for platform, (name, installer) in bundles.items():
@@ -73,9 +73,9 @@ def manifest(release_file: Path, signatures: Path) -> Manifest:
         platforms[f"{platform}-{installer}"] = entry
     # Keep the installer-specific endpoints already published by tauri-action.
     installers = {
-        "windows-x86_64-nsis": f"AgenticOS_{version}_x64-setup.exe",
-        "linux-x86_64-deb": f"AgenticOS_{version}_amd64.deb",
-        "linux-x86_64-rpm": f"AgenticOS-{version}-1.x86_64.rpm",
+        "windows-x86_64-nsis": f"Inerwork_{version}_x64-setup.exe",
+        "linux-x86_64-deb": f"Inerwork_{version}_amd64.deb",
+        "linux-x86_64-rpm": f"Inerwork-{version}-1.x86_64.rpm",
     }
     for platform, name in installers.items():
         if name not in downloads:

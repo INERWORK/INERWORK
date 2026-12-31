@@ -126,7 +126,7 @@ pub async fn export(app: AppHandle) {
         asked
             .dialog()
             .file()
-            .set_file_name("agenticos-diagnostics.json")
+            .set_file_name("inerwork-diagnostics.json")
             .blocking_save_file()
             .and_then(|path| path.into_path().ok())
     })

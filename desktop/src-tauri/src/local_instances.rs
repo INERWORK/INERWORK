@@ -24,9 +24,9 @@ impl Instance {
     }
     pub fn project(&self) -> String {
         if self.id == "legacy" {
-            "agenticos-local".into()
+            "inerwork-local".into()
         } else {
-            format!("agenticos-{}", self.id)
+            format!("inerwork-{}", self.id)
         }
     }
     pub fn dir(&self, app: &AppHandle) -> Result<PathBuf, String> {
@@ -82,7 +82,7 @@ pub fn load(app: &AppHandle) -> Result<Vec<Instance>, String> {
     if legacy.exists() && !instances.iter().any(|i| i.id == "legacy") {
         instances.push(Instance {
             id: "legacy".into(),
-            name: "AgenticOS (existing installation)".into(),
+            name: "Inerwork (existing installation)".into(),
             frontend_port: 3000,
             api_port: 8000,
             installed: true,
@@ -157,6 +157,10 @@ pub fn overrides(instance: &Instance) -> String {
     format!("services:\n  app:\n    environment:\n      UPDATE_MANAGED_BY: desktop\n    ports: !override\n      - \"127.0.0.1:{}:8000\"\n  frontend:\n    ports: !override\n      - \"127.0.0.1:{}:3000\"\n{}", instance.api_port, instance.frontend_port, namespace)
 }
 /// Only deployment keys are persisted. The owner's password and provider key are never written here.
+/// Where the images of a local workspace are published. Kept in its `.env`, which
+/// the compiled-in Compose file reads, so an operator can point at a mirror.
+const IMAGE_PREFIX: &str = "ghcr.io/forks-inc/agenticos";
+
 pub fn write_environment(dir: &Path, instance: &Instance) -> Result<(), String> {
     use std::io::Write;
     let path = dir.join(".env");
@@ -171,7 +175,7 @@ pub fn write_environment(dir: &Path, instance: &Instance) -> Result<(), String> 
         fs::set_permissions(&workspace, fs::Permissions::from_mode(0o777)).map_err(|e| e.to_string())?;
     }
     let secret = || format!("{}{}", uuid::Uuid::new_v4().simple(), uuid::Uuid::new_v4().simple());
-    let content = format!("AGENTICOS_VERSION={}\nSECRET_KEY={}\nVAULT_MASTER_KEY={}\nPOSTGRES_PASSWORD={}\nPUBLIC_SITE_URL=http://127.0.0.1:{}\nPUBLIC_API_URL=http://127.0.0.1:{}\nPUBLIC_WS_URL=ws://127.0.0.1:{}\nFRONTEND_URL=http://127.0.0.1:{}\nCORS_ORIGINS=[\"http://127.0.0.1:{}\"]\nSANDBOX_WORKSPACE_ROOT=\"{}\"\n", env!("AGENTICOS_PLATFORM_VERSION"), secret(), secret(), secret(), instance.frontend_port, instance.api_port, instance.api_port, instance.frontend_port, instance.frontend_port, workspace.to_string_lossy().replace('\\', "/"));
+    let content = format!("AGENTICOS_IMAGE_PREFIX={IMAGE_PREFIX}\nAGENTICOS_VERSION={}\nSECRET_KEY={}\nVAULT_MASTER_KEY={}\nPOSTGRES_PASSWORD={}\nPUBLIC_SITE_URL=http://127.0.0.1:{}\nPUBLIC_API_URL=http://127.0.0.1:{}\nPUBLIC_WS_URL=ws://127.0.0.1:{}\nFRONTEND_URL=http://127.0.0.1:{}\nCORS_ORIGINS=[\"http://127.0.0.1:{}\"]\nSANDBOX_WORKSPACE_ROOT=\"{}\"\n", env!("AGENTICOS_PLATFORM_VERSION"), secret(), secret(), secret(), instance.frontend_port, instance.api_port, instance.api_port, instance.frontend_port, instance.frontend_port, workspace.to_string_lossy().replace('\\', "/"));
     let mut options = fs::OpenOptions::new();
     options.write(true).create_new(true);
     #[cfg(unix)]
@@ -211,7 +215,7 @@ mod tests {
             api_port: 8000,
             installed: true,
         };
-        assert_eq!(existing.project(), "agenticos-local");
+        assert_eq!(existing.project(), "inerwork-local");
         assert_eq!(existing.url().as_str(), "http://localhost:3000/");
         assert!(!overrides(&existing).contains("SESSION_COOKIE_NAMESPACE"));
         assert!(overrides(&existing).contains("app:\n    environment:\n      UPDATE_MANAGED_BY: desktop\n"));

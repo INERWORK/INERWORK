@@ -3,14 +3,18 @@ import { localComputerStep } from "./local-computer.js";
 import { permissionStep } from "./permissions.js";
 
 /**
- * The first-run onboarding: where AgenticOS lives for this person - a stack the
- * app sets up on this computer, or an organization's server - and getting there.
+ * The first-run onboarding: where Inerwork lives for this person - the service
+ * Inerwork hosts, an organization's server, or a stack the app sets up on this
+ * computer - and getting there.
  * What comes after (blobby, shortcuts, notifications) is the console's own
  * connection review, `/desktop/readiness`, once a console answers.
  */
 
 const { invoke } = window.__TAURI__.core;
 const { listen } = window.__TAURI__.event;
+
+/** The hosted service. Every other address is typed in or comes with an invitation. */
+const HOSTED_SERVER = "https://inerwork-thenoro.vercel.app/";
 
 const STEPS = ["files", "download", "start", "owner"];
 
@@ -64,6 +68,25 @@ function hideError(container) {
 for (const button of document.querySelectorAll("[data-go]")) {
   button.addEventListener("click", () => show(button.dataset.go));
 }
+
+const hosted = document.querySelector('[data-action="hosted"]');
+hosted.addEventListener("click", async () => {
+  const hint = hosted.querySelector("[data-hosted-hint]");
+  const said = hint.textContent;
+  hosted.disabled = true;
+  hint.textContent = "Connecting…";
+  try {
+    await invoke("connect", { url: HOSTED_SERVER });
+  } catch (message) {
+    // The address form is where a refusal can be read and the address changed.
+    serverField.value = HOSTED_SERVER;
+    show("server");
+    showError(serverForm, message);
+  } finally {
+    hosted.disabled = false;
+    hint.textContent = said;
+  }
+});
 
 serverForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -140,8 +163,8 @@ async function start() {
     } else if (payload && typeof payload.received === "number") {
       label.textContent =
         payload.total > 0
-          ? `Preparing AgenticOS… ${Math.min(100, Math.floor((payload.received / payload.total) * 100))}%`
-          : `Preparing AgenticOS… ${Math.floor(payload.received / 1024 / 1024)} MB`;
+          ? `Preparing Inerwork… ${Math.min(100, Math.floor((payload.received / payload.total) * 100))}%`
+          : `Preparing Inerwork… ${Math.floor(payload.received / 1024 / 1024)} MB`;
     }
   });
   await listen("local:progress", ({ payload }) => {

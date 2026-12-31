@@ -1,2 +1,2 @@
-# AgenticOS Developer ID Application certificate (VSTORM SP Z O O, team 7Z3Z7JXBRJ); private material stays in apps-release.
-96957fba5eab6fae99e0581eaf681241b311bc2a
+# SHA-1 of the certificate Inerwork releases are signed with, once there is one.
+# Empty means unpinned: macOS packages are ad-hoc signed.

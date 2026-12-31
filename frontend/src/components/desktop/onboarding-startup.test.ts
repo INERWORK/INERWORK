@@ -47,6 +47,33 @@ async function start(deployment: "local" | "server", notice: string | null, pend
   await waitFor(() => expect(invoke).toHaveBeenCalledWith("startup_notice"));
 }
 
+it("connects to the hosted service in one click, and offers its address when that fails", async () => {
+  const invoke = vi.fn(async (command: string) => {
+    if (command === "onboarding_state") return { deployment: null, server_url: null };
+    if (command === "startup_notice") return null;
+    if (command === "connect") throw new Error("Nothing answers");
+    return undefined;
+  });
+  Object.defineProperty(window, "__TAURI__", {
+    configurable: true,
+    value: { core: { invoke }, event: { listen: vi.fn(async () => {}) } },
+  });
+  await import("../../../../desktop/ui/onboarding.js");
+  await waitFor(() => expect(invoke).toHaveBeenCalledWith("startup_notice"));
+  document.querySelector<HTMLButtonElement>('[data-action="hosted"]')?.click();
+  await waitFor(() =>
+    expect(document.querySelector("#server-form .error")).toHaveTextContent("Nothing answers"),
+  );
+  const [, args] = invoke.mock.calls.find(([command]) => command === "connect") as unknown as [
+    string,
+    { url: string },
+  ];
+  expect(new URL(args.url).protocol).toBe("https:");
+  expect(document.querySelector("#server")).toHaveValue(args.url);
+  expect(document.querySelector('[data-screen="server"]')).not.toHaveAttribute("hidden");
+  expect(document.querySelector('[data-action="hosted"]')).toBeEnabled();
+});
+
 it("automatically resumes a saved local connection that stopped answering", async () => {
   await start("local", "Workspace stopped");
   await waitFor(() => expect(resume).toHaveBeenCalledOnce());

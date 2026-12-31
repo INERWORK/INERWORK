@@ -11,7 +11,7 @@ on:
         default: ""
 
 env:
-  ARCH_OUTPUT: /tmp/agenticos-arch
+  ARCH_OUTPUT: /tmp/inerwork-arch
 
 jobs:
   build:
@@ -38,7 +38,7 @@ jobs:
           chown builder:builder "$ARCH_OUTPUT"
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           runuser -u builder -- bash scripts/build_arch_package.sh "$ARCH_OUTPUT"
-          (cd "$ARCH_OUTPUT" && sha256sum agenticos-*-1-x86_64.pkg.tar.zst > SHA256SUMS.arch)
+          (cd "$ARCH_OUTPUT" && sha256sum inerwork-*-1-x86_64.pkg.tar.zst > SHA256SUMS.arch)
       - name: Prepare a second package revision for upgrade verification
         run: |
           sed -i 's/^pkgrel=1$/pkgrel=2/' "$ARCH_OUTPUT/PKGBUILD"
@@ -95,4 +95,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
-          gh release upload "$RELEASE_TAG" --clobber "$ARCH_OUTPUT"/agenticos-*-1-x86_64.pkg.tar.zst "$ARCH_OUTPUT/SHA256SUMS.arch" --repo "$GITHUB_REPOSITORY"
+          gh release upload "$RELEASE_TAG" --clobber "$ARCH_OUTPUT"/inerwork-*-1-x86_64.pkg.tar.zst "$ARCH_OUTPUT/SHA256SUMS.arch" --repo "$GITHUB_REPOSITORY"

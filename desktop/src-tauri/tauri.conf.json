@@ -1,8 +1,9 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "AgenticOS",
+  "productName": "Inerwork",
+  "mainBinaryName": "inerwork",
   "version": "0.2.0",
-  "identifier": "co.vstorm.agenticos",
+  "identifier": "app.inerwork.desktop",
   "build": {
     "frontendDist": "../ui"
   },
@@ -26,7 +27,13 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "publisher": "Vstorm",
+    "publisher": "Inerwork",
+    "homepage": "https://inerwork-docs.vercel.app/desktop/",
+    "resources": {
+      "../../LICENSE": "licenses/LICENSE",
+      "../../NOTICE": "licenses/NOTICE",
+      "../../THIRD_PARTY_NOTICES.md": "licenses/THIRD_PARTY_NOTICES.md"
+    },
     "macOS": {
       "dmg": {
         "background": "installers/mac-background.png",
@@ -56,7 +63,7 @@
           "Romanian"
         ],
         "displayLanguageSelector": false,
-        "startMenuFolder": "AgenticOS",
+        "startMenuFolder": "Inerwork",
         "sidebarImage": "installers/windows-sidebar.bmp",
         "headerImage": "installers/windows-header.bmp",
         "installerIcon": "icons/icon.ico",
@@ -72,14 +79,14 @@
     "deep-link": {
       "desktop": {
         "schemes": [
-          "agenticos"
+          "inerwork"
         ]
       }
     },
     "updater": {
       "pubkey": "",
       "endpoints": [
-        "https://github.com/vstorm-co/agenticos/releases/latest/download/latest.json"
+        "https://github.com/Forks-inc/agenticos/releases/latest/download/latest.json"
       ]
     }
   }

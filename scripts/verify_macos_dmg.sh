@@ -17,9 +17,9 @@ cleanup() {
 }
 trap cleanup EXIT
 hdiutil attach "$1" -mountpoint "$mount" -nobrowse -readonly -quiet
-[ -d "$mount/AgenticOS.app" ] || { echo "AgenticOS.app is missing." >&2; exit 1; }
-codesign --verify --deep --strict "$mount/AgenticOS.app"
-codesign -d --extract-certificates="$work/signer" "$mount/AgenticOS.app"
+[ -d "$mount/Inerwork.app" ] || { echo "Inerwork.app is missing." >&2; exit 1; }
+codesign --verify --deep --strict "$mount/Inerwork.app"
+codesign -d --extract-certificates="$work/signer" "$mount/Inerwork.app"
 signer="$(shasum -a 1 "$work/signer0" | cut -d ' ' -f 1)"
 if [ "$signer" != "$pinned" ]; then
   echo "The release asset was not signed by the pinned publisher." >&2
