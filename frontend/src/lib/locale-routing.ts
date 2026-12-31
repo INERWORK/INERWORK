@@ -1,6 +1,8 @@
 import { defineRouting } from "next-intl/routing";
 
-import { locales, defaultLocale, type Locale } from "@/i18n";
+// From `./locales`, not `@/i18n`: the middleware imports this file, and `@/i18n`
+// brings every message catalog with it - an edge bundle over Vercel's size limit.
+import { locales, defaultLocale, type Locale } from "@/lib/locales";
 
 /**
  * The cookie holding the locale the visitor picked.
