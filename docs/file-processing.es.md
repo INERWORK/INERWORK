@@ -1,5 +1,5 @@
 ---
-source_sha: "7f5441779a15"
+source_sha: "3d50dfcd4f44"
 ---
 
 # Procesamiento de archivos { #file-processing }
@@ -420,7 +420,7 @@ método `parse_async` que el binding no define.
 
 ### Límites de tamaño { #size-limits }
 
-Un contenedor sandboxd conectado acepta archivos de más de 100 MiB en partes de 8 MiB. Mantén la pestaña abierta. El navegador muestra el progreso y el contenedor publica el archivo tras la última parte. El archivo debe caber en la cuota restante del proyecto o del chat. Si el nombre ya existe, elige otro.
+Un contenedor sandboxd conectado acepta archivos de más de 100 MiB en partes de 4 MiB. Mantén la pestaña abierta. El navegador muestra el progreso y el contenedor publica el archivo tras la última parte. El archivo debe caber en la cuota restante del proyecto o del chat. Si el nombre ya existe, elige otro.
 
 Si el token de acceso caduca durante la carga, la consola actualiza la sesión y vuelve a enviar solo la parte rechazada una vez. Cerrar la pestaña o la sesión interrumpe la transferencia.
 

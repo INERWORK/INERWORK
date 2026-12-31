@@ -387,7 +387,7 @@ not define.
 
 ### Size limits
 
-An attached sandboxd container accepts files above 100 MiB in 8 MiB parts. Keep the tab open. The browser reports progress and the container publishes the file only after the final part. A file must fit within the remaining project or chat quota. Choose a new name if the destination exists.
+An attached sandboxd container accepts files above 100 MiB in 4 MiB parts. Keep the tab open. The browser reports progress and the container publishes the file only after the final part. A file must fit within the remaining project or chat quota. Choose a new name if the destination exists.
 
 If the access token expires during an upload, the console refreshes the session and resends only the rejected part once. Closing the tab or signing out interrupts the transfer.
 

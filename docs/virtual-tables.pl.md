@@ -1,5 +1,5 @@
 ---
-source_sha: "c73235f43f89"
+source_sha: "cfbcba64e9fe"
 ---
 
 # Virtual Tables { #virtual-tables }
@@ -723,7 +723,7 @@ powtarzający id, które już zawiera, kodem `INVALID_RECORD`.
 
 Plik powyżej 10 MB nie jest czytany w przeglądarce dalej niż jego pierwsze wiersze.
 Import pokazuje jego rozmiar i ile rekordów tabela jeszcze przyjmie
-(`TABLES_MAX_RECORDS_PER_TABLE`), po czym wysyła go na serwer w częściach po 8 MB, a
+(`TABLES_MAX_RECORDS_PER_TABLE`), po czym wysyła go na serwer w częściach po 4 MB, a
 worker importuje go tam partia po partii, według tych samych zasad co wyżej: każdy
 wiersz sprawdzony względem swojej kolumny, zewnętrzne id dopasowane albo odrzucone, a
 każdy rekord jest zapisem członka, który uruchamia wyzwalacze tabeli.

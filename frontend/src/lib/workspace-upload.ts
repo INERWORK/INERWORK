@@ -3,7 +3,7 @@ import { useAuthStore } from "@/stores";
 import { ApiError, SessionChangedError } from "./api-error";
 import { postWithProgress } from "./upload-with-progress";
 
-const PART_BYTES = 8 * 1024 * 1024;
+const PART_BYTES = 4 * 1024 * 1024;
 export const DIRECT_UPLOAD_BYTES = 100 * 1024 * 1024;
 type Progress = Parameters<typeof postWithProgress>[2];
 

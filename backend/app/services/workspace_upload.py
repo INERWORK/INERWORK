@@ -16,7 +16,7 @@ from app.schemas.workspace import WorkspaceUploadProgress
 from app.services.file_limits import MIB
 
 HTTP_SLOTS = 4
-PART_BYTES = 8 * MIB
+PART_BYTES = 4 * MIB
 DIRECT_BYTES = 100 * MIB
 
 

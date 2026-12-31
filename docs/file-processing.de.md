@@ -1,5 +1,5 @@
 ---
-source_sha: "7f5441779a15"
+source_sha: "3d50dfcd4f44"
 ---
 
 # Dateiverarbeitung { #file-processing }
@@ -438,7 +438,7 @@ Methode `parse_async` auf, die die Anbindung nicht definiert.
 
 ### Größengrenzen { #size-limits }
 
-Ein verbundener sandboxd-Container nimmt Dateien über 100 MiB in Teilen von 8 MiB an. Lassen Sie den Tab geöffnet. Der Browser zeigt den Fortschritt an. Der Container gibt die Datei nach dem letzten Teil frei. Die Datei muss in das verbleibende Projekt- oder Chatkontingent passen. Vergeben Sie bei einer Namenskollision einen neuen Namen.
+Ein verbundener sandboxd-Container nimmt Dateien über 100 MiB in Teilen von 4 MiB an. Lassen Sie den Tab geöffnet. Der Browser zeigt den Fortschritt an. Der Container gibt die Datei nach dem letzten Teil frei. Die Datei muss in das verbleibende Projekt- oder Chatkontingent passen. Vergeben Sie bei einer Namenskollision einen neuen Namen.
 
 Läuft das Zugriffstoken während des Uploads ab, aktualisiert die Konsole die Sitzung und sendet nur den abgelehnten Teil einmal erneut. Wenn Sie den Tab schließen oder sich abmelden, bricht die Übertragung ab.
 

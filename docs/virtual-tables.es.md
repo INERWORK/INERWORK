@@ -1,5 +1,5 @@
 ---
-source_sha: "c73235f43f89"
+source_sha: "cfbcba64e9fe"
 ---
 
 # Virtual Tables { #virtual-tables }
@@ -734,7 +734,7 @@ externo que el archivo ya nombró se lista en lugar de enviarse, y el lote recha
 
 Un archivo de más de 10 MB no se lee en el navegador más allá de sus primeras filas. La
 importación muestra su tamaño y cuántos registros más admite la tabla
-(`TABLES_MAX_RECORDS_PER_TABLE`), lo envía al servidor en partes de 8 MB y un worker lo
+(`TABLES_MAX_RECORDS_PER_TABLE`), lo envía al servidor en partes de 4 MB y un worker lo
 importa allí lote a lote, con las mismas reglas de arriba: cada fila se comprueba con su
 columna, un id externo se empareja o se rechaza, y cada registro es una escritura propia
 del miembro, que inicia los triggers de la tabla.

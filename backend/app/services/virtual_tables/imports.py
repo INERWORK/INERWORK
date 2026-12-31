@@ -69,7 +69,7 @@ from app.worker.jobs import IMPORT_TABLE_FILE, ImportTableFile
 
 logger = logging.getLogger(__name__)
 
-PART_BYTES = 8 * 1024 * 1024
+PART_BYTES = 4 * 1024 * 1024
 """How long every part of an uploaded file is but the last: under any proxy's body limit."""
 
 WINDOW_BYTES = 512 * 1024

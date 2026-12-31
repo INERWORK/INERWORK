@@ -1,5 +1,5 @@
 ---
-source_sha: "c73235f43f89"
+source_sha: "cfbcba64e9fe"
 ---
 
 # Virtual Tables { #virtual-tables }
@@ -779,7 +779,7 @@ und der Batch lehnt eine Zeile, die eine ID wiederholt, die er schon enthält, m
 
 Eine Datei über 10 MB wird im Browser nur bis zu ihren ersten Zeilen gelesen. Der Import
 zeigt ihre Größe und wie viele Datensätze die Tabelle noch aufnimmt
-(`TABLES_MAX_RECORDS_PER_TABLE`), sendet sie dann in Teilen zu 8 MB an den Server, und
+(`TABLES_MAX_RECORDS_PER_TABLE`), sendet sie dann in Teilen zu 4 MB an den Server, und
 ein Worker importiert sie dort Batch für Batch nach denselben Regeln wie oben: Jede Zeile
 wird gegen ihre Spalte geprüft, eine externe ID zugeordnet oder abgelehnt, und jeder
 Datensatz ist ein eigener Schreibvorgang des Mitglieds, der die Trigger der Tabelle

@@ -21,6 +21,7 @@ describe("usePublicConfig", () => {
   it("answers what the provider was seeded with", () => {
     const config: PublicConfig = {
       apiUrl: "https://api.acme.example",
+      directUploads: false,
       wsUrl: "wss://api.acme.example",
       artifactUrl: "https://api.acme.example",
       siteUrl: "https://console.acme.example",

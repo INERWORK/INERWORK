@@ -1,9 +1,10 @@
 /**
  * Client-side API client.
- * All requests go through Next.js API routes (/api/*), never directly to the backend.
- * This keeps the backend URL hidden from the browser.
+ * Requests go through Next.js API routes (/api/*), with one exception a deployment
+ * opts into: a large upload may go straight to the API (`direct-upload.ts`).
  */
 
+import { uploadTarget } from "@/lib/direct-upload";
 import { clientUuid } from "@/lib/ids";
 import { accessTokenIdentity, type AccessTokenIdentity } from "@/lib/access-token-identity";
 import { ApiError, SessionChangedError, parseErrorMessage } from "@/lib/api-error";
@@ -473,20 +474,28 @@ class ApiClient {
 
       // A fresh request each time, so the retry after a refresh reports its own
       // progress from zero.
-      const doFetch = (requestSignal = fetchOptions.signal) =>
-        onProgress
+      const doFetch = (requestSignal = fetchOptions.signal) => {
+        const target = uploadTarget(url, payload, useAuthStore.getState().accessToken);
+        const sent = { ...headers, ...target.headers };
+        return onProgress
           ? sendWithProgress(
-              url,
+              target.url,
               {
                 method: fetchOptions.method,
-                headers,
+                headers: sent,
                 body: payload ?? null,
                 onIndeterminate,
                 signal: requestSignal,
               },
               onProgress,
             )
-          : fetch(url, { ...fetchOptions, headers, body: payload, signal: requestSignal });
+          : fetch(target.url, {
+              ...fetchOptions,
+              headers: sent,
+              body: payload,
+              signal: requestSignal,
+            });
+      };
 
       const path = endpoint.replace(/\?[\s\S]*/, "");
       const serverRefreshing = SERVER_REFRESHING.has(path);

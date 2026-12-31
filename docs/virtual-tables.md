@@ -698,7 +698,7 @@ with `INVALID_RECORD`.
 
 A file over 10 MB is not read in the browser past its first rows. The import shows its
 size and how many more records the table takes (`TABLES_MAX_RECORDS_PER_TABLE`), then
-sends it to the server in 8 MB parts and a worker imports it there, a batch at a time,
+sends it to the server in 4 MB parts and a worker imports it there, a batch at a time,
 under the same rules as above: each row checked against its column, an external id
 matched or refused, and each record the member's own write, which starts the table's
 triggers.

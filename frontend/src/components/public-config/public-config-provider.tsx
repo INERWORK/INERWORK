@@ -2,6 +2,7 @@
 
 import { createContext, useContext, type ReactNode } from "react";
 
+import { setDirectUploadOrigin } from "@/lib/direct-upload";
 import { DEFAULT_PUBLIC_CONFIG, type PublicConfig } from "@/lib/public-config";
 
 /**
@@ -22,6 +23,9 @@ export function PublicConfigProvider({
   config: PublicConfig;
   children: ReactNode;
 }) {
+  // Before any child can upload, and idempotent: the module holds one origin.
+  if (typeof window !== "undefined")
+    setDirectUploadOrigin(config.directUploads ? config.apiUrl : undefined);
   return <PublicConfigContext.Provider value={config}>{children}</PublicConfigContext.Provider>;
 }
 

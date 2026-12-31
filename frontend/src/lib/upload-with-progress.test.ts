@@ -100,7 +100,7 @@ describe("postWithProgress", () => {
 });
 
 describe("multipart uploads across session expiry", () => {
-  const part = 8 * 1024 ** 2;
+  const part = 4 * 1024 ** 2;
   const size = 3 * 1024 ** 3;
   const progress = () => ({ organizationId: "org-1", onPercent: vi.fn(), failed: "Failed" });
 
@@ -149,7 +149,7 @@ describe("multipart uploads across session expiry", () => {
     });
     await expect(uploadWorkspaceFile(path, file, file.name, options)).resolves.toBe(file.name);
     expect(refresh).toHaveBeenCalledExactlyOnceWith("/api/auth/refresh", expect.any(Object));
-    expect(sent).toHaveBeenCalledTimes(385);
+    expect(sent).toHaveBeenCalledTimes(769);
     expect(ids.size).toBe(1);
     expect(received).toBe(size);
     expect(options.onPercent.mock.calls.flat()).toEqual(

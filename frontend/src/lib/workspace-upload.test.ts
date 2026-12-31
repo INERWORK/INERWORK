@@ -7,7 +7,7 @@ import { uploadWorkspaceFile } from "./workspace-upload";
 
 vi.mock("./upload-with-progress", () => ({ postWithProgress: vi.fn() }));
 
-const partBytes = 8 * 1024 ** 2;
+const partBytes = 4 * 1024 ** 2;
 const size = 3 * 1024 ** 3;
 const post = vi.mocked(postWithProgress);
 
@@ -52,7 +52,7 @@ describe("large workspace transfers", () => {
     });
     await uploadProjectFile("p", file, "data/source.bin", options);
     expect(ids.size).toBe(1);
-    expect(file.slice).toHaveBeenCalledTimes(384);
+    expect(file.slice).toHaveBeenCalledTimes(768);
     expect(file.slice).toHaveBeenNthCalledWith(1, 0, partBytes);
     expect(file.slice).toHaveBeenLastCalledWith(size - partBytes, size);
     expect(options.onPercent.mock.calls.flat()).toEqual(
@@ -63,7 +63,7 @@ describe("large workspace transfers", () => {
   it("replays the same part at 8% of a 3 GiB upload after a 500 and a lost acknowledgement", async () => {
     vi.useFakeTimers();
     const file = source();
-    const offset = 31 * partBytes;
+    const offset = 62 * partBytes;
     const attempts: FormData[] = [];
     let received = 0;
     post.mockImplementation(async (_endpoint, body, progress) => {
@@ -91,7 +91,7 @@ describe("large workspace transfers", () => {
     expect(attempts).toHaveLength(3);
     expect(attempts.every((body) => body === attempts[0])).toBe(true);
     expect(new Set(post.mock.calls.map(([, body]) => body.get("upload_id"))).size).toBe(1);
-    expect(file.slice).toHaveBeenCalledTimes(384);
+    expect(file.slice).toHaveBeenCalledTimes(768);
     expect(received).toBe(size);
     expect(options.onPercent.mock.calls.flat()).toEqual(
       Array.from({ length: 101 }, (_, index) => index),
@@ -136,7 +136,7 @@ describe("large workspace transfers", () => {
       return { path: "a", received };
     });
     await expect(uploadWorkspaceFile("/chat", source(), "a", options)).rejects.toBe(failure);
-    expect(post).toHaveBeenCalledTimes(385);
+    expect(post).toHaveBeenCalledTimes(769);
     expect(post.mock.calls.at(-1)?.[1].get("cancel")).toBe("true");
     expect(options.onPercent).not.toHaveBeenCalledWith(100);
   });

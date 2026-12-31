@@ -1,5 +1,5 @@
 ---
-source_sha: "7f5441779a15"
+source_sha: "3d50dfcd4f44"
 ---
 
 # Przetwarzanie plików { #file-processing }
@@ -407,7 +407,7 @@ zadziałać w ogóle, bo wołała metodę `parse_async`, której binding nie def
 
 ### Limity rozmiaru { #size-limits }
 
-Podłączony kontener sandboxd przyjmuje pliki powyżej 100 MiB w częściach po 8 MiB. Zostaw kartę otwartą. Przeglądarka pokazuje postęp, a kontener udostępnia plik dopiero po odebraniu ostatniej części. Plik musi się zmieścić w pozostałym limicie projektu lub czatu. Jeśli nazwa jest zajęta, wybierz inną.
+Podłączony kontener sandboxd przyjmuje pliki powyżej 100 MiB w częściach po 4 MiB. Zostaw kartę otwartą. Przeglądarka pokazuje postęp, a kontener udostępnia plik dopiero po odebraniu ostatniej części. Plik musi się zmieścić w pozostałym limicie projektu lub czatu. Jeśli nazwa jest zajęta, wybierz inną.
 
 Jeśli podczas przesyłania wygaśnie token dostępu, konsola odświeży sesję i jeden raz wyśle ponownie tylko odrzuconą część. Zamknięcie karty lub wylogowanie przerywa transfer.
 

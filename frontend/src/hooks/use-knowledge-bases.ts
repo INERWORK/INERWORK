@@ -19,6 +19,8 @@ import type {
 } from "@/lib/rag-api";
 import { parseKBDocument, retryKBDocument } from "@/lib/rag-api";
 import { overrideSize } from "@/lib/ingestion-config";
+import { uploadTarget } from "@/lib/direct-upload";
+import { useAuthStore } from "@/stores";
 import { useTenantGuard, useTenantId } from "@/hooks/use-organizations";
 import { usePermissions } from "./use-permissions";
 import type {
@@ -577,11 +579,16 @@ export function useKBDetail(id: string | null) {
         // FastAPI's UploadFile handler, same as the old fetch path.
         const documentId = await new Promise<string | undefined>((resolve, reject) => {
           const xhr = new XMLHttpRequest();
-          xhr.open(
-            "POST",
+          const target = uploadTarget(
             index ? `/api/kb/${id}/documents` : `/api/kb/${id}/documents?index=false`,
+            formData,
+            useAuthStore.getState().accessToken,
           );
-          xhr.withCredentials = true;
+          xhr.open("POST", target.url);
+          for (const [name, value] of Object.entries(target.headers))
+            xhr.setRequestHeader(name, value);
+          // The bearer header stands in for the cookie on a request to the API.
+          xhr.withCredentials = !("Authorization" in target.headers);
           // XHR is here for byte-level progress, which `fetch` cannot report -
           // but going around `apiClient` means going around the header it
           // attaches, and `/kb` is org-scoped. Without it the backend falls

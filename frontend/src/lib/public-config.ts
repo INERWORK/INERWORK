@@ -35,6 +35,8 @@ export interface PublicConfig {
   diagnosticsUrl?: string;
   /** The API origin the browser calls directly: OAuth login, embed uploads, `/docs`. */
   apiUrl: string;
+  /** Large uploads skip the console's proxy for the API origin; see `direct-upload.ts`. */
+  directUploads: boolean;
   /** The WebSocket origin the browser opens for chat and the hosted embed. */
   wsUrl: string;
   /**
@@ -85,6 +87,7 @@ export interface PublicConfig {
 
 export const DEFAULT_PUBLIC_CONFIG: PublicConfig = {
   apiUrl: "http://localhost:8000",
+  directUploads: false,
   wsUrl: "ws://localhost:8000",
   artifactUrl: "http://localhost:8000",
   siteUrl: "http://localhost:3000",
@@ -152,6 +155,7 @@ export function readPublicConfig(env: Readonly<Record<string, string | undefined
       ? origin(env.DIAGNOSTICS_PUBLIC_URL, "") || undefined
       : undefined,
     apiUrl: origin(env.PUBLIC_API_URL, DEFAULT_PUBLIC_CONFIG.apiUrl),
+    directUploads: env.DIRECT_UPLOADS?.trim().toLowerCase() === "true",
     wsUrl: origin(env.PUBLIC_WS_URL, DEFAULT_PUBLIC_CONFIG.wsUrl),
     artifactUrl: origin(
       env.ARTIFACT_ORIGIN,
