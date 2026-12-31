@@ -3,13 +3,13 @@ import SwiftUI
 import WidgetKit
 
 /// Control Center, the lock screen's corners and the Action Button (#2097):
-/// a new chat, a voice call, dictation - each the `agenticos://activity` link
+/// a new chat, a voice call, dictation - each the `inerwork://activity` link
 /// Android's launcher shortcuts open, so a call or dictation started from the
 /// lock screen waits for the app's lock.
 @available(iOS 18.0, *)
 struct NewChatControl: ControlWidget {
   var body: some ControlWidgetConfiguration {
-    StaticControlConfiguration(kind: "co.vstorm.agenticos.control.chat") {
+    StaticControlConfiguration(kind: "app.inerwork.mobile.control.chat") {
       ControlWidgetButton(action: OpenLinkIntent(link: .chat)) {
         Label("control.chat", systemImage: "square.and.pencil")
       }
@@ -22,7 +22,7 @@ struct NewChatControl: ControlWidget {
 @available(iOS 18.0, *)
 struct CallControl: ControlWidget {
   var body: some ControlWidgetConfiguration {
-    StaticControlConfiguration(kind: "co.vstorm.agenticos.control.call") {
+    StaticControlConfiguration(kind: "app.inerwork.mobile.control.call") {
       ControlWidgetButton(action: OpenLinkIntent(link: .call)) {
         Label("control.call", systemImage: "phone.fill")
       }
@@ -35,7 +35,7 @@ struct CallControl: ControlWidget {
 @available(iOS 18.0, *)
 struct DictateControl: ControlWidget {
   var body: some ControlWidgetConfiguration {
-    StaticControlConfiguration(kind: "co.vstorm.agenticos.control.dictate") {
+    StaticControlConfiguration(kind: "app.inerwork.mobile.control.dictate") {
       ControlWidgetButton(action: OpenLinkIntent(link: .dictate)) {
         Label("control.dictate", systemImage: "mic.fill")
       }
@@ -50,7 +50,7 @@ struct DictateControl: ControlWidget {
 enum ControlLink: String, AppEnum {
   case chat, call, dictate
 
-  static let typeDisplayRepresentation: TypeDisplayRepresentation = "AgenticOS"
+  static let typeDisplayRepresentation: TypeDisplayRepresentation = "Inerwork"
   static let caseDisplayRepresentations: [ControlLink: DisplayRepresentation] = [
     .chat: "control.chat", .call: "control.call", .dictate: "control.dictate",
   ]
@@ -68,10 +68,10 @@ enum ControlLink: String, AppEnum {
 /// have the app's own intents (`Intents.swift`).
 @available(iOS 18.0, *)
 struct OpenLinkIntent: AppIntent {
-  static let title: LocalizedStringResource = "AgenticOS"
+  static let title: LocalizedStringResource = "Inerwork"
   static let isDiscoverable = false
 
-  @Parameter(title: "AgenticOS")
+  @Parameter(title: "Inerwork")
   var link: ControlLink
 
   init() {}

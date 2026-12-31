@@ -1,14 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Blobby A (brand/mark.svg) as a status bar icon: one colour, the eyes cut out,
-     as Android draws every small notification icon from its alpha alone. The
-     mark's sun is left out: in one colour it merges with the head. -->
+<!-- The Inerwork mark (brand/mark.svg) as a status bar icon: one colour, as
+     Android draws every small notification icon from its alpha alone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="256"
     android:viewportHeight="256">
     <path
+        android:pathData="M163,27.4A106,106 0,0 0,53 203"
+        android:strokeWidth="26"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M93,228.6A106,106 0,0 0,203 53"
+        android:strokeWidth="26"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+    <path
         android:fillColor="#FFFFFFFF"
-        android:fillType="evenOdd"
-        android:pathData="M7,214C7,210 8.4,206 10,202L63,70C74,42 98,25 128,25C158,25 182,42 193,70L246,202C255,224 244,240 223,240H196C180,240 172,232 168,216C163,196 148,185 128,185C108,185 93,196 88,216C84,232 76,240 60,240H33C16,240 7,229 7,214Z M113.07,99.292C112.745,121.587 112.096,123.129 102.834,122.981C93.6,122.833 92.98,121.291 93.305,99.026C93.629,76.731 94.278,75.189 103.541,75.337C112.775,75.486 113.394,77.027 113.07,99.292Z M165.905,99.648C166.554,127.28 165.875,129.207 155.727,129.444C145.579,129.681 144.812,127.784 144.192,100.152C143.543,72.55 144.192,70.623 154.37,70.386C164.518,70.119 165.256,72.046 165.905,99.648Z" />
+        android:pathData="M128,112A19,19 0,0 1,147 131V175A19,19 0,0 1,109 175V131A19,19 0,0 1,128 112Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M128,56A21,21 0,1 1,128 98A21,21 0,1 1,128 56Z" />
 </vector>

@@ -654,12 +654,12 @@ fn ask_to_unlock(app: &AppHandle) {
     tauri::async_runtime::spawn_blocking(move || {
         let options = AuthOptions {
             allow_device_credential: true,
-            title: Some("Unlock AgenticOS".to_owned()),
+            title: Some("Unlock Inerwork".to_owned()),
             ..AuthOptions::default()
         };
         if let Err(e) = handle
             .biometric()
-            .authenticate("Unlock AgenticOS".to_owned(), options)
+            .authenticate("Unlock Inerwork".to_owned(), options)
         {
             eprintln!("unlock: {e}");
             return;
@@ -781,9 +781,9 @@ fn should_lock(lock_enabled: bool, unlocked_at: Option<Instant>, now: Instant) -
 // checks the host, path and action, including the lock on microphone use.
 fn widget_action(link: &Url) -> Option<ActivityAction> {
     #[cfg(debug_assertions)]
-    if link.scheme() == "agenticos-dev" && link.host_str() == Some("activity") {
+    if link.scheme() == "inerwork-dev" && link.host_str() == Some("activity") {
         let mut canonical = link.clone();
-        canonical.set_scheme("agenticos").ok()?;
+        canonical.set_scheme("inerwork").ok()?;
         return activity_link(canonical.as_str());
     }
     activity_link(link.as_str())
@@ -1006,18 +1006,18 @@ mod tests {
     fn widget_links_follow_the_same_action_checks_in_the_dev_build() {
         let read = |s: &str| super::widget_action(&tauri::Url::parse(s).unwrap());
         assert_eq!(
-            read("agenticos://activity/open?path=%2Fchat"),
+            read("inerwork://activity/open?path=%2Fchat"),
             Some(ActivityAction::Open("/chat".into()))
         );
         assert_eq!(
-            read("agenticos-dev://activity/start?mode=call"),
+            read("inerwork-dev://activity/start?mode=call"),
             cfg!(debug_assertions).then_some(ActivityAction::Start(Mode::Call))
         );
         assert_eq!(
-            read("agenticos-dev://activity/open?path=%2F%2Fexample.com"),
+            read("inerwork-dev://activity/open?path=%2F%2Fexample.com"),
             None
         );
-        assert_eq!(read("agenticos-dev://pair/start?mode=call"), None);
+        assert_eq!(read("inerwork-dev://pair/start?mode=call"), None);
     }
 
     #[test]

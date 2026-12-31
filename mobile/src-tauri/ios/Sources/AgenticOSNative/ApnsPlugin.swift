@@ -96,7 +96,7 @@ class ApnsPlugin: Plugin, UNUserNotificationCenterDelegate {
         UIApplication.shared.registerForRemoteNotifications()
         DispatchQueue.main.asyncAfter(deadline: .now() + registerTimeout) {
           answer(.failure(NSError(
-            domain: "AgenticOS", code: 1,
+            domain: "Inerwork", code: 1,
             userInfo: [NSLocalizedDescriptionKey: "no answer in time"])))
         }
       }

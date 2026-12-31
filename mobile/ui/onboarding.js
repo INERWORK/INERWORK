@@ -1,7 +1,7 @@
 /**
  * The phone's first run: scan the code the console shows, or type the address.
  * Either way the console takes over from there, signed in or at its sign-in page.
- * Somebody with neither is told what a server is and where the desktop app is.
+ * Somebody with neither is offered the hosted cloud and told where the desktop app is.
  */
 
 const { invoke } = window.__TAURI__.core;
@@ -16,7 +16,9 @@ const noServerError = document.querySelector(
 );
 // The same release page the console's desktop install prompt and the docs link to.
 const DESKTOP_DOWNLOAD =
-  "https://github.com/vstorm-co/agenticos/releases/latest";
+  "https://github.com/Forks-inc/agenticos/releases/latest";
+// The hosted console, for somebody with no server of their own.
+const CLOUD = { url: "https://inerwork-thenoro.vercel.app", name: "Inerwork Cloud" };
 
 function show(name, focus = true) {
   for (const screen of screens) screen.hidden = screen.dataset.screen !== name;
@@ -45,7 +47,7 @@ async function scan() {
   }
   if (permission !== "granted") {
     await scanner.openAppSettings();
-    throw new Error("Allow AgenticOS to use the camera, then scan again.");
+    throw new Error("Allow Inerwork to use the camera, then scan again.");
   }
   const result = await scanner.scan({
     windowed: false,
@@ -63,6 +65,20 @@ document
       await invoke("pair_with", { link });
     } catch (message) {
       say(welcomeError, message instanceof Error ? message.message : message);
+    }
+  });
+
+document
+  .querySelector('[data-action="cloud"]')
+  .addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    noServerError.hidden = true;
+    button.disabled = true;
+    try {
+      await invoke("connect", CLOUD);
+    } catch (message) {
+      say(noServerError, message);
+      button.disabled = false;
     }
   });
 

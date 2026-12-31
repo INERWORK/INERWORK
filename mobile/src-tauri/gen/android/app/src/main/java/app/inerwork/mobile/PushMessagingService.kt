@@ -1,4 +1,4 @@
-package co.vstorm.agenticos
+package app.inerwork.mobile
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -80,7 +80,7 @@ class PushMessagingService : PushService() {
             val path = push.optString("url").takeIf { it.startsWith("/") && !it.startsWith("//") } ?: "/dashboard"
             val open = Intent(
                 Intent.ACTION_VIEW,
-                Uri.parse("agenticos://activity/open?path=" + Uri.encode(path) + "&push_session=" + Uri.encode(expected)),
+                Uri.parse("inerwork://activity/open?path=" + Uri.encode(path) + "&push_session=" + Uri.encode(expected)),
             ).setPackage(context.packageName)
             val tag = push.optString("tag").ifEmpty { path }
             val notification = NotificationCompat.Builder(context, CHANNEL)

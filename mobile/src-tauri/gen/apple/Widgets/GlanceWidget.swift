@@ -51,11 +51,11 @@ struct GlanceProvider: TimelineProvider {
 
 struct GlanceWidget: Widget {
   var body: some WidgetConfiguration {
-    StaticConfiguration(kind: "co.vstorm.agenticos.glance", provider: GlanceProvider()) { entry in
+    StaticConfiguration(kind: "app.inerwork.mobile.glance", provider: GlanceProvider()) { entry in
       GlanceView(entry: entry)
     }
     .contentMarginsDisabled()
-    .configurationDisplayName("AgenticOS")
+    .configurationDisplayName("Inerwork")
     .description("glance.description")
     .supportedFamilies([
       .systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline,
@@ -84,7 +84,7 @@ struct GlanceView: View {
       .widgetBackground(.clear)
     case .accessoryRectangular:
       VStack(alignment: .leading, spacing: 2) {
-        Text("AgenticOS").font(.headline)
+        Text("Inerwork").font(.headline)
         if known {
           Text("glance.waiting.count \(entry.approvals)")
           Text("glance.running.count \(entry.running)")
@@ -128,7 +128,7 @@ struct GlanceCard: View {
       VStack(alignment: .leading, spacing: 5) {
         HStack(spacing: 5) {
           Image(systemName: waiting ? "hand.raised.fill" : "waveform.path.ecg")
-          if wide { Text("AgenticOS").fontWeight(.semibold) }
+          if wide { Text("Inerwork").fontWeight(.semibold) }
           Spacer(minLength: 0)
           if let counted = entry.countedAt {
             WidgetTimestamp(date: counted)

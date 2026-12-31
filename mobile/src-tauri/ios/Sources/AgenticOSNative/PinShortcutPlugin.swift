@@ -20,7 +20,7 @@ private let quickActionsShown = 4
 /// app place an icon on the home screen, so a pinned agent goes where iOS
 /// does let it: the "Pinned agents" widget, with its face, the app icon's
 /// long-press menu, and Shortcuts and Siri ("Chat with ..."). Each opens a new
-/// chat with it through the same `agenticos://activity` link Android's
+/// chat with it through the same `inerwork://activity` link Android's
 /// shortcut uses. The answer says `pinned: false` - it is not on the home
 /// screen itself until the person adds the widget.
 class PinShortcutPlugin: Plugin {
@@ -56,7 +56,7 @@ class PinShortcutPlugin: Plugin {
   private static func showQuickActions(_ pinned: [PinnedAgent]) {
     UIApplication.shared.shortcutItems = pinned.prefix(quickActionsShown).map { agent in
       UIApplicationShortcutItem(
-        type: "co.vstorm.agenticos.agent",
+        type: "app.inerwork.mobile.agent",
         localizedTitle: agent.name,
         localizedSubtitle: nil,
         icon: UIApplicationShortcutIcon(systemImageName: "bubble.left.and.text.bubble.right"),
@@ -71,7 +71,7 @@ class PinShortcutPlugin: Plugin {
 }
 
 /// A long-press menu item chosen: its link goes the way any other
-/// `agenticos://` link does, through the app delegate's `openURL`.
+/// `inerwork://` link does, through the app delegate's `openURL`.
 ///
 /// The app delegate is Tauri's (tao's `AppDelegate`), which answers links but
 /// not quick actions, so the method is added to its class here - as the
@@ -130,7 +130,7 @@ enum QuickActions {
 
   static func open(_ item: UIApplicationShortcutItem, in application: UIApplication) -> Bool {
     let link = (item.userInfo?["url"] as? String).flatMap(URL.init(string:))
-      ?? (item.type.hasPrefix("agenticos://") ? URL(string: item.type) : nil)
+      ?? (item.type.hasPrefix("inerwork://") ? URL(string: item.type) : nil)
     guard let link else { return false }
     return deliver(link, in: application)
   }

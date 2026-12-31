@@ -7,9 +7,9 @@
     <string name="shortcut_chat_long">Deschide chatul</string>
     <string name="shortcut_approvals">Aprobări</string>
     <string name="shortcut_approvals_long">Aprobări care te așteaptă</string>
-    <string name="tile_ask">Întreabă AgenticOS</string>
+    <string name="tile_ask">Întreabă Inerwork</string>
     <string name="widget_description">Ce te așteaptă și ce este în curs</string>
-    <string name="widget_never">Deschide AgenticOS</string>
+    <string name="widget_never">Deschide Inerwork</string>
     <!-- What the widget picker shows before any count. -->
     <string name="widget_approvals_preview">te așteaptă</string>
     <string name="widget_running_preview">în curs</string>
@@ -25,7 +25,7 @@
     </plurals>
     <!-- What device management may set (app_restrictions.xml). -->
     <string name="managed_server_url">Adresa serverului</string>
-    <string name="managed_server_url_hint">Serverul AgenticOS la care se conectează aplicația.</string>
+    <string name="managed_server_url_hint">Serverul Inerwork la care se conectează aplicația.</string>
     <string name="managed_server_locked">Doar acest server</string>
     <string name="managed_biometric_lock">Blocare biometrică</string>
     <string-array name="managed_lock_entries">
@@ -52,5 +52,5 @@
     <string name="widget_budget_left">budget rămas</string>
     <string name="widget_pinned_name">Agenți fixați</string>
     <string name="widget_pinned_description">Pornește un chat cu un agent fixat</string>
-    <string name="widget_pinned_empty">Fixează un agent în AgenticOS ca să apară aici</string>
+    <string name="widget_pinned_empty">Fixează un agent în Inerwork ca să apară aici</string>
 </resources>

@@ -1,4 +1,4 @@
-package co.vstorm.agenticos
+package app.inerwork.mobile
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -29,7 +29,7 @@ data class PinnedAgent(val id: String, val name: String, val face: File)
  * The agents pinned from the console, with their faces (#2305): Android's
  * answer to iOS's pinned-agents widget, beside the launcher shortcut
  * `PinShortcutPlugin` already places. A tap on a face is a new chat with that
- * agent, through the same agenticos://activity link the shortcut opens.
+ * agent, through the same inerwork://activity link the shortcut opens.
  */
 class PinnedAgentsWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
@@ -85,7 +85,7 @@ class PinnedAgentsWidget : AppWidgetProvider() {
 
         private fun chat(context: Context, id: String, request: Int): PendingIntent {
             val link = Uri.Builder()
-                .scheme("agenticos")
+                .scheme("inerwork")
                 .authority("activity")
                 .path("/open")
                 .appendQueryParameter("path", "/chat?with=$id")

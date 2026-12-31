@@ -5,7 +5,7 @@ import WidgetKit
 /// What an agent is doing, drawn by the system while the app is away
 /// (`LiveActivityPlugin`): a run or a voice call with its clock, a question
 /// waiting on an answer, or an approval with its review link, on the lock screen and in the Dynamic Island. Every tap is an
-/// `agenticos://activity` link, so a decision goes through the app's lock and
+/// `inerwork://activity` link, so a decision goes through the app's lock and
 /// is made by the console with its own session.
 struct AgentLiveActivity: Widget {
   var body: some WidgetConfiguration {

@@ -1,4 +1,4 @@
-# AgenticOS Dev on iPhone
+# Inerwork Dev on iPhone
 
 Dev uses the same Tauri shell and hosted Next.js console as the regular phone app. It has a separate bundle identifier, display name and URL scheme. Installing over a previous Dev build preserves its server selection and WebKit data.
 
@@ -24,9 +24,9 @@ Open an existing conversation, type a draft and add a photo or file. Switch betw
 The Dev target embeds its own WidgetKit extension. Both targets share a
 Keychain access group scoped to the Dev identifier for counts, pinned agents
 and recent chat links. The store app keeps its separate App Group. Dev uses a
-built-in avatar for pins. Widget links use the `agenticos-dev` scheme.
+built-in avatar for pins. Widget links use the `inerwork-dev` scheme.
 
-Sign in, open Chats and add the widgets under **AgenticOS Dev** on the Home
+Sign in, open Chats and add the widgets under **Inerwork Dev** on the Home
 Screen. Check that shortcuts and recent chats open Dev. Hide notification
 previews and verify that recent chats disappear after the widget refreshes.
 Sign out and check that counts, pins and recent chats clear.

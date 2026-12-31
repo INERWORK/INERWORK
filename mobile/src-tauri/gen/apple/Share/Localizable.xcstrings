@@ -89,37 +89,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adding to AgenticOS…"
+            "value": "Adding to Inerwork…"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dodawanie do AgenticOS…"
+            "value": "Dodawanie do Inerwork…"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wird zu AgenticOS hinzugefügt…"
+            "value": "Wird zu Inerwork hinzugefügt…"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Añadiendo a AgenticOS…"
+            "value": "Añadiendo a Inerwork…"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aggiunta ad AgenticOS…"
+            "value": "Aggiunta a Inerwork…"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se adaugă în AgenticOS…"
+            "value": "Se adaugă în Inerwork…"
           }
         }
       }
@@ -130,37 +130,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ready in AgenticOS"
+            "value": "Ready in Inerwork"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gotowe w AgenticOS"
+            "value": "Gotowe w Inerwork"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bereit in AgenticOS"
+            "value": "Bereit in Inerwork"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Listo en AgenticOS"
+            "value": "Listo en Inerwork"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pronto in AgenticOS"
+            "value": "Pronto in Inerwork"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pregătit în AgenticOS"
+            "value": "Pregătit în Inerwork"
           }
         }
       }
@@ -212,37 +212,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open AgenticOS"
+            "value": "Open Inerwork"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz AgenticOS"
+            "value": "Otwórz Inerwork"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "AgenticOS öffnen"
+            "value": "Inerwork öffnen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir AgenticOS"
+            "value": "Abrir Inerwork"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri AgenticOS"
+            "value": "Apri Inerwork"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deschide AgenticOS"
+            "value": "Deschide Inerwork"
           }
         }
       }

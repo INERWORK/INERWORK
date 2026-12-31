@@ -253,37 +253,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A new chat in AgenticOS"
+            "value": "A new chat in Inerwork"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nowy czat w AgenticOS"
+            "value": "Nowy czat w Inerwork"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ein neuer Chat in AgenticOS"
+            "value": "Ein neuer Chat in Inerwork"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un chat nuevo en AgenticOS"
+            "value": "Un chat nuevo en Inerwork"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Una nuova chat in AgenticOS"
+            "value": "Una nuova chat in Inerwork"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un chat nou în AgenticOS"
+            "value": "Un chat nou în Inerwork"
           }
         }
       }

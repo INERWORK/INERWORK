@@ -4,7 +4,7 @@
 //!
 //! The console decides what is live, from the reads it already makes, and says
 //! so through `show_activity` and `end_activity`. The native half draws it;
-//! its buttons come back as `agenticos://activity/...` links (`activity_link`).
+//! its buttons come back as `inerwork://activity/...` links (`activity_link`).
 
 use serde::{Deserialize, Serialize};
 use tauri::plugin::{Builder, TauriPlugin};
@@ -92,7 +92,7 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
         .setup(|app, api| {
             #[cfg(target_os = "android")]
             app.manage(Native(api.register_android_plugin(
-                "co.vstorm.agenticos",
+                "app.inerwork.mobile",
                 "LiveActivityPlugin",
             )?));
             #[cfg(target_os = "ios")]

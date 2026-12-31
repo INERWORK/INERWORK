@@ -1,4 +1,4 @@
-package co.vstorm.agenticos
+package app.inerwork.mobile
 
 import android.app.Activity
 import android.content.Intent
@@ -27,7 +27,7 @@ class PinArgs {
 /**
  * An agent pinned to the home screen (#2097): a launcher shortcut wearing the
  * agent's face that opens a new chat with it, through the same
- * agenticos://activity link the app's other shortcuts use. It also joins the
+ * inerwork://activity link the app's other shortcuts use. It also joins the
  * app icon's long-press list. The launcher asks the person to place it; one
  * that cannot pin says so in the answer.
  */
@@ -44,7 +44,7 @@ class PinShortcutPlugin(private val activity: Activity) : Plugin(activity) {
         }
         val link =
             Uri.Builder()
-                .scheme("agenticos")
+                .scheme("inerwork")
                 .authority("activity")
                 .path("/open")
                 .appendQueryParameter("path", "/chat?with=${args.id}")

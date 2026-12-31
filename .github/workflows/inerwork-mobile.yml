@@ -1,0 +1,124 @@
+name: Inerwork mobile
+# The phone apps on their own, without secrets: an installable Android APK signed
+# with a throwaway debug key, and an unsigned iOS simulator app. Store releases
+# stay in app-release.yml, which needs the owner's signing material.
+on:
+  push:
+    branches: [inerwork/mobile, inerwork/main]
+    paths: ["mobile/**", "desktop/core/**", ".github/workflows/inerwork-mobile.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: inerwork-mobile-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - name: Android toolchain
+        run: |
+          rustup target add aarch64-linux-android
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+      - name: Identify the Rust compiler for the cache
+        id: rust-cache-key
+        run: echo "version=$(rustc --version)" >> "$GITHUB_OUTPUT"
+      - name: Cache Cargo downloads and native build artifacts
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            mobile/src-tauri/target
+          key: inerwork-android-${{ steps.rust-cache-key.outputs.version }}-${{ hashFiles('mobile/**/Cargo.lock', 'mobile/**/Cargo.toml', 'desktop/core/Cargo.toml') }}
+          restore-keys: inerwork-android-${{ steps.rust-cache-key.outputs.version }}-
+      # Android's own debug-key values, made anew in every run: the APK installs on
+      # a phone but cannot update one from another run, and no store accepts it.
+      - name: Create a throwaway debug key
+        run: |
+          "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$RUNNER_TEMP/debug.keystore" \
+            -storepass android -keypass android -alias androiddebugkey \
+            -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
+      - name: Build the release APK
+        working-directory: mobile
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/debug.keystore
+          ANDROID_KEYSTORE_PASSWORD: android
+          ANDROID_KEY_ALIAS: androiddebugkey
+          ANDROID_KEY_PASSWORD: android
+        run: bun install --frozen-lockfile && bunx tauri android build --target aarch64 --apk --ci -- --locked
+      - name: Check the APK's identity and signature
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/out"
+          APK=$(find mobile/src-tauri/gen/android/app/build/outputs/apk -name '*release*.apk' -type f | head -1)
+          test -n "$APK"
+          cp "$APK" "$RUNNER_TEMP/out/Inerwork-android-arm64.apk"
+          cd "$RUNNER_TEMP/out"
+          TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          "$TOOLS/aapt2" dump badging Inerwork-android-arm64.apk > badging.txt
+          cat badging.txt
+          grep -q "^package: name='app.inerwork.mobile'" badging.txt
+          grep -q "^application-label:'Inerwork'" badging.txt
+          grep -q "^native-code: 'arm64-v8a'" badging.txt
+          "$TOOLS/aapt2" dump xmltree --file AndroidManifest.xml Inerwork-android-arm64.apk > manifest.txt
+          grep -q 'scheme.*="inerwork"' manifest.txt
+          "$TOOLS/apksigner" verify --verbose --print-certs Inerwork-android-arm64.apk | tee signature.txt
+          sha256sum Inerwork-android-arm64.apk | tee SHA256SUMS.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Inerwork-android-arm64
+          path: ${{ runner.temp }}/out/*
+          if-no-files-found: error
+
+  ios-simulator:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - name: Simulator toolchain
+        run: rustup target add aarch64-apple-ios-sim
+      - name: Identify the Rust compiler for the cache
+        id: rust-cache-key
+        run: echo "version=$(rustc --version)" >> "$GITHUB_OUTPUT"
+      - name: Cache Cargo downloads and native build artifacts
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            mobile/src-tauri/target
+          key: inerwork-ios-${{ steps.rust-cache-key.outputs.version }}-${{ hashFiles('mobile/**/Cargo.lock', 'mobile/**/Cargo.toml', 'desktop/core/Cargo.toml') }}
+          restore-keys: inerwork-ios-${{ steps.rust-cache-key.outputs.version }}-
+      - name: Build iOS simulator with extensions
+        working-directory: mobile
+        run: bun install --frozen-lockfile && bunx tauri ios build --target aarch64-sim --no-sign --archive-only --ci -- --locked
+      - name: Check the app's identity and pack it
+        run: |
+          set -euo pipefail
+          APP=$(find mobile/src-tauri/gen/apple/build -name '*.app' -type d -prune | head -1)
+          test -n "$APP"
+          read_key() { /usr/libexec/PlistBuddy -c "Print :$1" "$2/Info.plist"; }
+          test "$(read_key CFBundleIdentifier "$APP")" = app.inerwork.mobile
+          test "$(read_key CFBundleDisplayName "$APP")" = Inerwork
+          test "$(read_key CFBundleURLTypes:0:CFBundleURLSchemes:0 "$APP")" = inerwork
+          for extension in "$APP"/PlugIns/*.appex; do
+            read_key CFBundleIdentifier "$extension" | tee -a "$RUNNER_TEMP/extensions.txt"
+          done
+          sort "$RUNNER_TEMP/extensions.txt" | diff - <(printf 'app.inerwork.mobile.share\napp.inerwork.mobile.widgets\n')
+          ditto -c -k --keepParent "$APP" "$RUNNER_TEMP/Inerwork-ios-simulator.zip"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Inerwork-ios-simulator
+          path: ${{ runner.temp }}/Inerwork-ios-simulator.zip
+          if-no-files-found: error
