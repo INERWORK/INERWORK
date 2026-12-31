@@ -1,0 +1,177 @@
+# Inerwork on Dokploy: the API, the worker, Postgres and Valkey.
+#
+# Dokploy checks this repository out, writes the service's environment settings
+# to `.env` beside this file and runs `docker compose up -d --build`. The console
+# is not here: it runs on Vercel and reaches the API through its public domain.
+# `docs/inerwork/despliegue.md` has the settings and the steps.
+#
+# It is a file of its own rather than an overlay on `docker-compose-prod.yml`
+# because Dokploy runs one file, shares its proxy network between projects (so
+# generic service names such as `app` or `db` could answer for somebody else's)
+# and owns the Traefik labels. Sizes are for a host shared with other projects.
+#
+# Deliberately absent: `sandboxd`. It needs the host's Docker socket, which is
+# root on every other project of the host. Give it a machine of its own
+# (docs/howto/remote-sandbox.md) and register it as a sandbox connection.
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 20m
+    max-file: "3"
+
+x-backend: &backend
+  image: ${INERWORK_BACKEND_IMAGE:-inerwork-backend}:${INERWORK_VERSION:-latest}
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  env_file:
+    - .env
+  logging: *logging
+
+x-backend-env: &backend-env
+  DEBUG: "false"
+  ENVIRONMENT: production
+  POSTGRES_HOST: inerwork-db
+  REDIS_HOST: inerwork-redis
+  WORKER_INGEST_CHILDREN: ${WORKER_INGEST_CHILDREN:-1}
+  WORKER_INGEST_MEMORY_MB: ${WORKER_INGEST_MEMORY_MB:-900}
+
+services:
+  inerwork-migrate:
+    <<: *backend
+    command: agenticos db upgrade
+    environment: *backend-env
+    networks: [data]
+    depends_on:
+      inerwork-db:
+        condition: service_healthy
+    restart: "no"
+
+  inerwork-api:
+    <<: *backend
+    stop_grace_period: 40s
+    environment: *backend-env
+    volumes:
+      - media_data:/app/media
+    # No published port: Dokploy's Traefik is the only way in, which is what makes
+    # RATE_LIMIT_TRUST_FORWARDED_FOR safe.
+    command: >-
+      uvicorn app.main:app --host 0.0.0.0 --port 8000
+      --workers ${UVICORN_WORKERS:-2}
+      --timeout-worker-healthcheck ${UVICORN_WORKER_HEALTHCHECK_TIMEOUT:-60}
+      --ws websockets-sansio
+    networks: [data, edge]
+    expose: ["8000"]
+    depends_on:
+      inerwork-migrate:
+        condition: service_completed_successfully
+      inerwork-redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: ${API_MEMORY_LIMIT:-1536M}
+
+  inerwork-worker:
+    <<: *backend
+    command: python -m app.worker
+    environment: *backend-env
+    volumes:
+      - media_data:/app/media
+    networks: [data, edge]
+    depends_on:
+      inerwork-migrate:
+        condition: service_completed_successfully
+      inerwork-redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, sys, time; sys.exit(time.time() - os.stat(os.environ.get('WORKER_HEALTH_FILE', '/tmp/agenticos-worker-alive')).st_mtime > 90)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+    stop_grace_period: 45s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: ${WORKER_MEMORY_LIMIT:-1536M}
+
+  inerwork-db:
+    image: pgvector/pgvector:pg16
+    logging: *logging
+    # Tuned against the 1G limit below; move the two together.
+    command: >-
+      postgres
+      -c max_connections=150
+      -c shared_preload_libraries=pg_stat_statements
+      -c shared_buffers=256MB
+      -c effective_cache_size=768MB
+      -c maintenance_work_mem=96MB
+      -c work_mem=8MB
+      -c random_page_cost=1.1
+      -c effective_io_concurrency=200
+      -c max_parallel_workers_per_gather=2
+    shm_size: 256mb
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-inerwork}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      POSTGRES_DB: ${POSTGRES_DB:-inerwork}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-inerwork} -d ${POSTGRES_DB:-inerwork}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 1G
+
+  inerwork-redis:
+    image: valkey/valkey:8-alpine
+    logging: *logging
+    command: >-
+      valkey-server --requirepass ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+      --maxmemory 192mb --maxmemory-policy allkeys-lru --save ''
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    networks: [data]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
+networks:
+  data:
+    driver: bridge
+    internal: true
+  edge:
+    driver: bridge
+
+volumes:
+  media_data:
+  postgres_data:
