@@ -4,7 +4,7 @@ name: Inerwork mobile
 # stay in app-release.yml, which needs the owner's signing material.
 on:
   push:
-    branches: [inerwork]
+    branches: [inerwork, inerwork/main]
     paths: ["mobile/**", "desktop/core/**", ".github/workflows/inerwork-mobile.yml"]
   workflow_dispatch:
 permissions:

@@ -5,7 +5,7 @@ name: Inerwork desktop installers
 on:
   workflow_dispatch:
   push:
-    branches: [inerwork]
+    branches: [inerwork, inerwork/main]
     paths: ["desktop/**", ".github/workflows/inerwork-desktop.yml"]
 permissions:
   contents: read
