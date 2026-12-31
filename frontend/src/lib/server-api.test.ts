@@ -1,6 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { BackendApiError, backendFetch, bffJson, bffRefusal, getAuthHeaders } from "./server-api";
+import { NextRequest } from "next/server";
+
+import {
+  BackendApiError,
+  backendFetch,
+  bffJson,
+  bffRefusal,
+  forwardedFor,
+  getAuthHeaders,
+} from "./server-api";
 
 /**
  * The server-side half of every proxy route.
@@ -151,5 +160,29 @@ describe("getAuthHeaders", () => {
     // Which is a public route; an `Authorization: ` header would be rejected
     // outright instead of falling through to the anonymous path.
     expect(getAuthHeaders(null)).toEqual({});
+  });
+});
+
+describe("forwardedFor", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  const request = (forwarded?: string) =>
+    new NextRequest("https://console.example/api/auth/login", {
+      headers: forwarded ? { "x-forwarded-for": forwarded } : {},
+    });
+
+  it("forwards the chain alone unless a secret is shared with the API", () => {
+    vi.stubEnv("CONSOLE_PROXY_SECRET", "");
+    expect(forwardedFor(request())).toEqual({});
+    expect(forwardedFor(request("1.1.1.1"))).toEqual({ "x-forwarded-for": "1.1.1.1" });
+  });
+
+  it("names the browser to an API that shares the secret", () => {
+    vi.stubEnv("CONSOLE_PROXY_SECRET", "s3cret");
+    expect(forwardedFor(request("1.1.1.1, 10.0.0.1"))).toEqual({
+      "x-forwarded-for": "1.1.1.1, 10.0.0.1",
+      "x-console-proxy-secret": "s3cret",
+      "x-console-client-ip": "1.1.1.1",
+    });
   });
 });

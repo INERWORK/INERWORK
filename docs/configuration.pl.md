@@ -1,5 +1,5 @@
 ---
-source_sha: "b2ed4b331153"
+source_sha: "b3c5364ffe04"
 ---
 
 # Konfiguracja { #configuration }
@@ -1442,6 +1442,7 @@ Zmiany członkostwa i ustawień pokoju mają wspólny limit 30 prób na osobę i
 | `RATE_LIMIT_ARTIFACT_ACTIONS_PER_MINUTE` | `10` | Runy, które jeden członek może uruchomić z [akcji](artifacts.md#actions) jednej strony w ciągu minuty, **na członka, organizację i stronę**. Każdy run członek najpierw potwierdza; limit ogranicza stronę, która prosi w pętli. Po jego przekroczeniu wywołanie strony jest odrzucane jako `rate_limited` |
 | `RATE_LIMIT_TABLE_WRITES_PER_MINUTE` | `300` | Zapisy do [Virtual Tables](virtual-tables.md), **na członka i organizację**: create, update, upsert lub delete rekordu create, zmiana nazwy, archiwizacja lub zmiana schematu tabeli zapisanie, zmiana lub usunięcie zapisanego widoku oraz uruchomienie lub zatrzymanie wypełniania kolumny. Dotyczy konsoli tak samo jak skryptu. Odczyty nie są liczone |
 | `RATE_LIMIT_TRUST_FORWARDED_FOR` | `false` | Czy `X-Forwarded-For` nazywa wołającego |
+| `CONSOLE_PROXY_SECRET` | *(puste)* | Wspólny z konsolą hostowaną poza API, na przykład na Vercel. Przy tej samej wartości w obu środowiskach limity logowania liczą adres przeglądarki podany przez konsolę, a nie adres platformy |
 
 **Co dostaje odrzucony wołający** to własna koperta błędu tego API z
 `code: "RATE_LIMIT_EXCEEDED"`, interwałem w `error.details.retry_after_seconds` i

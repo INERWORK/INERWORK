@@ -1118,6 +1118,10 @@ class Settings(BaseSettings):
     # the deployment from being anybody's free proxy to its tile server.
     RATE_LIMIT_MAP_TILES_PER_MINUTE: int = 600
     RATE_LIMIT_TRUST_FORWARDED_FOR: bool = False
+    # Shared with a console hosted away from this API (Vercel), whose requests all
+    # arrive from the platform's own addresses. A request carrying it may name the
+    # caller in `X-Console-Client-IP`; empty never reads that header.
+    CONSOLE_PROXY_SECRET: str = ""
     # Concurrent voice calls one person may hold (#54). One by default: a second
     # tab's call is almost always a mistake, and each is billed.
     VOICE_MAX_CALLS_PER_USER: int = 1

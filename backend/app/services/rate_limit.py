@@ -44,6 +44,7 @@ the caller for as long as the outage lasts rather than none at all.
 
 import asyncio
 import hashlib
+import ipaddress
 import logging
 import secrets
 import time
@@ -112,6 +113,23 @@ class Decision:
     metered: bool = True
 
 
+def _named_by_console(connection: HTTPConnection) -> str | None:
+    """The browser's address, from a console that proves it holds the shared secret.
+
+    A console hosted elsewhere calls from its platform's addresses, so its users
+    would share those buckets. Anybody can send the address header; only the
+    secret makes it count, and only a well-formed address is a bucket.
+    """
+    secret = settings.CONSOLE_PROXY_SECRET
+    offered = connection.headers.get("x-console-proxy-secret", "")
+    if not secret or not secrets.compare_digest(offered.encode(), secret.encode()):
+        return None
+    try:
+        return str(ipaddress.ip_address(connection.headers.get("x-console-client-ip", "").strip()))
+    except ValueError:
+        return None
+
+
 def caller_ip(connection: HTTPConnection) -> str:
     """The address a per-IP limit counts against.
 
@@ -139,6 +157,8 @@ def caller_ip(connection: HTTPConnection) -> str:
     Works for a WebSocket as well as a request: both are `HTTPConnection`, and
     the socket handshake needs the same answer.
     """
+    if (named := _named_by_console(connection)) is not None:
+        return named
     if settings.RATE_LIMIT_TRUST_FORWARDED_FOR:
         forwarded = connection.headers.get("x-forwarded-for")
         if forwarded:

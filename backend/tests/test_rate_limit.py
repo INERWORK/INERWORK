@@ -340,6 +340,38 @@ class TestWhichAddressIsCounted:
 
         assert rate_limit.caller_ip(_connection(host=None)) == "unknown"
 
+    @pytest.mark.parametrize(
+        ("configured", "headers", "expected"),
+        [
+            (
+                "s3cret",
+                {"x-console-proxy-secret": "s3cret", "x-console-client-ip": "1.1.1.1"},
+                "1.1.1.1",
+            ),
+            (
+                "s3cret",
+                {"x-console-proxy-secret": "guess", "x-console-client-ip": "1.1.1.1"},
+                "10.0.0.1",
+            ),
+            ("s3cret", {"x-console-client-ip": "1.1.1.1"}, "10.0.0.1"),
+            (
+                "s3cret",
+                {"x-console-proxy-secret": "s3cret", "x-console-client-ip": "a-bucket"},
+                "10.0.0.1",
+            ),
+            ("", {"x-console-proxy-secret": "", "x-console-client-ip": "1.1.1.1"}, "10.0.0.1"),
+        ],
+    )
+    def test_a_console_elsewhere_names_the_browser_only_with_the_secret(
+        self, monkeypatch, configured, headers, expected
+    ):
+        """Its users arrive from one platform address, and the header that says
+        otherwise is free to forge, so the shared secret is what makes it count."""
+        monkeypatch.setattr(settings, "RATE_LIMIT_TRUST_FORWARDED_FOR", False)
+        monkeypatch.setattr(settings, "CONSOLE_PROXY_SECRET", configured)
+
+        assert rate_limit.caller_ip(_connection(host="10.0.0.1", **headers)) == expected
+
 
 class TestTheLimitsThemselves:
     def test_the_run_allowance_comes_from_settings(self, monkeypatch):

@@ -1,5 +1,5 @@
 ---
-source_sha: "b2ed4b331153"
+source_sha: "b3c5364ffe04"
 ---
 
 # Konfiguration { #configuration }
@@ -1527,6 +1527,7 @@ Für Änderungen an Mitgliedschaft und Raumeinstellungen gelten zusammen 30 Vers
 | `RATE_LIMIT_ARTIFACT_ACTIONS_PER_MINUTE` | `10` | Runs, die ein Mitglied pro Minute aus den [Aktionen](artifacts.md#actions) einer Seite starten darf, **je Mitglied, Organisation und Seite**. Jeden Run bestätigt das Mitglied zuvor; das begrenzt eine Seite, die in einer Schleife fragt. Darüber hinaus wird der Aufruf der Seite als `rate_limited` abgewiesen |
 | `RATE_LIMIT_TABLE_WRITES_PER_MINUTE` | `300` | Schreibzugriffe auf [Virtual Tables](virtual-tables.md), **je Mitglied und Organisation**: Create, Update, Upsert oder Delete eines Datensatzes, Create, Umbenennen, Archivieren oder Schemaänderung einer Tabelle Speichern, Ändern oder Löschen einer gespeicherten Ansicht sowie Starten oder Stoppen einer Spaltenbefüllung. Gilt für die Konsole ebenso wie für ein Skript. Lesezugriffe werden nicht gezählt |
 | `RATE_LIMIT_TRUST_FORWARDED_FOR` | `false` | Ob `X-Forwarded-For` die aufrufende Seite benennt |
+| `CONSOLE_PROXY_SECRET` | *(leer)* | Gemeinsam mit einer Konsole, die getrennt von der API läuft, etwa auf Vercel. Mit demselben Wert in beiden Umgebungen zählen die Anmeldelimits die von der Konsole gemeldete Browseradresse statt der Adresse der Plattform |
 
 **Was eine abgelehnte aufrufende Seite bekommt**, ist der eigene Fehlerumschlag
 dieser API mit `code: "RATE_LIMIT_EXCEEDED"`, dem Intervall in

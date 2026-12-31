@@ -1,5 +1,5 @@
 ---
-source_sha: "b2ed4b331153"
+source_sha: "b3c5364ffe04"
 ---
 
 # Configuración { #configuration }
@@ -1471,6 +1471,7 @@ Los cambios de miembros y de configuración de la sala comparten un límite de 3
 | `RATE_LIMIT_ARTIFACT_ACTIONS_PER_MINUTE` | `10` | Runs que un miembro puede iniciar por minuto desde las [acciones](artifacts.md#actions) de una página, **por miembro, organización y página**. El miembro confirma antes cada run; esto acota a una página que pide en bucle. Pasado el límite, la llamada de la página se rechaza como `rate_limited` |
 | `RATE_LIMIT_TABLE_WRITES_PER_MINUTE` | `300` | Escrituras en [Virtual Tables](virtual-tables.md), **por miembro y organización**: un create, update, upsert o delete de registro, un create, renombrado, archivado o cambio de esquema de tabla, guardar, cambiar o borrar una vista guardada, e iniciar o detener el relleno de una columna. Se aplica a la consola igual que a un script. Las lecturas no se cuentan |
 | `RATE_LIMIT_TRUST_FORWARDED_FOR` | `false` | Si `X-Forwarded-For` nombra a quien llama |
+| `CONSOLE_PROXY_SECRET` | *(vacío)* | Compartido con una consola alojada fuera de la API, por ejemplo en Vercel. Con el mismo valor en ambos entornos, los límites de autenticación cuentan la dirección del navegador que indica la consola y no la de la plataforma |
 
 **Lo que recibe un llamante rechazado** es el sobre de error propio de esta API con
 `code: "RATE_LIMIT_EXCEEDED"`, el intervalo en

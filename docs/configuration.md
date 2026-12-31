@@ -1416,6 +1416,7 @@ Room membership and settings changes share a limit of 30 attempts per person and
 | `RATE_LIMIT_ARTIFACT_ACTIONS_PER_MINUTE` | `10` | Runs one member may start from one page's [actions](artifacts.md#actions) per minute, **per member, organization and page**. Each run is confirmed by the member first; this bounds a page that asks in a loop. Past it the page's call is rejected as `rate_limited` |
 | `RATE_LIMIT_TABLE_WRITES_PER_MINUTE` | `300` | Writes to [Virtual Tables](virtual-tables.md), **per member and organization**: a record create, update, upsert or delete, a table create, rename, archive or schema change, saving, changing or deleting a saved view, and starting or stopping a column fill. Applies to the console as much as to a script. Reads are not counted |
 | `RATE_LIMIT_TRUST_FORWARDED_FOR` | `false` | Whether `X-Forwarded-For` names the caller |
+| `CONSOLE_PROXY_SECRET` | *(empty)* | Shared with a console hosted away from the API, such as on Vercel. With the same value in both environments, auth limits count the browser's address the console reports instead of the platform's |
 
 **What a refused caller gets** is this API's own error envelope with
 `code: "RATE_LIMIT_EXCEEDED"`, the interval in

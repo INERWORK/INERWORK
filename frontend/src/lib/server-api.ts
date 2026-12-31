@@ -91,7 +91,18 @@ export function refusedForConfirmation(error: unknown): boolean {
  */
 export function forwardedFor(request: NextRequest): Record<string, string> {
   const forwarded = request.headers.get("x-forwarded-for");
-  return forwarded ? { "x-forwarded-for": forwarded } : {};
+  if (!forwarded) return {};
+  const secret = process.env.CONSOLE_PROXY_SECRET;
+  // A console on Vercel reaches the API from Vercel's addresses, and the API's own
+  // proxy rewrites X-Forwarded-For to them. Vercel replaces what the browser sent in
+  // that header, so its first hop is the browser; the secret is why the API believes it.
+  const client = forwarded.split(",")[0]?.trim();
+  return {
+    "x-forwarded-for": forwarded,
+    ...(secret && client
+      ? { "x-console-proxy-secret": secret, "x-console-client-ip": client }
+      : {}),
+  };
 }
 
 /**
