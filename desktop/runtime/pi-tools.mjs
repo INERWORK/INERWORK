@@ -99,7 +99,7 @@ export default async function platformTools(pi) {
     {
       protocolVersion: "2025-06-18",
       capabilities: {},
-      clientInfo: { name: "AgenticOS Pi bridge", version: "1.0.0" },
+      clientInfo: { name: "Inerwork Pi bridge", version: "1.0.0" },
     },
     undefined,
   );
@@ -117,7 +117,7 @@ export default async function platformTools(pi) {
     const name = tool.name;
     pi.registerTool({
       name: `agenticos_${createHash("sha256").update(name).digest("hex").slice(0, 24)}`,
-      label: `AgenticOS: ${name}`,
+      label: `Inerwork: ${name}`,
       description: tool.description,
       parameters: tool.inputSchema,
       async execute(_id, args, signal) {

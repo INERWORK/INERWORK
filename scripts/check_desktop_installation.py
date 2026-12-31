@@ -30,7 +30,7 @@ def one(folder: Path, pattern: str) -> Path:
 def verify_mac_app(app: Path) -> None:
     contents = app / "Contents"
     info = plistlib.loads((contents / "Info.plist").read_bytes())
-    if info["CFBundleIdentifier"] != "co.vstorm.agenticos":
+    if info["CFBundleIdentifier"] != "app.inerwork.desktop":
         raise RuntimeError("Unexpected desktop application identity")
     if not (contents / "MacOS" / info["CFBundleExecutable"]).is_file():
         raise RuntimeError("The installed app has no executable")
@@ -71,9 +71,9 @@ def macos(folder: Path) -> None:
                 raise RuntimeError("The DMG needs its Applications shortcut")
             if not (mount / ".DS_Store").is_file():
                 raise RuntimeError("The DMG has no saved icon layout")
-            installed = root / "Applications/AgenticOS.app"
+            installed = root / "Applications/Inerwork.app"
             installed.parent.mkdir()
-            shutil.copytree(mount / "AgenticOS.app", installed, symlinks=True)
+            shutil.copytree(mount / "Inerwork.app", installed, symlinks=True)
             verify_mac_app(installed)
             print("MACOS_INSTALL: copied from DMG; app, widget and signatures verified")
         finally:
@@ -89,7 +89,7 @@ def windows(folder: Path) -> None:
     disposable_runner()
     installer = one(folder / "nsis", "*-setup.exe")
     with tempfile.TemporaryDirectory(prefix="agenticos-install-smoke-") as temporary:
-        destination = Path(temporary) / "AgenticOS"
+        destination = Path(temporary) / "Inerwork"
         run(str(installer), "/S", f"/D={destination}")
         uninstaller = one(destination, "*ninstall*.exe")
         try:

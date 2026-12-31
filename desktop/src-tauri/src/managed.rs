@@ -3,9 +3,9 @@
 //!
 //! Read once at start-up, from where each platform's management tools put it:
 //! a configuration profile's managed preferences on macOS (for the domain
-//! `co.vstorm.agenticos`), and a policy file on Windows
-//! (`%ProgramData%\AgenticOS\managed.json`) and Linux
-//! (`/etc/agenticos/managed.json`). The keys are the same everywhere:
+//! `app.inerwork.desktop`), and a policy file on Windows
+//! (`%ProgramData%\Inerwork\managed.json`) and Linux
+//! (`/etc/inerwork/managed.json`). The keys are the same everywhere:
 //! `serverUrl`, a string, and `serverLocked`, a boolean.
 
 use std::path::PathBuf;
@@ -37,17 +37,17 @@ fn sources() -> Vec<PathBuf> {
         let mut paths = Vec::new();
         if let Ok(user) = std::env::var("USER") {
             paths.push(PathBuf::from(format!(
-                "/Library/Managed Preferences/{user}/co.vstorm.agenticos.plist"
+                "/Library/Managed Preferences/{user}/app.inerwork.desktop.plist"
             )));
         }
-        paths.push(PathBuf::from("/Library/Managed Preferences/co.vstorm.agenticos.plist"));
+        paths.push(PathBuf::from("/Library/Managed Preferences/app.inerwork.desktop.plist"));
         paths
     } else if cfg!(target_os = "windows") {
         std::env::var("ProgramData")
-            .map(|data| vec![PathBuf::from(data).join("AgenticOS").join("managed.json")])
+            .map(|data| vec![PathBuf::from(data).join("Inerwork").join("managed.json")])
             .unwrap_or_default()
     } else {
-        vec![PathBuf::from("/etc/agenticos/managed.json")]
+        vec![PathBuf::from("/etc/inerwork/managed.json")]
     }
 }
 

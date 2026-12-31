@@ -81,7 +81,7 @@ def test_appimage_extraction_validates_payload_and_cleans_up(
 ) -> None:
     images = tmp_path / "appimage"
     images.mkdir()
-    image = images / "AgenticOS.AppImage"
+    image = images / "Inerwork.AppImage"
     # A small executable fixture exercises extraction and validation together
     # without needing a Linux AppImage runtime on the developer's machine.
     image.write_text(
@@ -105,7 +105,7 @@ def test_appimage_extraction_validates_payload_and_cleans_up(
 def test_appimage_extraction_errors_are_not_reported_as_success(tmp_path: Path) -> None:
     images = tmp_path / "appimage"
     images.mkdir()
-    image = images / "AgenticOS.AppImage"
+    image = images / "Inerwork.AppImage"
     image.write_text("#!/bin/sh\nexit 7\n")
     image.chmod(0o755)
     with pytest.raises(subprocess.CalledProcessError) as error:
@@ -152,15 +152,15 @@ def test_linux_release_stops_on_build_or_appimage_validation_failure(
 def test_mac_validation_rejects_mismatched_extensions_and_unexpected_permissions(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    app = tmp_path / "AgenticOS.app"
+    app = tmp_path / "Inerwork.app"
     contents = app / "Contents"
-    binary = contents / "MacOS/agenticos-desktop"
+    binary = contents / "MacOS/inerwork"
     binary.parent.mkdir(parents=True)
     binary.touch()
     (contents / "Info.plist").write_bytes(
         plistlib.dumps(
             {
-                "CFBundleIdentifier": "co.vstorm.agenticos",
+                "CFBundleIdentifier": "app.inerwork.desktop",
                 "CFBundleExecutable": binary.name,
                 "CFBundleShortVersionString": "1.29.0",
             }

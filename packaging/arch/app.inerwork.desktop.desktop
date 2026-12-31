@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=AgenticOS
+Name=Inerwork
 Comment=Chat, call and work with your AI agents
-Exec=agenticos %u
-Icon=co.vstorm.agenticos
+Exec=inerwork %u
+Icon=app.inerwork.desktop
 Terminal=false
 Categories=Office;Utility;
-MimeType=x-scheme-handler/agenticos;
-StartupWMClass=AgenticOS
+MimeType=x-scheme-handler/inerwork;
+StartupWMClass=Inerwork

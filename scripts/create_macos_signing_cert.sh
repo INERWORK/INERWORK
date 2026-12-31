@@ -9,7 +9,7 @@
 # Usage: scripts/create_macos_signing_cert.sh [output-dir]
 set -euo pipefail
 
-name="AgenticOS Release Signing"
+name="Inerwork Release Signing"
 out="${1:-$(mktemp -d)}"
 password="$(openssl rand -base64 24)"
 mkdir -p "$out"
@@ -21,7 +21,7 @@ x509_extensions = ext
 prompt = no
 [dn]
 CN = $name
-O = Vstorm
+O = Inerwork
 [ext]
 basicConstraints = critical,CA:false
 keyUsage = critical,digitalSignature

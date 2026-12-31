@@ -84,7 +84,7 @@ export default async function registerSelectedKey(pi) {
       !provider ||
       !["inception", "deepseek", "openrouter"].includes(provider)
     )
-      throw new Error("A selected AgenticOS Pi provider key is required");
+      throw new Error("A selected Inerwork Pi provider key is required");
     selected = Object.freeze({ key, provider });
   }
   const { key, provider } = selected;

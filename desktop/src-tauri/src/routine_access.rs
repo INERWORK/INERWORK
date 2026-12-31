@@ -60,7 +60,7 @@ fn store(app: &AppHandle) -> Result<Store<keyring::Entry>, String> {
         .map(|path| path.join("routine-access.json"))
         .map_err(|_| "The routine permission store is unavailable".to_owned())?;
     let account = format!("routine-permissions:{}", fingerprint(path.to_string_lossy().as_bytes()));
-    let authority = keyring::Entry::new("AgenticOS", &account)
+    let authority = keyring::Entry::new("Inerwork", &account)
         .map_err(|_| "The routine permission keychain is unavailable".to_owned())?;
     Ok(Store { path, authority })
 }

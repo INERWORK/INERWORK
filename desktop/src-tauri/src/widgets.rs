@@ -8,7 +8,7 @@ enum Destination {
 }
 
 fn destination(url: &Url) -> Option<Destination> {
-    if url.scheme() != "agenticos"
+    if url.scheme() != agenticos_shell_core::DEEP_LINK_SCHEME
         || url.host_str() != Some("widget")
         || !url.username().is_empty()
         || url.password().is_some()
@@ -53,28 +53,28 @@ mod tests {
     #[test]
     fn widget_links_open_only_fixed_application_pages() {
         assert_eq!(
-            destination(&Url::parse("agenticos://widget/quick-ask").unwrap()),
+            destination(&Url::parse("inerwork://widget/quick-ask").unwrap()),
             Some(Destination::QuickAsk)
         );
         assert_eq!(
-            destination(&Url::parse("agenticos://widget/chat").unwrap()),
+            destination(&Url::parse("inerwork://widget/chat").unwrap()),
             Some(Destination::Console("/chat"))
         );
         assert_eq!(
-            destination(&Url::parse("agenticos://widget/inbox").unwrap()),
+            destination(&Url::parse("inerwork://widget/inbox").unwrap()),
             Some(Destination::Console("/inbox"))
         );
         assert_eq!(
-            destination(&Url::parse("agenticos://widget/activity").unwrap()),
+            destination(&Url::parse("inerwork://widget/activity").unwrap()),
             Some(Destination::Console("/runs"))
         );
         for value in [
             "https://widget/chat",
-            "agenticos://widget/chat?start=call",
-            "agenticos://widget/call",
-            "agenticos://widget/chat#call",
-            "agenticos://person@widget/chat",
-            "agenticos://widget/chat/elsewhere",
+            "inerwork://widget/chat?start=call",
+            "inerwork://widget/call",
+            "inerwork://widget/chat#call",
+            "inerwork://person@widget/chat",
+            "inerwork://widget/chat/elsewhere",
         ] {
             assert_eq!(destination(&Url::parse(value).unwrap()), None);
         }

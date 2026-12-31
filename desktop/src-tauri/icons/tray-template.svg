@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 8 256 240" width="44" height="44">
-  <!-- The AgenticOS character, one colour with its eyes cut out and no sun: macOS
-       draws a template image from its alpha alone, in the menu bar's own ink. -->
-  <path fill="#000" fill-rule="evenodd" d="M7 214C7 210 8.4 206 10 202L63 70C74 42 98 25 128 25C158 25 182 42 193 70L246 202C255 224 244 240 223 240H196C180 240 172 232 168 216C163 196 148 185 128 185C108 185 93 196 88 216C84 232 76 240 60 240H33C16 240 7 229 7 214Z M113.07 99.292C112.745 121.587 112.096 123.129 102.834 122.981C93.6 122.833 92.98 121.291 93.305 99.026C93.629 76.731 94.278 75.189 103.541 75.337C112.775 75.486 113.394 77.027 113.07 99.292ZM165.905 99.648C166.554 127.28 165.875 129.207 155.727 129.444C145.579 129.681 144.812 127.784 144.192 100.152C143.543 72.55 144.192 70.623 154.37 70.386C164.518 70.119 165.256 72.046 165.905 99.648Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 268 268" width="44" height="44">
+  <!-- The Inerwork mark in one colour: macOS draws a template image from its
+       alpha alone, in the menu bar's own ink. -->
+  <g fill="none" stroke="#000" stroke-width="26" stroke-linecap="round"><path d="M163 27.4A106 106 0 0 0 53 203"/><path d="M93 228.600A106 106 0 0 0 203 53"/></g>
+  <rect x="109" y="112" width="38" height="82" rx="19"/><circle cx="128" cy="77" r="21"/>
 </svg>

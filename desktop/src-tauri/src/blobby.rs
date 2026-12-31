@@ -1,4 +1,4 @@
-//! Blobby: the creature that sits on the desktop beside the console.
+//! Blobby, shown to people as Iner: the creature on the desktop beside the console.
 //!
 //! It replaced the pixel pets. The window is the shell's - transparent, always on
 //! top, on every workspace - and what is drawn in it is a page of the console,
@@ -174,7 +174,7 @@ pub fn validate(character: &Character) -> Result<(), String> {
             name,
             color_slot,
         } if sized(agent_id, MAX_ID) && sized(slug, MAX_NAME) && sized(name, MAX_NAME) && slot_ok(color_slot) => Ok(()),
-        Character::Agent { .. } => Err("That agent cannot be blobby's face.".to_owned()),
+        Character::Agent { .. } => Err("That agent cannot be Iner's face.".to_owned()),
         Character::Custom { seed, color_slot } if sized(seed, MAX_ID) && slot_ok(color_slot) => Ok(()),
         Character::Custom { .. } => Err("A face of your own needs a name of up to 64 characters.".to_owned()),
     }
@@ -211,7 +211,7 @@ impl BlobbyMenu {
         let show = CheckMenuItem::with_id(
             app,
             SHOW_MENU_ID,
-            "Show blobby",
+            "Show Iner",
             true,
             blobby.enabled,
             Some("CmdOrCtrl+Shift+B"),
@@ -238,7 +238,7 @@ impl BlobbyMenu {
                 Ok((*size, item))
             })
             .collect::<tauri::Result<Vec<_>>>()?;
-        let customize = MenuItem::with_id(app, CUSTOMIZE_MENU_ID, "Customize blobby…", true, None::<&str>)?;
+        let customize = MenuItem::with_id(app, CUSTOMIZE_MENU_ID, "Customize Iner…", true, None::<&str>)?;
         Ok(Self {
             show,
             cast,
@@ -262,7 +262,7 @@ impl BlobbyMenu {
         }
         items.push(&separator_two);
         items.push(&self.customize);
-        Submenu::with_items(app, "Blobby", true, &items)
+        Submenu::with_items(app, "Iner", true, &items)
     }
 
     pub fn reflect(&self, blobby: &BlobbySettings) -> tauri::Result<()> {
@@ -308,7 +308,7 @@ pub fn open(app: &AppHandle, server: &Url, blobby: &BlobbySettings) -> tauri::Re
     let page = server.join(PATH).map_err(|e| tauri::Error::Anyhow(e.into()))?;
     let version = app.package_info().version.to_string();
     let mut builder = crate::webview_profile::window(app, WINDOW, WebviewUrl::External(page))?
-        .title("Blobby")
+        .title("Iner")
         .initialization_script(appearance::shell_script(&version, WINDOW))
         .inner_size(window_size(blobby.size).0, window_size(blobby.size).1)
         .transparent(true)
