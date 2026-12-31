@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "command -v uv || pip3 install --break-system-packages uv",
+  "buildCommand": "uv run --directory backend --only-group docs --frozen mkdocs build -f ../mkdocs.yml --strict",
+  "outputDirectory": "site",
+  "trailingSlash": true
+}
