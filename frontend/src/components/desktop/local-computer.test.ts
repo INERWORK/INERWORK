@@ -196,7 +196,7 @@ it("keeps saved instances visible after preparing the runtime", async () => {
   await refresh();
   await refresh.prepare();
   expect(invoke).toHaveBeenCalledWith("download_docker");
-  expect(screen.getByRole("heading", { name: "AgenticOS on this computer" })).toBeVisible();
+  expect(screen.getByRole("heading", { name: "Inerwork on this computer" })).toBeVisible();
   expect(screen.getByRole("button", { name: "Start and connect" })).toBeVisible();
   expect(
     screen.queryByRole("heading", { name: "Create a local instance" }),
@@ -231,7 +231,7 @@ it("resumes the saved local workspace without sending owner secrets or creating 
   const { root, refresh } = mount();
   await refresh.resume();
   expect(invoke).toHaveBeenCalledExactlyOnceWith("resume_local");
-  expect(screen.getByText("Starting AgenticOS")).toBeVisible();
+  expect(screen.getByText("Starting Inerwork")).toBeVisible();
   expect(root.querySelector("[data-local-instance]")).toHaveAttribute("aria-busy", "false");
 });
 

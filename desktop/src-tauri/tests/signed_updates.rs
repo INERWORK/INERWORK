@@ -63,7 +63,7 @@ async fn the_updater_accepts_signed_bytes_and_refuses_tampered_downloads() {
             .updater_builder()
             .endpoints(vec![format!("{origin}/latest.json").parse().unwrap()])
             .unwrap()
-            .executable_path(std::env::temp_dir().join("AgenticOS.app/Contents/MacOS/agenticos-desktop"))
+            .executable_path(std::env::temp_dir().join("Inerwork.app/Contents/MacOS/agenticos-desktop"))
             .timeout(Duration::from_secs(3))
             .build()
             .unwrap();

@@ -17,18 +17,18 @@ ROOT = Path(__file__).resolve().parents[2]
 )
 def test_manifest_is_complete_or_fails(tmp_path: Path, broken: str | None) -> None:
     names = [
-        "AgenticOS_1.8.3_aarch64.app.tar.gz",
-        "AgenticOS_1.8.3_x64.app.tar.gz",
-        "AgenticOS_1.8.3_amd64.AppImage",
-        "AgenticOS_1.8.3_x64_en-US.msi",
-        "AgenticOS_1.8.3_x64-setup.exe",
-        "AgenticOS_1.8.3_amd64.deb",
-        "AgenticOS-1.8.3-1.x86_64.rpm",
+        "Inerwork_1.8.3_aarch64.app.tar.gz",
+        "Inerwork_1.8.3_x64.app.tar.gz",
+        "Inerwork_1.8.3_amd64.AppImage",
+        "Inerwork_1.8.3_x64_en-US.msi",
+        "Inerwork_1.8.3_x64-setup.exe",
+        "Inerwork_1.8.3_amd64.deb",
+        "Inerwork-1.8.3-1.x86_64.rpm",
     ]
     assets = [
         {
             "name": name + suffix,
-            "browser_download_url": f"https://github.com/vstorm-co/agenticos/releases/download/v1.8.3/{quote(name + suffix)}",
+            "browser_download_url": f"https://github.com/Forks-inc/agenticos/releases/download/v1.8.3/{quote(name + suffix)}",
         }
         for name in names
         for suffix in ("", ".sig")

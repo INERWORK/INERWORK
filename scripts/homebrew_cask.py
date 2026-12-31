@@ -20,26 +20,26 @@ def cask(folder: Path, tag: str) -> str:
     for arch, path in files.items():
         with path.open("rb") as stream:
             hashes[arch] = hashlib.file_digest(stream, "sha256").hexdigest()
-    return f'''cask "agenticos" do
+    return f'''cask "inerwork" do
   version "{tag[1:]}"
   on_arm do
     sha256 "{hashes["aarch64"]}"
-    url "https://github.com/vstorm-co/agenticos/releases/download/{tag}/{quote(files["aarch64"].name)}"
+    url "https://github.com/Forks-inc/agenticos/releases/download/{tag}/{quote(files["aarch64"].name)}"
   end
   on_intel do
     sha256 "{hashes["x64"]}"
-    url "https://github.com/vstorm-co/agenticos/releases/download/{tag}/{quote(files["x64"].name)}"
+    url "https://github.com/Forks-inc/agenticos/releases/download/{tag}/{quote(files["x64"].name)}"
   end
-  name "AgenticOS"
+  name "Inerwork"
   desc "Build, run and govern your company's AI agents"
-  homepage "https://github.com/vstorm-co/agenticos"
-  app "AgenticOS.app"
+  homepage "https://github.com/Forks-inc/agenticos"
+  app "Inerwork.app"
 
-  # Releases are notarized, which Gatekeeper accepts with the quarantine flag set;
-  # clearing it keeps a release built in the self-signed fallback mode openable.
+  # Until releases are notarized, Gatekeeper refuses an app that carries the
+  # quarantine flag; clearing it keeps this one openable.
   postflight do
     system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{{appdir}}/AgenticOS.app"]
+                   args: ["-dr", "com.apple.quarantine", "#{{appdir}}/Inerwork.app"]
   end
 end
 '''

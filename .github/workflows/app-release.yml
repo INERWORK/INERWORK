@@ -325,13 +325,13 @@ jobs:
           # follows every new release only while the name carries no version.
           version="${TAG#v}"
           pairs=(
-            "AgenticOS_${version}_aarch64.dmg" AgenticOS_aarch64.dmg
-            "AgenticOS_${version}_x64.dmg" AgenticOS_x64.dmg
-            "AgenticOS_${version}_x64-setup.exe" AgenticOS_x64-setup.exe
-            "AgenticOS_${version}_x64_en-US.msi" AgenticOS_x64_en-US.msi
-            "AgenticOS_${version}_amd64.deb" AgenticOS_amd64.deb
-            "AgenticOS-${version}-1.x86_64.rpm" AgenticOS.x86_64.rpm
-            "AgenticOS_${version}_amd64.AppImage" AgenticOS_amd64.AppImage
+            "Inerwork_${version}_aarch64.dmg" Inerwork_aarch64.dmg
+            "Inerwork_${version}_x64.dmg" Inerwork_x64.dmg
+            "Inerwork_${version}_x64-setup.exe" Inerwork_x64-setup.exe
+            "Inerwork_${version}_x64_en-US.msi" Inerwork_x64_en-US.msi
+            "Inerwork_${version}_amd64.deb" Inerwork_amd64.deb
+            "Inerwork-${version}-1.x86_64.rpm" Inerwork.x86_64.rpm
+            "Inerwork_${version}_amd64.AppImage" Inerwork_amd64.AppImage
           )
           dir="$RUNNER_TEMP/downloads"
           mkdir "$dir"
@@ -396,8 +396,8 @@ jobs:
           set -euo pipefail
           APK=$(find mobile/src-tauri/gen/android/app/build/outputs/apk -name '*release*.apk' -type f | head -1)
           test -n "$APK"
-          cp "$APK" "$RUNNER_TEMP/AgenticOS-android-arm64.apk"
-          gh release upload "$TAG" "$RUNNER_TEMP/AgenticOS-android-arm64.apk" --clobber
+          cp "$APK" "$RUNNER_TEMP/Inerwork-android-arm64.apk"
+          gh release upload "$TAG" "$RUNNER_TEMP/Inerwork-android-arm64.apk" --clobber
       - name: Remove signing material
         if: always()
         run: rm -f "$RUNNER_TEMP/android.keystore"
@@ -616,12 +616,12 @@ jobs:
         run: |
           set -euo pipefail
           # Only the versioned images: the downloads job adds version-free copies.
-          gh release download "$TAG" --pattern "AgenticOS_${TAG#v}_*.dmg" --dir "$RUNNER_TEMP/dmgs"
+          gh release download "$TAG" --pattern "Inerwork_${TAG#v}_*.dmg" --dir "$RUNNER_TEMP/dmgs"
           for dmg in "$RUNNER_TEMP"/dmgs/*.dmg; do
             bash scripts/verify_macos_dmg.sh "$dmg" scripts/macos_signing_identity.txt
           done
-          python3 scripts/homebrew_cask.py "$RUNNER_TEMP/dmgs" "$TAG" > "$RUNNER_TEMP/agenticos.rb"
-          gh release upload "$TAG" "$RUNNER_TEMP/agenticos.rb" --clobber
+          python3 scripts/homebrew_cask.py "$RUNNER_TEMP/dmgs" "$TAG" > "$RUNNER_TEMP/inerwork.rb"
+          gh release upload "$TAG" "$RUNNER_TEMP/inerwork.rb" --clobber
       - name: Publish the cask to the Homebrew tap
         env:
           GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
@@ -639,20 +639,20 @@ jobs:
             # Authenticate metadata access separately from the optional tap token.
             GH_TOKEN="$GH_META_TOKEN" gh api meta --jq '.ssh_keys[] | "github.com " + .' > "$hosts"
             export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$hosts"
-            git clone git@github.com:vstorm-co/homebrew-agenticos.git "$RUNNER_TEMP/tap"
+            git clone git@github.com:Forks-inc/homebrew-inerwork.git "$RUNNER_TEMP/tap"
           elif [ -n "$GH_TOKEN" ]; then
-            gh repo clone vstorm-co/homebrew-agenticos "$RUNNER_TEMP/tap"
+            gh repo clone Forks-inc/homebrew-inerwork "$RUNNER_TEMP/tap"
           else
             echo "::warning::No Homebrew tap deploy key or token is configured; the cask remains attached to the release."
             exit 0
           fi
           mkdir -p "$RUNNER_TEMP/tap/Casks"
-          cp "$RUNNER_TEMP/agenticos.rb" "$RUNNER_TEMP/tap/Casks/agenticos.rb"
+          cp "$RUNNER_TEMP/inerwork.rb" "$RUNNER_TEMP/tap/Casks/inerwork.rb"
           cd "$RUNNER_TEMP/tap"
-          git add Casks/agenticos.rb
+          git add Casks/inerwork.rb
           if git diff --cached --quiet; then
             echo "The tap already has $TAG."
             exit 0
           fi
-          git -c user.name="agenticos-release" -c user.email="release@vstorm.co" commit -m "agenticos $TAG"
+          git -c user.name="inerwork-release" -c user.email="inerwork-release@users.noreply.github.com" commit -m "inerwork $TAG"
           git push origin HEAD

@@ -172,7 +172,7 @@ export class PlatformBridge {
             ? requested
             : "2025-06-18",
         capabilities: { tools: {} },
-        serverInfo: { name: "AgenticOS run tools", version: "1.0.0" },
+        serverInfo: { name: "Inerwork run tools", version: "1.0.0" },
       };
     }
     if (frame.method === "ping") return {};

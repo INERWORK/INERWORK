@@ -66,9 +66,9 @@ def test_package_recipe_checksums_the_committed_source_and_propagates_build_fail
         check=False,
     )
     assert result.returncode == build_status, result.stderr
-    archive = output / "agenticos-1.82.2.tar.gz"
+    archive = output / "inerwork-1.82.2.tar.gz"
     with tarfile.open(archive) as source:
-        marker = source.extractfile("agenticos-1.82.2/marker.txt")
+        marker = source.extractfile("inerwork-1.82.2/marker.txt")
         assert marker is not None
         assert marker.read() == b"committed source"
     recipe = (output / "PKGBUILD").read_text()
@@ -115,10 +115,9 @@ def test_arch_build_retains_package_manager_ownership_and_real_render_check() ->
     assert 'arg == "--installation-smoke"' in entry
     assert "native_browser_smoke::run();" in entry
     render = (ROOT / "scripts/arch_render_smoke.sh").read_text()
-    assert "GDK_BACKEND=x11 agenticos --installation-smoke" in render
+    assert "GDK_BACKEND=x11 inerwork --installation-smoke" in render
     assert (
-        "GDK_BACKEND=wayland WAYLAND_DISPLAY=agenticos-smoke agenticos --installation-smoke"
-        in render
+        "GDK_BACKEND=wayland WAYLAND_DISPLAY=inerwork-smoke inerwork --installation-smoke" in render
     )
     smoke = (ROOT / "desktop/src-tauri/src/native_browser_smoke.rs").read_text()
     assert '"Runtime.evaluate"' in smoke
@@ -148,7 +147,7 @@ def test_release_asset_upload_replaces_existing_assets_on_a_rerun(tmp_path: Path
     source, published, fake_bin = (tmp_path / name for name in ("packages", "published", "bin"))
     for folder in (source, published, fake_bin):
         folder.mkdir()
-    package = source / "agenticos-1.82.1-1-x86_64.pkg.tar.zst"
+    package = source / "inerwork-1.82.1-1-x86_64.pkg.tar.zst"
     manifest = source / "SHA256SUMS.arch"
     package.write_bytes(b"first package")
     manifest.write_text("first checksum")
@@ -167,7 +166,7 @@ def test_release_asset_upload_replaces_existing_assets_on_a_rerun(tmp_path: Path
         "PATH": f"{fake_bin}{os.pathsep}{os.environ['PATH']}",
         "ARCH_OUTPUT": str(source),
         "RELEASE_TAG": "v1.82.1",
-        "GITHUB_REPOSITORY": "vstorm-co/agenticos",
+        "GITHUB_REPOSITORY": "Forks-inc/agenticos",
         "TEST_RELEASE_ASSETS": str(published),
     }
     for revision in ("first", "second"):

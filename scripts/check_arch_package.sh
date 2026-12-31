@@ -5,35 +5,35 @@ set -euo pipefail
 test "${CI:-}" = true
 test "$(id -u)" = 0
 OUTPUT="$(realpath "${1:?Usage: check_arch_package.sh BUILD_DIRECTORY}")"
-PACKAGE="$(find "$OUTPUT" -maxdepth 1 -name 'agenticos-*-1-x86_64.pkg.tar.zst' -print)"
+PACKAGE="$(find "$OUTPUT" -maxdepth 1 -name 'inerwork-*-1-x86_64.pkg.tar.zst' -print)"
 test -f "$PACKAGE"
 pacman -U --noconfirm "$PACKAGE"
-trap 'pacman -R --noconfirm agenticos' EXIT
-pacman -Q agenticos
-pacman -Qk agenticos
-ldd /usr/bin/agenticos | tee "$OUTPUT/linked-libraries.txt"
+trap 'pacman -R --noconfirm inerwork' EXIT
+pacman -Q inerwork
+pacman -Qk inerwork
+ldd /usr/bin/inerwork | tee "$OUTPUT/linked-libraries.txt"
 if grep -q 'not found' "$OUTPUT/linked-libraries.txt"; then
   exit 1
 fi
 grep -q '/usr/lib/libwebkit2gtk-4.1.so' "$OUTPUT/linked-libraries.txt"
-desktop-file-validate /usr/share/applications/co.vstorm.agenticos.desktop
+desktop-file-validate /usr/share/applications/app.inerwork.desktop.desktop
 
 # The independently built next package revision exercises upgrade ownership.
-UPGRADE="$(find "$OUTPUT" -maxdepth 1 -name 'agenticos-*-2-x86_64.pkg.tar.zst' -print)"
+UPGRADE="$(find "$OUTPUT" -maxdepth 1 -name 'inerwork-*-2-x86_64.pkg.tar.zst' -print)"
 pacman -U --noconfirm "$UPGRADE"
-[[ "$(pacman -Q agenticos)" = *-2 ]]
-pacman -Qk agenticos
+[[ "$(pacman -Q inerwork)" = *-2 ]]
+pacman -Qk inerwork
 
 pacman -Q webkit2gtk-4.1 gtk3 mesa weston xorg-server-xvfb > "$OUTPUT/tested-environment.txt"
 uname -a >> "$OUTPUT/tested-environment.txt"
 for BACKEND in x11 wayland; do
   runuser -u builder -- env OUTPUT="$OUTPUT" bash "$(dirname "$0")/arch_render_smoke.sh" "$BACKEND" 2>&1 | tee "$OUTPUT/render-$BACKEND.log"
 done
-pacman -R --noconfirm agenticos
+pacman -R --noconfirm inerwork
 trap - EXIT
-if pacman -Q agenticos; then
+if pacman -Q inerwork; then
   exit 1
 fi
-test ! -e /usr/bin/agenticos
-test ! -e /usr/share/applications/co.vstorm.agenticos.desktop
-test ! -e /usr/share/icons/hicolor/128x128/apps/co.vstorm.agenticos.png
+test ! -e /usr/bin/inerwork
+test ! -e /usr/share/applications/app.inerwork.desktop.desktop
+test ! -e /usr/share/icons/hicolor/128x128/apps/app.inerwork.desktop.png

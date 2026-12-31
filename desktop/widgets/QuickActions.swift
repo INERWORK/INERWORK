@@ -11,12 +11,12 @@ struct LauncherProvider: TimelineProvider {
 }
 struct LauncherView: View {
   @Environment(\.widgetFamily) private var family
-  private let quickAsk = URL(string: "agenticos://widget/quick-ask")!
+  private let quickAsk = URL(string: "inerwork://widget/quick-ask")!
   var body: some View {
     VStack(alignment: .leading, spacing: 12) {
       HStack(spacing: 8) {
         Image("WidgetMark").resizable().frame(width: 28, height: 28)
-        Text("AgenticOS").font(.headline)
+        Text("Inerwork").font(.headline)
       }
       if family == .systemSmall {
         Spacer(minLength: 0)
@@ -36,7 +36,7 @@ struct LauncherView: View {
     .containerBackground(.quaternary, for: .widget)
   }
   private func action(_ title: LocalizedStringKey, _ symbol: String, _ path: String) -> some View {
-    Link(destination: URL(string: "agenticos://widget/\(path)")!) {
+    Link(destination: URL(string: "inerwork://widget/\(path)")!) {
       VStack(spacing: 7) {
         Image(systemName: symbol).font(.title3)
         Text(title).font(.caption2.weight(.medium)).lineLimit(1).minimumScaleFactor(0.8)
@@ -48,7 +48,7 @@ struct LauncherView: View {
   }
 }
 struct QuickActionsWidget: Widget {
-  let kind = "co.vstorm.agenticos.widgets.quick-actions"
+  let kind = "app.inerwork.desktop.widgets.quick-actions"
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: kind, provider: LauncherProvider()) { _ in LauncherView() }
       .configurationDisplayName("widget.name")

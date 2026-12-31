@@ -282,7 +282,7 @@ mod tests {
                 "manifest",
                 "inspect",
                 &format!(
-                    "ghcr.io/vstorm-co/agenticos-backend:{}",
+                    "ghcr.io/forks-inc/agenticos-backend:{}",
                     env!("AGENTICOS_PLATFORM_VERSION")
                 ),
             ])

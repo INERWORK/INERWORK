@@ -32,7 +32,7 @@ pub fn parse_server_url(typed: &str) -> Result<Url, String> {
 pub fn parse_server_url_with(typed: &str, lan_http: bool) -> Result<Url, String> {
     let typed = typed.trim();
     if typed.is_empty() {
-        return Err("Enter the address of your AgenticOS server.".to_owned());
+        return Err("Enter the address of your Inerwork server.".to_owned());
     }
     let spelled = if typed.contains("://") {
         typed.to_owned()
@@ -92,16 +92,16 @@ impl Pairing {
     }
 }
 
-/// Read `agenticos://pair?server=…&code=…`, the link the console draws as a QR.
+/// Read `inerwork://pair?server=…&code=…`, the link the console draws as a QR.
 ///
 /// The server is held to the rules a typed address is - `https`, or this
 /// machine - since a QR is text from anywhere: one that names a plain-http
 /// server on the internet would sign the phone in over a line anyone can read.
 pub fn pairing_link(link: &str, lan_http: bool) -> Result<Pairing, String> {
     let parsed =
-        Url::parse(link).map_err(|_| "That code is not an AgenticOS pairing code.".to_owned())?;
+        Url::parse(link).map_err(|_| "That code is not an Inerwork pairing code.".to_owned())?;
     if parsed.scheme() != DEEP_LINK_SCHEME || parsed.host_str() != Some("pair") {
-        return Err("That code is not an AgenticOS pairing code.".to_owned());
+        return Err("That code is not an Inerwork pairing code.".to_owned());
     }
     let value = |name: &str| {
         parsed
@@ -147,7 +147,7 @@ impl ActivityAction {
     }
 }
 
-/// Read `agenticos://activity/open?path=…`, `…/approve|reject?approval=…` and
+/// Read `inerwork://activity/open?path=…`, `…/approve|reject?approval=…` and
 /// `…/start?mode=call|dictate`.
 ///
 /// A path must be one of the console's own, as a notification's must
@@ -249,7 +249,7 @@ impl ManagedPolicy {
 /// Must match `DESKTOP_DEEP_LINK_SCHEME` on the deployment, which is what builds
 /// the redirect - and `tauri.conf.json`, which is what registers it with the
 /// operating system.
-pub const DEEP_LINK_SCHEME: &str = "agenticos";
+pub const DEEP_LINK_SCHEME: &str = "inerwork";
 
 /// Whether this navigation is the *backend* starting an OAuth sign-in.
 ///
@@ -314,7 +314,7 @@ pub fn browser_consent_url(url: &str) -> Result<Url, String> {
 ///
 /// `desktop_nonce` carries the public S256 challenge of an app-held verifier.
 /// The callback can be redeemed only with that private verifier. Without it any local process holding
-/// a code from this deployment could invoke `agenticos://auth/callback?code=…`
+/// a code from this deployment could invoke `inerwork://auth/callback?code=…`
 /// and replace the webview's cookies with its own session - moving the person
 /// into an account somebody else controls.
 pub fn external_sign_in_url(url: &Url, nonce: &str) -> Url {
@@ -424,7 +424,7 @@ pub fn mint_nonce() -> String {
 
 /// Where the console window goes when the browser hands a sign-in back.
 ///
-/// `agenticos://auth/callback?code=…` becomes `<server>/auth/callback?code=…`,
+/// `inerwork://auth/callback?code=…` becomes `<server>/auth/callback?code=…`,
 /// the page the console already has: it POSTs the single-use code to the BFF,
 /// which swaps it for the token pair and sets the httpOnly cookies. The window's
 /// cookie jar is the one that ends up signed in, which is the whole point of the
@@ -439,7 +439,7 @@ pub fn deep_link_return(server: Option<&Url>, expected: Option<&str>, link: &str
     if parsed.scheme() != DEEP_LINK_SCHEME {
         return None;
     }
-    // `agenticos://auth/callback` parses `auth` as the host and `/callback` as
+    // `inerwork://auth/callback` parses `auth` as the host and `/callback` as
     // the path, which is why both are checked rather than the path alone.
     if parsed.host_str() != Some("auth") || parsed.path() != "/callback" {
         return None;
@@ -494,7 +494,7 @@ mod tests {
             "http://mcp.notion.com/authorize",
             "file:///etc/passwd",
             "javascript:alert(1)",
-            "agenticos://auth/callback?code=x",
+            "inerwork://auth/callback?code=x",
             "https://user:secret@example.com/",
             "not a url",
         ] {
@@ -509,14 +509,14 @@ mod tests {
         *pending.0.lock().unwrap() = Some(verifier.clone());
         let server = url("https://acme.example/");
         for link in [
-            "agenticos://chat/new",
-            "agenticos://activity/inbox",
-            "agenticos://auth/callback?code=wrong&desktop_nonce=wrong",
+            "inerwork://chat/new",
+            "inerwork://activity/inbox",
+            "inerwork://auth/callback?code=wrong&desktop_nonce=wrong",
         ] {
             assert!(pending.finish(Some(&server), link).is_none());
         }
         let callback = format!(
-            "agenticos://auth/callback?code=mine&desktop_nonce={}",
+            "inerwork://auth/callback?code=mine&desktop_nonce={}",
             sign_in_challenge(&verifier)
         );
         let (destination, returned) = pending.finish(Some(&server), &callback).unwrap();
@@ -657,7 +657,7 @@ mod tests {
         assert_eq!(verifier.len(), 96);
         let challenge = sign_in_challenge(&verifier);
         assert_ne!(verifier, challenge);
-        let link = format!("agenticos://auth/callback?code=issued&desktop_nonce={challenge}");
+        let link = format!("inerwork://auth/callback?code=issued&desktop_nonce={challenge}");
         let destination =
             deep_link_return(Some(&url("https://acme.example/")), Some(&verifier), &link).unwrap();
         assert!(!link.contains(&verifier));
@@ -690,7 +690,7 @@ mod tests {
             Some(&server),
             Some("n0nce"),
             &format!(
-                "agenticos://auth/callback?code=abc123&desktop_nonce={}",
+                "inerwork://auth/callback?code=abc123&desktop_nonce={}",
                 sign_in_challenge("n0nce")
             ),
         )
@@ -713,19 +713,19 @@ mod tests {
         assert!(deep_link_return(
             Some(&server),
             Some("mine"),
-            "agenticos://auth/callback?code=abc&desktop_nonce=theirs"
+            "inerwork://auth/callback?code=abc&desktop_nonce=theirs"
         )
         .is_none());
         assert!(deep_link_return(
             Some(&server),
             Some("mine"),
-            "agenticos://auth/callback?code=abc"
+            "inerwork://auth/callback?code=abc"
         )
         .is_none());
         assert!(deep_link_return(
             Some(&server),
             None,
-            "agenticos://auth/callback?code=abc&desktop_nonce=anything"
+            "inerwork://auth/callback?code=abc&desktop_nonce=anything"
         )
         .is_none());
     }
@@ -737,17 +737,17 @@ mod tests {
         let server = url("https://acme.example/");
         let mine = Some("n0nce");
 
-        assert!(deep_link_return(Some(&server), mine, "agenticos://auth/callback").is_none());
+        assert!(deep_link_return(Some(&server), mine, "inerwork://auth/callback").is_none());
         assert!(deep_link_return(
             Some(&server),
             mine,
-            "agenticos://evil/callback?code=x&desktop_nonce=n0nce"
+            "inerwork://evil/callback?code=x&desktop_nonce=n0nce"
         )
         .is_none());
         assert!(deep_link_return(
             Some(&server),
             mine,
-            "agenticos://auth/other?code=x&desktop_nonce=n0nce"
+            "inerwork://auth/other?code=x&desktop_nonce=n0nce"
         )
         .is_none());
         assert!(deep_link_return(Some(&server), mine, "https://evil.example/?code=x").is_none());
@@ -755,7 +755,7 @@ mod tests {
         assert!(deep_link_return(
             Some(&server),
             mine,
-            "agenticos://auth/callback?code=&desktop_nonce=n0nce"
+            "inerwork://auth/callback?code=&desktop_nonce=n0nce"
         )
         .is_none());
     }
@@ -765,7 +765,7 @@ mod tests {
         assert!(deep_link_return(
             None,
             Some("n0nce"),
-            "agenticos://auth/callback?code=abc&desktop_nonce=n0nce"
+            "inerwork://auth/callback?code=abc&desktop_nonce=n0nce"
         )
         .is_none());
     }
@@ -830,7 +830,7 @@ mod tests {
     #[test]
     fn a_pairing_link_names_its_console_and_redeems_on_its_own_page() {
         let pairing = pairing_link(
-            "agenticos://pair?server=https%3A%2F%2Facme.example&code=c0de",
+            "inerwork://pair?server=https%3A%2F%2Facme.example&code=c0de",
             false,
         )
         .unwrap();
@@ -845,10 +845,10 @@ mod tests {
     fn a_pairing_link_that_is_not_one_or_names_an_insecure_server_is_refused() {
         for link in [
             "https://acme.example/pair?code=x",
-            "agenticos://auth/callback?code=x",
-            "agenticos://pair?code=x",
-            "agenticos://pair?server=https%3A%2F%2Facme.example",
-            "agenticos://pair?server=http%3A%2F%2Facme.example&code=x",
+            "inerwork://auth/callback?code=x",
+            "inerwork://pair?code=x",
+            "inerwork://pair?server=https%3A%2F%2Facme.example",
+            "inerwork://pair?server=http%3A%2F%2Facme.example&code=x",
             "not a link",
         ] {
             assert!(pairing_link(link, false).is_err(), "{link}");
@@ -862,7 +862,7 @@ mod tests {
         assert!(parse_server_url_with("http://10.0.2.2:3000", false).is_err());
         assert!(parse_server_url_with("http://acme.example", true).is_err());
         assert!(pairing_link(
-            "agenticos://pair?server=http%3A%2F%2F10.0.2.2%3A3210&code=x",
+            "inerwork://pair?server=http%3A%2F%2F10.0.2.2%3A3210&code=x",
             true
         )
         .is_ok());
@@ -871,18 +871,18 @@ mod tests {
     #[test]
     fn an_activity_button_opens_a_console_page_or_decides_an_approval() {
         assert_eq!(
-            activity_link("agenticos://activity/open?path=%2Fruns%3Ftab%3Dapprovals"),
+            activity_link("inerwork://activity/open?path=%2Fruns%3Ftab%3Dapprovals"),
             Some(ActivityAction::Open("/runs?tab=approvals".into()))
         );
         assert_eq!(
-            activity_link("agenticos://activity/approve?approval=ap1"),
+            activity_link("inerwork://activity/approve?approval=ap1"),
             Some(ActivityAction::Decide {
                 approval_id: "ap1".into(),
                 approved: true
             })
         );
         assert_eq!(
-            activity_link("agenticos://activity/reject?approval=ap1"),
+            activity_link("inerwork://activity/reject?approval=ap1"),
             Some(ActivityAction::Decide {
                 approval_id: "ap1".into(),
                 approved: false
@@ -893,11 +893,11 @@ mod tests {
     #[test]
     fn a_shortcut_starts_a_call_or_dictation_and_only_once_unlocked() {
         assert_eq!(
-            activity_link("agenticos://activity/start?mode=call"),
+            activity_link("inerwork://activity/start?mode=call"),
             Some(ActivityAction::Start(Mode::Call))
         );
         assert_eq!(
-            activity_link("agenticos://activity/start?mode=dictate"),
+            activity_link("inerwork://activity/start?mode=dictate"),
             Some(ActivityAction::Start(Mode::Dictate))
         );
         assert!(ActivityAction::Start(Mode::Call).needs_presence());
@@ -944,13 +944,13 @@ mod tests {
     #[test]
     fn an_activity_link_cannot_leave_the_console_or_decide_nothing() {
         for link in [
-            "agenticos://activity/start",
-            "agenticos://activity/start?mode=record",
-            "agenticos://activity/open?path=https%3A%2F%2Fevil.example",
-            "agenticos://activity/open?path=%2F%2Fevil.example",
-            "agenticos://activity/approve",
-            "agenticos://activity/delete?approval=ap1",
-            "agenticos://pair?code=x",
+            "inerwork://activity/start",
+            "inerwork://activity/start?mode=record",
+            "inerwork://activity/open?path=https%3A%2F%2Fevil.example",
+            "inerwork://activity/open?path=%2F%2Fevil.example",
+            "inerwork://activity/approve",
+            "inerwork://activity/delete?approval=ap1",
+            "inerwork://pair?code=x",
             "https://activity/open?path=%2Fruns",
         ] {
             assert_eq!(activity_link(link), None, "{link}");

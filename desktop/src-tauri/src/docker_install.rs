@@ -43,7 +43,7 @@ pub async fn download_docker(app: AppHandle) -> Result<(), String> {
                 tokio::fs::create_dir_all(parent).await.map_err(|e| e.to_string())?;
             }
             tokio::fs::write(pending, "setup").await.map_err(|e| e.to_string())?;
-            return Err("Restart your computer and reopen AgenticOS. Setup will continue automatically.".into());
+            return Err("Restart your computer and reopen Inerwork. Setup will continue automatically.".into());
         }
         #[cfg(target_os = "windows")]
         if crate::runtime_installer::ensure_windows_features().await?
@@ -54,7 +54,7 @@ pub async fn download_docker(app: AppHandle) -> Result<(), String> {
                 tokio::fs::create_dir_all(parent).await.map_err(|e| e.to_string())?;
             }
             tokio::fs::write(pending, "setup").await.map_err(|e| e.to_string())?;
-            return Err("Restart your computer and reopen AgenticOS. Setup will continue automatically.".into());
+            return Err("Restart your computer and reopen Inerwork. Setup will continue automatically.".into());
         }
         let ready = tauri::async_runtime::spawn_blocking(crate::docker_runtime::ensure_running)
             .await
@@ -87,7 +87,7 @@ pub async fn download_docker(app: AppHandle) -> Result<(), String> {
     match result {
         #[cfg(not(target_os = "macos"))]
         Ok(crate::runtime_installer::Outcome::RestartRequired) => {
-            Err("Restart your computer and reopen AgenticOS. Setup will continue automatically.".into())
+            Err("Restart your computer and reopen Inerwork. Setup will continue automatically.".into())
         }
         Ok(crate::runtime_installer::Outcome::Installed) => {
             let ready = tauri::async_runtime::spawn_blocking(crate::docker_runtime::ensure_running)
@@ -151,7 +151,7 @@ async fn prepare(
             .as_secs();
         let mut quarantine = tokio::process::Command::new("/usr/bin/xattr");
         quarantine
-            .args(["-w", "com.apple.quarantine", &format!("0081;{stamp:x};AgenticOS;")])
+            .args(["-w", "com.apple.quarantine", &format!("0081;{stamp:x};Inerwork;")])
             .arg(&destination);
         system_command(quarantine, "apply installer safety checks").await?;
         install_macos(app, &destination).await?;

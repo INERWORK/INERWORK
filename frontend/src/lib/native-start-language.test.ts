@@ -29,9 +29,9 @@ it("recognizes supported languages without accepting a URL as a locale", () => {
   expect(languageOf("https://example.com")).toBe("en");
   expect(translated("Get started", "pl")).toBe("Zacznij");
   expect(translated(" Get started ", "pl")).toBe(" Zacznij ");
-  expect(translated("Preparing AgenticOS… 50%", "de")).toBe("AgenticOS wird vorbereitet… 50%");
-  expect(translated("Welcome to AgenticOS", "nl")).toBe("Welkom bij AgenticOS");
-  expect(translated("Welcome to AgenticOS", "uk")).toBe("Вітаємо в AgenticOS");
+  expect(translated("Preparing Inerwork… 50%", "de")).toBe("Inerwork wird vorbereitet… 50%");
+  expect(translated("Welcome to Inerwork", "nl")).toBe("Welkom bij Inerwork");
+  expect(translated("Welcome to Inerwork", "uk")).toBe("Вітаємо в Inerwork");
   expect(translated("Provider detail", "pl")).toBe("Provider detail");
 });
 it("localizes shell controls and passes the language to the native connection", async () => {
@@ -91,7 +91,7 @@ it("keeps French native copy and connection language together", async () => {
   expect(document.documentElement.lang).toBe("fr");
   expect(document.querySelector("h1")?.textContent).toBe("Commencer");
   expect(invoke).toHaveBeenCalledWith("set_onboarding_language", { language: "fr" });
-  expect(translated("Preparing AgenticOS… 50%", "fr")).toBe("Préparation d’AgenticOS… 50%");
+  expect(translated("Preparing Inerwork… 50%", "fr")).toBe("Préparation d’Inerwork… 50%");
 });
 
 it("keeps Vietnamese native copy and connection language together", async () => {
@@ -117,7 +117,7 @@ it("keeps Simplified Chinese native copy and connection language together", asyn
   expect(document.querySelector("h1")?.textContent).toBe("开始使用");
   expect(invoke).toHaveBeenCalledWith("set_onboarding_language", { language: "zh-hans" });
   expect(translated("Continue setup", "zh-hans")).toBe("继续设置");
-  expect(translated("Preparing AgenticOS… 50%", "zh-hans")).toBe("正在准备 AgenticOS… 50%");
+  expect(translated("Preparing Inerwork… 50%", "zh-hans")).toBe("正在准备 Inerwork… 50%");
 });
 
 it("keeps Traditional Chinese native copy and connection language together", async () => {
@@ -142,7 +142,7 @@ it("keeps Italian native copy and connection language together", async () => {
   expect(document.querySelector("h1")?.textContent).toBe("Inizia");
   expect(invoke).toHaveBeenCalledWith("set_onboarding_language", { language: "it" });
   expect(translated("Continue setup", "it")).toBe("Continua configurazione");
-  expect(translated("Preparing AgenticOS… 50%", "it")).toBe("Preparazione di AgenticOS… 50%");
+  expect(translated("Preparing Inerwork… 50%", "it")).toBe("Preparazione di Inerwork… 50%");
 });
 
 it("keeps Romanian native copy and connection language together", async () => {
@@ -155,5 +155,5 @@ it("keeps Romanian native copy and connection language together", async () => {
   expect(document.querySelector("h1")?.textContent).toBe("Începe");
   expect(invoke).toHaveBeenCalledWith("set_onboarding_language", { language: "ro" });
   expect(translated("Continue setup", "ro")).toBe("Continuă configurarea");
-  expect(translated("Preparing AgenticOS… 50%", "ro")).toBe("Se pregătește AgenticOS… 50%");
+  expect(translated("Preparing Inerwork… 50%", "ro")).toBe("Se pregătește Inerwork… 50%");
 });

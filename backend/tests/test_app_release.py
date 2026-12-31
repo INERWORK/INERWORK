@@ -171,14 +171,14 @@ def test_homebrew_cask_hashes_both_architectures_and_refuses_ambiguity(tmp_path:
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     for arch in ("aarch64", "x64"):
-        (tmp_path / f"AgenticOS_1.8.3_{arch}.dmg").write_bytes(b"verified artifact")
+        (tmp_path / f"Inerwork_1.8.3_{arch}.dmg").write_bytes(b"verified artifact")
     result = module.cask(tmp_path, "v1.8.3")
     assert result.count("sha256") == 2
     assert 'version "1.8.3"' in result
-    assert "AgenticOS_1.8.3_aarch64.dmg" in result
+    assert "Inerwork_1.8.3_aarch64.dmg" in result
     # An unnotarized app installed by Homebrew keeps its quarantine flag, which
     # makes Gatekeeper refuse it, so the cask clears it from the installed app.
-    assert 'args: ["-dr", "com.apple.quarantine", "#{appdir}/AgenticOS.app"]' in result
+    assert 'args: ["-dr", "com.apple.quarantine", "#{appdir}/Inerwork.app"]' in result
     (tmp_path / "duplicate_aarch64.dmg").write_bytes(b"other")
     with pytest.raises(ValueError, match="exactly one"):
         module.cask(tmp_path, "v1.8.3")
@@ -669,7 +669,7 @@ printf '%s\\n' 'github.com ssh-ed25519 public-host-key'
 """)
     for tool in (git, curl, gh):
         tool.chmod(0o700)
-    (tmp_path / "agenticos.rb").write_text("cask 'agenticos'\n")
+    (tmp_path / "inerwork.rb").write_text("cask 'inerwork'\n")
     bash = shutil.which("bash")
     assert bash is not None
     result = subprocess.run(
@@ -692,7 +692,7 @@ printf '%s\\n' 'github.com ssh-ed25519 public-host-key'
     assert not (tmp_path / "tap_known_hosts").exists()
     assert "test-private-deploy-key" not in result.stdout + result.stderr
     assert "test-metadata-token" not in result.stdout + result.stderr
-    assert (tmp_path / "tap/Casks/agenticos.rb").read_text() == "cask 'agenticos'\n"
+    assert (tmp_path / "tap/Casks/inerwork.rb").read_text() == "cask 'inerwork'\n"
 
 
 @pytest.mark.parametrize(
@@ -800,7 +800,7 @@ def test_homebrew_authenticates_assets_before_publishing_checksums(
     (tools / "hdiutil").write_text("""#!/bin/bash
 if [ "$1" = attach ]; then
   [ "$FAILURE" != attach ] || exit 1
-  mkdir -p "$4/AgenticOS.app"
+  mkdir -p "$4/Inerwork.app"
 else
   printf '%s' "$2" > "$DETACHED"
 fi
@@ -882,13 +882,13 @@ fi
     # Each stable name carries the bytes of this release's versioned installer.
     assert sorted(uploaded.read_text().split()) == sorted(
         [
-            "AgenticOS_aarch64.dmg=AgenticOS_1.117.0_aarch64.dmg",
-            "AgenticOS_x64.dmg=AgenticOS_1.117.0_x64.dmg",
-            "AgenticOS_x64-setup.exe=AgenticOS_1.117.0_x64-setup.exe",
-            "AgenticOS_x64_en-US.msi=AgenticOS_1.117.0_x64_en-US.msi",
-            "AgenticOS_amd64.deb=AgenticOS_1.117.0_amd64.deb",
-            "AgenticOS.x86_64.rpm=AgenticOS-1.117.0-1.x86_64.rpm",
-            "AgenticOS_amd64.AppImage=AgenticOS_1.117.0_amd64.AppImage",
+            "Inerwork_aarch64.dmg=Inerwork_1.117.0_aarch64.dmg",
+            "Inerwork_x64.dmg=Inerwork_1.117.0_x64.dmg",
+            "Inerwork_x64-setup.exe=Inerwork_1.117.0_x64-setup.exe",
+            "Inerwork_x64_en-US.msi=Inerwork_1.117.0_x64_en-US.msi",
+            "Inerwork_amd64.deb=Inerwork_1.117.0_amd64.deb",
+            "Inerwork.x86_64.rpm=Inerwork-1.117.0-1.x86_64.rpm",
+            "Inerwork_amd64.AppImage=Inerwork_1.117.0_amd64.AppImage",
         ]
     )
     homebrew = next(
@@ -896,7 +896,7 @@ fi
         for s in workflow["jobs"]["homebrew"]["steps"]
         if s.get("name") == "Attach the cask for both Mac architectures"
     )
-    assert '--pattern "AgenticOS_${TAG#v}_*.dmg"' in homebrew["run"]
+    assert '--pattern "Inerwork_${TAG#v}_*.dmg"' in homebrew["run"]
 
 
 def _notarize_dmg(
@@ -914,7 +914,7 @@ def _notarize_dmg(
     bundle = work / "desktop/src-tauri/target/aarch64-apple-darwin/release/bundle/dmg"
     bundle.mkdir(parents=True)
     for index in range(images):
-        (bundle / f"AgenticOS_1.120.0_aarch64{'-extra' * index}.dmg").write_text("image")
+        (bundle / f"Inerwork_1.120.0_aarch64{'-extra' * index}.dmg").write_text("image")
     tools = tmp_path / "tools"
     tools.mkdir()
     calls = tmp_path / "calls"
@@ -944,12 +944,12 @@ def test_the_macos_disk_image_is_notarized_stapled_and_replaced(tmp_path: Path) 
     result, calls = _notarize_dmg(tmp_path, "Accepted")
 
     assert result.returncode == 0, result.stderr
-    image = "desktop/src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/AgenticOS_1.120.0_aarch64.dmg"
+    image = "desktop/src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/Inerwork_1.120.0_aarch64.dmg"
     assert calls == [
         f"xcrun notarytool submit {image}",
         f"xcrun stapler staple {image}",
         f"spctl --assess --type open --context context:primary-signature -vv {image}",
-        "gh release upload v1.120.0 AgenticOS_1.120.0_aarch64.dmg --clobber",
+        "gh release upload v1.120.0 Inerwork_1.120.0_aarch64.dmg --clobber",
     ]
     assert "app-specific-secret" not in result.stdout + result.stderr
 
@@ -960,7 +960,7 @@ def test_a_refused_notarization_keeps_the_release_asset_and_prints_apple_log(
     result, calls = _notarize_dmg(tmp_path, "Invalid")
 
     assert result.returncode == 1
-    assert "notarization of AgenticOS_1.120.0_aarch64.dmg ended Invalid" in result.stdout
+    assert "notarization of Inerwork_1.120.0_aarch64.dmg ended Invalid" in result.stdout
     assert calls[-1] == "xcrun notarytool log sub-1"
     assert not any(call.startswith(("gh ", "xcrun stapler")) for call in calls)
 

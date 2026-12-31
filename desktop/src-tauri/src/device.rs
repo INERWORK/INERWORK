@@ -28,7 +28,7 @@ use tokio_tungstenite::tungstenite::Message;
 
 use crate::settings;
 
-const KEYCHAIN_SERVICE: &str = "AgenticOS";
+const KEYCHAIN_SERVICE: &str = "Inerwork";
 /// How often the app says it is still there, between calls.
 const PING_SECONDS: u64 = 25;
 /// The event the console listens to for the connection's state.
@@ -151,7 +151,7 @@ fn forget(server: &Url) {
 
 fn http() -> Result<reqwest::Client, String> {
     reqwest::Client::builder()
-        .user_agent(format!("AgenticOS/{} ({PLATFORM})", env!("CARGO_PKG_VERSION")))
+        .user_agent(format!("Inerwork/{} ({PLATFORM})", env!("CARGO_PKG_VERSION")))
         .timeout(std::time::Duration::from_secs(20))
         .build()
         .map_err(|e| e.to_string())
@@ -647,7 +647,7 @@ async fn run(
             Ok(value)
         }
         other => Err((
-            format!("This computer's app does not do {other} yet. Update AgenticOS."),
+            format!("This computer's app does not do {other} yet. Update Inerwork."),
             "denied",
         )),
     }
