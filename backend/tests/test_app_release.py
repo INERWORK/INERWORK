@@ -149,7 +149,7 @@ def test_ios_targets_and_shared_storage_use_the_same_app_group() -> None:
     apple = mobile / "gen/apple"
     project = yaml.safe_load((apple / "project.yml").read_text())
     group_key = "com.apple.security.application-groups"
-    expected_group = "group.co.vstorm.agenticos.ios"
+    expected_group = "group.app.inerwork.mobile"
     target_entitlements = [
         target["entitlements"] for target in project["targets"].values() if "entitlements" in target
     ]
@@ -252,7 +252,7 @@ def test_ios_configures_manual_signing_from_plain_and_compressed_profiles(
     monkeypatch.setenv("BUILD_NUMBER", "321")
 
     profile_ids = {
-        f"co.vstorm.agenticos{suffix}": f"00000000-0000-0000-0000-{index:012d}"
+        f"app.inerwork.mobile{suffix}": f"00000000-0000-0000-0000-{index:012d}"
         for index, suffix in enumerate(("", ".widgets", ".share"), start=1)
     }
     signed_profiles = {
