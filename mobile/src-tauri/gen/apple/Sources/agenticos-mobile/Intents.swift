@@ -3,7 +3,7 @@ import UIKit
 
 /// Siri, Shortcuts, Spotlight and the Action Button (#2097): a voice call,
 /// dictation, a new chat, the approvals, a chat with a pinned agent. Each
-/// opens the app on the `agenticos://activity` link Android's launcher
+/// opens the app on the `inerwork://activity` link Android's launcher
 /// shortcuts use, so what needs the person - a call, dictation - waits for the
 /// app's lock, and the console does the rest.
 ///

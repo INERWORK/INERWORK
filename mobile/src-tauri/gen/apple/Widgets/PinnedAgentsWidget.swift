@@ -46,7 +46,7 @@ struct PinnedProvider: TimelineProvider {
 
 struct PinnedAgentsWidget: Widget {
   var body: some WidgetConfiguration {
-    StaticConfiguration(kind: "co.vstorm.agenticos.pinned", provider: PinnedProvider()) { entry in
+    StaticConfiguration(kind: "app.inerwork.mobile.pinned", provider: PinnedProvider()) { entry in
       PinnedView(entry: entry)
     }
     .contentMarginsDisabled()

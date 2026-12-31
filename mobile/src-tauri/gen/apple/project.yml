@@ -1,6 +1,6 @@
 name: agenticos-mobile
 options:
-  bundleIdPrefix: co.vstorm.agenticos
+  bundleIdPrefix: app.inerwork.mobile
   deploymentTarget:
     iOS: 16.0
 fileGroups: [../../src]
@@ -15,8 +15,8 @@ settings:
 settingGroups:
   app:
     base:
-      PRODUCT_NAME: AgenticOS
-      PRODUCT_BUNDLE_IDENTIFIER: co.vstorm.agenticos
+      PRODUCT_NAME: Inerwork
+      PRODUCT_BUNDLE_IDENTIFIER: app.inerwork.mobile
 targetTemplates:
   app:
     type: application
@@ -65,7 +65,7 @@ targets:
           - UIInterfaceOrientationLandscapeRight
         CFBundleShortVersionString: 0.1.0
         CFBundleVersion: "0.1.0"
-        CFBundleDisplayName: AgenticOS
+        CFBundleDisplayName: Inerwork
         # The pairing scanner and the camera in the attach sheet; the offer
         # of a photo just taken; the lock (texts in InfoPlist.xcstrings).
         NSCameraUsageDescription: To scan the pairing code your console shows, and to take a photo for a message.
@@ -73,33 +73,33 @@ targets:
         # app that asks for the microphone without saying why.
         NSSpeechRecognitionUsageDescription: To transcribe a dictated message. If on-device recognition is unavailable, iOS may send the recording to Apple.
         NSMicrophoneUsageDescription: To dictate a message and talk to your agents by voice.
-        NSFaceIDUsageDescription: To unlock AgenticOS.
+        NSFaceIDUsageDescription: To unlock Inerwork.
         # Only the system's TLS; answering export compliance here lets a release
         # reach App Store review without a question in App Store Connect.
         ITSAppUsesNonExemptEncryption: false
         NSSupportsLiveActivities: true
         CFBundleURLTypes:
-          - CFBundleURLName: co.vstorm.agenticos
-            CFBundleURLSchemes: [agenticos]
+          - CFBundleURLName: app.inerwork.mobile
+            CFBundleURLSchemes: [inerwork]
         # The app icon's long-press menu, as Android's launcher shortcuts;
         # the pinned agents follow them (`PinShortcutPlugin`).
         UIApplicationShortcutItems:
-          - UIApplicationShortcutItemType: agenticos://activity/start?mode=call
+          - UIApplicationShortcutItemType: inerwork://activity/start?mode=call
             UIApplicationShortcutItemTitle: Call an agent
             UIApplicationShortcutItemIconSymbolName: phone.fill
-          - UIApplicationShortcutItemType: agenticos://activity/start?mode=dictate
+          - UIApplicationShortcutItemType: inerwork://activity/start?mode=dictate
             UIApplicationShortcutItemTitle: Dictate
             UIApplicationShortcutItemIconSymbolName: mic.fill
-          - UIApplicationShortcutItemType: agenticos://activity/open?path=%2Fchat
+          - UIApplicationShortcutItemType: inerwork://activity/open?path=%2Fchat
             UIApplicationShortcutItemTitle: New chat
             UIApplicationShortcutItemIconSymbolName: square.and.pencil
-          - UIApplicationShortcutItemType: agenticos://activity/open?path=%2Fruns%3Ftab%3Dapprovals
+          - UIApplicationShortcutItemType: inerwork://activity/open?path=%2Fruns%3Ftab%3Dapprovals
             UIApplicationShortcutItemTitle: Approvals
             UIApplicationShortcutItemIconSymbolName: hand.raised.fill
     entitlements:
       path: agenticos-mobile_iOS/agenticos-mobile_iOS.entitlements
       properties:
-        com.apple.security.application-groups: [group.co.vstorm.agenticos.ios]
+        com.apple.security.application-groups: [group.app.inerwork.mobile]
         # Push with the organization's own APNs key; `production` in a
         # build signed for the App Store or an MDM.
         aps-environment: development
@@ -148,7 +148,7 @@ targets:
     info:
       path: Widgets/Info.plist
       properties:
-        CFBundleDisplayName: AgenticOS
+        CFBundleDisplayName: Inerwork
         CFBundleShortVersionString: 0.1.0
         CFBundleVersion: "0.1.0"
         NSExtension:
@@ -156,11 +156,11 @@ targets:
     entitlements:
       path: Widgets/Widgets.entitlements
       properties:
-        com.apple.security.application-groups: [group.co.vstorm.agenticos.ios]
+        com.apple.security.application-groups: [group.app.inerwork.mobile]
     settings:
       base:
         PRODUCT_NAME: AgenticOSWidgets
-        PRODUCT_BUNDLE_IDENTIFIER: co.vstorm.agenticos.widgets
+        PRODUCT_BUNDLE_IDENTIFIER: app.inerwork.mobile.widgets
         SKIP_INSTALL: true
     dependencies:
       - sdk: WidgetKit.framework
@@ -177,7 +177,7 @@ targets:
     info:
       path: Share/Info.plist
       properties:
-        CFBundleDisplayName: AgenticOS
+        CFBundleDisplayName: Inerwork
         CFBundleShortVersionString: 0.1.0
         CFBundleVersion: "0.1.0"
         NSExtension:
@@ -193,9 +193,9 @@ targets:
     entitlements:
       path: Share/Share.entitlements
       properties:
-        com.apple.security.application-groups: [group.co.vstorm.agenticos.ios]
+        com.apple.security.application-groups: [group.app.inerwork.mobile]
     settings:
       base:
         PRODUCT_NAME: AgenticOSShare
-        PRODUCT_BUNDLE_IDENTIFIER: co.vstorm.agenticos.share
+        PRODUCT_BUNDLE_IDENTIFIER: app.inerwork.mobile.share
         SKIP_INSTALL: true

@@ -13,7 +13,7 @@ import Security
 /// console last counted, the share extension leaves what was shared. A company
 /// that signs its own build renames it with the bundle identifier.
 public enum AppGroup {
-  public static let id = "group.co.vstorm.agenticos.ios"
+  public static let id = "group.app.inerwork.mobile"
 
   public static var defaults: UserDefaults? { UserDefaults(suiteName: id) }
 
@@ -173,7 +173,7 @@ public struct InboxManifest: Codable {
 /// Rust crate): every button outside the app comes back through one, so what
 /// it asks goes through the app's lock.
 public enum ActivityLink {
-  private static let scheme = Bundle.main.object(forInfoDictionaryKey: "ActivityScheme") as? String ?? "agenticos"
+  private static let scheme = Bundle.main.object(forInfoDictionaryKey: "ActivityScheme") as? String ?? "inerwork"
 
   public static func open(_ path: String) -> URL {
     var link = URLComponents()

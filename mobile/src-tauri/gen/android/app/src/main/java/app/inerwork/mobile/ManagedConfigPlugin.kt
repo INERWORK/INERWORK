@@ -1,4 +1,4 @@
-package co.vstorm.agenticos
+package app.inerwork.mobile
 
 import android.app.Activity
 import android.content.Context

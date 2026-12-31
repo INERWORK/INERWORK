@@ -22,26 +22,35 @@ struct AgenticOSWidgets: WidgetBundle {
   }
 }
 
-/// The face on the app's icon, drawn rather than pictured so it stays sharp
-/// from the Dynamic Island's 20 points to a widget's 60: a soft square, two
-/// eyes. Waiting for the person, it wears a dot.
+/// The Inerwork mark on the app icon's ground, drawn rather than pictured so it
+/// stays sharp from the Dynamic Island's 20 points to a widget's 60: an "i"
+/// inside two open rings (`brand/mark-dark.svg`, a 256-unit drawing). Waiting for
+/// the person, it wears a dot.
 struct Blob: View {
   var waiting = false
 
-  static let skin = Color(red: 0xBB / 255, green: 0xD1 / 255, blue: 0xFF / 255)
-  static let ink = Color(red: 0x0B / 255, green: 0x0F / 255, blue: 0x18 / 255)
+  static let skin = Color(red: 0x99 / 255, green: 0xF6 / 255, blue: 0xE4 / 255)
+  static let ink = Color(red: 0x0B / 255, green: 0x2B / 255, blue: 0x2E / 255)
+  private static let ring = Color(red: 0x2D / 255, green: 0xD4 / 255, blue: 0xBF / 255)
+  private static let paper = Color(red: 0xF4 / 255, green: 0xFB / 255, blue: 0xFA / 255)
+  private static let spark = Color(red: 0xFF / 255, green: 0xD2 / 255, blue: 0x3F / 255)
 
   var body: some View {
     GeometryReader { space in
       let side = min(space.size.width, space.size.height)
+      // The mark keeps the icon's margin inside its ground.
+      let unit = side * 0.78 / 256
       ZStack {
-        RoundedRectangle(cornerRadius: side * 0.42, style: .continuous)
-          .fill(Self.skin)
-        HStack(spacing: side * 0.2) {
-          Capsule().fill(Self.ink).frame(width: side * 0.09, height: side * 0.26)
-          Capsule().fill(Self.ink).frame(width: side * 0.09, height: side * 0.26)
-        }
-        .offset(y: -side * 0.04)
+        RoundedRectangle(cornerRadius: side * 0.24, style: .continuous)
+          .fill(Self.ink)
+        arc(Self.ring, from: 135, unit: unit)
+        arc(Self.skin, from: 315, unit: unit)
+        Capsule().fill(Self.paper)
+          .frame(width: unit * 38, height: unit * 82)
+          .offset(y: unit * 25)
+        Circle().fill(Self.spark)
+          .frame(width: unit * 42, height: unit * 42)
+          .offset(y: unit * -51)
         if waiting {
           Circle()
             .fill(Color.orange)
@@ -55,6 +64,15 @@ struct Blob: View {
     }
     .aspectRatio(1, contentMode: .fit)
     .accessibilityHidden(true)
+  }
+
+  /// One open ring: 154 degrees, clockwise from `degrees` past three o'clock.
+  private func arc(_ color: Color, from degrees: Double, unit: CGFloat) -> some View {
+    Circle()
+      .trim(from: 0, to: 0.428)
+      .stroke(color, style: StrokeStyle(lineWidth: unit * 26, lineCap: .round))
+      .frame(width: unit * 212, height: unit * 212)
+      .rotationEffect(.degrees(degrees))
   }
 }
 
@@ -122,8 +140,7 @@ struct HomeCard<Content: View>: View {
   }
 }
 
-/// Home-screen illustration. The two eyes stay at the same angle and spacing
-/// as the small Blobby used by the lock-screen widgets.
+/// Home-screen illustration: an agent's face, not the product's mark (`Blob`).
 struct CornerAgent: View {
   let tint: Color
   var size: CGFloat = 66
@@ -153,7 +170,7 @@ struct CornerAgent: View {
 
 struct QuickChatWidget: Widget {
   var body: some WidgetConfiguration {
-    StaticConfiguration(kind: "co.vstorm.agenticos.quick", provider: QuickProvider()) { _ in
+    StaticConfiguration(kind: "app.inerwork.mobile.quick", provider: QuickProvider()) { _ in
       QuickChatCard()
     }
     .configurationDisplayName("quick.name")
@@ -260,7 +277,7 @@ struct RecentProvider: TimelineProvider {
 
 struct RecentChatsWidget: Widget {
   var body: some WidgetConfiguration {
-    StaticConfiguration(kind: "co.vstorm.agenticos.recent", provider: RecentProvider()) { entry in
+    StaticConfiguration(kind: "app.inerwork.mobile.recent", provider: RecentProvider()) { entry in
       RecentCard(entry: entry)
     }
     .configurationDisplayName("recent.name")

@@ -23,7 +23,7 @@ struct EndActivityArgs: Decodable {
 /// What the agents are doing, on the lock screen and in the Dynamic Island
 /// (#2097): the iOS half of `live.rs`. The console decides what is live; this
 /// starts, updates and ends the activities, which the widget extension draws.
-/// Their buttons are `agenticos://activity/...` links, so a decision made from
+/// Their buttons are `inerwork://activity/...` links, so a decision made from
 /// the lock screen goes through the app's lock and is made by the console.
 class LiveActivityPlugin: Plugin {
   @objc public func show(_ invoke: Invoke) throws {

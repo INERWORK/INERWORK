@@ -171,37 +171,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A new chat in AgenticOS"
+            "value": "A new chat in Inerwork"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nowy czat w AgenticOS"
+            "value": "Nowy czat w Inerwork"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ein neuer Chat in AgenticOS"
+            "value": "Ein neuer Chat in Inerwork"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un chat nuevo en AgenticOS"
+            "value": "Un chat nuevo en Inerwork"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Una nuova chat in AgenticOS"
+            "value": "Una nuova chat in Inerwork"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un chat nou în AgenticOS"
+            "value": "Un chat nou în Inerwork"
           }
         }
       }
@@ -417,37 +417,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open AgenticOS"
+            "value": "Open Inerwork"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz AgenticOS"
+            "value": "Otwórz Inerwork"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "AgenticOS öffnen"
+            "value": "Inerwork öffnen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre AgenticOS"
+            "value": "Abre Inerwork"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apri AgenticOS"
+            "value": "Apri Inerwork"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deschide AgenticOS"
+            "value": "Deschide Inerwork"
           }
         }
       }
@@ -843,37 +843,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pin an agent on its page in AgenticOS"
+            "value": "Pin an agent on its page in Inerwork"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przypnij agenta na jego stronie w AgenticOS"
+            "value": "Przypnij agenta na jego stronie w Inerwork"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hefte einen Agenten auf seiner Seite in AgenticOS an"
+            "value": "Hefte einen Agenten auf seiner Seite in Inerwork an"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fija un agente en su página de AgenticOS"
+            "value": "Fija un agente en su página de Inerwork"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fissa un agent nella sua pagina in AgenticOS"
+            "value": "Fissa un agent nella sua pagina in Inerwork"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fixează un agent pe pagina lui din AgenticOS"
+            "value": "Fixează un agent pe pagina lui din Inerwork"
           }
         }
       }
@@ -1048,37 +1048,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ask AgenticOS"
+            "value": "Ask Inerwork"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zapytaj AgenticOS"
+            "value": "Zapytaj Inerwork"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "AgenticOS fragen"
+            "value": "Inerwork fragen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pregúntale a AgenticOS"
+            "value": "Pregúntale a Inerwork"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chiedi ad AgenticOS"
+            "value": "Chiedi a Inerwork"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Întreabă AgenticOS"
+            "value": "Întreabă Inerwork"
           }
         }
       }

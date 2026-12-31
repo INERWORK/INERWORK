@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="AgenticOS">
-  <title>AgenticOS</title>
-  <rect width="1024" height="1024" fill="#201A3D"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Inerwork">
+  <title>Inerwork</title>
+  <rect width="1024" height="1024" fill="#0B2B2E"/>
   <g transform="translate(134 134) scale(2.99)"><path fill="none" stroke="#2DD4BF" stroke-width="26" stroke-linecap="round" d="M163 27.4A106 106 0 0 0 53 203"/><path fill="none" stroke="#99F6E4" stroke-width="26" stroke-linecap="round" d="M93 228.600A106 106 0 0 0 203 53"/><rect x="109" y="112" width="38" height="82" rx="19" fill="#F4FBFA"/><circle cx="128" cy="77" r="21" fill="#FFD23F"/></g>
 </svg>

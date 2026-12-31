@@ -1,4 +1,4 @@
-package co.vstorm.agenticos
+package app.inerwork.mobile
 
 import android.app.PendingIntent
 import android.content.Intent
@@ -22,7 +22,7 @@ class AskTileService : TileService() {
     }
 
     override fun onClick() {
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("agenticos://activity/open?path=%2Fchat"))
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("inerwork://activity/open?path=%2Fchat"))
             .setPackage(packageName)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {

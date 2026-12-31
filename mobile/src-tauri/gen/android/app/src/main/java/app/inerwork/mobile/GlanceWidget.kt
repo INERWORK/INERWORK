@@ -1,4 +1,4 @@
-package co.vstorm.agenticos
+package app.inerwork.mobile
 
 import android.app.Activity
 import android.app.PendingIntent
@@ -43,7 +43,7 @@ class GlanceWidget : AppWidgetProvider() {
         private fun link(context: Context, path: String, request: Int): PendingIntent {
             val intent = Intent(
                 Intent.ACTION_VIEW,
-                Uri.parse("agenticos://activity/open?path=" + Uri.encode(path)),
+                Uri.parse("inerwork://activity/open?path=" + Uri.encode(path)),
             ).setPackage(context.packageName)
             return PendingIntent.getActivity(
                 context,

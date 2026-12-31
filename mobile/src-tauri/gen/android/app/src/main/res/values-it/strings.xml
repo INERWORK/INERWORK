@@ -7,9 +7,9 @@
     <string name="shortcut_chat_long">Apri la chat</string>
     <string name="shortcut_approvals">Approvazioni</string>
     <string name="shortcut_approvals_long">Approvazioni che ti aspettano</string>
-    <string name="tile_ask">Chiedi ad AgenticOS</string>
+    <string name="tile_ask">Chiedi a Inerwork</string>
     <string name="widget_description">Cosa ti aspetta e cosa è in corso</string>
-    <string name="widget_never">Apri AgenticOS</string>
+    <string name="widget_never">Apri Inerwork</string>
     <!-- What the widget picker shows before any count. -->
     <string name="widget_approvals_preview">ti aspetta</string>
     <string name="widget_running_preview">in corso</string>
@@ -23,7 +23,7 @@
     </plurals>
     <!-- What device management may set (app_restrictions.xml). -->
     <string name="managed_server_url">Indirizzo del server</string>
-    <string name="managed_server_url_hint">Il server AgenticOS a cui si connette l\'app.</string>
+    <string name="managed_server_url_hint">Il server Inerwork a cui si connette l\'app.</string>
     <string name="managed_server_locked">Solo questo server</string>
     <string name="managed_biometric_lock">Blocco biometrico</string>
     <string-array name="managed_lock_entries">
@@ -49,5 +49,5 @@
     <string name="widget_budget_left">budget rimanente</string>
     <string name="widget_pinned_name">Agent fissati</string>
     <string name="widget_pinned_description">Avvia una chat con un agent fissato</string>
-    <string name="widget_pinned_empty">Fissa un agent in AgenticOS per vederlo qui</string>
+    <string name="widget_pinned_empty">Fissa un agent in Inerwork per vederlo qui</string>
 </resources>

@@ -1,4 +1,4 @@
-package co.vstorm.agenticos
+package app.inerwork.mobile
 
 import android.Manifest
 import android.app.Activity
@@ -24,7 +24,7 @@ import app.tauri.plugin.Plugin
  *
  * The console decides what is live and says so through the app's
  * `show_activity` and `end_activity`; this draws it. Every button on it is an
- * `agenticos://activity/...` link back into the app, so a decision goes through
+ * `inerwork://activity/...` link back into the app, so a decision goes through
  * the app's lock and is made by the console, with its own session - the same
  * request its own Approve button makes.
  */
@@ -99,7 +99,7 @@ class LiveActivityPlugin(private val activity: Activity) : Plugin(activity) {
         // A question waits on the person as an approval does; a call is going on.
         val waiting = deciding || args.kind == "question"
         val calling = args.kind == "call"
-        val open = "agenticos://activity/open?path=" + Uri.encode(args.path)
+        val open = "inerwork://activity/open?path=" + Uri.encode(args.path)
         val builder = NotificationCompat.Builder(activity, if (waiting) URGENT else QUIET)
             .setSmallIcon(R.drawable.ic_stat_agenticos)
             .setContentTitle(args.title)
@@ -124,7 +124,7 @@ class LiveActivityPlugin(private val activity: Activity) : Plugin(activity) {
         }
         if (args.kind == "run") builder.setProgress(0, 0, true)
         if (deciding) {
-            builder.addAction(0, args.approveLabel ?: "Review approval", link("agenticos://activity/open?path=${Uri.encode(args.path)}"))
+            builder.addAction(0, args.approveLabel ?: "Review approval", link("inerwork://activity/open?path=${Uri.encode(args.path)}"))
         }
         manager.notify(args.id.hashCode(), builder.build())
         invoke.resolve()

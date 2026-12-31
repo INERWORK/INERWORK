@@ -5,7 +5,7 @@ options:
   createIntermediateGroups: true
 settings:
   base:
-    DEV_APP_ID: co.vstorm.agenticos.devsim
+    DEV_APP_ID: app.inerwork.mobile.devsim
     CURRENT_PROJECT_VERSION: "8"
     MARKETING_VERSION: 0.1.5
     CODE_SIGN_STYLE: Automatic
@@ -30,23 +30,23 @@ targets:
     info:
       path: Info.plist
       properties:
-        CFBundleDisplayName: AgenticOS Dev
+        CFBundleDisplayName: Inerwork Dev
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         WidgetDataGroup: "$(AppIdentifierPrefix)$(DEV_APP_ID).widget-data"
-        ActivityScheme: agenticos-dev
+        ActivityScheme: inerwork-dev
         CADisableMinimumFrameDurationOnPhone: true
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSCameraUsageDescription: Scan a pairing code or add a photo to a message.
         NSMicrophoneUsageDescription: Dictate a message or talk to an agent.
         NSPhotoLibraryUsageDescription: Select a photo for a message.
-        NSFaceIDUsageDescription: Unlock AgenticOS Dev.
+        NSFaceIDUsageDescription: Unlock Inerwork Dev.
         NSSpeechRecognitionUsageDescription: Transcribe your message. Audio may be sent to Apple if local recognition is unavailable.
         CFBundleURLTypes:
           - CFBundleURLName: "$(PRODUCT_BUNDLE_IDENTIFIER)"
-            CFBundleURLSchemes: [agenticos-dev]
-        NSLocalNetworkUsageDescription: "Connect to the AgenticOS server you selected."
+            CFBundleURLSchemes: [inerwork-dev]
+        NSLocalNetworkUsageDescription: "Connect to the Inerwork server you selected."
     dependencies:
       - sdk: WebKit.framework
       - sdk: Metal.framework
@@ -68,11 +68,11 @@ targets:
     info:
       path: Widgets-Info.plist
       properties:
-        CFBundleDisplayName: AgenticOS Dev
+        CFBundleDisplayName: Inerwork Dev
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         WidgetDataGroup: "$(AppIdentifierPrefix)$(DEV_APP_ID).widget-data"
-        ActivityScheme: agenticos-dev
+        ActivityScheme: inerwork-dev
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:

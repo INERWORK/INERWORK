@@ -171,37 +171,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "To unlock AgenticOS."
+            "value": "To unlock Inerwork."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aby odblokować AgenticOS."
+            "value": "Aby odblokować Inerwork."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Um AgenticOS zu entsperren."
+            "value": "Um Inerwork zu entsperren."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para desbloquear AgenticOS."
+            "value": "Para desbloquear Inerwork."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Per sbloccare AgenticOS."
+            "value": "Per sbloccare Inerwork."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pentru a debloca AgenticOS."
+            "value": "Pentru a debloca Inerwork."
           }
         }
       }

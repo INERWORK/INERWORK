@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>AgenticOS</string>
+	<string>Inerwork</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -23,10 +23,10 @@
 		<dict>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>agenticos</string>
+				<string>inerwork</string>
 			</array>
 			<key>CFBundleURLName</key>
-			<string>agenticos</string>
+			<string>inerwork</string>
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
@@ -38,7 +38,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>To scan the pairing code your console shows, and to take a photo for a message.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>To unlock AgenticOS.</string>
+	<string>To unlock Inerwork.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>To transcribe a dictated message. If on-device recognition is unavailable, iOS may send the recording to Apple.</string>
 	<key>NSMicrophoneUsageDescription</key>
@@ -53,7 +53,7 @@
 			<key>UIApplicationShortcutItemTitle</key>
 			<string>Call an agent</string>
 			<key>UIApplicationShortcutItemType</key>
-			<string>agenticos://activity/start?mode=call</string>
+			<string>inerwork://activity/start?mode=call</string>
 		</dict>
 		<dict>
 			<key>UIApplicationShortcutItemIconSymbolName</key>
@@ -61,7 +61,7 @@
 			<key>UIApplicationShortcutItemTitle</key>
 			<string>Dictate</string>
 			<key>UIApplicationShortcutItemType</key>
-			<string>agenticos://activity/start?mode=dictate</string>
+			<string>inerwork://activity/start?mode=dictate</string>
 		</dict>
 		<dict>
 			<key>UIApplicationShortcutItemIconSymbolName</key>
@@ -69,7 +69,7 @@
 			<key>UIApplicationShortcutItemTitle</key>
 			<string>New chat</string>
 			<key>UIApplicationShortcutItemType</key>
-			<string>agenticos://activity/open?path=%2Fchat</string>
+			<string>inerwork://activity/open?path=%2Fchat</string>
 		</dict>
 		<dict>
 			<key>UIApplicationShortcutItemIconSymbolName</key>
@@ -77,7 +77,7 @@
 			<key>UIApplicationShortcutItemTitle</key>
 			<string>Approvals</string>
 			<key>UIApplicationShortcutItemType</key>
-			<string>agenticos://activity/open?path=%2Fruns%3Ftab%3Dapprovals</string>
+			<string>inerwork://activity/open?path=%2Fruns%3Ftab%3Dapprovals</string>
 		</dict>
 	</array>
 	<key>UILaunchStoryboardName</key>

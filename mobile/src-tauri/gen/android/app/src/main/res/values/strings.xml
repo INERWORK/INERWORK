@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">"AgenticOS"</string>
-    <string name="main_activity_title">"AgenticOS"</string>
+    <string name="app_name">"Inerwork"</string>
+    <string name="main_activity_title">"Inerwork"</string>
     <!-- The launcher's shortcuts and the Quick Settings tile. -->
     <string name="shortcut_call">Voice call</string>
     <string name="shortcut_call_long">Call your agent</string>
@@ -10,9 +10,9 @@
     <string name="shortcut_chat_long">Open the chat</string>
     <string name="shortcut_approvals">Approvals</string>
     <string name="shortcut_approvals_long">Approvals waiting for you</string>
-    <string name="tile_ask">Ask AgenticOS</string>
+    <string name="tile_ask">Ask Inerwork</string>
     <string name="widget_description">What is waiting for you and what is running</string>
-    <string name="widget_never">Open AgenticOS</string>
+    <string name="widget_never">Open Inerwork</string>
     <!-- What the widget picker shows before any count. -->
     <string name="widget_approvals_preview">waiting for you</string>
     <string name="widget_running_preview">running</string>
@@ -26,7 +26,7 @@
     </plurals>
     <!-- What device management may set (app_restrictions.xml). -->
     <string name="managed_server_url">Server address</string>
-    <string name="managed_server_url_hint">The AgenticOS server the app connects to.</string>
+    <string name="managed_server_url_hint">The Inerwork server the app connects to.</string>
     <string name="managed_server_locked">Only this server</string>
     <string name="managed_biometric_lock">Biometric lock</string>
     <string-array name="managed_lock_entries">
@@ -57,5 +57,5 @@
     <string name="widget_budget_left">budget left</string>
     <string name="widget_pinned_name">Pinned agents</string>
     <string name="widget_pinned_description">Start a chat with an agent you pinned</string>
-    <string name="widget_pinned_empty">Pin an agent in AgenticOS to see it here</string>
+    <string name="widget_pinned_empty">Pin an agent in Inerwork to see it here</string>
 </resources>

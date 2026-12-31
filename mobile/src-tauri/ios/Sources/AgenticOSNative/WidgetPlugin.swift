@@ -41,7 +41,7 @@ class WidgetPlugin: Plugin {
     try WidgetStore.write(.counts, WidgetCounts(
       approvals: args.approvals, running: args.running, budgetLeft: args.budget_left,
       countedAt: Date()))
-    WidgetCenter.shared.reloadTimelines(ofKind: "co.vstorm.agenticos.glance")
+    WidgetCenter.shared.reloadTimelines(ofKind: "app.inerwork.mobile.glance")
     invoke.resolve()
   }
 
@@ -59,7 +59,7 @@ class WidgetPlugin: Plugin {
       invoke.resolve()
       return
     }
-    WidgetCenter.shared.reloadTimelines(ofKind: "co.vstorm.agenticos.recent")
+    WidgetCenter.shared.reloadTimelines(ofKind: "app.inerwork.mobile.recent")
     invoke.resolve()
   }
 }

@@ -19,12 +19,12 @@ case "${1:-simulator}" in
     ;;
   *) exit 2 ;;
 esac
-if [[ "${DEV_BUNDLE:-}" == co.vstorm.agenticos ]]; then
+if [[ "${DEV_BUNDLE:-}" == app.inerwork.mobile ]]; then
   echo "Use a development bundle identifier." >&2
   exit 2
 fi
 export TAURI_CONFIG
-TAURI_CONFIG=$(printf '{"identifier":"%s","productName":"AgenticOS Dev","version":"0.1.5","plugins":{"deep-link":{"mobile":[{"scheme":["agenticos-dev"],"appLink":false}]}}}' "${DEV_BUNDLE:-co.vstorm.agenticos.devsim}")
+TAURI_CONFIG=$(printf '{"identifier":"%s","productName":"Inerwork Dev","version":"0.1.5","plugins":{"deep-link":{"mobile":[{"scheme":["inerwork-dev"],"appLink":false}]}}}' "${DEV_BUNDLE:-app.inerwork.mobile.devsim}")
 cargo rustc --crate-type staticlib --manifest-path ../src-tauri/Cargo.toml --locked \
   --target "$triple" --lib --features tauri/custom-protocol -j4
 mkdir -p "Libs/$sdk"

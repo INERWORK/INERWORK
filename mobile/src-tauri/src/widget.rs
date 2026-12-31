@@ -46,7 +46,7 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
         .setup(|app, api| {
             #[cfg(target_os = "android")]
             app.manage(Native(
-                api.register_android_plugin("co.vstorm.agenticos", "WidgetPlugin")?,
+                api.register_android_plugin("app.inerwork.mobile", "WidgetPlugin")?,
             ));
             #[cfg(target_os = "ios")]
             app.manage(Native(api.register_ios_plugin(init_plugin_widget)?));
