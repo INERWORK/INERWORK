@@ -1,14 +1,14 @@
 ---
-source_sha: "2de4b6562f30"
+source_sha: "532909df8d03"
 title: "Hilfe und Beiträge"
 description: "Ein reproduzierbares Problem melden oder eine gezielte Verbesserung beitragen."
 ---
 
 # Hilfe und Beiträge { #get-help-and-contribute }
 
-Melden Sie reproduzierbare Fehler über die [Issue-Vorlagen](https://github.com/vstorm-co/agenticos/issues/new/choose), nachdem Sie vorhandene Meldungen geprüft haben. Nennen Sie Release oder Commit, Deployment-Typ, Modell und Werkzeuge, erwartetes und tatsächliches Ergebnis sowie eine minimale synthetische Eingabe.
+Melden Sie reproduzierbare Fehler über die [Issue-Vorlagen](https://github.com/Forks-inc/agenticos/issues/new/choose), nachdem Sie vorhandene Meldungen geprüft haben. Nennen Sie Release oder Commit, Deployment-Typ, Modell und Werkzeuge, erwartetes und tatsächliches Ergebnis sowie eine minimale synthetische Eingabe.
 
-Fügen Sie keine Zugangsdaten oder privaten Dokumente hinzu. Melden Sie vermutete Sicherheitslücken privat gemäß [SECURITY.md](https://github.com/vstorm-co/agenticos/blob/main/SECURITY.md), nicht als öffentliche Reproduktion.
+Fügen Sie keine Zugangsdaten oder privaten Dokumente hinzu. Melden Sie vermutete Sicherheitslücken privat gemäß [SECURITY.md](https://github.com/Forks-inc/agenticos/blob/main/SECURITY.md), nicht als öffentliche Reproduktion.
 
 ## Vor einer Installationsmeldung { #before-reporting-an-installation-problem }
 
@@ -16,6 +16,6 @@ Prüfen Sie [Installation](install.md) und [Deployment-Konfiguration](deployment
 
 ## Beitragen oder Implementierungshilfe vereinbaren { #contribute-or-scope-implementation-help }
 
-Lesen Sie vor Verhaltensänderungen [CONTRIBUTING.md](https://github.com/vstorm-co/agenticos/blob/main/CONTRIBUTING.md), [Architektur](architecture.md) und die passende Anleitung. Eine fokussierte Dokumentationskorrektur oder reproduzierbare Meldung ist hilfreich. Stimmen Sie größere Änderungen mit Maintainern im Repository ab.
+Lesen Sie vor Verhaltensänderungen [CONTRIBUTING.md](https://github.com/Forks-inc/agenticos/blob/main/CONTRIBUTING.md), [Architektur](architecture.md) und die passende Anleitung. Eine fokussierte Dokumentationskorrektur oder reproduzierbare Meldung ist hilfreich. Stimmen Sie größere Änderungen mit Maintainern im Repository ab.
 
-Kontaktieren Sie [Vstorm](https://vstorm.co/) oder Kacper für Kundeninfrastruktur, Dokumentation, Prozesse und individuelle Entwicklung. Supportzusagen werden separat vereinbart. Community-Issues sind kein vertragliches Antwort-SLA.
+Kontaktieren Sie [das Inerwork-Team](https://github.com/Forks-inc/agenticos/issues) für Kundeninfrastruktur, Dokumentation, Prozesse und individuelle Entwicklung. Supportzusagen werden separat vereinbart. Community-Issues sind kein vertragliches Antwort-SLA.

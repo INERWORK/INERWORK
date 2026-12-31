@@ -1,6 +1,6 @@
 # Learn
 
-The sections below are the recommended way to learn AgenticOS, in order. Read
+The sections below are the recommended way to learn Inerwork, in order. Read
 them as a course: each one assumes the ones before it, and none of them assumes
 you have read the source.
 

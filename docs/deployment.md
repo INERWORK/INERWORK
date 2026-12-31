@@ -44,7 +44,7 @@ a null against `APP_NAME` and `SITE` in `frontend/src/lib/`; the backend resolve
 it against `settings.PROJECT_NAME` for the mail it sends itself.
 
 The name also reaches what the backend names after the product. Each keeps the
-product's own name, `AgenticOS`, until one is set:
+product's own name, `Inerwork`, until one is set:
 
 | Where | When a rename reaches it |
 |---|---|
@@ -182,7 +182,7 @@ Deployment administrators can require two-step verification in **Admin → Deplo
 
 Personal-session administration and sharing use the organization that owns the resource, even when another organization is selected. Declining your own invitation remains available under an organization-only MFA policy; a deployment-wide MFA requirement still applies. A self-export containing any protected organization content requires a verified session and is refused as a whole without it. An export containing only account metadata, bare memberships or content from organizations without the requirement remains available.
 
-An existing session without verified MFA can still reach authenticator setup. Access resumes after enrolling an authenticator or signing in with verified MFA. With OIDC, AgenticOS uses the accepted context in the ID token. Existing API keys and service identities keep their existing authorization. Intentionally anonymous public links remain public.
+An existing session without verified MFA can still reach authenticator setup. Access resumes after enrolling an authenticator or signing in with verified MFA. With OIDC, Inerwork uses the accepted context in the ID token. Existing API keys and service identities keep their existing authorization. Intentionally anonymous public links remain public.
 
 The deployment user list and the organization member list for administrators show whether a local authenticator is enabled and whether OIDC MFA has previously been verified. The OIDC badge records the latest verification. Access checks use the current session.
 

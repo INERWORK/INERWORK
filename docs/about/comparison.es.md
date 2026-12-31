@@ -1,17 +1,17 @@
 ---
-source_sha: "9a4f545a35b8"
-title: "Compara AgenticOS"
-seo_title: "Comparativas de AgenticOS: capa soberana de agents de IA"
-description: "Compara AgenticOS con Claude, ChatGPT, Copilot Studio, Dify, n8n, Kortix, LobeHub, Onyx, Open WebUI, Langdock, Dust, deepset y los agents en Slack."
+source_sha: "a2b674aa4696"
+title: "Compara Inerwork"
+seo_title: "Comparativas de Inerwork: capa soberana de agents de IA"
+description: "Compara Inerwork con Claude, ChatGPT, Copilot Studio, Dify, n8n, Kortix, LobeHub, Onyx, Open WebUI, Langdock, Dust, deepset y los agents en Slack."
 ---
 
-# Compara AgenticOS { #compare-agenticos }
+# Compara Inerwork { #compare-inerwork }
 
-La mayoría de los productos de este ámbito son una de cinco cosas: una app de asistente, un builder de agents, un servicio de compañero de equipo, una plataforma empresarial entregada o un agent de programación. AgenticOS es una capa soberana para los agents de una empresa que operas tú mismo. El punto de partida suele ser el mismo: las personas usan sus propias cuentas de IA, así que el conocimiento, la memoria y el gasto quedan fuera de la empresa, y TI quiere en su lugar un único sitio gobernado. Estas guías muestran dónde encaja cada opción y qué añade AgenticOS.
+La mayoría de los productos de este ámbito son una de cinco cosas: una app de asistente, un builder de agents, un servicio de compañero de equipo, una plataforma empresarial entregada o un agent de programación. Inerwork es una capa soberana para los agents de una empresa que operas tú mismo. El punto de partida suele ser el mismo: las personas usan sus propias cuentas de IA, así que el conocimiento, la memoria y el gasto quedan fuera de la empresa, y TI quiere en su lugar un único sitio gobernado. Estas guías muestran dónde encaja cada opción y qué añade Inerwork.
 
-Mantenido por el equipo de AgenticOS. Fuentes de los proveedores revisadas el 21 de octubre de 2026 para las guías originales (las de OpenAI Frontier el 14 de octubre), el 2 de noviembre para Muse, Claude Duet, Grok Bot y OpenBot, y el 26 de noviembre de 2026 para las guías añadidas entonces: plataformas de código abierto, proveedores europeos, agents en Slack, el stack DIY y las condiciones de licencia. Revisar antes del 27 de febrero de 2027, o antes si un proveedor cambia la oferta que describe una guía. Cada guía indica sus fuentes. Para estas guías no se ha utilizado ninguna cuenta de un competidor.
+Mantenido por el equipo de Inerwork. Fuentes de los proveedores revisadas el 21 de octubre de 2026 para las guías originales (las de OpenAI Frontier el 14 de octubre), el 2 de noviembre para Muse, Claude Duet, Grok Bot y OpenBot, y el 26 de noviembre de 2026 para las guías añadidas entonces: plataformas de código abierto, proveedores europeos, agents en Slack, el stack DIY y las condiciones de licencia. Revisar antes del 27 de febrero de 2027, o antes si un proveedor cambia la oferta que describe una guía. Cada guía indica sus fuentes. Para estas guías no se ha utilizado ninguna cuenta de un competidor.
 
-Las funciones de AgenticOS se actualizaron el 27 de noviembre de 2026 con v1.95.0 en todas las guías. Las fechas anteriores de revisión de los proveedores no cambian; esta actualización no es una nueva auditoría de precios.
+Las funciones de Inerwork se actualizaron el 27 de noviembre de 2026 con v1.95.0 en todas las guías. Las fechas anteriores de revisión de los proveedores no cambian; esta actualización no es una nueva auditoría de precios.
 
 ## Elige la guía para tu decisión { #pick-the-guide-for-your-decision }
 
@@ -36,7 +36,7 @@ Las funciones de AgenticOS se actualizaron el 27 de noviembre de 2026 con v1.95.
 
 | Producto | Qué es | Dónde se ejecuta | Código fuente | Modelos |
 | --- | --- | --- | --- | --- |
-| **AgenticOS** | Una capa soberana para los agents de la empresa, construida en un navegador | Tu infraestructura | Apache-2.0 | 28 providers, incluidos los locales |
+| **Inerwork** | Una capa soberana para los agents de la empresa, construida en un navegador | Tu infraestructura | Apache-2.0 | 28 providers, incluidos los locales |
 | Claude Team / Enterprise | El workspace de asistente de Anthropic | La nube de Anthropic | Propietario | Solo Claude |
 | ChatGPT Business / Enterprise | El workspace de asistente de OpenAI, con agents de workspace | La nube de OpenAI | Propietario | Solo OpenAI |
 | Copilot Studio | Un builder de agents low-code sobre Power Platform | La nube de Microsoft | Propietario | Modelos de OpenAI y Anthropic, además de Azure Foundry |
@@ -77,7 +77,7 @@ Aquí la soberanía significa cuatro cosas que decides tú: dónde se ejecuta el
 
 | Producto | Dónde se ejecuta | Qué modelos puedes usar | Qué te permite la licencia | Inicio de sesión, auditoría y control del gasto |
 | --- | --- | --- | --- | --- |
-| **AgenticOS** | Tu infraestructura; una instalación nueva no envía prompts ni documentos a ninguna parte, y el diagnóstico está activado por defecto y se puede desactivar | Cualquiera de los 28 providers, o solo modelos locales | Apache-2.0: leerlo, modificarlo, ponerle tu marca y operarlo para otros; el parser de PDF por defecto es AGPL-3.0, así que una imagen modificada que sirvas a otros les debe su código fuente ([detalles](../licenses.md#the-agpl-component)) | Inicio de sesión: SSO OIDC, LDAP y Kerberos · Auditoría: registro con detección de manipulaciones · Gasto: budgets por agent y por organización · todo en cada despliegue |
+| **Inerwork** | Tu infraestructura; una instalación nueva no envía prompts ni documentos a ninguna parte, y el diagnóstico está activado por defecto y se puede desactivar | Cualquiera de los 28 providers, o solo modelos locales | Apache-2.0: leerlo, modificarlo, ponerle tu marca y operarlo para otros; el parser de PDF por defecto es AGPL-3.0, así que una imagen modificada que sirvas a otros les debe su código fuente ([detalles](../licenses.md#the-agpl-component)) | Inicio de sesión: SSO OIDC, LDAP y Kerberos · Auditoría: registro con detección de manipulaciones · Gasto: budgets por agent y por organización · todo en cada despliegue |
 | Claude Team / Enterprise | La nube de Anthropic | Solo Claude | Propietaria | Inicio de sesión: SSO en Team y Enterprise · Auditoría: Enterprise, 180 días de eventos · Gasto: límites por organización y por usuario |
 | ChatGPT Business / Enterprise | La nube de OpenAI; en Enterprise, residencia del almacenamiento en diez regiones | Solo OpenAI | Propietaria | Inicio de sesión: SSO SAML en Business; SCIM y control de acceso basado en roles en Enterprise · Auditoría: Compliance API en Enterprise y Edu · Gasto: bolsas de créditos y límites de exceso |
 | Copilot Studio | La nube de Microsoft, en entornos de Power Platform | Modelos GPT por defecto, modelos Claude, modelos de Azure Foundry facturados aparte | Propietaria | Inicio de sesión: Entra ID · Auditoría: Purview · Gasto: límites mensuales por agent |
@@ -102,21 +102,21 @@ Aquí la soberanía significa cuatro cosas que decides tú: dónde se ejecuta el
 | OpenClaw / NemoClaw | Tu equipo o servidor | Muchos | Código abierto; NemoClaw es la distribución de NVIDIA | Inicio de sesión, auditoría y control de acceso: mínimos en OpenClaw; añadidos por NemoClaw |
 | Wonderful | SaaS multiinquilino, single-tenant, tu nube o on-premises aislado de la red | Enrutados por tarea por la plataforma | Propietaria; los agents y la configuración se exportan desde su UI o su API | Inicio de sesión: no indicado en sus páginas · Auditoría: registros de auditoría en su AI Gateway · Gasto: topes de presupuesto por equipo |
 
-Dify, n8n, Onyx, Open WebUI, LibreChat y deepset también funcionan en tus propios servidores, y Wonderful ofrece un despliegue on-premises aislado de la red. LibreChat también deja las cuatro respuestas en tus manos; AgenticOS añade un budget por agent comprobado antes de cada petición al modelo, aprobaciones decididas por otras personas y muchas organizaciones en un despliegue.
+Dify, n8n, Onyx, Open WebUI, LibreChat y deepset también funcionan en tus propios servidores, y Wonderful ofrece un despliegue on-premises aislado de la red. LibreChat también deja las cuatro respuestas en tus manos; Inerwork añade un budget por agent comprobado antes de cada petición al modelo, aprobaciones decididas por otras personas y muchas organizaciones en un despliegue.
 
-Operar AgenticOS tú mismo no hace locales todos los modelos, parsers y herramientas. Cada servicio externo lo añades tú; consulta [por defecto no sale nada](../data-protection.md#nothing-leaves-by-default).
+Operar Inerwork tú mismo no hace locales todos los modelos, parsers y herramientas. Cada servicio externo lo añades tú; consulta [por defecto no sale nada](../data-protection.md#nothing-leaves-by-default).
 
 ## Los límites de gasto son habituales; dónde se aplican, no { #spend-limits-are-common-where-they-apply-is-not }
 
 Los límites de gasto por sí solos ya no distinguen a un producto. Claude Tag limita el gasto por organización y canal de Slack, Notion por miembro, Hermes Business por miembro del equipo, Amazon Quick por usuario, LiteLLM por clave, equipo y etiqueta, Kortix por workspace, Onyx por workspace o persona, Dust por persona y grupo, y Langdock incluso por agent, en su SaaS de pago.
 
-AgenticOS combina un [budget por agent](../governance.md#budgets), comprobado [antes de cada petición al modelo](../governance.md#enforcement-is-before-the-request) sea cual sea el provider y el canal de la petición, con el [trabajo delegado](../governance.md#delegation-spends-the-parents-budget) cargado al agent que lo delegó, en el producto de código abierto gratuito en tus propios servidores, y registrado en el mismo registro de auditoría que las [aprobaciones](../governance.md#approvals).
+Inerwork combina un [budget por agent](../governance.md#budgets), comprobado [antes de cada petición al modelo](../governance.md#enforcement-is-before-the-request) sea cual sea el provider y el canal de la petición, con el [trabajo delegado](../governance.md#delegation-spends-the-parents-budget) cargado al agent que lo delegó, en el producto de código abierto gratuito en tus propios servidores, y registrado en el mismo registro de auditoría que las [aprobaciones](../governance.md#approvals).
 
 ## Código abierto, con condiciones { #open-source-with-conditions }
 
-La mayoría de los rivales de código abierto añaden condiciones: Apache modificada (Dify, FastGPT), la Sustainable Use License (n8n), la Elastic License 2.0 (Kortix desde febrero de 2026), licencias propias (LobeHub, Open WebUI) o directorios enterprise (Onyx, LiteLLM, Langfuse). AgenticOS es Apache-2.0 y no reserva nada para una edición de pago. [Las condiciones de licencia comparadas](licence-terms.md) citan las cláusulas.
+La mayoría de los rivales de código abierto añaden condiciones: Apache modificada (Dify, FastGPT), la Sustainable Use License (n8n), la Elastic License 2.0 (Kortix desde febrero de 2026), licencias propias (LobeHub, Open WebUI) o directorios enterprise (Onyx, LiteLLM, Langfuse). Inerwork es Apache-2.0 y no reserva nada para una edición de pago. [Las condiciones de licencia comparadas](licence-terms.md) citan las cláusulas.
 
-## Lo que AgenticOS aporta a cada comparación { #what-agenticos-brings-to-every-comparison }
+## Lo que Inerwork aporta a cada comparación { #what-inerwork-brings-to-every-comparison }
 
 Estos puntos recorren todas las guías, así que se exponen una sola vez aquí.
 
@@ -128,11 +128,11 @@ Estos puntos recorren todas las guías, así que se exponen una sola vez aquí.
 - **Un agent, todas las superficies.** El mismo agent publicado responde en el chat web, un widget, una página alojada, la API HTTP, un WebSocket, Slack, Microsoft Teams, Telegram, Mattermost, Discord, Matrix, SMS, correo electrónico e iMessage, atiende [llamadas telefónicas](../voice.md#telephone-calls), y otros agents lo alcanzan por [A2A](../channels.md#a2a). Consulta [superficies](../channels.md).
 - **Apps de escritorio y de teléfono.** La [app de escritorio](../desktop.md) añade la pregunta rápida, el trabajo en una carpeta aprobada de tu ordenador y agents de programación locales como Claude Code y Codex. La [app de teléfono](../mobile.md) muestra las aprobaciones pendientes en un widget y recibe contenido compartido desde otras apps.
 - **Probado antes de publicarse.** Los [eval runs](../evals.md) puntúan una versión contra un dataset versionado y una baseline, las [suites](../evals.md#suites) pueden bloquear la promoción y el [asistente de autoría](../authoring.md) propone cambios a partir de evidencias.
-- **Personas y agents en un mismo lugar.** Un [proyecto](../projects.md) da a un equipo y a sus agents archivos, instrucciones y chats compartidos, y el [coding agent](../reference/capabilities.md#coding-agent) pasa el trabajo de software a Claude Code o Codex en un sandbox. [AgenticOS también es un servidor MCP](../mcp.md#agenticos-as-an-mcp-server), así que esas herramientas pueden listar y ejecutar los agents de la empresa.
+- **Personas y agents en un mismo lugar.** Un [proyecto](../projects.md) da a un equipo y a sus agents archivos, instrucciones y chats compartidos, y el [coding agent](../reference/capabilities.md#coding-agent) pasa el trabajo de software a Claude Code o Codex en un sandbox. [Inerwork también es un servidor MCP](../mcp.md#inerwork-as-an-mcp-server), así que esas herramientas pueden listar y ejecutar los agents de la empresa.
 - **Extensible en código.** Una [capability](../howto/add-capability.md) es Python tipado, y [cualquier servidor MCP](../mcp.md) se conecta por URL. La configuración solo puede alcanzar lo que el código ha registrado.
-- **Sin cuota por usuario.** Pagas directamente a tus providers de modelos y operas la infraestructura. Vstorm ofrece ayuda de implementación mediante un acuerdo aparte; consulta [operación e implementación](../rollout.md).
+- **Sin cuota por usuario.** Pagas directamente a tus providers de modelos y operas la infraestructura. Inerwork ofrece ayuda de implementación mediante un acuerdo aparte; consulta [operación e implementación](../rollout.md).
 
-## Lo que AgenticOS todavía no hace { #what-agenticos-does-not-do-yet }
+## Lo que Inerwork todavía no hace { #what-inerwork-does-not-do-yet }
 
 Una comparación que oculta sus propias carencias es un anuncio. Contrasta estos puntos con tus requisitos antes de un piloto.
 
@@ -142,10 +142,10 @@ Una comparación que oculta sus propias carencias es un anuncio. Contrasta estos
 - No hay canal de WhatsApp. Las llamadas telefónicas requieren tu propio número de Twilio.
 - No hay marketplace de plugins o nodos de la comunidad, y hay menos conectores listos que en las suites más grandes.
 - No hay certificaciones de seguridad para un servicio gestionado: certificas tu propio despliegue, y la [página de seguridad](../security.md) relaciona sus controles.
-- AgenticOS incluye un editor visual de workflows con pasos tipados. El trabajo de varios pasos usa delegación, planificación y disparadores.
+- Inerwork incluye un editor visual de workflows con pasos tipados. El trabajo de varios pasos usa delegación, planificación y disparadores.
 - Una vinculación MCP configurada en `writes` confía en las marcas de solo lectura del propio servidor, así que una herramienta que marca mal como de solo lectura se ejecuta sin preguntar; `all` retiene cada llamada. Consulta [lo que MCP no te da](../mcp.md#what-mcp-does-not-get-you).
 - OpenShift no está validado. Un [chart Helm de Kubernetes](../kubernetes.md) mantenido despliega API, worker y consola con servicios de datos externos; Docker Compose sigue siendo la vía para un solo host.
-- Lo operas tú, o acuerdas la operación con Vstorm u otro partner.
+- Lo operas tú, o acuerdas la operación con el equipo de Inerwork u otro partner.
 
 ## Una prueba común { #a-shared-trial }
 
@@ -161,36 +161,36 @@ Para una prueba publicada, informa de las entradas exactas, los resultados reale
 
 ## Preguntas frecuentes { #frequently-asked-questions }
 
-### ¿AgenticOS es de código abierto? { #is-agenticos-open-source }
+### ¿Inerwork es de código abierto? { #is-inerwork-open-source }
 
-Sí. AgenticOS tiene licencia Apache-2.0 y se ejecuta en tu propia infraestructura con Docker Compose. Algunos componentes incluidos tienen sus propias licencias, que se enumeran en la página de [licencias](../licenses.md).
+Sí. Inerwork tiene licencia Apache-2.0 y se ejecuta en tu propia infraestructura con Docker Compose. Algunos componentes incluidos tienen sus propias licencias, que se enumeran en la página de [licencias](../licenses.md).
 
-### ¿AgenticOS es una alternativa autoalojada a ChatGPT Enterprise o Claude Enterprise? { #is-agenticos-a-self-hosted-alternative-to-chatgpt-enterprise-or-claude-enterprise }
+### ¿Inerwork es una alternativa autoalojada a ChatGPT Enterprise o Claude Enterprise? { #is-inerwork-a-self-hosted-alternative-to-chatgpt-enterprise-or-claude-enterprise }
 
 Para los agents que son propiedad de tu organización, sí. Ejecuta agents con cualquiera de los 28 providers de modelos, OpenAI y Anthropic incluidos, con budgets, aprobaciones y registros de auditoría en todos los despliegues. No es un asistente personal para cada empleado; consulta las guías de [ChatGPT](chatgpt.md) y [Claude](claude-apps.md).
 
-### ¿Cuánto cuesta AgenticOS? { #how-much-does-agenticos-cost }
+### ¿Cuánto cuesta Inerwork? { #how-much-does-inerwork-cost }
 
-No hay cuota de licencia ni por puesto. Pagas a tus providers de modelos según sus propias tarifas y operas la infraestructura: bastan [4 vCPU y 8 GB de RAM](../deploy.md) para ejecutarlo. La ayuda de implementación de Vstorm se acuerda por separado.
+No hay cuota de licencia ni por puesto. Pagas a tus providers de modelos según sus propias tarifas y operas la infraestructura: bastan [4 vCPU y 8 GB de RAM](../deploy.md) para ejecutarlo. La ayuda de implementación de Inerwork se acuerda por separado.
 
 ### ¿Qué comparativa debería leer primero? { #which-comparison-should-i-read-first }
 
 Empieza por el tipo de producto que estás valorando: una app de asistente, un builder dentro de una suite en la nube, un builder autoalojado, un servicio de compañero de equipo, una plataforma entregada o un agent de programación. La [tabla del principio](#pick-the-guide-for-your-decision) enlaza cada guía.
 
-### ¿Es AgenticOS lo mismo que Agno AgentOS u otros productos «agent OS»? { #is-agenticos-the-same-as-agno-agentos-or-other-agent-os-products }
+### ¿Es Inerwork lo mismo que Agno AgentOS u otros productos «agent OS»? { #is-inerwork-the-same-as-agno-agentos-or-other-agent-os-products }
 
-No. En 2026 muchos proveedores usan «agent OS» y «agentic OS», entre ellos Agno, Kortix y aiXplain. AgenticOS es la plataforma Apache-2.0 que mantiene Vstorm en github.com/vstorm-co/agenticos. Consulta [AgenticOS vs Agno AgentOS](agno.md).
+No. En 2026 muchos proveedores usan «agent OS» y «agentic OS», entre ellos Agno, Kortix y aiXplain. Inerwork es la plataforma Apache-2.0 en github.com/Forks-inc/agenticos. Consulta [Inerwork vs Agno AgentOS](agno.md).
 
-### ¿Qué plataformas de código abierto están más cerca de AgenticOS? { #which-open-source-platforms-are-closest-to-agenticos }
+### ¿Qué plataformas de código abierto están más cerca de Inerwork? { #which-open-source-platforms-are-closest-to-inerwork }
 
 Kortix CompanyOS y LobeHub describen la misma idea de agents que trabajan en los canales de una empresa; Onyx, Open WebUI y LibreChat son los chats autoalojados que TI suele desplegar primero; y OpenAgents coordina agents de muchos runtimes. La [tabla del principio](#pick-the-guide-for-your-decision) enlaza una guía para cada uno.
 
 ## Otros puntos de partida { #other-starting-points }
 
-Una biblioteca como [Pydantic AI](https://ai.pydantic.dev/) encaja con un agent integrado en tu propia aplicación; AgenticOS se ejecuta sobre ella y añade la aplicación para configurar y operar agents. [OpenClaw](https://github.com/openclaw/openclaw) documenta despliegues personales y de equipos compartidos. [Lindy](https://www.lindy.ai/) ofrece un servicio de compañero de equipo. Son candidatos adicionales, no productos descartados aquí.
+Una biblioteca como [Pydantic AI](https://ai.pydantic.dev/) encaja con un agent integrado en tu propia aplicación; Inerwork se ejecuta sobre ella y añade la aplicación para configurar y operar agents. [OpenClaw](https://github.com/openclaw/openclaw) documenta despliegues personales y de equipos compartidos. [Lindy](https://www.lindy.ai/) ofrece un servicio de compañero de equipo. Son candidatos adicionales, no productos descartados aquí.
 
-Empieza con la [tarea documental](../howto/first-document-agent.md) y después revisa [operación e implementación](../rollout.md). Los maintainers de AgenticOS son los responsables de estas guías.
+Empieza con la [tarea documental](../howto/first-document-agent.md) y después revisa [operación e implementación](../rollout.md). Los maintainers de Inerwork son los responsables de estas guías.
 
-[Muse](muse.md) · [Claude Duet](claude-duet.md) — Fuentes revisadas el 2 de noviembre de 2026; AgenticOS v1.35.0.
+[Muse](muse.md) · [Claude Duet](claude-duet.md) — Fuentes revisadas el 2 de noviembre de 2026; Inerwork v1.35.0.
 
-[AgenticOS vs OpenBot](openbot.md)
+[Inerwork vs OpenBot](openbot.md)

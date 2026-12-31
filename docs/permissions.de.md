@@ -1,5 +1,5 @@
 ---
-source_sha: "9cb048af2233"
+source_sha: "eefd5916d8f9"
 ---
 
 # Berechtigungen { #permissions }
@@ -115,7 +115,7 @@ wo sie `<resource>:edit` in irgendeinem Scope hält; ein Operator hält deshalb 
 `projects:create`. Die Ausnahme sind MCP-Verbindungen: `mcp:manage` deckt das
 Hinzufügen ab.
 
-Um den installierten AgenticOS-Startagenten vorzubereiten, benötigen Sie die Berechtigung, diesen Agenten zu bearbeiten und zu veröffentlichen. Hat die Organisation noch keinen Startagenten, erfordert die Installation zusätzlich `agents:create`.
+Um den installierten Inerwork-Startagenten vorzubereiten, benötigen Sie die Berechtigung, diesen Agenten zu bearbeiten und zu veröffentlichen. Hat die Organisation noch keinen Startagenten, erfordert die Installation zusätzlich `agents:create`.
 
 Beim Erstellen einer Ressource können Sie festlegen, wer Zugriff erhält, und einzelne Personen und Gruppen auswählen. Für spätere Änderungen am Empfängerkreis benötigen Sie Bearbeitungsrechte für die Ressource.
 

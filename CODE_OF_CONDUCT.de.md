@@ -2,7 +2,7 @@
 source_sha: "d2293366e316"
 ---
 
-<!-- source_sha: d2293366e316 -->
+<!-- source_sha: 0ae5bd1ce229 -->
 
 # Verhaltenskodex
 
@@ -35,7 +35,7 @@ das Projekt vertritt.
 
 ## Meldungen
 
-E-Mail an **kacper.wlodarczyk@vstorm.co**. Meldungen werden von einem Maintainer
+Senden Sie eine [private Meldung](https://github.com/Forks-inc/agenticos/security/advisories/new). Meldungen werden von einem Maintainer
 gelesen und vertraulich behandelt. Sie bekommen eine Antwort; wenn an der
 Situation ein Maintainer beteiligt ist, sagen Sie es, und jemand anderes
 übernimmt den Fall.

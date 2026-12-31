@@ -1,5 +1,5 @@
 ---
-source_sha: "5235b9fbf7a5"
+source_sha: "08a1bd36b700"
 ---
 
 # Governance { #governance }
@@ -52,7 +52,7 @@ de issues, pull requests y comentarios. **Repository members (default)** admite
 `OWNER`, `MEMBER` y `COLLABORATOR`; **Members and contributors** añade
 `CONTRIBUTOR`. **Anyone** incluye a quienes contribuyen por primera vez y a otros
 usuarios que reportan problemas. Son asociaciones de autores de GitHub, no roles
-de organización de AgenticOS. Los bots y el login conectado excluido explícitamente
+de organización de Inerwork. Los bots y el login conectado excluido explícitamente
 siguen bloqueados con cualquier opción. El filtro no se aplica a pushes, runs de
 workflow ni releases. Las rutinas existentes conservan su política; una
 configuración sin `authors` sigue significando `members`.
@@ -105,7 +105,7 @@ El formulario de la rutina permite definir o quitar su fecha de fin. La fecha us
 
 Una rutina vuelve a comprobar su creador, membresía activa, rol y permisos de ejecución antes de cada herramienta, también en delegaciones y después de una aprobación. Pausar, borrar, caducar, retirar el consentimiento personal o cambiar esa autoridad impide las siguientes llamadas. La comprobación no revierte efectos ya enviados a servicios externos. La migración `0260_routine_run_origin` conserva el origen tras borrar la rutina; los horarios antiguos aparcados cuyo origen ya se perdió se rechazan en lugar de usar la autoridad de quien aprueba.
 
-El servidor MCP integrado de AgenticOS requiere **Ejecutar como yo**, también cuando lo vincula un delegado publicado. Sin una identidad de persona, la revisión de acceso y la creación de la rutina rechazan esta configuración con una explicación concreta. Active la opción o quite la vinculación de plataforma del agente y sus delegados. La plataforma nunca adopta automáticamente la identidad del creador.
+El servidor MCP integrado de Inerwork requiere **Ejecutar como yo**, también cuando lo vincula un delegado publicado. Sin una identidad de persona, la revisión de acceso y la creación de la rutina rechazan esta configuración con una explicación concreta. Active la opción o quite la vinculación de plataforma del agente y sus delegados. La plataforma nunca adopta automáticamente la identidad del creador.
 
 El historial de la rutina también muestra intentos bloqueados o fallidos anteriores a un run del agente. Cada uno incluye la hora, la etapa y una indicación para solucionarlo. No generan cargos de modelo ni contienen prompts, errores del proveedor o credenciales. Los registros permanecen hasta eliminar la rutina o la organización; un fallo en la entrega de notificaciones no los elimina. El job fire-trigger guarda un resultado separado bloqueado o fallido. Completar el job de la cola no significa que el agente se haya ejecutado correctamente.
 
@@ -668,7 +668,7 @@ con su proceso.
 ### Trabajo por iniciativa propia { #proactive-work }
 
 Los runs que preparan las sugerencias nocturnas se registran bajo el agent inicial
-**AgenticOS** publicado de la organización (slug `agenticos`), para que cada uno tenga una
+**Inerwork** publicado de la organización (slug `agenticos`), para que cada uno tenga una
 fila, un coste y un rastro. El agent inicial no se ejecuta ni elige el modelo: cada uno de
 esos runs lleva el [rol de sistema](#system-agents) que hizo el trabajo. El modelo y los
 límites se eligen en **Organization → AI & services**, en la tarjeta **Daily briefing &
@@ -899,7 +899,7 @@ Antes de enviar se elimina el permiso de reintento; una caída en ese intento no
 lo repite. El aplazamiento invalida el token anterior de entrega. Otros errores
 de chat son terminales. Correo y push conservan sus reglas de reintento.
 
-Slack utiliza bloques de texto plano acotados y **Open in AgenticOS** al mismo
+Slack utiliza bloques de texto plano acotados y **Open in Inerwork** al mismo
 caso autorizado en consola. Nombres y resúmenes no crean menciones ni vistas
 previas automáticas. Sin derecho a decidir solo aparece el aviso de espera,
 sin enlace de decisión. La entrega registra aceptación por la plataforma;
@@ -968,7 +968,7 @@ ahora una llamada, incluidas las aprobaciones del propio agent.
 **Delegate agents** es una fila más, para los delegados en conjunto: sus herramientas que
 cambian algo preguntan salvo que esté en **Run freely**, que exige el mismo permiso y el
 mismo ajuste de la organización. Los delegados no se configuran herramienta a
-herramienta. Las escrituras en Virtual Tables de AgenticOS se ejecutan dentro de sus
+herramienta. Las escrituras en Virtual Tables de Inerwork se ejecutan dentro de sus
 permisos vigentes de tabla y operación; una política de aprobación explícita del agent
 sigue aplicándose a ellas. El modo código sigue desactivado en los runs de rutinas.
 
@@ -1122,7 +1122,7 @@ y sus últimas ejecuciones.
 
 La mirada nocturna lee la memoria del perfil de la persona, su memoria con el agente inicial y las notas anteriores. Para proponer una rutina basta una petición explícita de automatización o la misma petición en dos semanas distintas. Cada propuesta cita su fuente y se contrasta con las propuestas previas y las rutinas existentes. Memory maintenance compara las entradas vigentes del ámbito de origen y exige una cita del usuario antes de guardar una afirmación. Lee cada mensaje de la persona tal como lo dejó el [guardrail](reference/capabilities.md#guardrails) de entrada del agent al que se envió, y omite el que ese guardrail rechazó.
 
-El mantenimiento de memoria no necesita al agente inicial AgenticOS. Su run conserva el agente de origen como referencia de almacenamiento y se contabiliza como `memory_maintenance`; solo ejecuta las instrucciones de extracción de la plataforma con el modelo elegido para el rol. Eliminar o retirar la publicación del agente inicial no desactiva la extracción de otros agentes publicados.
+El mantenimiento de memoria no necesita al agente inicial Inerwork. Su run conserva el agente de origen como referencia de almacenamiento y se contabiliza como `memory_maintenance`; solo ejecuta las instrucciones de extracción de la plataforma con el modelo elegido para el rol. Eliminar o retirar la publicación del agente inicial no desactiva la extracción de otros agentes publicados.
 
 Un rol se desactiva, no se borra. El **mantenimiento de memoria** requiere un modelo
 elegido expresamente y respeta su presupuesto mensual y el tope de la organización.
@@ -1282,7 +1282,7 @@ Dos agregados toman la otra cara, y ambos se preguntan sobre un agent:
 | `?group_by=version` — la tarjeta de comparación de versiones | **incluidas.** Un especialista que solo se ejecuta como delegado no tendría si no nada que comparar entre sus versiones. `include_delegations=false` las deja fuera, para las tarjetas sobre una lista que también lo hace |
 
 Esa tarjeta nunca señala como inactivo a un agent de `agents_on_duty`: sobre él corre la
-vigilancia activa de alguien, o es **AgenticOS**, bajo el que la plataforma registra su
+vigilancia activa de alguien, o es **Inerwork**, bajo el que la plataforma registra su
 propio trabajo.
 
 El invariante que sobrevive en cualquier caso: los segmentos del donut de desenlaces
@@ -1967,7 +1967,7 @@ dejar la ejecución detenida. Una llamada que el sistema termina más tarde, com
 exportación sobre la que informa un trabajo, sigue esperándolo. La
 concesión revisada de una rutina sigue ejecutando lo que nombra; una llamada que
 siempre pregunta se rechaza. Los agents creados desde una plantilla o con **Nuevo
-agent**, AgenticOS incluido, empiezan con `continue`; el interruptor **Esperar
+agent**, Inerwork incluido, empiezan con `continue`; el interruptor **Esperar
 aprobación cuando nadie sigue la ejecución** del Builder lo cambia. Los chats, los
 canales, la API y los pasos de workflow siempre esperan.
 
@@ -2321,7 +2321,7 @@ se lo pasa a una persona. El cliente pregunta a su persona antes de cada
 ### Una aprobación para un plan { #plan-approval }
 
 Cuando una petición necesita varias escrituras en la plataforma, el agent
-AgenticOS muestra primero el plan con `propose_plan`: cada objeto, si es nuevo,
+Inerwork muestra primero el plan con `propose_plan`: cada objeto, si es nuevo,
 cambia, se reutiliza o se elimina, la herramienta y los argumentos exactos de cada
 escritura y lo que cuesta ejecutarlo cada semana. La llamada no cambia nada y
 siempre pregunta.
@@ -3322,7 +3322,7 @@ supervisión de solo lectura. Un trigger determina _cuándo_ se ejecuta la rutin
 la plantilla de supervisión limita _qué_ puede hacer. Use una rutina por
 responsabilidad, sin duplicar una observación y una tarea programada para el mismo buzón.
 
-Los hallazgos llegan a Inbox únicamente mediante la herramienta MCP de AgenticOS `publish_inbox_finding`. Cada rutina y monitor la recibe automáticamente, incluso sin vinculación de plataforma. La credencial implícita no tiene permisos generales de plataforma: está vinculada a una ejecución activa y publica solo para el propietario de la rutina. No puede elegir otro destinatario, leer el Inbox privado ni administrar la organización. Cada publicación comprueba membresía, consentimiento de fuentes, pausa y vencimiento. Los monitores deben leer correctamente su fuente antes de publicar; los errores de lectura pendientes lo impiden. La urgencia respeta la configuración del propietario.
+Los hallazgos llegan a Inbox únicamente mediante la herramienta MCP de Inerwork `publish_inbox_finding`. Cada rutina y monitor la recibe automáticamente, incluso sin vinculación de plataforma. La credencial implícita no tiene permisos generales de plataforma: está vinculada a una ejecución activa y publica solo para el propietario de la rutina. No puede elegir otro destinatario, leer el Inbox privado ni administrar la organización. Cada publicación comprueba membresía, consentimiento de fuentes, pausa y vencimiento. Los monitores deben leer correctamente su fuente antes de publicar; los errores de lectura pendientes lo impiden. La urgencia respeta la configuración del propietario.
 
 El agente aporta identificadores estables de elemento y revisión, contexto y el borrador completo solicitado. Una revisión sin cambios permanece silenciosa; una nueva actualiza la misma conversación de trabajo y reabre el caso, mientras los elementos silenciados siguen así. Cada ejecución publica hasta ocho hallazgos. La respuesta final permanece en el registro o chat elegido explícitamente y nunca se analiza para crear tarjetas. El campo antiguo `result_mode` sigue siendo legible, pero ya no selecciona entrega estructurada automática. Sin cambios no se publica nada, salvo que un monitor deba informar de cada comprobación.
 

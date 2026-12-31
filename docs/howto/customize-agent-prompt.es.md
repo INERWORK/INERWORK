@@ -1,5 +1,5 @@
 ---
-source_sha: "f3bfbd97d90e"
+source_sha: "515869728f7c"
 ---
 
 # Escribe las instrucciones de un agent { #write-an-agents-instructions }
@@ -19,7 +19,7 @@ source_sha: "f3bfbd97d90e"
 |---|---|---|
 | Las instrucciones de un agent | `AgentSpec.instructions`, editado en el Builder | Quien pueda editar el agent |
 | Las instrucciones de un especialista en línea | `InlineSpecialistSpec.instructions`, en el mismo spec | Los mismos |
-| El texto de partida que recibe un agent nuevo | La plantilla AgenticOS, `backend/app/core/catalog/agent_templates/general/agenticos/AGENT.md` | Un deploy — es la idea de asistente que tiene este despliegue |
+| El texto de partida que recibe un agent nuevo | La plantilla Inerwork, `backend/app/core/catalog/agent_templates/general/agenticos/AGENT.md` | Un deploy — es la idea de asistente que tiene este despliegue |
 | Lo que se le dice al agent sobre lo que puede y no puede hacer | Montado a partir de sus capabilities en cada run, bajo **Your setup** | Nadie — cambiar una capability lo cambia |
 | Lo que se le dice al agent sobre la persona | Su idioma, zona horaria, rol y trabajo, de su cuenta, tras las instrucciones en cada run | La propia persona, en **Settings → Profile** |
 | Un procedimiento que comparten muchos agents | Un [skill](../skills.md), una fila en la base de datos | Un responsable de soporte, un martes por la tarde, sin ningún deploy |
@@ -30,7 +30,7 @@ cuestan casi nada, porque el modelo ve los nombres y carga solo lo que necesita.
 
 ## Qué va dentro de las instrucciones { #what-belongs-in-instructions }
 
-Lee las instrucciones de la plantilla AgenticOS antes de escribir las tuyas — un
+Lee las instrucciones de la plantilla Inerwork antes de escribir las tuyas — un
 agent nuevo empieza con ellas, así que son el ejemplo trabajado. Empiezan por el
 propio `{{agent_name}}` del agent, guían a la persona paso a paso, ofrecen un
 siguiente paso después de una tarea y no nombran ninguna herramienta que no

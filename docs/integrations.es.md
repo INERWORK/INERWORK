@@ -1,5 +1,5 @@
 ---
-source_sha: "7f444189ef5f"
+source_sha: "133477938437"
 ---
 
 # Integraciones incorporadas { #built-in-integrations }
@@ -9,11 +9,11 @@ Las cuentas personales se conectan en **Controles del chat → Preferencias → 
 También puedes conectar tu cuenta desde la configuración del producto en la **Toolbox** de un agente.
 
 
-## Continuar con AgenticOS { #continue-with-agenticos }
+## Continuar con Inerwork { #continue-with-inerwork }
 
-La opción compartida **Continuar con AgenticOS** muestra cómo solicitar acceso al conectar una cuenta. El consentimiento del proveedor requiere un código de Bridge para su instalación. Solicite un código de acceso a **kacper.wlodarczyk@vstorm.co** indicando su organización, la URL pública exacta de AgenticOS, los proveedores deseados y un contacto para incidentes. Vstorm revisa cada solicitud individualmente; el acceso no es automático.
+La opción compartida **Continuar con Inerwork** conecta una cuenta a través de un bridge OAuth, de modo que la organización no necesita su propia aplicación del proveedor. No hay ningún bridge incorporado.
 
-Tras la aprobación, configure en el backend `OAUTH_BRIDGE_URL=https://bridge-agenticos.testapp.ovh` y el `OAUTH_BRIDGE_ACCESS_KEY` recibido. Guarde la clave solo en la configuración secreta del servidor, nunca en variables del frontend, especificaciones de agentes ni el repositorio. El consentimiento se habilita únicamente cuando se aceptan la clave, el destino y el proveedor. **Usar credenciales propias** sigue disponible sin aprobación de Vstorm ni clave del bridge.
+La opción aparece cuando el operador de esta instalación configura uno en el backend con `OAUTH_BRIDGE_URL=https://bridge.example.com` y la `OAUTH_BRIDGE_ACCESS_KEY` emitida por el operador del bridge. Guarde la clave solo en la configuración secreta del servidor, nunca en variables del frontend, especificaciones de agentes ni el repositorio. El consentimiento se habilita únicamente cuando se aceptan la clave, el destino y el proveedor. **Usar credenciales propias** sigue disponible sin bridge.
 
 Solo el intercambio de códigos OAuth y la renovación pasan por el bridge. Los tokens se cifran en el Vault de esta instancia, vinculado a su propietario; los datos de trabajo van directamente a Google, Microsoft o Slack. El bridge mantiene credenciales de aplicación y una clave de cifrado en la configuración del servidor, sin base de datos de tokens de usuarios. Sus tickets cifrados y temporales requieren PKCE; renovar requiere un comprobante vinculado al token y la aplicación OAuth. Se debe confiar en el operador porque los tokens existen temporalmente en la memoria del proceso. Siguen vigentes la verificación del proveedor, las reglas de distribución y el consentimiento del tenant.
 
@@ -39,11 +39,11 @@ Google: cree un proyecto Cloud, active las API indicadas (el asistente proporcio
 
 Microsoft: registre una aplicación en Entra, elija los tipos de cuenta y el inquilino, añada la URI de redirección web exacta y los permisos delegados de Graph que muestra el asistente y guarde `microsoft_oauth_app`. Las cuentas personales, profesionales o educativas pueden usar las operaciones que Graph admite para su tipo de cuenta. Teams y la consulta de disponibilidad del calendario de Outlook requieren una cuenta profesional o educativa.
 
-Al seleccionar Teams, AgenticOS solicita `ChannelMessage.Read.All` para leer canales. Un administrador del inquilino debe conceder este permiso también a la aplicación compartida de Bridge. La política del inquilino puede exigir aprobación para otros permisos delegados. Consulte la [referencia de permisos de Microsoft Graph](https://learn.microsoft.com/en-us/graph/permissions-reference#channelmessagereadall).
+Al seleccionar Teams, Inerwork solicita `ChannelMessage.Read.All` para leer canales. Un administrador del inquilino debe conceder este permiso también a la aplicación compartida de Bridge. La política del inquilino puede exigir aprobación para otros permisos delegados. Consulte la [referencia de permisos de Microsoft Graph](https://learn.microsoft.com/en-us/graph/permissions-reference#channelmessagereadall).
 
 El asistente solicita acceso a los archivos propios del usuario que ha iniciado sesión para trabajar con archivos y documentos de Word. Las bibliotecas compartidas pueden requerir permisos delegados más amplios que el asistente no solicita. Para sincronizar un solo sitio de SharePoint, use una aplicación de Entra con `Sites.Selected` y una concesión explícita sobre ese sitio. Con ese permiso puede enumerar carpetas o usar identificadores de elementos conocidos. La búsqueda en la unidad de Graph requiere permisos más amplios. [Permisos de OneDrive](https://learn.microsoft.com/en-us/onedrive/developer/rest-api/concepts/permissions_reference) · [Búsqueda en la unidad de Graph](https://learn.microsoft.com/en-us/graph/api/driveitem-search?view=graph-rest-1.0#permissions)
 
-Para leer hojas de cálculo de Excel, Microsoft Graph exige el permiso delegado `Files.ReadWrite`. Una cuenta conectada en modo de solo lectura puede enumerar las hojas. AgenticOS bloquea la inserción de filas. [Permisos para hojas de Excel](https://learn.microsoft.com/en-us/graph/api/worksheet-list?view=graph-rest-1.0#permissions)
+Para leer hojas de cálculo de Excel, Microsoft Graph exige el permiso delegado `Files.ReadWrite`. Una cuenta conectada en modo de solo lectura puede enumerar las hojas. Inerwork bloquea la inserción de filas. [Permisos para hojas de Excel](https://learn.microsoft.com/en-us/graph/api/worksheet-list?view=graph-rest-1.0#permissions)
 
 Slack: el botón de consola abre un manifiesto con el callback y los permisos de usuario admitidos. Revise los permisos antes de registrar la app; cada cuenta sigue solicitando solo el acceso de lectura o escritura elegido. Guarde `slack_oauth_app`. Puede reutilizar una app de bot añadiendo el callback y los permisos de usuario. Siguen vigentes los límites de apps y la aprobación del administrador. **Agents → MCP Server** solo es necesario para el MCP alojado de Slack.
 
@@ -57,11 +57,11 @@ Microsoft admite un secreto de cliente `entra_app` y permisos de aplicación con
 
 Las cuentas de aplicación Microsoft guardan solo los roles Graph devueltos por el tenant para los productos seleccionados. El modo de solo lectura también bloquea escrituras localmente aunque Entra haya concedido un rol más amplio. Cada renovación comprueba que los roles guardados sigan concedidos; vuelva a conectar tras cambiar el consentimiento.
 
-Esta configuración necesita un claim de roles Graph legible en el token devuelto por el endpoint fijo de Microsoft. Los tokens de aplicación opacos o cifrados se rechazan indicando OAuth delegado como alternativa; AgenticOS no solicita permisos de todo el directorio para inspeccionar el consentimiento. El claim es metadato de configuración, no autenticación de un usuario de la plataforma; Microsoft Graph valida el token bearer.
+Esta configuración necesita un claim de roles Graph legible en el token devuelto por el endpoint fijo de Microsoft. Los tokens de aplicación opacos o cifrados se rechazan indicando OAuth delegado como alternativa; Inerwork no solicita permisos de todo el directorio para inspeccionar el consentimiento. El claim es metadato de configuración, no autenticación de un usuario de la plataforma; Microsoft Graph valida el token bearer.
 
 Slack acepta tokens existentes de usuario `xoxp-` o de bot `xoxb-`. Un bot publica como app, pero no puede usar búsqueda exclusiva de usuarios. Se comprueban los scopes realmente concedidos antes de cada operación. Tokens y claves quedan cifrados en Vault, nunca en la especificación del agente.
 
-Antes de guardar un trigger, watch o fuente de conocimiento Slack, AgenticOS comprueba el acceso al historial de cada conversación seleccionada. Verifica el permiso correspondiente a canales públicos/privados o mensajes directos/grupales y la pertenencia, sin solicitar permisos adicionales de directorio. Las conversaciones inaccesibles se rechazan durante la configuración.
+Antes de guardar un trigger, watch o fuente de conocimiento Slack, Inerwork comprueba el acceso al historial de cada conversación seleccionada. Verifica el permiso correspondiente a canales públicos/privados o mensajes directos/grupales y la pertenencia, sin solicitar permisos adicionales de directorio. Las conversaciones inaccesibles se rechazan durante la configuración.
 
 **IMAP** es una conexión de correo separada y de solo lectura: host, puerto con TLS verificado, usuario, contraseña de app y carpeta fija. El operador debe permitir el host exacto en `MIRAGE_ALLOWED_HOSTS`. Se reutiliza el cliente Mirage instalado. IMAP con autenticación básica de Microsoft 365 no se ofrece como alternativa a OAuth.
 
@@ -73,7 +73,7 @@ Para hilos largos, llama a `gmail_read_thread` con `format=metadata`, `metadataH
 
 Microsoft: correo Outlook, Calendar, archivos OneDrive/SharePoint, Excel, documentos Word y chats/canales Teams. Slack ofrece búsqueda, mis menciones, historial/hilos, canales/usuarios, consultas, publicaciones/respuestas, DM y reacciones. IMAP busca y lee sin marcar mensajes como leídos.
 
-Un calendario de Google o de Outlook puede mostrarte como **En una reunión** ([Quién está disponible](console.md#presence)). Si activas esta opción, AgenticOS consulta la disponibilidad de las próximas ocho horas aproximadamente cada cinco minutos y guarda solo la hora de fin de la reunión en curso. Outlook requiere una cuenta profesional o educativa. Esta opción está desactivada de forma predeterminada. Activa **Mostrar reuniones de mi calendario** en **Estado** para todas tus organizaciones. Solo los miembros de la organización en la que conectaste cada calendario pueden ver cuándo estás en una reunión según ese calendario.
+Un calendario de Google o de Outlook puede mostrarte como **En una reunión** ([Quién está disponible](console.md#presence)). Si activas esta opción, Inerwork consulta la disponibilidad de las próximas ocho horas aproximadamente cada cinco minutos y guarda solo la hora de fin de la reunión en curso. Outlook requiere una cuenta profesional o educativa. Esta opción está desactivada de forma predeterminada. Activa **Mostrar reuniones de mi calendario** en **Estado** para todas tus organizaciones. Solo los miembros de la organización en la que conectaste cada calendario pueden ver cuándo estás en una reunión según ese calendario.
 
 Los lectores conectados de Drive, SharePoint y Slack vuelven a obtener el token de la cuenta autorizada antes de cada petición al proveedor. Una sincronización larga puede renovar OAuth sin guardar secretos de renovación en la configuración del conector. Revocar el permiso de la cuenta de entrada también detiene el sondeo de triggers nativos antes de abrir el token. Los triggers de archivos Microsoft reconocen cambios propios de cuentas de aplicación por el usuario configurado y el ID de aplicación; el filtro predeterminado los omite.
 
@@ -113,9 +113,9 @@ Con cuentas delegadas de Teams, el sondeo omite los mensajes del usuario conecta
 
 ## Conexión sin navegador { #connect-without-a-browser }
 
-IMAP y Odoo se pueden conectar mediante la API HTTP. Copie la [plantilla IMAP](assets/setup/imap-account.example.json) u [Odoo](assets/setup/odoo-account.example.json) y la [plantilla de autenticación curl](assets/setup/agenticos-auth.example.conf) fuera del repositorio. Sustituya todos los ejemplos por la cuenta de prueba autorizada y un [token de acceso AgenticOS](api.md). Restrinja ambos archivos al operador (`chmod 600 account.json auth.conf`); nunca guarde credenciales reales en git. Las plantillas no contienen credenciales válidas.
+IMAP y Odoo se pueden conectar mediante la API HTTP. Copie la [plantilla IMAP](assets/setup/imap-account.example.json) u [Odoo](assets/setup/odoo-account.example.json) y la [plantilla de autenticación curl](assets/setup/agenticos-auth.example.conf) fuera del repositorio. Sustituya todos los ejemplos por la cuenta de prueba autorizada y un [token de acceso Inerwork](api.md). Restrinja ambos archivos al operador (`chmod 600 account.json auth.conf`); nunca guarde credenciales reales en git. Las plantillas no contienen credenciales válidas.
 
-Añada el host IMAP exacto a `MIRAGE_ALLOWED_HOSTS` o el host Odoo a `ODOO_ALLOWED_HOSTS` del backend, conservando las entradas existentes. IMAP utiliza TLS verificado; Odoo requiere HTTPS y JSON-2 de la versión 19 o posterior. Envíe la solicitud a su despliegue AgenticOS:
+Añada el host IMAP exacto a `MIRAGE_ALLOWED_HOSTS` o el host Odoo a `ODOO_ALLOWED_HOSTS` del backend, conservando las entradas existentes. IMAP utiliza TLS verificado; Odoo requiere HTTPS y JSON-2 de la versión 19 o posterior. Envíe la solicitud a su despliegue Inerwork:
 
 ```bash
 curl --fail-with-body --config auth.conf --json @account.json \
@@ -126,7 +126,7 @@ Para Odoo, cambie el final de la ruta a `/odoo`; la plantilla mantiene desactiva
 
 ### Configurar rutinas desde el terminal { #configure-polled-routines-from-the-terminal }
 
-Para una cuenta ya conectada, `integration-trigger-setup --list` muestra las plantillas nativas de sondeo del catálogo sin acceder a la red. `--accounts` lee los identificadores de cuentas accesibles, su propietario y el estado de reconexión o de errores de sondeo desde la propia instancia; no contacta con Google, Microsoft ni otro proveedor. La lista corresponde al origen seleccionado; puede omitir cuentas no disponibles o sin los permisos necesarios. Introduzca el token personal de acceso de AgenticOS en el campo oculto o mediante `--access-token-file`. La lista requiere `agents:view`; la API existente comprueba el acceso al agente y a la cuenta al crear la rutina.
+Para una cuenta ya conectada, `integration-trigger-setup --list` muestra las plantillas nativas de sondeo del catálogo sin acceder a la red. `--accounts` lee los identificadores de cuentas accesibles, su propietario y el estado de reconexión o de errores de sondeo desde la propia instancia; no contacta con Google, Microsoft ni otro proveedor. La lista corresponde al origen seleccionado; puede omitir cuentas no disponibles o sin los permisos necesarios. Introduzca el token personal de acceso de Inerwork en el campo oculto o mediante `--access-token-file`. La lista requiere `agents:view`; la API existente comprueba el acceso al agente y a la cuenta al crear la rutina.
 
 ```bash
 uv run agenticos cmd integration-trigger-setup --list

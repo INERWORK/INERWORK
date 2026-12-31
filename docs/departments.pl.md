@@ -1,10 +1,10 @@
 ---
-source_sha: "9d1f1fd46d6d"
+source_sha: "fa2342848dc3"
 ---
 
 # Działy i grupy { #departments-and-groups }
 
-Firmy dzielą się na działy: sprzedaż, finanse, HR, wsparcie. W AgenticOS dział
+Firmy dzielą się na działy: sprzedaż, finanse, HR, wsparcie. W Inerwork dział
 to [grupa](directory.md#groups), a grupa decyduje, kto może z czego korzystać.
 Finanse mogą mieć własnych agentów, skille, pliki kontekstu, bazy wiedzy i
 serwery MCP, których sprzedaż nigdy nie zobaczy, a to, czego potrzebują wszyscy,

@@ -1,5 +1,5 @@
 ---
-source_sha: "f8709f8b3cd5"
+source_sha: "fe9a8b918524"
 ---
 
 # Licencje i noty stron trzecich { #licences-and-third-party-notices }
@@ -15,7 +15,7 @@ source_sha: "f8709f8b3cd5"
     i rozstrzygnięte — komponent na AGPL, który ma własną sekcję, i obraz Redisa,
     który został wymieniony.
 
-Sam AgenticOS jest na Apache-2.0 (`LICENSE`, `NOTICE`). To, co faktycznie
+Sam Inerwork jest na Apache-2.0 (`LICENSE`, `NOTICE`). To, co faktycznie
 uruchamia wdrożenie, to ten kod plus mniej więcej pięćset pakietów stron
 trzecich, dwa obrazy oparte na Debianie, garść fontów i ikon oraz te usługi
 i modele, które wdrożenie podłączy. Ta strona jest przeglądem tego wszystkiego:
@@ -49,7 +49,7 @@ dystrybuuje dodatkowe pakiety na ich własnych licencjach.
 
 Niosą go dwa pliki, a skrypt pilnuje, żeby były uczciwe.
 
-**[`THIRD_PARTY_NOTICES.md`](https://github.com/vstorm-co/agenticos/blob/main/THIRD_PARTY_NOTICES.md)**
+**[`THIRD_PARTY_NOTICES.md`](https://github.com/Forks-inc/agenticos/blob/main/THIRD_PARTY_NOTICES.md)**
 jest generowany i commitowany. Dla każdej dystrybucji w którymkolwiek z obrazów
 zapisuje nazwę, wersję, wyrażenie licencyjne SPDX, URL źródła oraz dowód, z
 którego odczytano licencję: nagłówek `License-Expression`, klasyfikator, treść
@@ -166,7 +166,7 @@ rzecz LiteParse (Apache-2.0, i tak już zależność), schowanie go za świadome
 włączenie i utrzymanie go z nazwanymi warunkami. **Jest utrzymany, a warunki są
 nazwane tutaj.** Co to znaczy w praktyce:
 
-- **Uruchamianie niezmodyfikowanego wydania.** Nic się nie należy. AgenticOS jest
+- **Uruchamianie niezmodyfikowanego wydania.** Nic się nie należy. Inerwork jest
   publiczny i na Apache-2.0, więc źródła, na które wskazywałaby oferta z art. 13,
   są już opublikowane.
 - **Modyfikowanie platformy i serwowanie jej przez sieć** — przypadek, na który

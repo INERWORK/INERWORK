@@ -1,27 +1,26 @@
 ---
-source_sha: "540f6186415d"
+source_sha: "6b8e29342d30"
 ---
 
 <div class="agenticos-hero" markdown>
 
-![AgenticOS](assets/logo-light.svg#only-light){ .agenticos-hero__mark }
-![AgenticOS](assets/logo-dark.svg#only-dark){ .agenticos-hero__mark }
+![Inerwork](assets/logo-light.svg#only-light){ .agenticos-hero__mark }
+![Inerwork](assets/logo-dark.svg#only-dark){ .agenticos-hero__mark }
 
 <p class="agenticos-hero__tagline">
 Open-Source-Plattform für die KI-Teammates Ihres Unternehmens, auf eigener Infrastruktur. Agents mit eigenen Servern und Modellen bauen, betreiben und steuern: gemeinsamer Chat, RAG, Skills, ein echter Browser, MCP, Budgets, Freigaben und Audit-Protokoll.
 </p>
 
 <p class="agenticos-hero__badges">
-<a href="https://github.com/vstorm-co/agenticos/actions"><img src="https://img.shields.io/github/actions/workflow/status/vstorm-co/agenticos/ci.yml?branch=main&label=tests" alt="Tests"></a>
-<a href="https://github.com/vstorm-co/agenticos/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Licence"></a>
-<a href="https://github.com/vstorm-co/agenticos"><img src="https://img.shields.io/github/stars/vstorm-co/agenticos?style=flat" alt="Stars"></a>
+<a href="https://github.com/Forks-inc/agenticos/actions"><img src="https://img.shields.io/github/actions/workflow/status/Forks-inc/agenticos/ci.yml?branch=main&label=tests" alt="Tests"></a>
+<a href="https://github.com/Forks-inc/agenticos/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Licence"></a>
+<a href="https://github.com/Forks-inc/agenticos"><img src="https://img.shields.io/github/stars/Forks-inc/agenticos?style=flat" alt="Stars"></a>
 <img src="https://img.shields.io/badge/python-3.15-blue" alt="Python 3.15">
 </p>
 
 <p class="agenticos-hero__links" markdown>
-<a href="https://vstorm-co.github.io/vstormos-landing/">AgenticOS</a> ·
-**Dokumentation**: <a href="https://vstorm-co.github.io/agenticos/">vstorm-co.github.io/agenticos</a><br>
-**Quellcode**: <a href="https://github.com/vstorm-co/agenticos">github.com/vstorm-co/agenticos</a>
+**Dokumentation**: <a href="https://inerwork-docs.vercel.app/">inerwork-docs.vercel.app</a><br>
+**Quellcode**: <a href="https://github.com/Forks-inc/agenticos">github.com/Forks-inc/agenticos</a>
 </p>
 
 </div>
@@ -33,13 +32,13 @@ Beginnen Sie mit einer überprüfbaren Antwort aus einem Handbuch. Testen Sie da
 Ihr Team verantwortet den Betrieb. Modelle, Parsing, Embeddings, Werkzeuge und Tracing können je nach Konfiguration externe Dienste nutzen.
 
 
-Mit [Workflows](https://vstorm-co.github.io/agenticos/de/workflows/) verbinden Sie typisierte Schritte, Agent-Aufrufe und MCP-Tools auf einer visuellen Arbeitsfläche. Strukturierte Ergebnisse stehen in [Virtual Tables](https://vstorm-co.github.io/agenticos/de/virtual-tables/); [Routines](https://vstorm-co.github.io/agenticos/de/triggers/) starten die Arbeit. Runs und Freigaben bleiben überprüfbar. [Sprachanrufe](https://vstorm-co.github.io/agenticos/de/voice/) und die [Desktop-App](https://vstorm-co.github.io/agenticos/de/desktop/) nutzen dieselben veröffentlichten Agents.
+Mit [Workflows](https://inerwork-docs.vercel.app/de/workflows/) verbinden Sie typisierte Schritte, Agent-Aufrufe und MCP-Tools auf einer visuellen Arbeitsfläche. Strukturierte Ergebnisse stehen in [Virtual Tables](https://inerwork-docs.vercel.app/de/virtual-tables/); [Routines](https://inerwork-docs.vercel.app/de/triggers/) starten die Arbeit. Runs und Freigaben bleiben überprüfbar. [Sprachanrufe](https://inerwork-docs.vercel.app/de/voice/) und die [Desktop-App](https://inerwork-docs.vercel.app/de/desktop/) nutzen dieselben veröffentlichten Agents.
 
-Beginnen Sie mit einer konkreten Aufgabe: einem [LLM-Wiki in einem Project](https://vstorm-co.github.io/agenticos/de/projects/), einem [Agent-Widget auf einer Website](https://vstorm-co.github.io/agenticos/de/channels/) oder Teamarbeit mit gemeinsamen Projektdateien und Anweisungen. Das Widget stellt die Unterhaltung bereit; Empfehlungen und Warenkorb-Aktionen erfordern Ihren Katalog, Tool-Integrationen und Berechtigungsprüfungen.
+Beginnen Sie mit einer konkreten Aufgabe: einem [LLM-Wiki in einem Project](https://inerwork-docs.vercel.app/de/projects/), einem [Agent-Widget auf einer Website](https://inerwork-docs.vercel.app/de/channels/) oder Teamarbeit mit gemeinsamen Projektdateien und Anweisungen. Das Widget stellt die Unterhaltung bereit; Empfehlungen und Warenkorb-Aktionen erfordern Ihren Katalog, Tool-Integrationen und Berechtigungsprüfungen.
 
 ---
 
-AgenticOS ist eine selbst gehostete, mandantenfähige Plattform, um die KI-Agents
+Inerwork ist eine selbst gehostete, mandantenfähige Plattform, um die KI-Agents
 eines Unternehmens zu bauen, zu steuern und zu betreiben.
 
 Der entscheidende Punkt ist dieser:
@@ -97,7 +96,7 @@ sie, erzwingt Ressourcengrenzen, kontrolliert Zugriffe, erreicht Hardware über
 Treiber, führt ein Dateisystem, gibt vielen Schnittstellen eine Shell und
 schreibt ein Audit-Log.
 
-AgenticOS tut jedes davon für Agents: Runs, Budgets, die vor der Modellanfrage
+Inerwork tut jedes davon für Agents: Runs, Budgets, die vor der Modellanfrage
 geprüft werden, ein Permission-Katalog mit Approvals als seinem `sudo`, MCP und
 Modellprofile als seine Treiber, Collections in Ihrem eigenen Postgres, ein
 Runner hinter jeder Oberfläche und eine Audit-Spur, die auch dann geschrieben
@@ -115,7 +114,7 @@ Das ist die richtige Form für ein Produktfeature. Es ist die falsche Form für 
 vierzig kleinen Agents, die ein Unternehmen tatsächlich will, denn **wer weiß,
 was der Agent sagen soll, ist nicht die Person mit Commit-Zugang.**
 
-Also holt AgenticOS den Agent aus dem Code heraus und legt stattdessen Governance
+Also holt Inerwork den Agent aus dem Code heraus und legt stattdessen Governance
 um ihn herum.
 
 <div class="grid cards" markdown>
@@ -158,7 +157,7 @@ Sie wollen die Dienste lieber von Hand betreiben? Python 3.15, Node mit
 ## Installation { #installation }
 
 ```bash
-git clone https://github.com/vstorm-co/agenticos.git
+git clone https://github.com/Forks-inc/agenticos.git
 cd agenticos
 make dev
 ```
@@ -302,7 +301,7 @@ Frage kam.
     Für alle, denen die Entscheidung gehört und nicht die Installation: wer was
     macht, was es kostet und was Ihre Sicherheitsprüfung fragen wird.
 
-- :material-information-outline:{ .lg .middle } **[Über AgenticOS](about/index.md)**
+- :material-information-outline:{ .lg .middle } **[Über Inerwork](about/index.md)**
 
     Warum es das gibt, was es absichtlich nicht ist, und die sechs
     Entscheidungen, die es prägen.
@@ -320,4 +319,4 @@ Externe Ziele hängen von Modell-, Parser-, Embedding-, Werkzeug-, Kanal-, Sandb
 ## Lizenz { #licence }
 
 Apache-2.0. Siehe
-[`LICENSE`](https://github.com/vstorm-co/agenticos/blob/main/LICENSE).
+[`LICENSE`](https://github.com/Forks-inc/agenticos/blob/main/LICENSE).

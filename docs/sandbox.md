@@ -7,7 +7,7 @@ repository, or keeps notes between messages.
 
 !!! info "Released managed environments"
 
-    AgenticOS uses the published `pydantic-ai-backend` client and `ghcr.io/vstorm-co/sandboxd` image at version `0.3.0`. Compose pulls the released image; no Git source build is needed. Run the matching daemon version on external hosts before enabling managed Browser or Computer sessions. Keep the frozen Python lock and service image version together when upgrading.
+    Inerwork uses the published `pydantic-ai-backend` client and `ghcr.io/vstorm-co/sandboxd` image at version `0.3.0`. Compose pulls the released image; no Git source build is needed. Run the matching daemon version on external hosts before enabling managed Browser or Computer sessions. Keep the frozen Python lock and service image version together when upgrading.
 
 !!! danger "This is the one part of the platform that runs code nobody here wrote"
 
@@ -113,7 +113,7 @@ instead ([Install](install.md)).
 The host updater carries a new pin with its release. It refuses an image that
 differs from the release's lock, a release that changes the service's volumes,
 ports or user, and a live project exporter left on another version
-([operator guide](https://github.com/vstorm-co/agenticos/tree/main/deploy/updater#sandbox-service-versions)).
+([operator guide](https://github.com/Forks-inc/agenticos/tree/main/deploy/updater#sandbox-service-versions)).
 
 Retained state stays on the host across the change:
 moving between 0.3.0 and 0.4.0 with retained containers kept a named
@@ -809,13 +809,13 @@ sandboxes run, and are billed, on its own account. A sandbox is paused at the en
 of its hour rather than killed, so a longer-scoped workspace keeps its files, and
 the destroy sweep ends it as it ends a Daytona one.
 
-**An OpenSandbox connection.** Select `opensandbox` in **Settings → Sandboxes → Connections**, enter the backend-reachable server URL, choose that server’s API key from the vault, [stored for that URL](secrets.md#where-a-key-may-be-sent), and set a sandbox image such as `python:3.12-slim`. The image needs a POSIX shell and basic file tools. The server is operated separately; both Docker and Kubernetes deployments are supported. Follow the [OpenSandbox server configuration](https://open-sandbox.ai/getting-started/configuration). Use server/execd `release-1.2.0` or later compatible releases; execd must be at least 1.1.1 for command output. AgenticOS uses SDK 1.2 with retries disabled for commands and creation.
+**An OpenSandbox connection.** Select `opensandbox` in **Settings → Sandboxes → Connections**, enter the backend-reachable server URL, choose that server’s API key from the vault, [stored for that URL](secrets.md#where-a-key-may-be-sent), and set a sandbox image such as `python:3.12-slim`. The image needs a POSIX shell and basic file tools. The server is operated separately; both Docker and Kubernetes deployments are supported. Follow the [OpenSandbox server configuration](https://open-sandbox.ai/getting-started/configuration). Use server/execd `release-1.2.0` or later compatible releases; execd must be at least 1.1.1 for command output. Inerwork uses SDK 1.2 with retries disabled for commands and creation.
 
 Press **Test server and image** to create one disposable sandbox, check its shell and remove it. This explicit test can pull the image and use server capacity; opening the form never creates one. Publish an agent with the existing sandbox capability on this connection; the file and shell tools and workspace sharing scopes work as before. The connection default holds image references up to 512 characters; an agent’s optional runtime override remains limited to 64.
 
-**Secure Access** is optional and requires OpenSandbox’s Kubernetes ingress gateway. Docker rejects this mode. The setting applies to new workspaces; changing it never recreates existing files. Reset or move a workspace explicitly to change its mode. AgenticOS always uses the authenticated API-server proxy. This protects endpoint access, not workload containment or egress. The API key controls every sandbox on that server: organizations sharing a server do not gain separate server credentials or runtime isolation merely by creating separate AgenticOS connections. Operators must isolate the server, Docker socket, workloads and networks; use separate servers where a shared server is outside the trust boundary. Keep the API on a private network or behind authenticated TLS, and do not expose sandbox endpoints publicly.
+**Secure Access** is optional and requires OpenSandbox’s Kubernetes ingress gateway. Docker rejects this mode. The setting applies to new workspaces; changing it never recreates existing files. Reset or move a workspace explicitly to change its mode. Inerwork always uses the authenticated API-server proxy. This protects endpoint access, not workload containment or egress. The API key controls every sandbox on that server: organizations sharing a server do not gain separate server credentials or runtime isolation merely by creating separate Inerwork connections. Operators must isolate the server, Docker socket, workloads and networks; use separate servers where a shared server is outside the trust boundary. Keep the API on a private network or behind authenticated TLS, and do not expose sandbox endpoints publicly.
 
-A later turn attaches to its recorded workspace. A missing or unreachable workspace is refused; its ref is retained rather than silently replaced with empty files. Reset explicitly after recovering any files. Closing a turn releases HTTP clients, while the workspace survives according to its scope; explicit cleanup uses the existing durable destroy queue. Keep its connection and vault key until pending cleanup succeeds. AgenticOS does not enumerate all sandboxes on an OpenSandbox server; sandboxd-specific session/limit panels do not describe this provider.
+A later turn attaches to its recorded workspace. A missing or unreachable workspace is refused; its ref is retained rather than silently replaced with empty files. Reset explicitly after recovering any files. Closing a turn releases HTTP clients, while the workspace survives according to its scope; explicit cleanup uses the existing durable destroy queue. Keep its connection and vault key until pending cleanup succeeds. Inerwork does not enumerate all sandboxes on an OpenSandbox server; sandboxd-specific session/limit panels do not describe this provider.
 
 Validation for this integration covered the Docker lifecycle, file persistence, reattachment, missing-workspace refusal and cleanup on server/execd 1.2.0.
 
@@ -835,12 +835,12 @@ the deployment itself runs in, so each organization's machines run, and are
 billed, in its own boxd organization.
 
 Every machine is created isolated: it has no route to the organization's other
-boxd machines and holds no boxd credential. AgenticOS refuses to attach to or
+boxd machines and holds no boxd credential. Inerwork refuses to attach to or
 delete a machine that is not isolated, so a tampered reference cannot point an
 agent at another machine. Machines are named `agenticos-` and a random suffix.
 Save a default snapshot from a machine on no named boxd network: a machine made
 from a snapshot keeps the networks of the machine it was saved from, and
-AgenticOS refuses a machine on one, so every turn on that connection fails.
+Inerwork refuses a machine on one, so every turn on that connection fails.
 
 A machine keeps its files between turns; when it is idle, the boxd
 organization's own settings suspend or hibernate it, and the next command wakes
@@ -917,7 +917,7 @@ Compose gives each project its own managed-browser bridge, named `${COMPOSE_PROJ
 
 Before downgrading `0387_private_browser_profiles.py`, forget all saved browser profiles and let their remote cleanup jobs finish. The downgrade refuses while any profile receipt remains, including one awaiting remote deletion.
 
-Persistence is opt-in on sandboxd: enable `SANDBOXD_PERSIST_BROWSER_PROFILES` with a durable `SANDBOXD_WORKSPACE_ROOT`. The shipped compose files enable that flag; AgenticOS still requires `BROWSER_SANDBOX_ENABLED`. Persistent modes require one sandboxd process to own the workspace root.
+Persistence is opt-in on sandboxd: enable `SANDBOXD_PERSIST_BROWSER_PROFILES` with a durable `SANDBOXD_WORKSPACE_ROOT`. The shipped compose files enable that flag; Inerwork still requires `BROWSER_SANDBOX_ENABLED`. Persistent modes require one sandboxd process to own the workspace root.
 
 The managed browser keeps a private, encrypted Chromium profile across GUI sleep: cookies, local storage and IndexedDB. Its encryption key is sealed in the person's Vault scope. User scope remains per person **per agent**, matching executor files rather than sharing one browser across all agents. The logical identity follows the executor's conversation, user or agent scope, additionally partitioned by person and connection. Without a Sandbox capability it defaults to the conversation. Run/channel scopes and shared project or editable shared conversations use ephemeral profiles without saved personal sign-ins.
 
@@ -935,7 +935,7 @@ The Builder reads the selected host’s authenticated policy without creating a 
 
 ### Testing an unpublished local build
 
-Build the SDK wheel in its checkout with `uv build --wheel`. Set `BACKEND_WHEEL` to its absolute path and `SDK_CHECKOUT` to the SDK checkout. Run the following from AgenticOS `backend/` after its normal dependency sync. The separate sandboxd environment installs the SDK lockfile’s `server` and `docker` extras, including profile encryption via `cryptography`. Overlay the exact wheel with `--no-deps` in both environments: installing it must not re-resolve or upgrade the application’s Pydantic AI dependencies. Keep existing sandboxd settings and credentials in its environment.
+Build the SDK wheel in its checkout with `uv build --wheel`. Set `BACKEND_WHEEL` to its absolute path and `SDK_CHECKOUT` to the SDK checkout. Run the following from Inerwork `backend/` after its normal dependency sync. The separate sandboxd environment installs the SDK lockfile’s `server` and `docker` extras, including profile encryption via `cryptography`. Overlay the exact wheel with `--no-deps` in both environments: installing it must not re-resolve or upgrade the application’s Pydantic AI dependencies. Keep existing sandboxd settings and credentials in its environment.
 
 ```bash
 uv pip install --python .venv/bin/python --reinstall --no-deps "$BACKEND_WHEEL"

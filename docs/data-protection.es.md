@@ -1,5 +1,5 @@
 ---
-source_sha: "943b94711777"
+source_sha: "8896abb8615a"
 ---
 
 # Protección de datos { #data-protection }
@@ -41,12 +41,11 @@ embeddings remoto (que entonces recibe los chunks de los documentos), un método
 de búsqueda en un spec, un token de Logfire, un servidor MCP, un
 bot de canal. Quita la fila y el salto desaparece.
 
-Un informe está activado por defecto y no lleva contenido: el
-[diagnóstico del deployment](#deployment-diagnostics) envía a un colector el
-estado de la instalación, recuentos de uso aproximados, recuentos de runs, jobs
-e ingestas fallidos por categoría cerrada y una señal de actividad seudónima. Un
-deployment que quiere **ningún contacto saliente** establece
-`DIAGNOSTICS_ENABLED=false`.
+Existe un informe, desactivado por defecto y sin contenido: el
+[diagnóstico del deployment](#deployment-diagnostics). Quien lo activa y nombra un
+colector le envía el estado de la instalación, recuentos de uso aproximados,
+recuentos de runs, jobs e ingestas fallidos por categoría cerrada y una señal de
+actividad seudónima.
 
 Así que un deployment que no quiere **ninguna tercera parte en la cadena** se
 configura así y el software coopera:
@@ -61,7 +60,7 @@ configura así y el software coopera:
 | Correo | Tu propio relay SMTP |
 | Voz, imágenes y vídeo | Para la voz a texto, un Whisper que alojas tú, registrado como conexión de servicio de tipo `speech` y nombrado por el predeterminado de voz a texto de la organización ([un servidor propio](ml-services.md#a-self-hosted-server)): los agents y los bots de canal sin par propio lo heredan, mientras que uno que nombra el par de un proveedor sigue enviando allí. Sin él, deja el dictado en `off` o `browser` y los bots de canal desactivados. Para la síntesis de voz y el vídeo, ninguna capability `text_to_speech` ni `video_generation`. Para las imágenes, perfiles en un provider que alojes tú, o ningún perfil de ese tipo |
 
-Cuando usas el dictado de iOS en la [aplicación para iPhone](mobile.md), el teléfono reconoce la voz en el dispositivo si es compatible. En caso contrario, iOS puede enviar el audio a Apple con tu permiso. El texto llega al servidor de AgenticOS al enviar el mensaje.
+Cuando usas el dictado de iOS en la [aplicación para iPhone](mobile.md), el teléfono reconoce la voz en el dispositivo si es compatible. En caso contrario, iOS puede enviar el audio a Apple con tu permiso. El texto llega al servidor de Inerwork al enviar el mensaje.
 
 Los embeddings incluidos: el catálogo nombra OpenRouter y OpenAI, a los que una
 colección llega con una clave del vault, y `ollama`, al que una colección llega a través
@@ -82,8 +81,8 @@ una envía una credencial.
 | Parte | Rol | Qué significa aquí |
 | --- | --- | --- |
 | La organización que lo despliega (una ciudad, una empresa) | **Responsable del tratamiento** | Decide finalidades, retención, a qué providers puede llegar un agent, y firma los acuerdos con ellos |
-| Vstorm, como autor del software | **Ninguno de los dos**, en un deployment autoalojado | El código se ejecuta en tu infraestructura. Vstorm nunca ve tus prompts, conversaciones ni documentos. Mientras se use el colector por defecto, que opera Vstorm, este recibe el [diagnóstico del deployment](#deployment-diagnostics); con `DIAGNOSTICS_ENABLED=false` o con tu propio colector no recibe ninguno |
-| Vstorm, si opera el deployment por ti | **Encargado del tratamiento** | Un contrato de encargo de tratamiento es un contrato entre nosotros, no un ajuste. Tiene que existir antes de publicar el primer agent |
+| El proyecto Inerwork, como autor del software | **Ninguno de los dos**, en un deployment autoalojado | El código se ejecuta en tu infraestructura. Nunca ve tus prompts, conversaciones ni documentos. No recibe ningún [diagnóstico del deployment](#deployment-diagnostics): está desactivado por defecto y solo va al colector que tú indiques |
+| Inerwork, si opera el deployment por ti | **Encargado del tratamiento** | Un contrato de encargo de tratamiento es un contrato entre nosotros, no un ajuste. Tiene que existir antes de publicar el primer agent |
 | Un provider de modelos, embeddings, parseo, búsqueda u observabilidad | **Subencargado**, elegido por configuración | La plataforma registra _qué_ provider y _qué_ endpoint usa cada agent. Su ubicación, su retención y sus condiciones de entrenamiento son suyas, y se verifican en cada deployment |
 
 La plataforma no entrena ni afina nada. Envía prompts, documentos y resultados
@@ -243,9 +242,7 @@ archivos sin fila.
 
 ## Qué sale del deployment { #what-leaves-the-deployment }
 
-No sale nada mientras una fila o un ajuste no nombre un destino, con una
-excepción: el [diagnóstico del deployment](#deployment-diagnostics) está activado
-por defecto. Esta es la lista completa de destinos, con la configuración que
+No sale nada mientras una fila o un ajuste no nombre un destino. Esta es la lista completa de destinos, con la configuración que
 decide cada uno.
 
 La app del móvil también pide a cada persona su consentimiento antes de que sus
@@ -257,7 +254,7 @@ miembros.
 
 | Destino | Qué se envía | Lo decide | Ubicación y condiciones |
 | --- | --- | --- | --- |
-| El colector de diagnóstico | Estado de la instalación, recuentos de uso aproximados, recuentos de runs, jobs e ingestas fallidos por categoría cerrada, y una señal de actividad seudónima que envía cada navegador o app; ningún prompt, conversación, nombre de archivo, nombre de cuenta, correo electrónico ni clave de provider | `DIAGNOSTICS_ENABLED` (por defecto `true`) y `DIAGNOSTICS_COLLECTOR_URL` | `https://analytics-agenticos.testapp.ovh` por defecto; [qué se envía](configuration.md#diagnostics) |
+| El colector de diagnóstico | Estado de la instalación, recuentos de uso aproximados, recuentos de runs, jobs e ingestas fallidos por categoría cerrada, y una señal de actividad seudónima que envía cada navegador o app; ningún prompt, conversación, nombre de archivo, nombre de cuenta, correo electrónico ni clave de provider | `DIAGNOSTICS_ENABLED` (por defecto `false`) y `DIAGNOSTICS_COLLECTOR_URL` | Ninguno por defecto; [qué se envía](configuration.md#diagnostics) |
 | El modelo de chat | La conversación hasta ese punto, los adjuntos pegados o descritos - una credencial escrita o pegada en cualquiera de ellos se envía tal como se escribió, salvo que la regla de protección del agent quite los secretos de la pregunta ([reglas de protección](reference/capabilities.md#guardrails)) -, los chunks recuperados, los resultados de herramientas. El [trabajo por iniciativa propia](governance.md#proactive-work) envía más, por la noche y de nuevo poco después de un cambio, como un turno de chat terminado. Envía los chats de una persona, desde el primer mensaje o desde la última vez que se borró su memoria: los suyos, los de los proyectos que puede ver y los hilos de canal en los que participa, también los archivados, con las respuestas de los agents y las palabras de todos los que escribieron allí. Envía también el perfil de la persona, sus notas, tareas y elementos de la bandeja de entrada, las rutinas que puede ver, con sus prompts, los nombres y descripciones de los proyectos, agents y tablas que puede ver, los nombres de los servicios conectados y de las herramientas usadas, y cuántos días estuvo activa. De los prompts y de las tareas dadas a un agent solo se envía el texto que pasó el guardrail de entrada del agent, redactado como él lo redacta. Un mensaje del chat anterior a la versión 1.74.0 se envía tal como está guardado si su run ya se borró o el chat es una bifurcación. Con [`member_assertion`](models.md#member-assertions) en un perfil `openai_compatible`, cada petición nombra además a su miembro en una cabecera firmada: su id en la plataforma, o su sujeto OIDC con su emisor, los ids de la organización y del run y, cuando el perfil define `include_email`, su dirección de correo verificada | Un [perfil de modelo](models.md#a-model-profile): `provider`, `model`, `base_url` y una clave sellada. Veintisiete providers; `ollama` y `litellm` no llevan clave y se alcanzan en un endpoint que alojas tú, y `openai`, `anthropic`, `google`, `huggingface` y otros aceptan una `base_url`, así que un endpoint en la UE o una pasarela es un campo, no una bifurcación. Un perfil `openai` o `azure` en la Responses API envía `store: false`, así que el provider no guarda una respuesta almacenada y recuperable salvo que el perfil fije `openai_store`; la retención de OpenAI para vigilar abusos sigue aplicándose salvo que la cuenta tenga zero data retention | La del provider. Verifícalo por perfil |
 | El modelo del generador de casos | Las instrucciones, extractos de skills y descripciones de herramientas del agent probado; fragmentos de los documentos de su base de conocimiento; las preguntas que la gente le hizo, con el comentario dejado en una respuesta valorada negativamente. Las credenciales se ocultan de los fragmentos y las preguntas antes de enviarlos | El modelo de generación configurado en el dataset, solo cuando una persona con `datasets:edit` inicia la generación. Las fuentes de conversaciones también requieren `runs:view`. | La del provider. Verifícalo por perfil |
 | El modelo del key extractor | La respuesta de referencia guardada entera de un caso, que puede haberse copiado de la conversación de una persona | El modelo de generación configurado en el dataset, solo cuando una persona con `datasets:edit` que puede leer el texto del caso pide sus claves | La del provider. Verifícalo por perfil |
@@ -408,7 +405,7 @@ una laguna, y así queda dicho.
 
 ### Trazas { #traces }
 
-Los spans del agente incluyen su nombre. En las trazas completas, `user.id` indica el UUID del miembro que inició la ejecución, también en las llamadas delegadas. Se omite para visitantes anónimos, ejecuciones en nombre del agente y con `content: none`. AgenticOS ignora el contexto de trazado entrante y omite el baggage en las cabeceras HTTP salientes.
+Los spans del agente incluyen su nombre. En las trazas completas, `user.id` indica el UUID del miembro que inició la ejecución, también en las llamadas delegadas. Se omite para visitantes anónimos, ejecuciones en nombre del agente y con `content: none`. Inerwork ignora el contexto de trazado entrante y omite el baggage en las cabeceras HTTP salientes.
 
 `instrument_pydantic_ai()` se ejecuta con el valor por defecto de la biblioteca,
 así que un span contiene el mensaje del usuario, la respuesta del modelo y cada
@@ -514,7 +511,7 @@ pedirá la revisión, distinta de la capacidad técnica que la hace posible.
   cláusula contractual por la que los datos de la API no se usan para entrenar.
   La posición de la propia plataforma es una frase — no entrena nada — y el
   resto es cosa suya.
-- **Un contrato de encargo con Vstorm**, solo si Vstorm opera el deployment.
+- **Un contrato de encargo con Inerwork**, solo si Inerwork opera el deployment.
 - **Un calendario de retención** para conversaciones, archivos, memoria,
   documentos, runs y auditoría, y junto a él la caducidad de las copias de
   seguridad. Hasta que
@@ -668,16 +665,14 @@ tiene lo que esta página puede darle. El resto es del deployment.
 El colector recibe estado de instalación, rangos de uso, recuentos agrupados de
 fallos (un componente, un código de error cerrado y un recuento, nunca el texto
 de una excepción) y presencia seudónima en primer plano, que cada navegador o app
-con sesión iniciada le envía directamente. Los informes están activados por
-defecto, incluso con un `.env` antiguo, y el colector por defecto es una
-dirección remota, `https://analytics-agenticos.testapp.ovh`. La
+con sesión iniciada le envía directamente. Los informes están desactivados por
+defecto y no hay ningún colector incorporado. La
 [configuración de diagnóstico](configuration.md#diagnostics) detalla campos,
-retención, cómo apuntarlo a tu propio colector y cómo desactivarlo con
-`DIAGNOSTICS_ENABLED=false`.
+retención y cómo activarlos para un colector propio.
 
 ## Datos del puente de iMessage { #imessage-bridge-data }
 
-El canal opcional de iMessage transmite texto y archivos adjuntos explícitos mediante el Mac de BlueBubbles configurado por la organización y Mensajes de Apple. El Mac y su cuenta de Apple son otros lugares donde pueden conservarse copias. AgenticOS guarda direcciones vinculadas, conversaciones, ejecuciones y archivos según las reglas existentes de conservación y borrado de canales; borrar aquí no elimina las copias del Mac ni de Mensajes. Las notificaciones privadas requieren una ruta explícita; los grupos no heredan la memoria privada del perfil.
+El canal opcional de iMessage transmite texto y archivos adjuntos explícitos mediante el Mac de BlueBubbles configurado por la organización y Mensajes de Apple. El Mac y su cuenta de Apple son otros lugares donde pueden conservarse copias. Inerwork guarda direcciones vinculadas, conversaciones, ejecuciones y archivos según las reglas existentes de conservación y borrado de canales; borrar aquí no elimina las copias del Mac ni de Mensajes. Las notificaciones privadas requieren una ruta explícita; los grupos no heredan la memoria privada del perfil.
 
 La contraseña del servidor y la credencial independiente del callback se cifran en la bóveda. El cliente HTTP oculta la contraseña en las direcciones visibles de las solicitudes; el puente sigue recibiendo su parámetro de autenticación obligatorio, por lo que su operador debe proteger sus propios registros y red.
 

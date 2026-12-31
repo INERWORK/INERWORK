@@ -1,5 +1,5 @@
 ---
-source_sha: "655d733180e5"
+source_sha: "d02e0cc5d520"
 ---
 
 # Einen Agent dorthin bringen, wo die Menschen schon sind { #putting-an-agent-where-people-already-are }
@@ -1199,7 +1199,7 @@ Konto verknüpft hat. Die Verknüpfung läuft nach `SMS_LINK_MAX_AGE_DAYS` ab (s
 **Was zurückkommt.** Der Webhook antwortet sofort, und der Agent antwortet über die Twilio-API,
 sobald er eine Antwort hat. Eine Antwort ist reiner Text - Markdown-Zeichen werden entfernt, ein
 Link wird ausgeschrieben - und bei etwa 1.500 Zeichen mit dem Hinweis gekürzt, dass der Rest in
-AgenticOS steht; eine Frage kostet so einige Segmente, nicht ein Dutzend. SMS kann nicht streamen,
+Inerwork steht; eine Frage kostet so einige Segmente, nicht ein Dutzend. SMS kann nicht streamen,
 keine Nachricht bearbeiten und keine Schaltfläche drücken, eine Freigabe oder Frage kommt deshalb
 als nummerierte Zeilen an und wird per SMS mit der Nummer beantwortet. Eine einzelne Zahl, die eine
 Auswahl einer an diese Nummer gesendeten Frage benennt, ist die Antwort. Gleichzeitig wartende Fragen teilen nie Nummern - die zweite zählt dort weiter, wo die erste endete, auf 1 und 2 folgen also 3 und 4 - und die Entscheidung über eine lässt die andere offen. Eine Frage bleibt einen Tag offen, eine Mehrfachauswahl nimmt also mehrere Zahlen an; jeder andere Text ist eine gewöhnliche Nachricht. Die Nummern laufen bis 999 und beginnen dann wieder bei 1, wobei noch offene und in der letzten Woche vergebene übersprungen werden, sodass eine Antwort auf eine alte Nachricht keine neuere Frage entscheiden kann, außer sie kommt über eine Woche zu spät.
@@ -1244,7 +1244,7 @@ uv run agenticos cmd email-relay-send --config /private/path/relay.json --messag
 ```
 
 Die Datei wird ohne Überschreiben mit Modus `0600` angelegt. Sie enthält den
-HMAC-Schlüssel des Relays; AgenticOS speichert seine Kopie im Vault. Committen Sie
+HMAC-Schlüssel des Relays; Inerwork speichert seine Kopie im Vault. Committen Sie
 die Datei nicht und legen Sie sie nicht in die gemeinsame Bridge. Halten Sie sie
 auch auf Ihrem Mailserver privat. Die Erstellung lehnt `log` als Anbieter ab und
 verlangt verknüpfte Identitäten. Sie fragt kein IMAP ab, richtet SMTP nicht ein,
@@ -1456,12 +1456,12 @@ fragenden Person, was Slack braucht, um sie unter Grid zu streamen.
 
 ### In welche Richtung die Verbindung läuft { #which-way-the-connection-runs }
 
-Die Einstellungen des Bots fragen, **wie Slack AgenticOS erreicht**:
+Die Einstellungen des Bots fragen, **wie Slack Inerwork erreicht**:
 
 - **Slack ruft dieses Deployment auf.** Slack schickt jede Nachricht an die
   öffentliche Adresse dieses Deployments, geprüft mit dem Signing Secret. Das
   Manifest nennt die URLs.
-- **AgenticOS verbindet sich mit Slack.** Das Deployment baut die Verbindung
+- **Inerwork verbindet sich mit Slack.** Das Deployment baut die Verbindung
   selbst auf (Socket Mode), mit dem `xapp-`-Token auf App-Ebene, und braucht keine
   öffentliche Adresse - die Wahl für ein Deployment hinter einer Firewall oder
   on-premises. Das Manifest schaltet Socket Mode ein und nennt keine URL, da dort
@@ -1663,20 +1663,20 @@ Laden Sie das fertige [Release-Paket mit Prüfsummen](https://github.com/vstorm-
 
 Das [Mattermost-Serverplugin](https://github.com/vstorm-co/agenticos-mattermost)
 erstellt den lokalen Bot und verbindet ihn mit einem Agenten Ihrer eigenen
-AgenticOS-Instanz. Erstellen Sie das Linux-amd64/arm64-Paket, laden Sie es in der
+Inerwork-Instanz. Erstellen Sie das Linux-amd64/arm64-Paket, laden Sie es in der
 Plugin-Verwaltung von Mattermost hoch und setzen Sie die HTTPS-Adresse von
-AgenticOS, die Organisations-ID und die ID des veröffentlichten Agenten.
+Inerwork, die Organisations-ID und die ID des veröffentlichten Agenten.
 Führen Sie als Mattermost-Systemadministrator `/agenticos connect` im gewünschten
 Teamkanal aus. Der private Dialog verwendet einmalig ein kurzlebiges
-AgenticOS-Zugriffstoken; das Plugin speichert es nicht. Die Einrichtung benötigt
+Inerwork-Zugriffstoken; das Plugin speichert es nicht. Die Einrichtung benötigt
 `channels:manage` und die Berechtigung zur Veröffentlichung des Agenten.
 Das Bot-Token gelangt direkt in den Vault Ihrer Instanz.
 
 `/agenticos invite` fügt den Bot einem weiteren ausgewählten Teamkanal hinzu.
-`/agenticos disconnect` widerruft sein Token und entfernt den AgenticOS-Kanal;
+`/agenticos disconnect` widerruft sein Token und entfernt den Inerwork-Kanal;
 das Deaktivieren des Plugins allein widerruft keinen Zugriff. `/agenticos status`
 zeigt den Registrierungszustand, keinen Live-Verbindungsstatus. Jede Person muss
-weiterhin ihre eigene AgenticOS-Identität verknüpfen. AgenticOS Bridge und eine
+weiterhin ihre eigene Inerwork-Identität verknüpfen. Inerwork Bridge und eine
 Anbieter-App-Registrierung sind nicht erforderlich. Das erste Paket hat lokale
 automatisierte Tests; die Abnahme auf einem laufenden Mattermost steht noch aus.
 Die Plugin-README beschreibt Installation, Bereinigung und Wiederherstellung.
@@ -1769,7 +1769,7 @@ für wen ein Post war.
    das hier in das Feld **Webhook token** des Bots ein.
 
 Das Token ist das eine, was die Leute zweimal falsch machen, deshalb lohnt es
-sich, genau zu sein: **Mattermost erzeugt es, und Sie fügen es in AgenticOS ein**
+sich, genau zu sein: **Mattermost erzeugt es, und Sie fügen es in Inerwork ein**
 — die entgegengesetzte Richtung zu Telegram, wo dieses Deployment das Secret
 erzeugt und es beim Registrieren des Webhooks übergibt. Für Mattermost wird lokal
 nichts erzeugt, denn ein lokal erzeugter Wert ist einer, den Mattermost nie senden
@@ -1945,7 +1945,7 @@ Die Antwort auf einen nicht mehr verfügbaren Thread bleibt in der Konsole.
 
 **Wer spricht**, ergibt sich aus der Chat-Benutzer-ID des Absenders. Senden
 Sie `/link` in einer Direktnachricht und bestätigen Sie die Verknüpfung in der
-Konsole mit Ihrem eigenen AgenticOS-Konto. Das gilt auch bei der Anmeldung mit Google.
+Konsole mit Ihrem eigenen Inerwork-Konto. Das gilt auch bei der Anmeldung mit Google.
 
 **Freigaben und Fragen sind Karten.** Ein Klick wird als das Mitglied
 entschieden, das geklickt hat, und die Karte wird durch die getroffene Wahl
@@ -2176,7 +2176,7 @@ nimmt ein Administrator den Bot mit
 
 Eine Erwähnung ist der Bot in `m.mentions` der Nachricht, eine Pill, die auf ihn
 verlinkt, oder ein getippter Handle: `@` und die Benutzer-ID, der Localpart oder
-der Anzeigename des Bots, etwa `@AgenticOS was kannst du?`. Manche Clients senden
+der Anzeigename des Bots, etwa `@Inerwork was kannst du?`. Manche Clients senden
 einen getippten Handle als reinen Text, deshalb zählt er auch ohne Pill. Der Name
 ohne `@`, ein Handle in Code und ein längerer Handle wie `@agent-ops` zählen
 nicht.
@@ -2198,7 +2198,7 @@ HTML in der Ausgabe des Modells wird escaped, nie als Markup gesendet.
 Bot-Antworten und Bearbeitungen verwenden den Matrix-Nachrichtentyp
 `m.notice`, damit andere Bots sie ignorieren können. Bilder und Dateien
 behalten ihre gewohnte Darstellung im Matrix-Client. Eine Kennzeichnung
-sorgt dafür, dass andere AgenticOS-Bots diese Anhänge in laufenden Threads
+sorgt dafür, dass andere Inerwork-Bots diese Anhänge in laufenden Threads
 ignorieren. Im Verlauf bleiben Hinweise und Bot-Anhänge sichtbar.
 
 **Freigaben und Fragen sind nummeriert.** Matrix hat keine Schaltflächen, und
@@ -2251,7 +2251,7 @@ Antwort über den neuen Server senden. Eine Raumunterhaltung sehen in der
 Konsole nur Personen, die weiterhin dem Raum angehören.
 
 **Ohne `link` verknüpft, wo der Homeserver Ihre Anmeldung ist.** Stammen die
-Konten des Homeservers nur vom Identitätsanbieter, mit dem sich AgenticOS
+Konten des Homeservers nur vom Identitätsanbieter, mit dem sich Inerwork
 anmeldet - der Matrix Authentication Service mit abgeschalteten Passwörtern und
 abgeschalteter Registrierung, der Localpart unverändert aus `preferred_username`
 übernommen (die Vorlage `{{ user.preferred_username }}`, ohne `| lower`) und mit
@@ -2276,7 +2276,7 @@ Localpart ist - `Ada`, ` ada` -, wird als kein Name erfasst.
 Mitglieder mit eigenem zweiten Faktor nutzen weiter `link`. Ebenso alle, wenn
 jede Anmeldung einen zweiten Faktor braucht (die MFA-Richtlinie der
 Bereitstellung oder `OIDC_REQUIRED_ACR_VALUES`). Die Anmeldung am Homeserver hat
-AgenticOS diesen Faktor nie gezeigt. Auch in Organisationen mit MFA-Pflicht
+Inerwork diesen Faktor nie gezeigt. Auch in Organisationen mit MFA-Pflicht
 müssen Mitglieder ihr Konto manuell verknüpfen. Automatische Verknüpfungen
 gelten weiter in Organisationen, die sie zulassen.
 
@@ -2286,7 +2286,7 @@ gelten weiter in Organisationen, die sie zulassen.
     Verknüpfung nimmt an, dass das die Person ist, der der Homeserver denselben
     Localpart gab. Das gilt nur, solange der Anbieter einen Benutzernamen nie an
     eine zweite Person vergibt, niemanden den eigenen ändern lässt und dem Matrix
-    Authentication Service denselben `preferred_username` sendet wie AgenticOS.
+    Authentication Service denselben `preferred_username` sendet wie Inerwork.
     Ein Name, den der Anbieter umbenannt oder neu vergeben hat, bevor die
     Einstellung gesetzt war oder bevor sein erster Inhaber sich hier wieder
     anmeldet, kann `@ada` mit dem falschen Mitglied verknüpfen.
@@ -2319,7 +2319,7 @@ gleichen.
 
 ## WhatsApp { #whatsapp }
 
-Verifizierte Nachrichten und Statusmeldungen zum geschlossenen Fenster werden in der Webhook-Transaktion als dauerhafte PostgreSQL-Jobs gespeichert. Starten Sie die Worker-Pools `agent` und `system`. Vor der Verarbeitung prüft der Worker den weiterhin aktiven Bot und seine Organisation. Jobs serialisieren Kundenpakete und wiederholen Fehler; die Verarbeitung erfolgt mindestens einmal, externe Sendungen sind nicht garantiert genau einmalig. Nachrichtentext und Absendermetadaten bleiben im lokalen Deployment, niemals in AgenticOS Bridge. Die Job-Aufbewahrung gilt; Kundenlöschung entfernt nicht laufende Zustelljobs, laufende Arbeit kann enden.
+Verifizierte Nachrichten und Statusmeldungen zum geschlossenen Fenster werden in der Webhook-Transaktion als dauerhafte PostgreSQL-Jobs gespeichert. Starten Sie die Worker-Pools `agent` und `system`. Vor der Verarbeitung prüft der Worker den weiterhin aktiven Bot und seine Organisation. Jobs serialisieren Kundenpakete und wiederholen Fehler; die Verarbeitung erfolgt mindestens einmal, externe Sendungen sind nicht garantiert genau einmalig. Nachrichtentext und Absendermetadaten bleiben im lokalen Deployment, niemals in Inerwork Bridge. Die Job-Aufbewahrung gilt; Kundenlöschung entfernt nicht laufende Zustelljobs, laufende Arbeit kann enden.
 
 Werden das Zugriffstoken, das App-Geheimnis, die Telefonnummer-ID oder die
 WhatsApp-Business-Konto-ID geändert, verwirft der Worker wartende Nachrichten
@@ -2368,7 +2368,7 @@ dieselben Zugriffs-, Duplikat- und Rate-Limit-Prüfungen wie jede andere.
    Ihre registrierte Geschäftsnummer.
 
 **Prüfen Sie die Zustellung in beide Richtungen.** Senden Sie vom Testtelefon
-eine Nachricht an den Bot und prüfen Sie, ob AgenticOS sie verarbeitet. Bestätigen
+eine Nachricht an den Bot und prüfen Sie, ob Inerwork sie verarbeitet. Bestätigen
 Sie die Antwort auf dem Telefon oder anhand von `delivered` oder `read` im
 [Status-Webhook](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/status). Eine erfolgreiche
 Sendeanfrage bedeutet, dass Meta sie angenommen hat. Bei `failed` prüfen Sie den
@@ -2376,11 +2376,11 @@ Fehlercode und den [Messaging-Status](https://developers.facebook.com/documentat
 und WABA auf Einschränkungen bei Konto, Profil oder Zahlung.
 
 **Mehrere Nummern in einer Meta-App.** Registrieren Sie alle Bots, die sich
-eine Callback-URL teilen, in derselben AgenticOS-Organisation. Eine Nachricht
+eine Callback-URL teilen, in derselben Inerwork-Organisation. Eine Nachricht
 erreicht den Bot für ihre Nummer, wenn dessen App Secret die Zustellung
 bestätigt. Lassen Sie den Bot aktiv, dem die Callback-URL gehört. Schlägt das
 Speichern der Kundendaten eines Bots fehl, wiederholt Meta die gesamte Zustellung.
-Verwenden Sie für jede AgenticOS-Organisation eine eigene Meta-App mit eigenem
+Verwenden Sie für jede Inerwork-Organisation eine eigene Meta-App mit eigenem
 App Secret. Innerhalb einer Organisation können Sie bei Meta einen eigenen
 Callback für eine Nummer hinterlegen.
 
@@ -2391,7 +2391,7 @@ bekommt ein 401. Ein Bot ohne App Secret weist jeden POST ab und antwortet daher
 nie auf eine unsignierte Anfrage.
 
 **Wer spricht**, ist die **Business-scoped User ID** des Absenders bei WhatsApp,
-nicht seine Telefonnummer. AgenticOS speichert diese ID, den vom Absender gewählten
+nicht seine Telefonnummer. Inerwork speichert diese ID, den vom Absender gewählten
 Profilnamen und, als Bezeichnung des Absenders, den WhatsApp-Benutzernamen, wenn er
 einen hat, andernfalls die Telefonnummer maskiert als `•••• 1234`; eine
 Nachrichten-ID oder Telefonnummer steht nie in einem Log.
@@ -2450,7 +2450,7 @@ ignoriert, und ein Tipp, den Meta zweimal zustellt, wirkt einmal.
 Meta erlaubt einem Unternehmen, frei formulierte Nachrichten nur innerhalb von 24
 Stunden nach der letzten Nachricht des Kunden zu senden. Eine Antwort, die später
 fertig wird, etwa weil eine Freigabe erst am nächsten Tag entschieden wurde, kann
-nicht als gewöhnlicher Text hinausgehen. AgenticOS merkt sich, wann jeder Kunde
+nicht als gewöhnlicher Text hinausgehen. Inerwork merkt sich, wann jeder Kunde
 zuletzt geschrieben hat, nach der Zeit auf Metas eigener Nachricht, und behandelt das
 Fenster fünf Minuten früher als geschlossen, damit ein langsamer Versand nicht nach
 Metas Stichzeit ankommt. An einen Kunden, über den nichts gespeichert ist, wird wie
@@ -2483,7 +2483,7 @@ Nachricht.
   geht hinaus, wenn der Kunde das nächste Mal schreibt.
 
 Vor dem Senden einer Vorschau oder einer zurückgehaltenen Antwort prüft
-AgenticOS, ob der ursprüngliche Absender weiterhin Zugang zum Chat hat und die
+Inerwork, ob der ursprüngliche Absender weiterhin Zugang zum Chat hat und die
 Kanalbindung des Agenten aktiv ist.
 
 **Ohne Vorlage oder mit einer, die Meta ablehnt,** wird nichts gesendet. Der Run wartet
@@ -2912,7 +2912,7 @@ Bots schaltbar:
   gemeinsamen Unterhaltung bleibt die Karte für alle Beteiligten verfügbar.
   Telegram nimmt die Daumen ohne die Frage.
 
-**Bewertungen in Mattermost benötigen kein AgenticOS-Konto.** Die vom Server
+**Bewertungen in Mattermost benötigen kein Inerwork-Konto.** Die vom Server
 signierte Teilnehmeridentität ist der Autor. Jeder kann seine Stimme ändern;
 die Schaltflächen bleiben für andere verfügbar, die Bestätigung ist privat.
 Ein Kommentar zur negativen Bewertung gehört demselben Teilnehmer. In Slack,
@@ -3967,7 +3967,7 @@ Vier Tools ändern das, und jedes wird **pro Bindung** gewährt, unter
 | `read_channel_history` | Aktuelle Channel-Nachrichten oder dieser Thread mit `scope="thread"` | ✅ | — | ✅ | — |
 | `send_channel_file` | Angeforderte Workspace-Datei senden | ✅ | ✅ | ✅ | ✅ |
 
-Verbinden Sie das Konto mit einer direkten Nachricht an den Bot: nur `link` ohne Schrägstrich. Öffnen Sie den privaten Verbindungslink nach der Anmeldung bei AgenticOS und kehren Sie zum Channel zurück. Benötigen frühere Thread-Dateien eine Kontoverbindung, erklärt der Bot dies ohne Download und versucht es nach der Verbindung erneut. Channel-Bilder verwenden die doppelte CSS-Auflösung; sehr breite horizontale Mermaid-Flussdiagramme erhalten nur für das PNG eine vertikale Anordnung.
+Verbinden Sie das Konto mit einer direkten Nachricht an den Bot: nur `link` ohne Schrägstrich. Öffnen Sie den privaten Verbindungslink nach der Anmeldung bei Inerwork und kehren Sie zum Channel zurück. Benötigen frühere Thread-Dateien eine Kontoverbindung, erklärt der Bot dies ohne Download und versucht es nach der Verbindung erneut. Channel-Bilder verwenden die doppelte CSS-Auflösung; sehr breite horizontale Mermaid-Flussdiagramme erhalten nur für das PNG eine vertikale Anordnung.
 
 Über `generate_image` angeforderte Bilder werden auf allen vier Chatplattformen an Antworten angehängt, zusätzlich zu Diagrammen. Gespeicherte Bilder werden innerhalb der Organisation des Laufs gelesen, auf 8 MiB und 16 Megapixel begrenzt und in PNG konvertiert; fehlende, ungültige oder zu große Bilder führen zu einem Zustellhinweis. Teams passt Inline-Bilder zusätzlich an seine eigenen Grenzen an. Eine gewöhnliche Workspace-Datei wird durch ihre Erstellung weiterhin nicht gesendet: Dafür ist `send_channel_file` erforderlich. Der Thread-Kontext behält die ursprünglichen Zeitstempel bei; relative Zeitangaben beziehen sich darauf und nicht auf den Zeitpunkt, an dem der Agent dem Thread beitritt.
 
@@ -4092,7 +4092,7 @@ Widerruf, eingeschränkte Genehmigungshinweise und Migrationen.
 
 Ein Firmen-Mac mit Nachrichten und [BlueBubbles](https://docs.bluebubbles.app/server/developer-guides/rest-api-and-webhooks) stellt den Transport bereit. Er muss angemeldet und erreichbar bleiben. Gewähren Sie BlueBubbles die benötigten macOS-Berechtigungen und aktivieren Sie die REST API. Registrieren Sie unter **Kanäle** einen **iMessage**-Bot mit der HTTP-Adresse der Bridge und ihrem Serverpasswort als Bot-Token. Das Passwort liegt verschlüsselt im Organisationstresor; die Adresse darf keine Zugangsdaten, Abfrageparameter oder Fragmente enthalten.
 
-Binden Sie den veröffentlichten Agenten, öffnen Sie die Kanalbearbeitung und wählen Sie nach dem Speichern **iMessage-Webhook registrieren**. Ein Wechsel von Adresse oder Passwort widerruft das bisherige Callback-Geheimnis; registrieren Sie den Webhook erneut. AgenticOS registriert ausschließlich `new-message` unter `/api/v1/imessage/{bot_id}/webhook`. Ein separat erzeugtes Callback-Geheimnis authentifiziert den Aufruf per HTTP Basic. Verwenden Sie HTTPS über nicht vertrauenswürdige Netze. Für private AgenticOS-Adressen muss der BlueBubbles-Administrator API-Webhooks zu lokalen Adressen ausdrücklich erlauben. Das Entfernen betrifft nur Callbacks dieses Bots auf dieser Bereitstellung.
+Binden Sie den veröffentlichten Agenten, öffnen Sie die Kanalbearbeitung und wählen Sie nach dem Speichern **iMessage-Webhook registrieren**. Ein Wechsel von Adresse oder Passwort widerruft das bisherige Callback-Geheimnis; registrieren Sie den Webhook erneut. Inerwork registriert ausschließlich `new-message` unter `/api/v1/imessage/{bot_id}/webhook`. Ein separat erzeugtes Callback-Geheimnis authentifiziert den Aufruf per HTTP Basic. Verwenden Sie HTTPS über nicht vertrauenswürdige Netze. Für private Inerwork-Adressen muss der BlueBubbles-Administrator API-Webhooks zu lokalen Adressen ausdrücklich erlauben. Das Entfernen betrifft nur Callbacks dieses Bots auf dieser Bereitstellung.
 
 Text und Dateien verwenden BlueBubbles' AppleScript-Transport. Optionale Tapback-Bestätigungen benötigen die Private API. Verknüpfte private Absender erhalten eine eigene Kanalunterhaltung. Die Verknüpfung gewährt dem Bot oder der Bridge keinen Zugriff auf frühere private Konsolenverläufe; Gruppen behalten eigene Unterhaltungen und benötigen die übliche Agentenerwähnung. Genehmigungen verwenden vorhandene nummerierte Fragen: Antworten Sie mit der angezeigten Zahl. Eigene Echos, Tapbacks und Systemereignisse starten keinen neuen Durchlauf. Anhänge werden nur anhand ihrer GUID von der konfigurierten Bridge abgerufen und unterliegen dem Uploadlimit.
 
@@ -4137,7 +4137,7 @@ Ein Zalo-Bot läuft auf der offiziellen [Zalo Bot Platform](https://bot.zapps.me
 
 Zalo prüft die Adresse sofort bei der Registrierung, und die Konsole zeigt den Grund, wenn das fehlschlägt. Zalo ruft `/api/v1/zalo/{bot_id}/webhook` unter dem Ursprung aus `PUBLIC_BASE_URL` mit dem User-Agent `Java/<version>` auf: Eine Firewall oder ein CDN, das ihn blockiert (`webhook.http.403`), muss ihn durchlassen. Jede Anfrage trägt das eigene Geheimnis des Bots in `X-Bot-Api-Secret-Token`; es wird geprüft, bevor der Body gelesen wird.
 
-**Wer spricht**, ist die Zalo-Benutzer-ID des Absenders. Um den Bot als AgenticOS-Mitglied zu nutzen, senden Sie `/link` und bestätigen Sie in der Konsole.
+**Wer spricht**, ist die Zalo-Benutzer-ID des Absenders. Um den Bot als Inerwork-Mitglied zu nutzen, senden Sie `/link` und bestätigen Sie in der Konsole.
 
 **Wie Antworten aussehen.** Zalo kann eine gesendete Nachricht nicht bearbeiten, deshalb zeigt der Bot an, dass er schreibt, und antwortet dann vollständig. Eine Antwort über 2.000 Zeichen wird geteilt. Fett, kursiv, Überschriften, Listen und Zitate werden dargestellt; eine Tabelle wird zu einfachen Zeilen, und ein Link wird ausgeschrieben.
 

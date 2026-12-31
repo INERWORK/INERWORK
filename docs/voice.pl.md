@@ -1,5 +1,5 @@
 ---
-source_sha: "f34af69a7c6e"
+source_sha: "3115bebdbe20"
 title: "Rozmowy głosowe"
 seo_title: "Rozmowy głosowe: rozmawiaj z opublikowanym agentem"
 description: "Zadzwoń do opublikowanego agenta i porozmawiaj z nim: modele realtime, zatwierdzenia w rozmowie, limity czasu i budżety, bezpieczne rozłączanie i transkrypcje."
@@ -123,7 +123,7 @@ rozmowa jest potem rozłączana, więc nie trwa aż do własnego limitu provider
 ```mermaid
 sequenceDiagram
     participant B as Browser
-    participant S as AgenticOS
+    participant S as Inerwork
     participant P as OpenAI
     B->>S: start (agent, SDP offer)
     S->>S: refusals, run and call row, commit

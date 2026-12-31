@@ -2,7 +2,7 @@
 title: Projekte
 seo_title: Projekte - gemeinsame Dateien und Anweisungen
 description: Ein Projekt gibt laufender Arbeit einen Container mit Dateien und eine Reihe von Anweisungen, die jeder Chat darin teilt, egal welcher Agent antwortet.
-source_sha: "52199ea9dbdf"
+source_sha: "baa14bbfdb50"
 ---
 
 # Projekte { #projects }
@@ -30,7 +30,7 @@ Für ein neues Aufgabenboard brauchst du `tables:create` und `tables:edit`.
 Um die automatische Verfolgung einzurichten, musst du das Projekt nutzen,
 Agenten erstellen und veröffentlichen, Tabellen erstellen und das Projektboard
 bearbeiten dürfen. Das Bearbeitungsrecht kann dir auch direkt für dieses
-Board erteilt werden. AgenticOS prüft es bei der Veröffentlichung erneut.
+Board erteilt werden. Inerwork prüft es bei der Veröffentlichung erneut.
 
 ## Fortlaufende Arbeit mit Architect planen { #planning-ongoing-work-with-architect }
 
@@ -84,7 +84,7 @@ Zwei Wege hinein:
 Ein Chat bleibt in dem Projekt, in dem er begonnen wurde. In einem bestehenden
 Chat nennt das **+**-Menü das Projekt und öffnet es.
 
-AgenticOS und Architect verwenden die integrierte AgenticOS-MCP-Verbindung,
+Inerwork und Architect verwenden die integrierte Inerwork-MCP-Verbindung,
 um ein Projekt zu suchen, für den aktuellen Lauf auszuwählen und seine Dateien
 zu bearbeiten. Falls ein eigener Agent Projects verwendet hat, aktiviere die
 benötigten Projektwerkzeuge in der MCP-Verbindung und prüfe die Freigaberegeln.
@@ -207,7 +207,7 @@ Neue Projekte starten mit **Container → Automatisch**. Wähle eine aktive Verb
 
 Für Dateien von mehreren Gigabyte wählen Sie eine sandboxd-Verbindung mit genug Speicherplatz. Die [Uploadlimits](file-processing.md#size-limits) gelten für das gemeinsame Projekt. Ein anderes Ausführungsziel verschiebt keine Dateien. Während des Uploads können Sie im Tab weiterarbeiten.
 
-Verwenden Sie im Projektchat `ensure_task_board` mit `scope` gleich `project`. AgenticOS ergänzt bei Bedarf die aktuelle Projekt-ID. Prüfen Sie bei einem Fehler den Zugriff oder fragen Sie vor dem Wechsel zu einem privaten Board nach.
+Verwenden Sie im Projektchat `ensure_task_board` mit `scope` gleich `project`. Inerwork ergänzt bei Bedarf die aktuelle Projekt-ID. Prüfen Sie bei einem Fehler den Zugriff oder fragen Sie vor dem Wechsel zu einem privaten Board nach.
 
 Diese behält die beim Erstellen gewählte Verbindung; ohne verfügbare Verbindung
 werden Dateien gespeichert. Eine benannte Verbindung erfordert `connections:view` und
@@ -339,7 +339,7 @@ Einschränkungen:
 Die Prüfung läuft vor jeder Modellanfrage, ihre Zeit kommt also zu jedem
 Schritt eines Runs hinzu. Die Tabelle nennt die p95-Zeit pro Prüfung, gemessen
 mit dem Harness
-[`evals/stale_file_check`](https://github.com/vstorm-co/agenticos/tree/main/evals/stale_file_check):
+[`evals/stale_file_check`](https://github.com/Forks-inc/agenticos/tree/main/evals/stale_file_check):
 5 Serien mit je 200 Prüfungen auf einem Apple-M1-Pro-Laptop. Postgres und
 sandboxd 0.3.0 liefen in der virtuellen Maschine von Docker Desktop auf demselben
 Laptop, und die sandboxd-Prüfungen selbst hoben die Durchschnittslast über 6.
@@ -595,7 +595,7 @@ ersetzen Sie die Option vor dem Export oder kopieren Sie nur das Schema.
 
 ## Gemeinsame Arbeitsmappe mit privatem Skill { #private-skill-workbook }
 
-Das [Arbeitsmappenbeispiel](https://github.com/vstorm-co/agenticos/tree/main/examples/project-workbook)
+Das [Arbeitsmappenbeispiel](https://github.com/Forks-inc/agenticos/tree/main/examples/project-workbook)
 enthält einen importierbaren Skill mit Anweisungen, Python-Generator, Referenzen,
 Test und einer echten binären XLSX-Vorlage. Importiere `quote-builder`, lasse ihn
 privat und binde seine veröffentlichte Version an einen ausführbaren Agenten.

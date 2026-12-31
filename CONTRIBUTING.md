@@ -1,4 +1,4 @@
-# Contributing to AgenticOS
+# Contributing to Inerwork
 
 **English** · [Polski](CONTRIBUTING.pl.md) · [Deutsch](CONTRIBUTING.de.md) · [Español](CONTRIBUTING.es.md)
 

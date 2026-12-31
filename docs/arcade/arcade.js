@@ -13,9 +13,9 @@
   "use strict";
 
   var KEY = "agenticos.arcade.harness.v1";
-  var REPO = "https://github.com/vstorm-co/agenticos";
+  var REPO = "https://github.com/Forks-inc/agenticos";
 
-  /* The harness catalogue. Each part is a real thing an AgenticOS agent is
+  /* The harness catalogue. Each part is a real thing an Inerwork agent is
    * given - a capability, a skill, a context file, a memory, an MCP server -
    * and each carries a perk that changes how the games play, so the collection
    * is a progression and not a sticker album. */
@@ -230,7 +230,7 @@
     {
       id: "vstorm.badge",
       kind: "vstorm",
-      name: "Vstorm badge",
+      name: "Inerwork badge",
       blurb: "The people who build this. Rare, and it shows.",
       where: "Desert Run",
       how: "Catch the badge - it only flies past once in a while",
@@ -246,7 +246,7 @@
     data: { label: "Knowledge", color: "#d4763a" },
     mcp: { label: "MCP", color: "#4b6bdd" },
     model: { label: "Models", color: "#c8412b" },
-    vstorm: { label: "Vstorm", color: "#7b5cf0" },
+    vstorm: { label: "Inerwork", color: "#7b5cf0" },
   };
 
   var DEFAULT_STATE = {

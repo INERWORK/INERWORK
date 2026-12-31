@@ -1,18 +1,18 @@
 ---
-title: "AgenticOS vs Onyx"
-seo_title: "AgenticOS vs Onyx: company search or company agents"
-description: "Compare Onyx and AgenticOS: enterprise search and chat against governed company agents, the ee licence, spending limits, approvals, channels and pricing."
+title: "Inerwork vs Onyx"
+seo_title: "Inerwork vs Onyx: company search or company agents"
+description: "Compare Onyx and Inerwork: enterprise search and chat against governed company agents, the ee licence, spending limits, approvals, channels and pricing."
 ---
 
-# AgenticOS vs Onyx
+# Inerwork vs Onyx
 
-Onyx is an open-source AI platform built around company search: chat with any model over 40+ connectors, with agents, MCP and bots in Slack and Discord. AgenticOS starts from the agent: each one has an owner, versions, a budget and approvals, and answers in many channels. If retrieval across many SaaS sources is the whole job, Onyx is strong. If agents act on behalf of the company, the governance differs.
+Onyx is an open-source AI platform built around company search: chat with any model over 40+ connectors, with agents, MCP and bots in Slack and Discord. Inerwork starts from the agent: each one has an owner, versions, a budget and approvals, and answers in many channels. If retrieval across many SaaS sources is the whole job, Onyx is strong. If agents act on behalf of the company, the governance differs.
 
-Maintained by the AgenticOS team. Sources checked 26 November 2026. AgenticOS baseline: v1.95.0. Onyx scope: its repository, licence files, documentation and pricing page, not a tested deployment.
+Maintained by the Inerwork team. Sources checked 26 November 2026. Inerwork baseline: v1.95.0. Onyx scope: its repository, licence files, documentation and pricing page, not a tested deployment.
 
 ## At a glance
 
-| Area | Onyx | AgenticOS |
+| Area | Onyx | Inerwork |
 | --- | --- | --- |
 | What it is | Chat and enterprise search over company sources, with agents | Versioned company agents, workflows, apps and tables, built in a browser |
 | Licence | MIT, with `ee` directories under the Onyx Enterprise License | Apache-2.0; see [bundled component licences](../licenses.md) |
@@ -25,19 +25,19 @@ Maintained by the AgenticOS team. Sources checked 26 November 2026. AgenticOS ba
 | Channels | Web, Slack and Discord bots, widget, desktop app, Chrome extension | Web chat, widget, hosted page, HTTP API, WebSocket, Slack, Microsoft Teams, Telegram, Mattermost, Discord, Matrix, SMS, email, iMessage, telephone calls; desktop and phone apps |
 | Pricing | Community free; Business $20 per user a month; Enterprise custom | No licence fee; model usage at your provider's rates |
 
-## Where AgenticOS goes further
+## Where Inerwork goes further
 
 ### An agent is an object with an owner
 
-In AgenticOS an agent is a [versioned spec](../concepts.md#version): instructions, model, capabilities and budget, published as a version that [environments](../environments.md#what-an-environment-is) promote and that exports as YAML. A business owner changes it in the [Builder](../features.md#exportable-into-your-own-repository) and every change is readable later.
+In Inerwork an agent is a [versioned spec](../concepts.md#version): instructions, model, capabilities and budget, published as a version that [environments](../environments.md#what-an-environment-is) promote and that exports as YAML. A business owner changes it in the [Builder](../features.md#exportable-into-your-own-repository) and every change is readable later.
 
 ### Governance in the open-source product
 
-Onyx's production use of the `ee` directories needs a licence for the number of seats, and spending limits per user and group, SCIM and custom roles are Enterprise features. AgenticOS ships [budgets](../governance.md#enforcement-is-before-the-request), [approvals](../governance.md#approvals), the [tamper-evident audit log](../governance.md#audit) and [directory sign-in](../directory.md#signing-in-with-a-directory-account) in every deployment, with no seat fee.
+Onyx's production use of the `ee` directories needs a licence for the number of seats, and spending limits per user and group, SCIM and custom roles are Enterprise features. Inerwork ships [budgets](../governance.md#enforcement-is-before-the-request), [approvals](../governance.md#approvals), the [tamper-evident audit log](../governance.md#audit) and [directory sign-in](../directory.md#signing-in-with-a-directory-account) in every deployment, with no seat fee.
 
 ### Approval by someone other than the user
 
-An AgenticOS tool call can wait for a person you choose, [alerted](../governance.md#alerts) through the console, a channel or the [phone app](../mobile.md). Onyx describes confirmation by the user in its Craft feature.
+An Inerwork tool call can wait for a person you choose, [alerted](../governance.md#alerts) through the console, a channel or the [phone app](../mobile.md). Onyx describes confirmation by the user in its Craft feature.
 
 ### Channels beyond chat
 
@@ -57,19 +57,19 @@ Connect the same source in both products and ask the [first document agent](../h
 
 ### Is Onyx open source?
 
-Most of it is MIT. Code in its `ee` directories is under the Onyx Enterprise License, which needs a seat licence for production use. AgenticOS has no enterprise directory: its own code is Apache-2.0, and bundled components keep their own licences, such as the AGPL-3.0 default PDF parser ([details](../licenses.md#the-agpl-component)).
+Most of it is MIT. Code in its `ee` directories is under the Onyx Enterprise License, which needs a seat licence for production use. Inerwork has no enterprise directory: its own code is Apache-2.0, and bundled components keep their own licences, such as the AGPL-3.0 default PDF parser ([details](../licenses.md#the-agpl-component)).
 
-### Does AgenticOS replace enterprise search?
+### Does Inerwork replace enterprise search?
 
 It answers from knowledge bases with synced connectors and parser control, but its focus is agents that act. If searching across dozens of SaaS tools is the main need, compare connector coverage first.
 
 ### Can both run air-gapped?
 
-Yes. Onyx documents air-gapped deployment, and AgenticOS runs with local models, local embeddings and local parsing on your own hardware.
+Yes. Onyx documents air-gapped deployment, and Inerwork runs with local models, local embeddings and local parsing on your own hardware.
 
 ## Related comparisons
 
-[AgenticOS vs Open WebUI and LibreChat](open-webui-librechat.md) · [AgenticOS vs a DIY stack](diy-stack.md) · [AgenticOS vs Dify](dify.md) · [All comparisons](comparison.md)
+[Inerwork vs Open WebUI and LibreChat](open-webui-librechat.md) · [Inerwork vs a DIY stack](diy-stack.md) · [Inerwork vs Dify](dify.md) · [All comparisons](comparison.md)
 
 ## Sources
 

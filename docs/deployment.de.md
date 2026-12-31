@@ -1,5 +1,5 @@
 ---
-source_sha: "bd1a0be5e3c3"
+source_sha: "3eda274d773b"
 ---
 
 # Das Deployment selbst { #the-deployment-itself }
@@ -52,7 +52,7 @@ das Backend löst sie gegen `settings.PROJECT_NAME` für die Mail auf, die es
 selbst versendet.
 
 Der Name erreicht auch, was das Backend nach dem Produkt benennt. Jede dieser
-Stellen behält den Produktnamen `AgenticOS`, bis einer gesetzt ist:
+Stellen behält den Produktnamen `Inerwork`, bis einer gesetzt ist:
 
 | Wo | Wann eine Umbenennung dort ankommt |
 |---|---|
@@ -202,7 +202,7 @@ Installationsadministratoren können die Zwei-Schritt-Verifizierung unter **Admi
 
 Verwaltung und Freigaben in einer persönlichen Sitzung richten sich nach der Organisation, der die Ressource gehört, auch wenn eine andere Organisation ausgewählt ist. Eigene Einladungen können bei einer ausschließlich organisationsbezogenen MFA-Richtlinie weiterhin abgelehnt werden; eine installationsweite MFA-Anforderung gilt weiterhin. Ein Export der eigenen Daten, der geschützte Organisationsinhalte enthält, erfordert eine verifizierte Sitzung und wird andernfalls vollständig abgelehnt. Ein Export, der ausschließlich Kontometadaten, reine Mitgliedschaften oder Inhalte von Organisationen ohne diese Anforderung enthält, bleibt verfügbar.
 
-Eine vorhandene Sitzung ohne bestätigte MFA kann den Authenticator einrichten. Der Zugriff ist nach der Einrichtung oder nach erneuter Anmeldung mit bestätigter MFA möglich. Bei OIDC prüft AgenticOS den akzeptierten Kontext im ID-Token. Bestehende API-Schlüssel und Dienstidentitäten behalten ihre Berechtigungen. Bewusst anonym zugängliche öffentliche Links bleiben öffentlich.
+Eine vorhandene Sitzung ohne bestätigte MFA kann den Authenticator einrichten. Der Zugriff ist nach der Einrichtung oder nach erneuter Anmeldung mit bestätigter MFA möglich. Bei OIDC prüft Inerwork den akzeptierten Kontext im ID-Token. Bestehende API-Schlüssel und Dienstidentitäten behalten ihre Berechtigungen. Bewusst anonym zugängliche öffentliche Links bleiben öffentlich.
 
 Die Benutzerliste der Installation und die Mitgliederliste für Organisationsadministratoren zeigen den lokalen Authenticator und eine frühere OIDC-MFA-Bestätigung. Das OIDC-Abzeichen enthält die letzte Bestätigung. Für die Zugriffskontrolle zählt die aktuelle Sitzung.
 

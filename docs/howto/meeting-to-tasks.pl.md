@@ -1,5 +1,5 @@
 ---
-source_sha: "70839ec256fb"
+source_sha: "10c582236a53"
 title: "Zamień zadania ze spotkania na taski z zatwierdzeniem"
 description: "Niech agent zaproponuje jeden task w trackerze na każde prawdziwe zadanie z transkrypcji spotkania, a człowiek zatwierdza każdy, zanim zostanie utworzony."
 ---
@@ -88,7 +88,7 @@ Każde wywołanie tworzenia parkuje osobno: model, który w jednym kroku proponu
 
 ## Zapisz próbę { #record-the-trial }
 
-Zachowaj transkrypcję, każdy proponowany task, informację, które zatwierdzono, a które odrzucono, i późniejszy stan samego trackera. Dziennik zatwierdzeń w AgenticOS zapisuje, co zaproponowano i kto zdecydował, a nie to, czy tracker później nadal tak wygląda. Człowiek nadal czyta każdą propozycję, poprawia złą osobę przypisaną przed zatwierdzeniem, a nie po nim, i decyduje, kto w ogóle może przypisać agentowi połączenie z trackerem, które pozwala tworzyć taski.
+Zachowaj transkrypcję, każdy proponowany task, informację, które zatwierdzono, a które odrzucono, i późniejszy stan samego trackera. Dziennik zatwierdzeń w Inerwork zapisuje, co zaproponowano i kto zdecydował, a nie to, czy tracker później nadal tak wygląda. Człowiek nadal czyta każdą propozycję, poprawia złą osobę przypisaną przed zatwierdzeniem, a nie po nim, i decyduje, kto w ogóle może przypisać agentowi połączenie z trackerem, które pozwala tworzyć taski.
 
 ## Kolejne kroki { #next-steps }
 

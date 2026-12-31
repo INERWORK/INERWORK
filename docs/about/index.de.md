@@ -1,10 +1,10 @@
 ---
-source_sha: "3e2a9620fb45"
+source_sha: "5a7c9baadd6b"
 ---
 
-# Über AgenticOS { #about-agenticos }
+# Über Inerwork { #about-inerwork }
 
-AgenticOS ist das Betriebssystem für die KI-Agents eines Unternehmens: selbst
+Inerwork ist das Betriebssystem für die KI-Agents eines Unternehmens: selbst
 gehostet, Open Source, mandantenfähig.
 
 Es gibt das wegen einer Beobachtung. Die meisten Agent-Frameworks geben Ihnen eine
@@ -32,7 +32,7 @@ Vorwurf. Es lohnt sich zu sagen, was es bedeuten muss, denn ein Betriebssystem
 ist keine Stimmung: Es sind sieben Aufgaben, und ein Produkt erledigt sie oder
 eben nicht.
 
-Nehmen Sie das als Test. Wenden Sie ihn auf AgenticOS an, und wenden Sie ihn auf
+Nehmen Sie das als Test. Wenden Sie ihn auf Inerwork an, und wenden Sie ihn auf
 alles an, womit Sie es vergleichen.
 
 | Ein Betriebssystem… | …und für Agents heißt das |
@@ -45,7 +45,7 @@ alles an, womit Sie es vergleichen.
 | **Gibt vielen Schnittstellen eine Shell** | Derselbe Agent, der auf jeder Oberfläche über einen Ausführungspfad antwortet, statt dass jede Oberfläche sich ihren eigenen zusammenbaut |
 | **Schreibt ein Audit-Log** | Wer was wann ausgeführt hat, was es gekostet hat, wer es freigegeben hat — geschrieben, ob der Run erfolgreich war oder nicht |
 
-### Wie AgenticOS jede davon beantwortet { #how-agenticos-answers-each-one }
+### Wie Inerwork jede davon beantwortet { #how-inerwork-answers-each-one }
 
 | | |
 |---|---|
@@ -70,7 +70,7 @@ Monitoring ist die schwächste der sieben. Jeder Run verzeichnet eine
 `logfire_trace_id`, und noch liest sie niemand, also bekommen Sie heute
 Run-Historie, Kosten und Status statt eines Trends, auf den Sie reagieren können.
 Es steht als R11 auf
-[der Roadmap](https://github.com/vstorm-co/agenticos/blob/main/docs/ROADMAP.md).
+[der Roadmap](https://github.com/Forks-inc/agenticos/blob/main/docs/ROADMAP.md).
 
 Zwei weitere Lücken, die man vor einem Vergleich kennen sollte: Es gibt noch kein
 SAML und kein SCIM — die Anmeldung läuft über OIDC-Single-Sign-on, LDAP, Kerberos,
@@ -109,8 +109,7 @@ einmal schreiben und danach alle damit zusammensetzen.
 bleiben in Ihrem eigenen Deployment, in dessen Datenbank und Speicher. Die einzigen
 ausgehenden Anfragen sind die, die Ihre Agents stellen, und die, die der Parser oder
 der Embedding-Provider einer Collection braucht, dazu die
-[Deployment-Diagnose](../configuration.md#diagnostics), die standardmäßig aktiv ist
-und sich abschalten lässt. Modellpreise stammen aus einem Snapshot, der dem Release
+[Deployment-Diagnose](../configuration.md#diagnostics), die standardmäßig aus ist. Modellpreise stammen aus einem Snapshot, der dem Release
 beiliegt. Ein Betriebssystem installiert man auf
 der eigenen Maschine; niemand mietet einen Kernel pro Arbeitsplatz.
 
@@ -146,7 +145,7 @@ Erzeugt aus dem
 [Full-Stack AI Agent Template](https://github.com/vstorm-co/full-stack-ai-agent-template),
 weshalb "die Plattformschicht" und "aus dem Template geerbt" Unterscheidungen
 sind, die in der Dokumentation für Beitragende auftauchen. Die Plattformschicht —
-alles, was AgenticOS obendrauf legt — wird in CI bei 100 % Testabdeckung gehalten.
+alles, was Inerwork obendrauf legt — wird in CI bei 100 % Testabdeckung gehalten.
 Die geerbten Subsysteme werden berichtet, halten den Build aber nicht auf, denn
 Code, den wir nicht entworfen haben, an dieselbe Latte zu hängen, kauft eine
 Coverage-Zahl statt Vertrauen.
@@ -154,12 +153,12 @@ Coverage-Zahl statt Vertrauen.
 Die sechs Entscheidungen hinter seiner Form — warum ein Agent eine Datei ist,
 warum sich das Spec-Format nur vorwärts bewegt, warum die Validierung beim
 Veröffentlichen passiert — sind für Beitragende in
-[`docs/about/design.md`](https://github.com/vstorm-co/agenticos/blob/main/docs/about/design.md)
+[`docs/about/design.md`](https://github.com/Forks-inc/agenticos/blob/main/docs/about/design.md)
 aufgeschrieben.
 
 ## Wer es baut { #who-builds-it }
 
-[Vstorm](https://vstorm.co), und wer immer einen Pull Request schickt.
+Das Inerwork-Team, auf der Grundlage von [AgenticOS](https://github.com/vstorm-co/agenticos) von Vstorm, und wer immer einen Pull Request schickt.
 
 ## Fazit { #recap }
 

@@ -1,10 +1,10 @@
 ---
-source_sha: "782eb12e2da7"
+source_sha: "f2b9a59fbdfe"
 ---
 
-# Gestionar AgenticOS con un cliente de IA { #operate-agenticos-with-an-ai-client }
+# Gestionar Inerwork con un cliente de IA { #operate-inerwork-with-an-ai-client }
 
-El [plugin de AgenticOS](https://github.com/vstorm-co/agenticos/tree/main/plugins/agenticos)
+El [plugin de Inerwork](https://github.com/Forks-inc/agenticos/tree/main/plugins/agenticos)
 añade procedimientos a las herramientas MCP: despliegue, dependencias, soluciones
 y publicación de agentes probados. Actúa con los permisos del miembro conectado
 en una organización. La instalación requiere una terminal o un ejecutor de CI.
@@ -12,9 +12,9 @@ en una organización. La instalación requiere una terminal o un ejecutor de CI.
 ## Instalar y conectar { #install-and-connect }
 
 ```bash
-claude plugin marketplace add vstorm-co/agenticos
+claude plugin marketplace add Forks-inc/agenticos
 claude plugin install agenticos@agenticos
-claude mcp add --transport http agenticos https://<api-host>/mcp
+claude mcp add --transport http inerwork https://<api-host>/mcp
 ```
 
 Complete OAuth en el navegador y seleccione la organización y los scopes.
@@ -25,7 +25,7 @@ Además de construir, las herramientas manejan el resto de la consola: vistas de
 tablas, importaciones y archivado, comentarios de registros, tareas, archivos y enlaces de proyectos,
 compartir con personas y grupos, apps, presupuestos de agents, grupos y roles, la
 cola de aprobaciones, el enlace de inicio de sesión de un servicio y la agenda de la
-persona. La [tabla de herramientas](../mcp.md#agenticos-as-an-mcp-server) indica el
+persona. La [tabla de herramientas](../mcp.md#inerwork-as-an-mcp-server) indica el
 permiso que necesita cada una.
 
 La base se probó con 1.82.2. Las nuevas herramientas de dependencias, calidad y

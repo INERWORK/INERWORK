@@ -1,5 +1,5 @@
 ---
-source_sha: "a9fd1720f330"
+source_sha: "829c80d92786"
 title: "Asistente de autoría"
 description: "El asistente de autoría lee lo que la gente valoró negativamente y cómo acabaron los runs, y sugiere cambios a las instrucciones, las herramientas, la configuración, los skills y los archivos de contexto de un agent. Una persona decide cada uno."
 ---
@@ -364,7 +364,7 @@ cambio a un skill como para un archivo.
 
 ## Describir un agent nuevo { #describing-a-new-agent }
 
-La acción **Create with AgenticOS** del diálogo abre un chat nuevo con AgenticOS con una petición para crear un agent escrita en el cuadro de mensaje, sin enviar nada. Describe lo que necesitas en esa conversación; AgenticOS pregunta antes de crear un draft normal. **Make an agent of this** y **Make a skill of this** bajo un turno del chat, y las tarjetas de agent de las sugerencias y propuestas de configuración, abren el mismo chat con su petición escrita.
+La acción **Create with Inerwork** del diálogo abre un chat nuevo con Inerwork con una petición para crear un agent escrita en el cuadro de mensaje, sin enviar nada. Describe lo que necesitas en esa conversación; Inerwork pregunta antes de crear un draft normal. **Make an agent of this** y **Make a skill of this** bajo un turno del chat, y las tarjetas de agent de las sugerencias y propuestas de configuración, abren el mismo chat con su petición escrita.
 
 ## Coste y budget { #cost-and-budget }
 

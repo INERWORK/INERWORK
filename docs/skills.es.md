@@ -1,5 +1,5 @@
 ---
-source_sha: "fb503dd901b4"
+source_sha: "2f5b68da7962"
 ---
 
 # Skills { #skills }
@@ -825,7 +825,7 @@ explícito puede restaurarlos. El listado de skills sigue siendo de solo lectura
 La página de skills marca además los skills que vincula el [AI Architect](console.md)
 con una insignia `Architect`, porque editar uno cambia cómo trabaja el Architect.
 
-AgenticOS, Architect y los nuevos agentes predeterminados incluyen:
+Inerwork, Architect y los nuevos agentes predeterminados incluyen:
 `platform-agents`, `platform-workflows`, `platform-automation`, `durable-work`, `document-production`, `research-and-evidence`.
 
 Los opcionales `platform-tables`, `platform-context`, `platform-skills` y las guías de API de la galería siguen disponibles en la biblioteca, pero ya no se vinculan por defecto. Las lecturas y ediciones habituales por MCP no requieren cargar un skill. Las descripciones actuales de las herramientas definen operaciones, parámetros y permisos; los skills aportan criterios de diseño y verificación. Las recetas visuales detalladas se cargan como recursos solo cuando hacen falta.
@@ -851,7 +851,7 @@ skill, añadirle un recurso y editar un archivo Context siempre preguntan antes 
 persona: cada agent de la línea del skill, o con el archivo vinculado, lee el
 cambio en su siguiente run. Un binding puede configurar la edición de un skill o
 un archivo Context para ejecutarse libremente en una conversación con la persona
-([cómo](mcp.md)); AgenticOS lo hace y confirma antes en el chat, salvo que la
+([cómo](mcp.md)); Inerwork lo hace y confirma antes en el chat, salvo que la
 persona haya pedido claramente ese cambio.
 
 El skill documental incluye fuentes iniciales LaTeX y un proceso de compilación,

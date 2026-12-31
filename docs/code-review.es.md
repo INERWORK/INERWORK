@@ -1,5 +1,5 @@
 ---
-source_sha: "7bc9680c19e3"
+source_sha: "a5de387cdd18"
 ---
 
 # Revisión automatizada de pull requests { #automated-pull-request-review }
@@ -303,9 +303,9 @@ permisos, y ninguno ejecuta el script.
 ## Puesta en marcha { #setup }
 
 ```bash
-gh api --method PUT repos/vstorm-co/agenticos/environments/ai-review
-gh secret set OPENAI_API_KEY --repo vstorm-co/agenticos --env ai-review
-gh label create ai-review --repo vstorm-co/agenticos \
+gh api --method PUT repos/Forks-inc/agenticos/environments/ai-review
+gh secret set OPENAI_API_KEY --repo Forks-inc/agenticos --env ai-review
+gh label create ai-review --repo Forks-inc/agenticos \
   --description "Run the automated reviewer" --color 5319e7
 ```
 
@@ -322,9 +322,9 @@ repositorio**, las tres obligatorias — el job se niega a ejecutarse con
 cualquiera de ellas sin valor, en vez de caer en un valor por defecto.
 
 ```bash
-gh variable set AI_REVIEW_MODEL --repo vstorm-co/agenticos --body gpt-5.6-sol
-gh variable set AI_REVIEW_EFFORT --repo vstorm-co/agenticos --body high
-gh variable set AI_REVIEW_MAX_CHANGED_LINES --repo vstorm-co/agenticos --body 2000
+gh variable set AI_REVIEW_MODEL --repo Forks-inc/agenticos --body gpt-5.6-sol
+gh variable set AI_REVIEW_EFFORT --repo Forks-inc/agenticos --body high
+gh variable set AI_REVIEW_MAX_CHANGED_LINES --repo Forks-inc/agenticos --body 2000
 ```
 
 Eso es la forma, no el ajuste actual. Lee los valores vivos en la configuración

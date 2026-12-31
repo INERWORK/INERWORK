@@ -1,10 +1,10 @@
 ---
-source_sha: "3e2a9620fb45"
+source_sha: "5a7c9baadd6b"
 ---
 
-# Acerca de AgenticOS { #about-agenticos }
+# Acerca de Inerwork { #about-inerwork }
 
-AgenticOS es el sistema operativo para los agents de IA de una empresa:
+Inerwork es el sistema operativo para los agents de IA de una empresa:
 autoalojado, de código abierto, multiinquilino.
 
 Existe por una observación. La mayoría de los frameworks de agents te dan una
@@ -31,7 +31,7 @@ La palabra se usa a la ligera en esta categoría, y la queja es justa. Vale la
 pena decir qué tiene que significar, porque un sistema operativo no es un estado
 de ánimo: son siete funciones, y un producto o las cumple o no las cumple.
 
-Úsala como prueba. Aplícala a AgenticOS, y aplícala a cualquier cosa con la que
+Úsala como prueba. Aplícala a Inerwork, y aplícala a cualquier cosa con la que
 lo estés comparando.
 
 | Un sistema operativo… | …y para agents eso es |
@@ -44,7 +44,7 @@ lo estés comparando.
 | **Da una sola shell a muchas interfaces** | El mismo agent respondiendo en cada superficie a través de un único camino de ejecución, en vez de que cada superficie monte el suyo |
 | **Escribe un registro de auditoría** | Quién ejecutó qué, cuándo, cuánto costó, quién lo aprobó — escrito tanto si el run tuvo éxito como si no |
 
-### Cómo responde AgenticOS a cada una { #how-agenticos-answers-each-one }
+### Cómo responde Inerwork a cada una { #how-inerwork-answers-each-one }
 
 | | |
 |---|---|
@@ -68,7 +68,7 @@ lo estés comparando.
 La monitorización es la más floja de las siete. Cada run registra un
 `logfire_trace_id` y todavía nadie lo lee, así que lo que obtienes hoy es
 historial de runs, coste y estado en lugar de una tendencia sobre la que actuar.
-Está en [la hoja de ruta](https://github.com/vstorm-co/agenticos/blob/main/docs/ROADMAP.md)
+Está en [la hoja de ruta](https://github.com/Forks-inc/agenticos/blob/main/docs/ROADMAP.md)
 como R11.
 
 Otras dos lagunas que conviene conocer antes de comparar: todavía no hay SAML ni
@@ -105,8 +105,8 @@ compone con ella.
 se quedan en tu propio deployment, en su base de datos y su almacenamiento. Las
 únicas peticiones salientes son las que hacen tus agents y las que necesita el
 parser o el provider de embeddings de una colección, más el
-[diagnóstico del deployment](../configuration.md#diagnostics), que está activado
-por defecto y se puede desactivar. Los precios de los modelos vienen de una
+[diagnóstico del deployment](../configuration.md#diagnostics), que está desactivado
+por defecto. Los precios de los modelos vienen de una
 instantánea incluida con la release. Un sistema operativo se instala en tu
 propia máquina; nadie alquila un kernel por puesto.
 
@@ -140,7 +140,7 @@ Generado a partir de la
 [Full-Stack AI Agent Template](https://github.com/vstorm-co/full-stack-ai-agent-template),
 y por eso "la capa de plataforma" y "heredado de la plantilla" son distinciones
 que aparecen en la documentación para quien contribuye. La capa de plataforma —
-todo lo que AgenticOS añade encima — se mantiene al 100 % de cobertura de tests
+todo lo que Inerwork añade encima — se mantiene al 100 % de cobertura de tests
 en CI. Los subsistemas heredados se reportan pero no bloquean la build, porque
 someter código que no diseñamos al mismo listón compra un número de cobertura en
 lugar de confianza.
@@ -148,11 +148,11 @@ lugar de confianza.
 Las seis decisiones que hay detrás de su forma — por qué un agent es un fichero,
 por qué el formato del spec solo avanza hacia adelante, por qué la validación
 ocurre al publicar — están escritas para quien contribuye en
-[`docs/about/design.md`](https://github.com/vstorm-co/agenticos/blob/main/docs/about/design.md).
+[`docs/about/design.md`](https://github.com/Forks-inc/agenticos/blob/main/docs/about/design.md).
 
 ## Quién lo construye { #who-builds-it }
 
-[Vstorm](https://vstorm.co), y quienquiera que envíe un pull request.
+El equipo de Inerwork, a partir de [AgenticOS](https://github.com/vstorm-co/agenticos) de Vstorm, y quienquiera que envíe un pull request.
 
 ## Resumen { #recap }
 

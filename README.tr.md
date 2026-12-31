@@ -1,29 +1,22 @@
-<!-- source_sha: da4db17ea5ec -->
+<!-- source_sha: f883e0cfee0d -->
 
 <div align="center">
 
-<img src="docs/assets/readme-banner.webp" alt="AgenticOS | AI agents for your whole company. A şeklindeki maskot, kesişen yörüngelerdeki dört ajanın ortasında döner." width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/logo-dark.svg">
+  <img src="brand/logo-light.svg" alt="Inerwork" width="420">
+</picture>
 
 <p>
-  <b>AgenticOS, tüm şirketiniz için açık kaynaklı bir yapay zekâ ajanı platformudur.</b><br>
+  <b>Inerwork, tüm şirketiniz için açık kaynaklı bir yapay zekâ ajanı platformudur.</b><br>
   Ajanları kendi sunucularınızda çalıştırın. Her ajanın hangi araçları ve dosyaları kullanabileceğine ve hangi işlemlerin onay gerektirdiğine siz karar verirsiniz.<br>
   <sub>Apache-2.0 &middot; Pydantic AI üzerine inşa edildi</sub>
 </p>
 
 <p>
-  <b>AgenticOS Cloud</b><br>
-  Sunucunuz yok mu? Şirketiniz için özel bir sunucuyu biz işletiriz, kişi başı aylık 29 USD.<br>
-  <a href="https://buy.stripe.com/4gMcN4awwgkZcwPelm73G00?locale=en"><img src="https://img.shields.io/badge/Get%20my%20workspace-5B3FD6?style=for-the-badge" alt="Çalışma alanımı al"></a>
-</p>
-
-<p>
-  🏆 <b>Vstorm tarafından geliştirildi — 2026 Açık Ajanik Yapay Zeka İnovasyon Ödülü (Open Agentic AI Innovation Award) sahibi.</b><br>Açık kaynaklı çatısında AGENTS.md'yi benimsediği ve MCP'yi entegre ettiği için Agentic AI Foundation tarafından takdir edildi.<br><a href="https://aaif.io/blog/winners-of-the-first-aaif-annual-technical-excellence-awards">AAIF duyurusunu okuyun</a> &middot; <a href="https://vstorm.co/agentic-ai/open-agentic-ai-standards-aaif-award/">Ödülün arkasındaki çalışma</a>
-</p>
-
-<p>
   <a href="#-i̇ş-başında-görün">Görün</a> &middot;
   <a href="#-öne-çıkanlar">Öne çıkanlar</a> &middot;
-  <a href="#-agenticos-nedir">Nedir?</a> &middot;
+  <a href="#-inerwork-nedir">Nedir?</a> &middot;
   <a href="#-hızlı-başlangıç">Hızlı başlangıç</a> &middot;
   <a href="#sunucunuzda-çalıştırın-her-yerden-açın">Sunucu, masaüstü ve mobil</a> &middot;
   <a href="#-ekibinizin-zaten-kullandığı-uygulamaları-bağlayın">Entegrasyonlar</a> &middot;
@@ -31,31 +24,24 @@
   <a href="#-yolunuzu-bulun">Yolunuzu bulun</a> &middot;
   <a href="#-bugün-neler-sunuluyor">Neler sunuluyor</a> &middot;
   <a href="#-sıkça-sorulan-sorular">SSS</a> &middot;
-  <a href="https://vstorm-co.github.io/vstormos-landing/">Web sitesi</a> &middot;
-  <a href="https://vstorm-co.github.io/agenticos/presentation/">Tanıtım sunumu</a> &middot;
-  <a href="https://vstorm-co.github.io/agenticos/">Dokümantasyon</a>
+  <a href="https://inerwork-docs.vercel.app/presentation/">Tanıtım sunumu</a> &middot;
+  <a href="https://inerwork-docs.vercel.app/">Dokümantasyon</a>
 </p>
 
 <p>
   <b>Uygulamayı indirin</b><br>
-  <a href="https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_aarch64.dmg"><img src="https://img.shields.io/badge/macOS-Apple%20silicon-111111?style=for-the-badge&logo=apple&logoColor=white" alt="macOS için indir, Apple silicon"></a>
-  <a href="https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_x64.dmg"><img src="https://img.shields.io/badge/macOS-Intel-111111?style=for-the-badge&logo=apple&logoColor=white" alt="macOS için indir, Intel"></a>
-  <a href="https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge" alt="Windows için indir"></a>
-  <a href="#masaüstü-uygulamasını-yükleyin"><img src="https://img.shields.io/badge/Linux-DEB%20%C2%B7%20RPM%20%C2%B7%20AppImage-333333?style=for-the-badge&logo=linux&logoColor=white" alt="Linux paketleri"></a>
-  <a href="https://apps.apple.com/app/agenticos-by-vstorm/id6841941462"><img src="https://img.shields.io/badge/App%20Store-iPhone-0D96F6?style=for-the-badge&logo=appstore&logoColor=white" alt="App Store'dan indirin"></a><br>
+  <a href="https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_aarch64.dmg"><img src="https://img.shields.io/badge/macOS-Apple%20silicon-111111?style=for-the-badge&logo=apple&logoColor=white" alt="macOS için indir, Apple silicon"></a>
+  <a href="https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64.dmg"><img src="https://img.shields.io/badge/macOS-Intel-111111?style=for-the-badge&logo=apple&logoColor=white" alt="macOS için indir, Intel"></a>
+  <a href="https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge" alt="Windows için indir"></a>
+  <a href="#masaüstü-uygulamasını-yükleyin"><img src="https://img.shields.io/badge/Linux-DEB%20%C2%B7%20RPM%20%C2%B7%20AppImage-333333?style=for-the-badge&logo=linux&logoColor=white" alt="Linux paketleri"></a><br>
   <sub>Kurun, açın ve ekibinizin çalışma alanı adresini girin. <a href="#masaüstü-uygulamasını-yükleyin">Hangi dosya gerekli?</a></sub>
 </p>
 
 <p>
-  <a href="https://github.com/vstorm-co/agenticos/actions/workflows/ci.yml"><img src="https://github.com/vstorm-co/agenticos/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://github.com/vstorm-co/agenticos/releases"><img src="https://img.shields.io/github/v/release/vstorm-co/agenticos?label=release&color=blue" alt="Release"></a>
+  <a href="https://github.com/Forks-inc/agenticos/actions/workflows/ci.yml"><img src="https://github.com/Forks-inc/agenticos/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/Forks-inc/agenticos/releases"><img src="https://img.shields.io/github/v/release/Forks-inc/agenticos?label=release&color=blue" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-blue" alt="Apache-2.0"></a>
   <a href="https://ai.pydantic.dev"><img src="https://img.shields.io/badge/Powered%20by-Pydantic%20AI-E92063?logo=pydantic&logoColor=white" alt="Pydantic AI ile güçlendirildi"></a>
-</p>
-
-<p>
-  <a href="https://trendshift.io/repositories/220030?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-220030" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/220030" alt="vstorm-co/agenticos | Trendshift" width="250" height="55"></a>
-  <a href="https://trendshift.io/repositories/220030?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-220030" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/220030/daily?language=Python" alt="vstorm-co%2Fagenticos | Trendshift" width="250" height="55"/></a>
 </p>
 
 <p>
@@ -74,18 +60,18 @@
 
 <a href="docs/assets/readme/highlight-hero.webp"><img src="docs/assets/readme/highlight-hero.webp" alt="Koyu temada bir proje sohbeti: Sales Desk'in Aster Retail için teklifi, Jon Lee'nin %10 indirimli fiyatı soran yanıtı, Finance Analyst'in marj kontrolü ve App Builder'ın Client quote App'i." width="100%"></a>
 
-Kendi sunucularınızda çalışan AgenticOS ile ekibiniz tarayıcıda ajan oluşturup paylaşabilir, RAG ile şirket belgelerinde arama yapabilir ve MCP üzerinden araçları bağlayabilir. Her ajan için bir model seçin, bütçeleri belirleyin ve denetim kaydını inceleyin. Ajanlar mevcut aboneliğinizle programlama işlerini Claude Code veya Codex’e de devredebilir.
+Kendi sunucularınızda çalışan Inerwork ile ekibiniz tarayıcıda ajan oluşturup paylaşabilir, RAG ile şirket belgelerinde arama yapabilir ve MCP üzerinden araçları bağlayabilir. Her ajan için bir model seçin, bütçeleri belirleyin ve denetim kaydını inceleyin. Ajanlar mevcut aboneliğinizle programlama işlerini Claude Code veya Codex’e de devredebilir.
 
-**Burada yeni misiniz?** [17 slaytlık tanıtıma](https://vstorm-co.github.io/agenticos/presentation/) göz atın: sorun, fikir, gerçek ekranlarda ürün, kontrolleri ve sınırları ile nasıl başlanacağı. Her ekranı ayrıntılı görmek için [47 slaytlık ürün turunu](https://vstorm-co.github.io/agenticos/presentation/tour/) açın. Ok tuşlarıyla her iki sunumda da gezinebilirsiniz; `O` tuşu tüm slaytları listeler.
+**Burada yeni misiniz?** [17 slaytlık tanıtıma](https://inerwork-docs.vercel.app/presentation/) göz atın: sorun, fikir, gerçek ekranlarda ürün, kontrolleri ve sınırları ile nasıl başlanacağı. Her ekranı ayrıntılı görmek için [47 slaytlık ürün turunu](https://inerwork-docs.vercel.app/presentation/tour/) açın. Ok tuşlarıyla her iki sunumda da gezinebilirsiniz; `O` tuşu tüm slaytları listeler.
 
 ## Son sürümlerdeki yenilikler
 
 - **Masaüstü sohbetinin içinde yerel Claude Code veya Codex'iniz.** Sohbet başına bir kodlama agentı seçin, onaylı bir yerel klasörde çalışın, oturumunu sürdürün ve o çalışırken düzeltmeler uygulayın. Kodlama agentının kendi terminal akışı üzerinden oturum açın.
 - **Skillleriniz ve proje talimatlarınız.** Bir masaüstü sohbetini, bilgisayarınızdan okunan yerel skilllere ve `AGENTS.md` / `CLAUDE.md` dosyalarına dahil edin. Her yeni sohbet bu paylaşım kapalı olarak başlar.
-- **Discord; Slack, Teams, Telegram ve Mattermost'a katıldı.** Bahsetmeleri, doğrudan mesajları ve `/ask` komutlarını yanıtlayın; onayları ve soruları kanal içinde inceleyin. [Bir kanal kurun](https://vstorm-co.github.io/agenticos/channels/).
+- **Discord; Slack, Teams, Telegram ve Mattermost'a katıldı.** Bahsetmeleri, doğrudan mesajları ve `/ask` komutlarını yanıtlayın; onayları ve soruları kanal içinde inceleyin. [Bir kanal kurun](https://inerwork-docs.vercel.app/channels/).
 - **Daha kullanışlı Visuals ve Apps.** Birlikte gelen `AOWorldMap` ile ülke haritaları, pinler ve rotalar çizin veya sunum skilllerini kullanarak bir App olarak sunum oluşturun. Bir komut izleyici, agent çalışırken test veya günlük çıktısını takip edebilir.
 
-[Sürüm notları](https://github.com/vstorm-co/agenticos/releases) · [Masaüstü kılavuzu](https://vstorm-co.github.io/agenticos/desktop/)
+[Sürüm notları](https://github.com/Forks-inc/agenticos/releases) · [Masaüstü kılavuzu](https://inerwork-docs.vercel.app/desktop/)
 
 ## ⚡ Öne çıkanlar
 
@@ -123,7 +109,7 @@ Ajan çalışırken sekmeyi kapatabilirsiniz. Ajan arka planda çalışmaya deva
 
 Panoda yapay zekâ ajanlarının gece boyunca tamamladığı işleri, toplam maliyeti ve bekleyen kararları görebilirsiniz. Sohbetlere kaldığınız yerden devam edebilirsiniz.
 
-<a href="docs/assets/readme/highlight-dashboard.webp"><img src="docs/assets/readme/highlight-dashboard.webp" alt="Anna'nın Me paneli: bu dönemdeki çalıştırmaları ve harcaması, Aster'in indirim talebi ile Riverside vincini içeren bir brifing ve AgenticOS yeteneklerinden oluşan bir karusel." width="100%"></a>
+<a href="docs/assets/readme/highlight-dashboard.webp"><img src="docs/assets/readme/highlight-dashboard.webp" alt="Anna'nın Me paneli: bu dönemdeki çalıştırmaları ve harcaması, Aster'in indirim talebi ile Riverside vincini içeren bir brifing ve Inerwork yeteneklerinden oluşan bir karusel." width="100%"></a>
 
 ### Ekip olarak çalışan agentlar
 
@@ -162,11 +148,11 @@ Kurgusal verilerle çalışan yerel bir gösterim: Revenue Pulse yinelenen gelir
 
 ### Kendi sitenizde bir web sitesi widget'ı
 
-Gerçek AgenticOS widget'ı, kurgusal Haven oteli web sitesinde yayınlanmış, salt okunur bir agentı çalıştırır. Otelin bilgi tabanına dayanarak yanıt verir. Rezervasyon ve ödemeler bağlı değildir.
+Gerçek Inerwork widget'ı, kurgusal Haven oteli web sitesinde yayınlanmış, salt okunur bir agentı çalıştırır. Otelin bilgi tabanına dayanarak yanıt verir. Rezervasyon ve ödemeler bağlı değildir.
 
-<a href="docs/assets/readme/highlight-widget.webp"><img src="docs/assets/readme/highlight-widget.webp" alt="Otelin bilgi tabanından geç çıkış sorusunu yanıtlayan gerçek AgenticOS widget'ına sahip kurgusal Haven oteli web sitesi." width="100%"></a>
+<a href="docs/assets/readme/highlight-widget.webp"><img src="docs/assets/readme/highlight-widget.webp" alt="Otelin bilgi tabanından geç çıkış sorusunu yanıtlayan gerçek Inerwork widget'ına sahip kurgusal Haven oteli web sitesi." width="100%"></a>
 
-[Bir web sitesi widget'ı oluşturun ve yayınlayın](https://vstorm-co.github.io/agenticos/howto/support-widget/)
+[Bir web sitesi widget'ı oluşturun ve yayınlayın](https://inerwork-docs.vercel.app/howto/support-widget/)
 
 ### 4.700+ MCP sunucusu
 
@@ -174,21 +160,21 @@ Notion, GitHub, Jira veya kendi sunucunuzu bağlayın ve her agentın hangi ara�
 
 <a href="docs/assets/readme/highlight-mcp-servers.webp"><img src="docs/assets/readme/highlight-mcp-servers.webp" alt="Entegrasyon galerisi: GitHub, Linear, Notion ve Sentry gibi MCP sunucularının yanında yerleşik Google, Microsoft, Slack ve IMAP hesapları; her birinin Connect düğmesi var." width="100%"></a>
 
-### Claude Code, Codex veya Cursor'dan AgenticOS içinde çalışın
+### Claude Code, Codex veya Cursor'dan Inerwork içinde çalışın
 
-AgenticOS bir MCP sunucusudur. Tek komutla ekleyin ve tarayıcı üzerinden oturum açın: kodlama asistanınız izin verdiğiniz sınırlar dahilinde agentları listeleyebilir ve çalıştırabilir, çalıştırmaları ve maliyetlerini okuyabilir, bilgi tabanlarında arama yapabilir ve bilgi ekleyebilir.
+Inerwork bir MCP sunucusudur. Tek komutla ekleyin ve tarayıcı üzerinden oturum açın: kodlama asistanınız izin verdiğiniz sınırlar dahilinde agentları listeleyebilir ve çalıştırabilir, çalıştırmaları ve maliyetlerini okuyabilir, bilgi tabanlarında arama yapabilir ve bilgi ekleyebilir.
 
-<a href="docs/assets/readme/highlight-mcp-server.webp"><img src="docs/assets/readme/highlight-mcp-server.webp" alt="MCP istemcileri ayarları: AgenticOS sunucu URL'si, tarayıcı veya API anahtarı üzerinden oturum açma ve Codex, Claude Desktop, Cursor ve VS Code sekmeleriyle birlikte Claude Code'a ekleyen tek satırlık komut" width="100%"></a>
+<a href="docs/assets/readme/highlight-mcp-server.webp"><img src="docs/assets/readme/highlight-mcp-server.webp" alt="MCP istemcileri ayarları: Inerwork sunucu URL'si, tarayıcı veya API anahtarı üzerinden oturum açma ve Codex, Claude Desktop, Cursor ve VS Code sekmeleriyle birlikte Claude Code'a ekleyen tek satırlık komut" width="100%"></a>
 
 ## 📸 İş başında görün
 
-[Güncel ürün galerisine](https://vstorm-co.github.io/agenticos/screens/) göz atın. Aşağıdaki örnek uygulama kurgusal veriler kullanır.
+[Güncel ürün galerisine](https://inerwork-docs.vercel.app/screens/) göz atın. Aşağıdaki örnek uygulama kurgusal veriler kullanır.
 
 <a href="docs/assets/readme/highlight-quote.webp"><img src="docs/assets/readme/highlight-quote.webp" alt="Client quote App'i: kaydırıcıda 160 koltuk, aylık 7.200 $ ve bir Request 10% off düğmesi." width="100%"></a>
 
 ## 🧩 Agentlarınızın etrafında faydalı işler kurun
 
-Görsel bir tuval üzerinde tipli adımları, agent çağrılarını ve MCP araçlarını bağlamak için [İş Akışlarını (Workflows)](https://vstorm-co.github.io/agenticos/workflows/) kullanın. Yapılandırılmış sonuçları [Sanal Tablolarda (Virtual Tables)](https://vstorm-co.github.io/agenticos/virtual-tables/) saklayın, işleri [Rutinlerle (Routines)](https://vstorm-co.github.io/agenticos/triggers/) başlatın ve çalıştırmalarla onayları inceleyin. [Sesli aramalar](https://vstorm-co.github.io/agenticos/voice/) ve [masaüstü uygulaması](https://vstorm-co.github.io/agenticos/desktop/), aynı yayınlanmış agentlarla çalışmanın diğer yollarını sunar.
+Görsel bir tuval üzerinde tipli adımları, agent çağrılarını ve MCP araçlarını bağlamak için [İş Akışlarını (Workflows)](https://inerwork-docs.vercel.app/workflows/) kullanın. Yapılandırılmış sonuçları [Sanal Tablolarda (Virtual Tables)](https://inerwork-docs.vercel.app/virtual-tables/) saklayın, işleri [Rutinlerle (Routines)](https://inerwork-docs.vercel.app/triggers/) başlatın ve çalıştırmalarla onayları inceleyin. [Sesli aramalar](https://inerwork-docs.vercel.app/voice/) ve [masaüstü uygulaması](https://inerwork-docs.vercel.app/desktop/), aynı yayınlanmış agentlarla çalışmanın diğer yollarını sunar.
 
 **Yeni bir kayıttan insan onaylı bir karara kadar görsel iş akışları.**
 
@@ -200,15 +186,15 @@ Görsel bir tuval üzerinde tipli adımları, agent çağrılarını ve MCP ara�
 
 Sorumluları ve sonraki adımları görmek için tablo ile Kanban panosu arasında geçiş yapın. Örnekteki şirketler kurgusaldır.
 
-Tanıdık bir görevle başlayın: bir [Projede LLM wiki'si](https://vstorm-co.github.io/agenticos/projects/), bir [web sitesi agent widget'ı](https://vstorm-co.github.io/agenticos/channels/) veya paylaşımlı proje dosyalarından ve talimatlarından çalışan bir ekip. Widget konuşma yüzeyini sağlar; öneriler ve sepet işlemleri için yine kataloğunuza, araç entegrasyonunuza ve izin kontrollerinize ihtiyaç vardır.
+Tanıdık bir görevle başlayın: bir [Projede LLM wiki'si](https://inerwork-docs.vercel.app/projects/), bir [web sitesi agent widget'ı](https://inerwork-docs.vercel.app/channels/) veya paylaşımlı proje dosyalarından ve talimatlarından çalışan bir ekip. Widget konuşma yüzeyini sağlar; öneriler ve sepet işlemleri için yine kataloğunuza, araç entegrasyonunuza ve izin kontrollerinize ihtiyaç vardır.
 
-## 💡 AgenticOS nedir?
+## 💡 Inerwork nedir?
 
-**AgenticOS, bir şirket genelinde yapay zeka agentları oluşturmak, paylaşmak ve yönetmek için açık kaynaklı (Apache-2.0), kendi sunucunuzda barındırabileceğiniz bir katmandır.** Ekipler, tarayıcıda talimatlarını yazarak, bir model seçerek ve araçları açarak bir agentı yapılandırır. Onu şirket belgelerine ve uygulamalarına bağlar; web sohbeti, Slack, Teams, Discord, Mattermost, Telegram, WhatsApp, bir web sitesi widget'ı veya bir API'ye yayınlarlar. Yöneticiler her agentı kimin kullanabileceğini, ne kadar harcayabileceğini ve hangi eylemlerin bir kişinin onayını gerektirdiğini kontrol eder. Her çalıştırma kaydedilir.
+**Inerwork, bir şirket genelinde yapay zeka agentları oluşturmak, paylaşmak ve yönetmek için açık kaynaklı (Apache-2.0), kendi sunucunuzda barındırabileceğiniz bir katmandır.** Ekipler, tarayıcıda talimatlarını yazarak, bir model seçerek ve araçları açarak bir agentı yapılandırır. Onu şirket belgelerine ve uygulamalarına bağlar; web sohbeti, Slack, Teams, Discord, Mattermost, Telegram, WhatsApp, bir web sitesi widget'ı veya bir API'ye yayınlarlar. Yöneticiler her agentı kimin kullanabileceğini, ne kadar harcayabileceğini ve hangi eylemlerin bir kişinin onayını gerektirdiğini kontrol eder. Her çalıştırma kaydedilir.
 
 Çoğu agent çatısı size bir kütüphane verir; bu nedenle bir agentın davranışındaki her değişiklik bir pull request, bir inceleme ve bir sürüm yayını demektir. Bu, bir şirketin gerçekten istediği küçük agentlar için yanlış bir şekildir, çünkü agentın ne söylemesi gerektiğini bilen kişi commit erişimi olan kişi değildir. **Kod tanımlar, yapılandırma birleştirir:** mühendisler birleştirilebilecek olanı genişletir ve yapılandırma yalnızca kodun kaydettiklerine ulaşabilir.
 
-Docker Compose ile kendi altyapınızda çalışır ve ChatGPT aboneliğiniz ile Ollama ve vLLM üzerinden yerel modeller dahil 28 model sağlayıcısıyla çalışır. Agentlar [Pydantic AI](https://ai.pydantic.dev) ve [pydantic-ai-harness](https://pydantic.dev/docs/ai/harness/) üzerinde çalışır; etraflarındaki katman FastAPI, pgvector ile PostgreSQL ve Next.js kullanır. [Vstorm](https://vstorm.co) tarafından sürdürülmektedir.
+Docker Compose ile kendi altyapınızda çalışır ve ChatGPT aboneliğiniz ile Ollama ve vLLM üzerinden yerel modeller dahil 28 model sağlayıcısıyla çalışır. Agentlar [Pydantic AI](https://ai.pydantic.dev) ve [pydantic-ai-harness](https://pydantic.dev/docs/ai/harness/) üzerinde çalışır; etraflarındaki katman FastAPI, pgvector ile PostgreSQL ve Next.js kullanır.
 
 **Kimin içindir:**
 
@@ -217,17 +203,17 @@ Docker Compose ile kendi altyapınızda çalışır ve ChatGPT aboneliğiniz ile
 - Yapay zeka agentları için **veri egemenliği, şirket oturum açma, budgetler, onaylar ve denetim kaydı** gerektiren BT ve güvenlik ekipleri.
 - **Tipli Python genişletme noktaları** ve teknik olmayan iş arkadaşlarının kullanabileceği bir konsol isteyen mühendisler.
 
-<a href="docs/assets/readme/company-architecture-diagram.webp"><img src="docs/assets/readme/company-architecture-diagram.webp" alt="AgenticOS sohbeti, projeleri ve uygulamaları sunucularınızdaki ajanlara bağlar. Ekipler erişim kurallarını, bütçeleri, onayları ve denetim kayıtlarını birlikte yönetir." width="100%"></a>
+<a href="docs/assets/readme/company-architecture-diagram.webp"><img src="docs/assets/readme/company-architecture-diagram.webp" alt="Inerwork sohbeti, projeleri ve uygulamaları sunucularınızdaki ajanlara bağlar. Ekipler erişim kurallarını, bütçeleri, onayları ve denetim kayıtlarını birlikte yönetir." width="100%"></a>
 
 <p align="center"><sub><b>Şirketinize nasıl uyum sağlar.</b> Her ajanın kullanabileceği araçları, belgeleri ve modelleri siz belirlersiniz.</sub></p>
 
-**AgenticOS bir şirkete nasıl uyum sağlar:** finans, operasyonlar veya yönetim kurulu gibi departmanlar web sohbeti, Slack veya özel bir çalışma alanında paylaşımlı agentları kullanır. Sistemleriniz agentları API üzerinden çağırır ve olaylar veya zamanlamalar onları otomatik olarak başlatır. Her istek aynı kontrollerden geçer: roller, budgetler, onaylar, guardrails ve kaydedilmiş bir çalıştırma. Verileriniz, vektörler, kod korumalı alanları, kimlik bilgisi vault ve isteğe bağlı yerel modeller kendi altyapınızda kalır. Barındırılan modeller, SaaS araçları ve dışarıdaki belge kaynakları yalnızca siz yapılandırdığınızda kullanılır.
+**Inerwork bir şirkete nasıl uyum sağlar:** finans, operasyonlar veya yönetim kurulu gibi departmanlar web sohbeti, Slack veya özel bir çalışma alanında paylaşımlı agentları kullanır. Sistemleriniz agentları API üzerinden çağırır ve olaylar veya zamanlamalar onları otomatik olarak başlatır. Her istek aynı kontrollerden geçer: roller, budgetler, onaylar, guardrails ve kaydedilmiş bir çalıştırma. Verileriniz, vektörler, kod korumalı alanları, kimlik bilgisi vault ve isteğe bağlı yerel modeller kendi altyapınızda kalır. Barındırılan modeller, SaaS araçları ve dışarıdaki belge kaynakları yalnızca siz yapılandırdığınızda kullanılır.
 
 28 model sağlayıcısı · 4.700+ MCP galeri girişi · paylaşımlı sohbet ve Projeler · görsel iş akışları ve sanal tablolar · web, masaüstü, API ve mesajlaşma kanalları. Yayınlanan her agent için kullanılabilirliği ve araçları yapılandırın.
 
 ## ✨ Neler yapabilirsiniz
 
-| Ekibiniz için | AgenticOS'un sundukları |
+| Ekibiniz için | Inerwork'ün sundukları |
 |---|---|
 | [Dosyalar ve kodla çalışın](#-dosyalar-ve-kodla-çalışın) | CSV'leri analiz edin, grafikler ve belgeler üretin, depolar üzerinde çalışın |
 | [Yeniden kullanılabilir agentlar oluşturun](#-ekibinizin-yeniden-kullanabileceği-agentlar-oluşturun) | Modelleri ve araçları seçin, sürümler yayınlayın, agentları iş arkadaşlarınızla paylaşın |
@@ -240,30 +226,29 @@ Docker Compose ile kendi altyapınızda çalışır ve ChatGPT aboneliğiniz ile
 
 ### Nasıl başlamak istediğinizi seçin
 
-**Tek şirket çalışma alanı, bağlanmanın birçok yolu.** Sunucu AgenticOS'u çalıştırır; masaüstü uygulaması ona bağlanır. Mevcut bir çalışma alanına katılmak için Docker veya geliştirici araçları gerekmez.
+**Tek şirket çalışma alanı, bağlanmanın birçok yolu.** Sunucu Inerwork'ü çalıştırır; masaüstü uygulaması ona bağlanır. Mevcut bir çalışma alanına katılmak için Docker veya geliştirici araçları gerekmez.
 
 | Durumunuz | Sonraki adım |
 |---|---|
-| Şirketinizde zaten AgenticOS var | Çalışma alanı URL'sini isteyin ve tarayıcınızdan oturum açın veya [masaüstü uygulamasını yükleyin](#masaüstü-uygulamasını-yükleyin). |
-| Şirketiniz için bir çalışma alanı istiyorsunuz | BT ekibinizin [bir sunucu dağıtmasını](#bir-şirket-sunucusu-dağıtın) sağlayın veya [Vstorm'dan yardım isteyin](https://vstorm.co/contact-us/). |
-| Sunucu işletmeden bir çalışma alanı istiyorsunuz | [AgenticOS Cloud'u alın](https://vstorm-co.github.io/vstormos-landing/cloud/): Vstorm'un kurup işlettiği özel bir sunucu, kişi başı aylık 29 USD. Kendi yapay zeka modellerinizi bağlarsınız. |
-| Terminal komutları olmadan bilgisayarınızda denemek istiyorsunuz | [Masaüstü uygulamasını yükleyin](#masaüstü-uygulamasını-yükleyin), **On this computer** seçeneğini seçin ve kurulumu izleyin. Önce [gereksinimleri](https://vstorm-co.github.io/agenticos/desktop/#running-it) inceleyin; yapay zeka yapılandırılmış bir model gerektirirken, kaydedilmiş örnekler gerektirmez. |
+| Şirketinizde zaten Inerwork var | Çalışma alanı URL'sini isteyin ve tarayıcınızdan oturum açın veya [masaüstü uygulamasını yükleyin](#masaüstü-uygulamasını-yükleyin). |
+| Şirketiniz için bir çalışma alanı istiyorsunuz | BT ekibinizin [bir sunucu dağıtmasını](#bir-şirket-sunucusu-dağıtın) sağlayın. |
+| Terminal komutları olmadan bilgisayarınızda denemek istiyorsunuz | [Masaüstü uygulamasını yükleyin](#masaüstü-uygulamasını-yükleyin), **On this computer** seçeneğini seçin ve kurulumu izleyin. Önce [gereksinimleri](https://inerwork-docs.vercel.app/desktop/#running-it) inceleyin; yapay zeka yapılandırılmış bir model gerektirirken, kaydedilmiş örnekler gerektirmez. |
 | Yerel olarak keşfeden bir geliştiricisiniz | [Docker hızlı başlangıcını çalıştırın](#yerel-olarak-deneyin). |
 
 ### Yerel olarak deneyin
 
 <details id="local-quickstart">
-<summary>Geliştiriciler için: AgenticOS'u Docker ile yerel olarak deneyin</summary>
+<summary>Geliştiriciler için: Inerwork'ü Docker ile yerel olarak deneyin</summary>
 
 Docker Compose ve bir model sağlayıcısına erişim ile başlayın. macOS veya Linux'ta şunu çalıştırın:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/vstorm-co/agenticos/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash
 ```
 
 Windows'ta aynı komutu, Docker Desktop'ın WSL2 entegrasyonu açıkken WSL2 içinde çalıştırın. Kurulum sihirbazı bir model sağlayıcısı ve anahtarı, oturum açma bilginizi ve bir kuruluş adı ister, yayınlanan imajları çeker ve içinde çalışan bir agent bulunan bir dağıtım başlatır. 4 vCPU ve 8 GB RAM'e sahip bir ana bilgisayar bunu çalıştırır. Ardından **http://localhost:3000** adresini açın ve kurulum sırasında seçtiğiniz oturum açma bilgileriyle giriş yapın.
 
-**İlk agentınız:** bir el kitabı yüklemek, sorular sormak ve yanıtları alıntılanan kaynaklara göre kontrol etmek için [belge asistanı adım adım kılavuzunu](https://vstorm-co.github.io/agenticos/howto/first-document-agent/) izleyin. Ardından her biri örnek bir girdi ve çalıştırabileceğiniz bir kontrol içeren [30 öğreticiden](https://vstorm-co.github.io/agenticos/use-cases/) bir sonraki görevi seçin.
+**İlk agentınız:** bir el kitabı yüklemek, sorular sormak ve yanıtları alıntılanan kaynaklara göre kontrol etmek için [belge asistanı adım adım kılavuzunu](https://inerwork-docs.vercel.app/howto/first-document-agent/) izleyin. Ardından her biri örnek bir girdi ve çalıştırabileceğiniz bir kontrol içeren [30 öğreticiden](https://inerwork-docs.vercel.app/use-cases/) bir sonraki görevi seçin.
 
 <details>
 <summary>Kurulum betiğini inceleyin veya başka bir şekilde dağıtın</summary>
@@ -271,21 +256,14 @@ Windows'ta aynı komutu, Docker Desktop'ın WSL2 entegrasyonu açıkken WSL2 iç
 Çalıştırmadan önce [kurulum betiğini](scripts/quickstart.sh) okuyun. Kurulum yapmadan ön koşulları kontrol etmek için:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/vstorm-co/agenticos/main/scripts/quickstart.sh | bash -s -- --check
+curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash -s -- --check
 ```
 
-Elle Docker Compose kurulumu, sabitlenmiş sürümler ve sorun giderme için [kurulum kılavuzunu](https://vstorm-co.github.io/agenticos/install/) izleyin. Kaynaktan geliştirme için [Katkıda Bulunma](https://vstorm-co.github.io/agenticos/help/) sayfasına bakın.
+Elle Docker Compose kurulumu, sabitlenmiş sürümler ve sorun giderme için [kurulum kılavuzunu](https://inerwork-docs.vercel.app/install/) izleyin. Kaynaktan geliştirme için [Katkıda Bulunma](https://inerwork-docs.vercel.app/help/) sayfasına bakın.
 
 </details>
 
 </details>
-
-## ☁️ Tek tıkla dağıtım
-
-<a href="https://repocloud.io/details/Agenticos/"><img src="https://d16t0pc4846x52.cloudfront.net/deploylobe.svg" alt="RepoCloud'da Dağıt" height="42"></a>
-<a href="https://railway.com/deploy/agenticos"><img src="https://railway.com/button.svg" alt="Railway'de Dağıt" height="42"></a>
-
-Dağıtımdan önce sağlayıcının talimatlarını, imaj sürümlerini ve dahil edilen servisleri inceleyin. Bu barındırma şablonları bu depodan ayrı olarak sürdürülmektedir. Railway şablonu şu anda daha eski bir AgenticOS sürümünü sabitlemektedir ve yerel kod korumalı alanını (sandbox) içermez.
 
 ## Sunucunuzda çalıştırın. Her yerden açın.
 
@@ -295,7 +273,7 @@ Dağıtımdan önce sağlayıcının talimatlarını, imaj sürümlerini ve dahi
 
 ### Bir şirket sunucusu dağıtın
 
-BT ekibiniz çalışma alanını bir kez kurar, ardından bir HTTPS adresi paylaşır ve hesabınızı oluşturur. Bu adresi bir tarayıcıda veya masaüstü uygulamasında kullanabilirsiniz. Destekli bir kurulum için [Vstorm ile görüşün](https://vstorm.co/contact-us/).
+BT ekibiniz çalışma alanını bir kez kurar, ardından bir HTTPS adresi paylaşır ve hesabınızı oluşturur. Bu adresi bir tarayıcıda veya masaüstü uygulamasında kullanabilirsiniz.
 
 <details>
 <summary>BT ve geliştiriciler için sunucu kurulumu</summary>
@@ -304,7 +282,7 @@ BT ekibiniz çalışma alanını bir kez kurar, ardından bir HTTPS adresi payla
 
 ```bash
 # Sunucuda. Kod ve imajların uyumlu kalması için yayınlanmış bir sürümden başlayın.
-git clone --branch v1.38.2 --depth 1 https://github.com/vstorm-co/agenticos.git
+git clone --branch v1.38.2 --depth 1 https://github.com/Forks-inc/agenticos.git
 cd agenticos
 bash scripts/server-init.sh
 ```
@@ -318,7 +296,7 @@ make prod PROXY=traefik
 make prod-frontend PROXY=traefik
 ```
 
-Ardından [ilk kuruluşu, sahibini ve agentı başlatın](https://vstorm-co.github.io/agenticos/deploy/#start-it-and-create-the-first-account), sitenizin HTTPS adresini açın ve kuruluşunuzun model kimlik bilgilerini ekleyin. Kılavuz ayrıca mevcut bir proxy, Nginx, güncellemeler ve yedeklemeleri de kapsar. Veritabanının **ve `backend/.env` içindeki vault anahtarının (vault key)** bir yedeğini saklayın.
+Ardından [ilk kuruluşu, sahibini ve agentı başlatın](https://inerwork-docs.vercel.app/deploy/#start-it-and-create-the-first-account), sitenizin HTTPS adresini açın ve kuruluşunuzun model kimlik bilgilerini ekleyin. Kılavuz ayrıca mevcut bir proxy, Nginx, güncellemeler ve yedeklemeleri de kapsar. Veritabanının **ve `backend/.env` içindeki vault anahtarının (vault key)** bir yedeğini saklayın.
 
 ```bash
 docker compose --env-file backend/.env -f docker-compose-prod.yml \
@@ -327,7 +305,7 @@ docker compose --env-file backend/.env -f docker-compose-prod.yml \
   --org 'Your Company' --provider anthropic --api-key '<your-api-key>'
 ```
 
-[Tam sunucu dağıtım kılavuzu](https://vstorm-co.github.io/agenticos/deploy/) · [Yapılandırma kontrol listesi](https://vstorm-co.github.io/agenticos/configuration/#production-checklist)
+[Tam sunucu dağıtım kılavuzu](https://inerwork-docs.vercel.app/deploy/) · [Yapılandırma kontrol listesi](https://inerwork-docs.vercel.app/configuration/#production-checklist)
 
 </details>
 
@@ -335,37 +313,25 @@ docker compose --env-file backend/.env -f docker-compose-prod.yml \
 
 ### Masaüstü uygulamasını yükleyin
 
-[En son sürümden](https://github.com/vstorm-co/agenticos/releases/latest) bir yükleyici indirin. Aşağıdaki bağlantılar her zaman en yeni sürüme gider:
+[En son sürümden](https://github.com/Forks-inc/agenticos/releases/latest) bir yükleyici indirin. Aşağıdaki bağlantılar her zaman en yeni sürüme gider:
 
 | Sistem | İndir | Ne yapmalı |
 |---|---|---|
-| <img src="docs/assets/readme/platforms/apple.svg" width="18" height="18" alt="" /> **macOS** | [Apple silicon · DMG](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_aarch64.dmg) · [Intel · DMG](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_x64.dmg) | DMG'yi açın ve AgenticOS'u Uygulamalar'a sürükleyin. |
-| <img src="docs/assets/readme/platforms/windows.svg" width="18" height="18" alt="" /> **Windows x64** | [EXE](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_x64-setup.exe) · [MSI](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_x64_en-US.msi) | EXE'yi açın ve yükleyiciyi izleyin. MSI, yönetilen BT dağıtımı içindir. |
-| <img src="docs/assets/readme/platforms/linux.svg" width="18" height="18" alt="" /> **Linux x64** | [DEB](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_amd64.deb) · [RPM](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS.x86_64.rpm) · [AppImage](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_amd64.AppImage) | DEB/RPM'yi yazılım yükleyicinizde açın. AppImage için dosya özelliklerinden çalıştırmaya izin verin. |
+| <img src="docs/assets/readme/platforms/apple.svg" width="18" height="18" alt="" /> **macOS** | [Apple silicon · DMG](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_aarch64.dmg) · [Intel · DMG](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64.dmg) | DMG'yi açın ve Inerwork'ü Uygulamalar'a sürükleyin. |
+| <img src="docs/assets/readme/platforms/windows.svg" width="18" height="18" alt="" /> **Windows x64** | [EXE](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64-setup.exe) · [MSI](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64_en-US.msi) | EXE'yi açın ve yükleyiciyi izleyin. MSI, yönetilen BT dağıtımı içindir. |
+| <img src="docs/assets/readme/platforms/linux.svg" width="18" height="18" alt="" /> **Linux x64** | [DEB](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_amd64.deb) · [RPM](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork.x86_64.rpm) · [AppImage](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_amd64.AppImage) | DEB/RPM'yi yazılım yükleyicinizde açın. AppImage için dosya özelliklerinden çalıştırmaya izin verin. |
 
 Mac'te **Apple menüsü → Bu Mac Hakkında**'yı seçin: "Çip" Apple silicon'u; "İşlemci: Intel" bir Intel Mac'i belirtir.
 
-**macOS'ta Homebrew'ı mı tercih edersiniz?**
-
-Projenin [Homebrew tap'i](https://github.com/vstorm-co/homebrew-agenticos) doğru Mac yükleyicisini seçer:
-
-```bash
-brew install --cask vstorm-co/agenticos/agenticos
-```
-
-**Kurulumdan sonra:** AgenticOS'u açın, ekibinizin size verdiği HTTPS çalışma alanı adresini girin ve oturum açın. Mevcut bir sunucuya bağlanmak yerel Docker gerektirmez. Bunun yerine yerel bir çalışma alanı oluşturmak için sihirbazda yerel örnek seçeneğini seçin; bu Docker gerektirir.
-
-macOS derlemeleri Vstorm'un Developer ID sertifikasıyla imzalanır ve Apple tarafından onaylanır (notarization); tarayıcıdan indirilen bir DMG, Gatekeeper uyarısı olmadan açılır. [Kurulum kılavuzuna](https://vstorm-co.github.io/agenticos/desktop/#installing-the-app) bakın.
+**Kurulumdan sonra:** Inerwork'ü açın, ekibinizin size verdiği HTTPS çalışma alanı adresini girin ve oturum açın. Mevcut bir sunucuya bağlanmak yerel Docker gerektirmez. Bunun yerine yerel bir çalışma alanı oluşturmak için sihirbazda yerel örnek seçeneğini seçin; bu Docker gerektirir.
 
 Konsolun ötesinde, masaüstü uygulaması Quick Ask'ı, izninizle yerel dosya ve bilgisayar erişimini ve yerel Claude Code / Codex'i ekler. **Settings → Desktop app** altında kurulu kodlama agentlarını kontrol edin ve terminalleri üzerinden oturum açın. **Chat controls** içinde birini seçin, bir çalışma klasörüne tam erişim verin ve yerel iletişim kutusunda görevi onaylayın. **My skills and instructions**, her sohbet için ayrı, isteğe bağlı bir seçimdir.
 
-[Masaüstü kurulumu ve yerel agentlar](https://vstorm-co.github.io/agenticos/desktop/)
+[Masaüstü kurulumu ve yerel agentlar](https://inerwork-docs.vercel.app/desktop/)
 
-### AgenticOS'u telefonunuzda kullanın
+### Inerwork'ü telefonunuzda kullanın
 
 **Derleme yapmadan hemen kullanılabilir:** dağıtımınızın HTTPS adresini bir mobil tarayıcıda açın ve oturum açın. Desteklenen bir tarayıcıda yükleme istemini kullanın; iPhone'da **Paylaş → Ana Ekrana Ekle**'yi seçin. Konsol; sohbet, dosyalar ve onaylar dahil olmak üzere bir telefona uyum sağlar.
-
-**iPhone:** [AgenticOS'u App Store'dan](https://apps.apple.com/app/agenticos-by-vstorm/id6841941462) indirin, ardından **Settings → Mobile app** üzerinden eşleştirin veya dağıtımınızın adresini girin. Uygulama yalnızca sizin ya da kuruluşunuzun çalıştırdığı bir sunucuya bağlanır.
 
 **Android veya kendiniz derlemek:** kaynak kodu biyometrik kilitleme, paylaşım, widget'lar ve yerel bildirim entegrasyonlarıyla `mobile/` içinde yer alır. Android, Google Play kaydı veya desteklenen sürüm indirmesi olmayan bir **geliştirme derlemesidir**. Yerel uygulamayı derlemek için macOS'ta (iOS) Rust ve Xcode'u ya da Android SDK/NDK ve JDK'yı (Android) kurun, ardından:
 
@@ -376,21 +342,21 @@ bun run ios        # macOS üzerinde iOS geliştirme
 # veya: bun run android
 ```
 
-Gerektiğinde kendi platform imzalama/sağlama işlemlerinizle kurun. Telefondan erişilebilen bir sunucu adresi girin veya tek seferlik QR kodunu kullanarak **Settings → Mobile app** üzerinden eşleştirin ve hesabı onaylayın. Telefonda `localhost` telefonun kendisini ifade eder. Yerel anlık bildirimler dağıtımın platforma özgü yapılandırmasını gerektirir; [mobil kılavuz](https://vstorm-co.github.io/agenticos/mobile/) derleme ön koşullarını, eşleştirmeyi ve bildirimleri kapsar.
+Gerektiğinde kendi platform imzalama/sağlama işlemlerinizle kurun. Telefondan erişilebilen bir sunucu adresi girin veya tek seferlik QR kodunu kullanarak **Settings → Mobile app** üzerinden eşleştirin ve hesabı onaylayın. Telefonda `localhost` telefonun kendisini ifade eder. Yerel anlık bildirimler dağıtımın platforma özgü yapılandırmasını gerektirir; [mobil kılavuz](https://inerwork-docs.vercel.app/mobile/) derleme ön koşullarını, eşleştirmeyi ve bildirimleri kapsar.
 
 ## 🔌 Ekibinizin zaten kullandığı uygulamaları bağlayın
 
-AgenticOS agentları bir şirketin halihazırda kullandığı modellere, sohbet araçlarına, iş uygulamalarına ve belge depolarına bağlar; böylece bir agent aynı erişim kuralları ve budget altında bir Notion özetini okuyabilir, SharePoint belgelerinde arama yapabilir veya Slack'te yanıt verebilir.
+Inerwork agentları bir şirketin halihazırda kullandığı modellere, sohbet araçlarına, iş uygulamalarına ve belge depolarına bağlar; böylece bir agent aynı erişim kuralları ve budget altında bir Notion özetini okuyabilir, SharePoint belgelerinde arama yapabilir veya Slack'te yanıt verebilir.
 
 <a href="docs/assets/readme/integrations-hub.webp"><img src="docs/assets/readme/integrations-hub.webp" alt="Ajanlar modellerinize, araçlarınıza, kanallarınıza ve belge kaynaklarınıza bağlanır. Her bağlantının erişim izinlerini siz belirlersiniz." width="100%"></a>
 
 | Bağlan | Nasıl | Oku |
 |---|---|---|
-| **Sohbet araçları** | Bir agentı Slack, Mattermost, Telegram veya WhatsApp'a, bir web sitesi widget'ına, barındırılan bir sayfaya, API'ye veya bir WebSocket'e yayınlayın | [Kanallar](https://vstorm-co.github.io/agenticos/channels/) |
-| **İş araçları** | Galeride **4.700+ MCP sunucusu** (Notion, GitHub, Jira, HubSpot, Stripe…) ve kendi sunucularınız; her agentın hangi araçları çağırabileceğini seçin | [MCP](https://vstorm-co.github.io/agenticos/mcp/) |
-| **Belgeler** | Google Drive, S3/MinIO, Git depoları, web siteleri, SharePoint, OneDrive ve Dropbox'ı bilgi tabanlarına senkronize edin | [Senkronizasyon kaynakları](https://vstorm-co.github.io/agenticos/howto/configure-sync-sources/) |
-| **Olaylar** | Agentları bir zamanlamada, yeni bir GitHub issue'sunda, bir Gmail mesajında veya imzalı bir webhook'ta başlatın | [Rutinler](https://vstorm-co.github.io/agenticos/triggers/) |
-| **Modeller** | 28 sağlayıcı, ChatGPT aboneliğiniz, bulut sözleşmeniz (Azure, Bedrock, Vertex) veya yerel modeller (Ollama, vLLM) | [Modeller](https://vstorm-co.github.io/agenticos/models/) |
+| **Sohbet araçları** | Bir agentı Slack, Mattermost, Telegram veya WhatsApp'a, bir web sitesi widget'ına, barındırılan bir sayfaya, API'ye veya bir WebSocket'e yayınlayın | [Kanallar](https://inerwork-docs.vercel.app/channels/) |
+| **İş araçları** | Galeride **4.700+ MCP sunucusu** (Notion, GitHub, Jira, HubSpot, Stripe…) ve kendi sunucularınız; her agentın hangi araçları çağırabileceğini seçin | [MCP](https://inerwork-docs.vercel.app/mcp/) |
+| **Belgeler** | Google Drive, S3/MinIO, Git depoları, web siteleri, SharePoint, OneDrive ve Dropbox'ı bilgi tabanlarına senkronize edin | [Senkronizasyon kaynakları](https://inerwork-docs.vercel.app/howto/configure-sync-sources/) |
+| **Olaylar** | Agentları bir zamanlamada, yeni bir GitHub issue'sunda, bir Gmail mesajında veya imzalı bir webhook'ta başlatın | [Rutinler](https://inerwork-docs.vercel.app/triggers/) |
+| **Modeller** | 28 sağlayıcı, ChatGPT aboneliğiniz, bulut sözleşmeniz (Azure, Bedrock, Vertex) veya yerel modeller (Ollama, vLLM) | [Modeller](https://inerwork-docs.vercel.app/models/) |
 
 <sub>Kayıt defteri listeleri yayıncı tarafından sağlanan meta verilerdir; her bağlantının kendi kurulumuna ve erişim incelemesine ihtiyacı vardır. Outlook e-posta ve takvimi üçüncü taraf bir MCP servisi üzerinden bağlanır. Logolar bağlantı seçeneklerini tanımlar ve bir ortaklık ima etmez.</sub>
 
@@ -404,13 +370,13 @@ Tarayıcıda bir agentın modelini, talimatlarını ve araçlarını seçin. İ�
 
 Agent oluşturucunun dört alanı vardır: **(1)** bir taslağın siz bir sürüm yayınlayana kadar gizli kaldığı ad ve yayınlama durumu; **(2)** araç kutusu, MCP sunucuları, sınırlar, kullanılabilirlik ve sürüm geçmişi sekmeleri; **(3)** yeni bir iş arkadaşı için bir brifing gibi sade bir dille yazılmış talimatlar; ve **(4)** yapılandırılmış sağlayıcılarınızdan agent başına seçilen model.
 
-İş arkadaşları yayınlanan bir agentı, bu kanallar yapılandırıldığında **web sohbeti, Slack, Mattermost, Telegram veya WhatsApp**'ta, bir **web sitesi widget'ı** veya **barındırılan bir sayfa** üzerinde ya da **API** ve **WebSocket** aracılığıyla kullanabilir. [Bir agent oluşturun](https://vstorm-co.github.io/agenticos/first-agent/) · [Bir kanal bağlayın](https://vstorm-co.github.io/agenticos/channels/)
+İş arkadaşları yayınlanan bir agentı, bu kanallar yapılandırıldığında **web sohbeti, Slack, Mattermost, Telegram veya WhatsApp**'ta, bir **web sitesi widget'ı** veya **barındırılan bir sayfa** üzerinde ya da **API** ve **WebSocket** aracılığıyla kullanabilir. [Bir agent oluşturun](https://inerwork-docs.vercel.app/first-agent/) · [Bir kanal bağlayın](https://inerwork-docs.vercel.app/channels/)
 
 ### 📂 Dosyalar ve kodla çalışın
 
 Bir agentdan bir elektronik tabloyu analiz etmesini, bir grafik üretmesini, bir belge hazırlamasını veya bir depo üzerinde çalışmasını isteyin. Konteyner destekli bir korumalı alan (sandbox) yapılandırıldığında ve komut yürütme etkinleştirildiğinde **dosyaları okuyabilir ve düzenleyebilir, kabuk komutları çalıştırabilir ve Python veya JavaScript yürütebilir**. Birlikte gelen çalışma tezgahı LibreOffice dahil veri, grafik ve belge araçlarını içerir.
 
-[Claude Code](https://code.claude.com/docs/en/overview) veya [Codex](https://developers.openai.com/codex/cli/) kullanıyorsanız, dosya ve komut iş akışı tanıdık gelecektir. AgenticOS bu tür bir çalışmayı şirket bilgisi, yeniden kullanılabilir agentlar ve kuruluş erişim kontrolleriyle paylaşımlı, kendi sunucunuzda barındırabileceğiniz bir katmana taşır. Bir agentın neler başarabileceği modeline, etkin araçlarına ve talimatlarına bağlıdır. [Korumalı alan yapılandırması](https://vstorm-co.github.io/agenticos/sandbox/)
+[Claude Code](https://code.claude.com/docs/en/overview) veya [Codex](https://developers.openai.com/codex/cli/) kullanıyorsanız, dosya ve komut iş akışı tanıdık gelecektir. Inerwork bu tür bir çalışmayı şirket bilgisi, yeniden kullanılabilir agentlar ve kuruluş erişim kontrolleriyle paylaşımlı, kendi sunucunuzda barındırabileceğiniz bir katmana taşır. Bir agentın neler başarabileceği modeline, etkin araçlarına ve talimatlarına bağlıdır. [Korumalı alan yapılandırması](https://inerwork-docs.vercel.app/sandbox/)
 
 ### 🧠 Agentlara ekibinizin nasıl çalıştığını öğretin
 
@@ -420,13 +386,13 @@ Bir agentdan bir elektronik tabloyu analiz etmesini, bir grafik üretmesini, bir
 
 <img src="docs/assets/readme/rag-pipeline.webp" alt="Bir dosyadan alıntılı yanıta: kaynaklar, okuma, bölme, gömme, yanıt." width="100%">
 
-**AgenticOS'ta getirme-destekli üretimin (RAG) çalışma şekli:** belgeler Google Drive, S3/MinIO, Git, web siteleri, SharePoint, OneDrive veya Dropbox'tan yüklenir veya senkronize edilir. Bir ayrıştırıcı tarafından okunurlar: PyMuPDF ve LiteParse taramalar için OCR ile yerel olarak çalışırken, LlamaParse bir bulut servisidir. Belgeler daha sonra parçalara bölünür, bir OpenAI, OpenRouter veya yerel Ollama modeliyle gömülür (embedded) ve pgvector ile PostgreSQL'de saklanır. Soru zamanında agent vektörleri filtrelerle arar ve alıntılarla yanıt verir.
+**Inerwork'te getirme-destekli üretimin (RAG) çalışma şekli:** belgeler Google Drive, S3/MinIO, Git, web siteleri, SharePoint, OneDrive veya Dropbox'tan yüklenir veya senkronize edilir. Bir ayrıştırıcı tarafından okunurlar: PyMuPDF ve LiteParse taramalar için OCR ile yerel olarak çalışırken, LlamaParse bir bulut servisidir. Belgeler daha sonra parçalara bölünür, bir OpenAI, OpenRouter veya yerel Ollama modeliyle gömülür (embedded) ve pgvector ile PostgreSQL'de saklanır. Soru zamanında agent vektörleri filtrelerle arar ve alıntılarla yanıt verir.
 
-[Skilller](https://vstorm-co.github.io/agenticos/skills/) · [Bağlam](https://vstorm-co.github.io/agenticos/context/) · [Belge işleme](https://vstorm-co.github.io/agenticos/file-processing/) · [Senkronizasyon kaynakları](https://vstorm-co.github.io/agenticos/howto/configure-sync-sources/)
+[Skilller](https://inerwork-docs.vercel.app/skills/) · [Bağlam](https://inerwork-docs.vercel.app/context/) · [Belge işleme](https://inerwork-docs.vercel.app/file-processing/) · [Senkronizasyon kaynakları](https://inerwork-docs.vercel.app/howto/configure-sync-sources/)
 
 ### 🎨 Sonuçları etkileşimli sayfalar olarak yayınlayın
 
-Agentlar raporları, etkileşimli karşılaştırmaları ve küçük panoları **uygulamalar (apps)** olarak yayınlayabilir. Kimlerin açabileceğini seçin; güncellemeler aynı bağlantıyı korur ve önceki sürümler okunabilir kalır. Herkese açık bağlantılar süreli olabilir, parola gerektirebilir veya hangi sitelerin onları gömebileceğini kısıtlayabilir. [Bir uygulama paylaşın](https://vstorm-co.github.io/agenticos/artifacts/)
+Agentlar raporları, etkileşimli karşılaştırmaları ve küçük panoları **uygulamalar (apps)** olarak yayınlayabilir. Kimlerin açabileceğini seçin; güncellemeler aynı bağlantıyı korur ve önceki sürümler okunabilir kalır. Herkese açık bağlantılar süreli olabilir, parola gerektirebilir veya hangi sitelerin onları gömebileceğini kısıtlayabilir. [Bir uygulama paylaşın](https://inerwork-docs.vercel.app/artifacts/)
 
 ### 📊 Çalıştırmaları, maliyetleri ve onayları takip edin
 
@@ -434,13 +400,13 @@ Agentlar raporları, etkileşimli karşılaştırmaları ve küçük panoları *
 
 Pano, seçilen bir dönem için altı soruyu yanıtlar: kaç çalıştırma olduğu, kaçının tamamlandığı, maliyetlerinin ne olduğu ve kaç kişinin agentları kullandığı; çalıştırmaların zaman içinde nasıl değiştiği; nelerin başarısız olduğu, onay beklediği veya bir budget tarafından durdurulduğu; çalıştırmaların nereden geldiği; ve insanların gerçekte hangi agentları kullandığı.
 
-**Panoyu** işinizin etrafında özelleştirin. **Activity** çalıştırmaları ve araç çağrılarını incelemenizi, agent sürümlerini karşılaştırmanızı ve kayıtları dışa aktarmanızı sağlar. Agent ve kuruluş başına **budgetler**, her model isteğinden önce kontrol edilir. **Onay politikaları** hassas araçların bir kişiyi beklemesini sağlar ve **rutinler** işi zamanlamalara veya yeni bir GitHub issue'su, bir Gmail mesajı ya da imzalı bir webhook gibi olaylara göre tekrarlar. [Çalıştırma geçmişi, budgetler ve onaylar](https://vstorm-co.github.io/agenticos/governance/) · [Rutinler](https://vstorm-co.github.io/agenticos/triggers/)
+**Panoyu** işinizin etrafında özelleştirin. **Activity** çalıştırmaları ve araç çağrılarını incelemenizi, agent sürümlerini karşılaştırmanızı ve kayıtları dışa aktarmanızı sağlar. Agent ve kuruluş başına **budgetler**, her model isteğinden önce kontrol edilir. **Onay politikaları** hassas araçların bir kişiyi beklemesini sağlar ve **rutinler** işi zamanlamalara veya yeni bir GitHub issue'su, bir Gmail mesajı ya da imzalı bir webhook gibi olaylara göre tekrarlar. [Çalıştırma geçmişi, budgetler ve onaylar](https://inerwork-docs.vercel.app/governance/) · [Rutinler](https://inerwork-docs.vercel.app/triggers/)
 
 ### 👥 Ekipleri roller ve gruplarla düzenleyin
 
-**Roller insanların ne yapabileceğini tanımlar. Gruplar kiminle paylaştığınızı tanımlar.** Builder, Operator, Member ve Viewer gibi rolleri kullanın, ardından Operations, Engineering, Finance ve Research gibi departmanlar veya çalışma grupları oluşturun. Bir agentı, skillyi, koleksiyonu, bağlam dosyasını veya uygulamayı tek adımda bir grupla paylaşın ya da oluşturduğunuzda seçilen departmanlarla sınırlayın. [Departmanlar ve gruplar](https://vstorm-co.github.io/agenticos/departments/)
+**Roller insanların ne yapabileceğini tanımlar. Gruplar kiminle paylaştığınızı tanımlar.** Builder, Operator, Member ve Viewer gibi rolleri kullanın, ardından Operations, Engineering, Finance ve Research gibi departmanlar veya çalışma grupları oluşturun. Bir agentı, skillyi, koleksiyonu, bağlam dosyasını veya uygulamayı tek adımda bir grupla paylaşın ya da oluşturduğunuzda seçilen departmanlarla sınırlayın. [Departmanlar ve gruplar](https://inerwork-docs.vercel.app/departments/)
 
-**OIDC tek oturum açma** (Entra ID, Okta, Keycloak ve diğerleri), **LDAP dizin oturum açma** veya **Kerberos tümleşik Windows oturum açma** aracılığıyla mevcut şirket hesaplarını getirin. **Dizin eşlemeleri** oturum açma sırasında dizin gruplarını bir role ve bir gruba bağlar. [Roller ve izinler](https://vstorm-co.github.io/agenticos/permissions/) · [Dizin oturum açma](https://vstorm-co.github.io/agenticos/directory/)
+**OIDC tek oturum açma** (Entra ID, Okta, Keycloak ve diğerleri), **LDAP dizin oturum açma** veya **Kerberos tümleşik Windows oturum açma** aracılığıyla mevcut şirket hesaplarını getirin. **Dizin eşlemeleri** oturum açma sırasında dizin gruplarını bir role ve bir gruba bağlar. [Roller ve izinler](https://inerwork-docs.vercel.app/permissions/) · [Dizin oturum açma](https://inerwork-docs.vercel.app/directory/)
 
 ## 🧭 Yolunuzu bulun
 
@@ -451,16 +417,16 @@ Pano, seçilen bir dönem için altı soruyu yanıtlar: kaç çalıştırma oldu
 
 <br>
 
-| Ekiplerinizin bugün yanıtlayamadığı soru | AgenticOS bunu nasıl yanıtlar |
+| Ekiplerinizin bugün yanıtlayamadığı soru | Inerwork bunu nasıl yanıtlar |
 |---|---|
 | Kim hangi veriyi kullanabilir? | Şirket oturum açma ile roller, departman grupları ve kaynak bazında paylaşım |
 | Maliyeti nedir? | Her model isteğinden önce kontrol edilen, agent ve kuruluş başına aylık budgetler |
 | Bu eylemi kim onayladı? | Hassas araçlar bir kişiyi bekler; her karar kaydedilir |
-| Verilerimiz nereye gidiyor? | AgenticOS'u siz çalıştırırsınız ve ulaşabileceği her modeli, ayrıştırıcıyı ve aracı siz seçersiniz |
+| Verilerimiz nereye gidiyor? | Inerwork'ü siz çalıştırırsınız ve ulaşabileceği her modeli, ayrıştırıcıyı ve aracı siz seçersiniz |
 
 **Neler gerekir:** bir ana bilgisayar (4 vCPU, 8 GB RAM), dağıtımı işletecek bir kişi ve talimatları ve belgeleri güncel tutacak konu uzmanları. Maliyetler model kullanımı, altyapı, harici servisler ve insanların zamanıdır; yazılım Apache-2.0 lisanslıdır, ticari kullanım dahildir.
 
-**Nasıl başlanır:** tekrarlanan bir görev ve yanıtları değerlendirecek kişiyi seçin, bunu seçtiğiniz model ve erişim kurallarıyla kurun ve önceden kararlaştırılan ölçütlere göre kontrol edin. [Bir yaygınlaştırma planlayın](https://vstorm-co.github.io/agenticos/rollout/) · [Yaklaşımları karşılaştırın](https://vstorm-co.github.io/agenticos/about/comparison/)
+**Nasıl başlanır:** tekrarlanan bir görev ve yanıtları değerlendirecek kişiyi seçin, bunu seçtiğiniz model ve erişim kurallarıyla kurun ve önceden kararlaştırılan ölçütlere göre kontrol edin. [Bir yaygınlaştırma planlayın](https://inerwork-docs.vercel.app/rollout/) · [Yaklaşımları karşılaştırın](https://inerwork-docs.vercel.app/about/comparison/)
 
 </details>
 
@@ -485,10 +451,10 @@ Güvenlik katmanlıdır. Kimlik bilgileri zarf şifreli bir vault içinde saklan
 - **Vault (Vault):** sır başına bir veri anahtarı, kuruluş ve anahtar sürümü başına sarmalanmış; ana anahtarlar döner; değerler bir daha asla gösterilmez.
 - **Korumalı alanlar (Sandboxes):** API hiçbir Docker soketi tutmaz; konteynerler gerekmedikçe ağ erişimi almaz, CPU, süreç ve süre sınırları vardır; gVisor isteğe bağlıdır.
 - **Denetim günlüğü:** kuruluş başına karma zincirli, doğrulanabilir ve dışa aktarılabilir.
-- **HIPAA profili:** [`deploy/profiles/hipaa/`](deploy/profiles/hipaa/) ve `agenticos cmd doctor --profile hipaa` çalışan bir dağıtımı §164.312 teknik güvenlik önlemlerine göre kontrol eder. Bu bir yapılandırma kontrolüdür, sertifika değildir. [Neyi iddia etmediği](https://vstorm-co.github.io/agenticos/security/#the-hipaa-profile-and-what-it-does-not-claim)
+- **HIPAA profili:** [`deploy/profiles/hipaa/`](deploy/profiles/hipaa/) ve `agenticos cmd doctor --profile hipaa` çalışan bir dağıtımı §164.312 teknik güvenlik önlemlerine göre kontrol eder. Bu bir yapılandırma kontrolüdür, sertifika değildir. [Neyi iddia etmediği](https://inerwork-docs.vercel.app/security/#the-hipaa-profile-and-what-it-does-not-claim)
 - **BT'nizde kalanlar:** beklemede disk şifreleme, çıkış güvenlik duvarı, kimlik sağlayıcınız üzerinden MFA (yerel MFA, SAML veya SCIM yoktur) ve vault anahtarını içeren yedeklemeler.
 
-[Güvenlik ve veri akışları](https://vstorm-co.github.io/agenticos/security/) · [Veri koruma](https://vstorm-co.github.io/agenticos/data-protection/) · [Sırlar](https://vstorm-co.github.io/agenticos/secrets/) · [SECURITY.md](SECURITY.md)
+[Güvenlik ve veri akışları](https://inerwork-docs.vercel.app/security/) · [Veri koruma](https://inerwork-docs.vercel.app/data-protection/) · [Sırlar](https://inerwork-docs.vercel.app/secrets/) · [SECURITY.md](SECURITY.md)
 
 </details>
 
@@ -497,9 +463,9 @@ Güvenlik katmanlıdır. Kimlik bilgileri zarf şifreli bir vault içinde saklan
 
 <br>
 
-<img src="docs/assets/readme/first-tasks.webp" alt="Belgeler, sorular ve yanıtlar, araştırma, otomasyon, yazım ve hassas verileri maskeleme konularında 30 AgenticOS rehberi." width="100%">
+<img src="docs/assets/readme/first-tasks.webp" alt="Belgeler, sorular ve yanıtlar, araştırma, otomasyon, yazım ve hassas verileri maskeleme konularında 30 Inerwork rehberi." width="100%">
 
-[Tüm öğreticiler](https://vstorm-co.github.io/agenticos/use-cases/). 24 tanesinde geliştiriciler tarafından yapılmış bir referans çalıştırması bulunur; bunlar başlangıç noktalarıdır, müşteri sonuçları değildir.
+[Tüm öğreticiler](https://inerwork-docs.vercel.app/use-cases/). 24 tanesinde geliştiriciler tarafından yapılmış bir referans çalıştırması bulunur; bunlar başlangıç noktalarıdır, müşteri sonuçları değildir.
 
 </details>
 
@@ -517,7 +483,7 @@ Güvenlik katmanlıdır. Kimlik bilgileri zarf şifreli bir vault içinde saklan
 - **Güvenlik ve sınırlar:** sırları ve kişisel verileri sansürleyen guardrails, uzun sohbetler, medya aktarımı, araç çıktı sınırları.
 - **Sohbet kanalları:** Slack, Telegram ve Mattermost botları için sohbet kanalı arama.
 
-Ayrıca bağlı bir MCP sunucusundan herhangi bir araç ve mühendislerinizin tipli Python ile eklediği yetenekler. [Yetenek referansı](https://vstorm-co.github.io/agenticos/reference/capabilities/)
+Ayrıca bağlı bir MCP sunucusundan herhangi bir araç ve mühendislerinizin tipli Python ile eklediği yetenekler. [Yetenek referansı](https://inerwork-docs.vercel.app/reference/capabilities/)
 
 </details>
 
@@ -541,31 +507,31 @@ Ayrıca bağlı bir MCP sunucusundan herhangi bir araç ve mühendislerinizin ti
 
 | | Nerede çalışır | Kaynak | Modeller |
 |---|---|---|---|
-| **AgenticOS** | **Sizin altyapınızda** | **Apache-2.0** | **Yerel olanlar ve ChatGPT planınız dahil 28 sağlayıcı** |
+| **Inerwork** | **Sizin altyapınızda** | **Apache-2.0** | **Yerel olanlar ve ChatGPT planınız dahil 28 sağlayıcı** |
 | OpenAI dots | OpenAI bulutu | Tescilli | Yalnızca OpenAI |
 | Grok Bot | xAI bulutu | Tescilli | Yalnızca Grok |
 | Viktor | Viktor bulutu | Tescilli | OpenAI, Anthropic, Google, Kimi |
 | n8n | Kendi sunucunuzda veya n8n Cloud | Sustainable Use License | Ollama dahil birçoğu |
 
-Yapay zeka ekip arkadaşları her satıcının bulutuna geliyor. AgenticOS kendi çalıştırdığınız, herhangi bir modelle çalışan ve kaynağı açık olan platformdur. [Ayrıntılı tüm karşılaştırmalar](https://vstorm-co.github.io/agenticos/about/comparison/).
+Yapay zeka ekip arkadaşları her satıcının bulutuna geliyor. Inerwork kendi çalıştırdığınız, herhangi bir modelle çalışan ve kaynağı açık olan platformdur. [Ayrıntılı tüm karşılaştırmalar](https://inerwork-docs.vercel.app/about/comparison/).
 
-## 🎯 AgenticOS doğru seçim mi?
+## 🎯 Inerwork doğru seçim mi?
 
 Bir ekibin tekrarlanan belge veya araç tabanlı işleri, talimatları güncel tutabilecek konu uzmanları ve kendi sunucusunda barındırılan bir dağıtımı işletmekten sorumlu birisi olduğunda onu seçin. Bugün nerede durduğunu bilin:
 
-Kaynak sistem izinleri otomatik olarak yansıtılmaz; bir agent bağlı bilgisini kullanıcılarına ödünç verebilir. Kendi sunucunuzda barındırma da bir işletmeci gerektirir ve sonuçları model kalitesi, araç yapılandırması ve iş yükü belirler. Güncel [sınırları ve ödünleşimleri](https://vstorm-co.github.io/agenticos/about/comparison/#what-agenticos-does-not-do-yet) okuyun.
+Kaynak sistem izinleri otomatik olarak yansıtılmaz; bir agent bağlı bilgisini kullanıcılarına ödünç verebilir. Kendi sunucunuzda barındırma da bir işletmeci gerektirir ve sonuçları model kalitesi, araç yapılandırması ve iş yükü belirler. Güncel [sınırları ve ödünleşimleri](https://inerwork-docs.vercel.app/about/comparison/#what-inerwork-does-not-do-yet) okuyun.
 
 ## 🔐 Dağıtımınıza, modellerinize ve erişiminize sahip olun
 
-**Egemenlik; dağıtım, model sağlayıcıları, veri akışları ve agent erişimi üzerinde kontrol anlamına gelir.** AgenticOS inceleyebileceğiniz, değiştirebileceğiniz ve işletebileceğiniz Apache-2.0 lisanslı bir yazılımdır.
+**Egemenlik; dağıtım, model sağlayıcıları, veri akışları ve agent erişimi üzerinde kontrol anlamına gelir.** Inerwork inceleyebileceğiniz, değiştirebileceğiniz ve işletebileceğiniz Apache-2.0 lisanslı bir yazılımdır.
 
-<img src="docs/assets/readme/sovereignty.webp" alt="İki dağıtım seçeneği: kendi sözleşmeniz altında barındırılan modellerle kendi sunucunuzda AgenticOS veya Ollama ya da vLLM aracılığıyla açık modellerle tamamen yerel." width="100%">
+<img src="docs/assets/readme/sovereignty.webp" alt="İki dağıtım seçeneği: kendi sözleşmeniz altında barındırılan modellerle kendi sunucunuzda Inerwork veya Ollama ya da vLLM aracılığıyla açık modellerle tamamen yerel." width="100%">
 
-İki yaygın kurulum vardır. **Barındırılan modellerle kendi sunucunuzda:** AgenticOS, belgeler, vektörler ve günlükler sunucularınızda çalışır ve modeller kendi sözleşmeniz ve anahtarlarınız altında bir sağlayıcıdan gelir. **Tamamen yerel:** donanımınızda Ollama veya vLLM aracılığıyla açık modeller, ayrıca yerel ayrıştırıcılar ve araçlarla aynı katman. Konsolu kendi sunucunuzda barındırmak her modeli, ayrıştırıcıyı veya aracı yerel yapmaz; bu nedenle yapılandırdığınız her hedefi inceleyin. [Modelleri yapılandırın](https://vstorm-co.github.io/agenticos/models/) · [Güvenlik ve veri akışları](https://vstorm-co.github.io/agenticos/security/)
+İki yaygın kurulum vardır. **Barındırılan modellerle kendi sunucunuzda:** Inerwork, belgeler, vektörler ve günlükler sunucularınızda çalışır ve modeller kendi sözleşmeniz ve anahtarlarınız altında bir sağlayıcıdan gelir. **Tamamen yerel:** donanımınızda Ollama veya vLLM aracılığıyla açık modeller, ayrıca yerel ayrıştırıcılar ve araçlarla aynı katman. Konsolu kendi sunucunuzda barındırmak her modeli, ayrıştırıcıyı veya aracı yerel yapmaz; bu nedenle yapılandırdığınız her hedefi inceleyin. [Modelleri yapılandırın](https://inerwork-docs.vercel.app/models/) · [Güvenlik ve veri akışları](https://inerwork-docs.vercel.app/security/)
 
 ## Geliştiriciler ve işletmeciler için
 
-AgenticOS; FastAPI, Pydantic AI, pgvector ile PostgreSQL, Redis ve Next.js ile oluşturulmuştur. Mühendisler tipli Python'da yetenekler, senkronizasyon bağlayıcıları ve MCP katalog girişleri ekler; ekipler konsolda kayıtlı yeteneklerden agentlar oluşturur.
+Inerwork; FastAPI, Pydantic AI, pgvector ile PostgreSQL, Redis ve Next.js ile oluşturulmuştur. Mühendisler tipli Python'da yetenekler, senkronizasyon bağlayıcıları ve MCP katalog girişleri ekler; ekipler konsolda kayıtlı yeteneklerden agentlar oluşturur.
 
 | Katman | Orada ne çalışır |
 |---|---|
@@ -578,83 +544,61 @@ AgenticOS; FastAPI, Pydantic AI, pgvector ile PostgreSQL, Redis ve Next.js ile o
 
 Yayınlanmış bir agentı kimliği doğrulanmış bir üye olarak `POST /api/v1/agents/{id}/run` ile çağırın veya WebSocket üzerinden token akışı alın.
 
-[Mimari](https://vstorm-co.github.io/agenticos/architecture/) · [API](https://vstorm-co.github.io/agenticos/api/) · [Bir yetenek ekleyin](https://vstorm-co.github.io/agenticos/howto/add-capability/) · [Yetenek referansı](https://vstorm-co.github.io/agenticos/reference/capabilities/) · [Katkıda Bulunma](https://vstorm-co.github.io/agenticos/help/)
+[Mimari](https://inerwork-docs.vercel.app/architecture/) · [API](https://inerwork-docs.vercel.app/api/) · [Bir yetenek ekleyin](https://inerwork-docs.vercel.app/howto/add-capability/) · [Yetenek referansı](https://inerwork-docs.vercel.app/reference/capabilities/) · [Katkıda Bulunma](https://inerwork-docs.vercel.app/help/)
 
-[İşletim sistemi benzetmesi](https://vstorm-co.github.io/agenticos/about/) mimariyi açıklar. İsteğe bağlı [masaüstü uygulaması](https://vstorm-co.github.io/agenticos/desktop/) Quick Ask, onaylı yerel dosyalar ve bilgisayar erişimi ile yerel Claude Code veya Codex ekler. [Mobil kılavuz](https://vstorm-co.github.io/agenticos/mobile/) ana ekran konsolunu, iPhone uygulamasını ve Android geliştirme derlemelerini kapsar.
+[İşletim sistemi benzetmesi](https://inerwork-docs.vercel.app/about/) mimariyi açıklar. İsteğe bağlı [masaüstü uygulaması](https://inerwork-docs.vercel.app/desktop/) Quick Ask, onaylı yerel dosyalar ve bilgisayar erişimi ile yerel Claude Code veya Codex ekler. [Mobil kılavuz](https://inerwork-docs.vercel.app/mobile/) ana ekran konsolunu, iPhone uygulamasını ve Android geliştirme derlemelerini kapsar.
 
 ## ❓ Sıkça sorulan sorular
 
 <details>
-<summary><b>AgenticOS ticari kullanım için ücretsiz mi?</b></summary>
+<summary><b>Inerwork ticari kullanım için ücretsiz mi?</b></summary>
 
-Evet. AgenticOS ticari kullanıma, değiştirmeye ve özel dağıtıma izin veren Apache-2.0 altında lisanslanmıştır. Üzerinde çalıştırdığınız altyapı ve seçtiğiniz model sağlayıcıları ile harici servisler için ödeme yaparsınız. AgenticOS adı ve logosu lisans kapsamında değildir.
+Evet. Inerwork ticari kullanıma, değiştirmeye ve özel dağıtıma izin veren Apache-2.0 altında lisanslanmıştır. Üzerinde çalıştırdığınız altyapı ve seçtiğiniz model sağlayıcıları ile harici servisler için ödeme yaparsınız. Inerwork adı ve logosu lisans kapsamında değildir.
 
 </details>
 
 <details>
-<summary><b>AgenticOS yalnızca yerel modellerle çalışabilir mi?</b></summary>
+<summary><b>Inerwork yalnızca yerel modellerle çalışabilir mi?</b></summary>
 
-Evet. Model sağlayıcısı olarak Ollama, LiteLLM veya vLLM ya da LM Studio gibi OpenAI uyumlu bir sunucu yapılandırın, Ollama aracılığıyla yerel gömme modelleri kullanın ve belgeleri PyMuPDF veya LiteParse ile ayrıştırın. Konsolu tek başına kendi sunucunuzda barındırmak her modeli, ayrıştırıcıyı veya aracı yerel yapmaz: yapılandırdığınız her hedefi kontrol edin. [Modeller](https://vstorm-co.github.io/agenticos/models/) · [Veri akışları](https://vstorm-co.github.io/agenticos/security/)
+Evet. Model sağlayıcısı olarak Ollama, LiteLLM veya vLLM ya da LM Studio gibi OpenAI uyumlu bir sunucu yapılandırın, Ollama aracılığıyla yerel gömme modelleri kullanın ve belgeleri PyMuPDF veya LiteParse ile ayrıştırın. Konsolu tek başına kendi sunucunuzda barındırmak her modeli, ayrıştırıcıyı veya aracı yerel yapmaz: yapılandırdığınız her hedefi kontrol edin. [Modeller](https://inerwork-docs.vercel.app/models/) · [Veri akışları](https://inerwork-docs.vercel.app/security/)
 
 </details>
 
 <details>
 <summary><b>Hangi oturum açma yöntemlerini ve rolleri destekliyor?</b></summary>
 
-Sihirli bağlantılarla (magic links) e-posta ve parola, Google, genel OIDC tek oturum açma (Entra ID, Okta, Keycloak, Auth0, Authentik, Google Workspace), LDAP ve Kerberos. Altı yerleşik rol (Owner, Admin, Builder, Operator, Member, Viewer) departman grupları ve kaynak bazında paylaşımla birleşir. Çok faktörlü kimlik doğrulama kimlik sağlayıcınızdan gelir; henüz yerel MFA, SAML veya SCIM yoktur. [İzinler](https://vstorm-co.github.io/agenticos/permissions/)
+Sihirli bağlantılarla (magic links) e-posta ve parola, Google, genel OIDC tek oturum açma (Entra ID, Okta, Keycloak, Auth0, Authentik, Google Workspace), LDAP ve Kerberos. Altı yerleşik rol (Owner, Admin, Builder, Operator, Member, Viewer) departman grupları ve kaynak bazında paylaşımla birleşir. Çok faktörlü kimlik doğrulama kimlik sağlayıcınızdan gelir; henüz yerel MFA, SAML veya SCIM yoktur. [İzinler](https://inerwork-docs.vercel.app/permissions/)
 
 </details>
 
 <details>
-<summary><b>AgenticOS agentları nasıl kontrol altında tutuyor?</b></summary>
+<summary><b>Inerwork agentları nasıl kontrol altında tutuyor?</b></summary>
 
-Agent başına ve kuruluş başına aylık budgetler her model isteğinden önce kontrol edilir. Hassas araçlar bir kişinin onayını bekler. İsteğe bağlı guardrails sırları ve kişisel verileri sansürler ve her çalıştırma agent sürümü, araçları, tokenları ve maliyetiyle kaydedilir. [Yönetişim](https://vstorm-co.github.io/agenticos/governance/)
+Agent başına ve kuruluş başına aylık budgetler her model isteğinden önce kontrol edilir. Hassas araçlar bir kişinin onayını bekler. İsteğe bağlı guardrails sırları ve kişisel verileri sansürler ve her çalıştırma agent sürümü, araçları, tokenları ve maliyetiyle kaydedilir. [Yönetişim](https://inerwork-docs.vercel.app/governance/)
 
 </details>
 
 <details>
 <summary><b>ChatGPT Enterprise, Copilot Studio veya n8n'den farkı nedir?</b></summary>
 
-AgenticOS 28 model sağlayıcısından herhangi biriyle kendi altyapınızda çalışır ve kendiniz barındırdığınızda koltuk veya kredi ücreti yoktur. Bireysel çalışanlar için asistan koltukları yerine kuruluş için sohbete, web sitelerine ve API'lere yayınlanan agentlar oluşturur. n8n ile karşılaştırıldığında bir iş akışı tuvalinden ziyade agentdan başlar ve birçok ekip ikisini birden kullanır. Kılavuzlar ayrıca kendi sunucunuzda barındırabileceğiniz oluşturucu [Dify](https://vstorm-co.github.io/agenticos/about/dify/) ve Claude Code gibi kodlama agentlarını da kapsar. [Karşılaştırmalar](https://vstorm-co.github.io/agenticos/about/comparison/)
+Inerwork 28 model sağlayıcısından herhangi biriyle kendi altyapınızda çalışır ve kendiniz barındırdığınızda koltuk veya kredi ücreti yoktur. Bireysel çalışanlar için asistan koltukları yerine kuruluş için sohbete, web sitelerine ve API'lere yayınlanan agentlar oluşturur. n8n ile karşılaştırıldığında bir iş akışı tuvalinden ziyade agentdan başlar ve birçok ekip ikisini birden kullanır. Kılavuzlar ayrıca kendi sunucunuzda barındırabileceğiniz oluşturucu [Dify](https://inerwork-docs.vercel.app/about/dify/) ve Claude Code gibi kodlama agentlarını da kapsar. [Karşılaştırmalar](https://inerwork-docs.vercel.app/about/comparison/)
 
 </details>
 
 <details>
 <summary><b>Çalıştırmak için ne gerekiyor?</b></summary>
 
-Tek bir ana bilgisayarda Docker Compose. 4 vCPU ve 8 GB RAM'e sahip bir makine bunu çalıştırır ve iki API işçisi on kişilik bir ekibe yeter. Birisinin güncellemeleri, yedeklemeleri (vault anahtarı dahil), erişimi ve bağladığınız harici servisleri sahiplenmesi gerekir. [Dağıtım](https://vstorm-co.github.io/agenticos/deploy/) · [Yaygınlaştırma](https://vstorm-co.github.io/agenticos/rollout/)
+Tek bir ana bilgisayarda Docker Compose. 4 vCPU ve 8 GB RAM'e sahip bir makine bunu çalıştırır ve iki API işçisi on kişilik bir ekibe yeter. Birisinin güncellemeleri, yedeklemeleri (vault anahtarı dahil), erişimi ve bağladığınız harici servisleri sahiplenmesi gerekir. [Dağıtım](https://inerwork-docs.vercel.app/deploy/) · [Yaygınlaştırma](https://inerwork-docs.vercel.app/rollout/)
 
 </details>
 
 ## 💬 Topluluk
 
-- **Sorular ve fikirler:** [GitHub Discussions](https://github.com/vstorm-co/agenticos/discussions).
-- **Hatalar ve istekler:** [issues](https://github.com/vstorm-co/agenticos/issues); planlanan işler [kilometre taşlarında (milestones)](https://github.com/vstorm-co/agenticos/milestones) gruplanmıştır.
+- **Sorular ve fikirler:** [GitHub Discussions](https://github.com/Forks-inc/agenticos/discussions).
+- **Hatalar ve istekler:** [issues](https://github.com/Forks-inc/agenticos/issues); planlanan işler [kilometre taşlarında (milestones)](https://github.com/Forks-inc/agenticos/milestones) gruplanmıştır.
 - **Katkıda bulunma:** [katkı kılavuzunu](CONTRIBUTING.md) ve [davranış kurallarını](CODE_OF_CONDUCT.md) okuyun. Güvenlik açıklarını [SECURITY.md](SECURITY.md) dosyasında açıklandığı şekilde gizlice bildirin.
-- **Sürümler:** [sürüm notlarını](https://vstorm-co.github.io/agenticos/release-notes/) okuyun veya bildirim almak için GitHub'da **Watch → Custom → Releases** seçeneğini seçin.
+- **Sürümler:** [sürüm notlarını](https://inerwork-docs.vercel.app/release-notes/) okuyun veya bildirim almak için GitHub'da **Watch → Custom → Releases** seçeneğini seçin.
 
 ## 📄 Lisans
 
-[Apache License 2.0](LICENSE). Atıflar ve birlikte gelen bileşenler için [NOTICE](NOTICE) ve [üçüncü taraf bildirimlerine](THIRD_PARTY_NOTICES.md) bakın.
-
-## 🤝 Agentları üretime almada yardıma mı ihtiyacınız var?
-
-Vstorm, AgenticOS'u müşteri altyapısına kurar, dokümantasyonu yazar, süreçleri tanımlar ve özel yetenekler geliştirir. Bakım ve destek sözleşme bazında kararlaştırılır.
-
-[**Vstorm**](https://vstorm.co) tarafından özenle geliştirildi · [GitHub'da Vstorm](https://github.com/vstorm-co)
-
-## 👥 Katkıda Bulunanlar
-
-AgenticOS'u oluşturmaya yardımcı olan herkes:
-
-<a href="https://github.com/vstorm-co/agenticos/graphs/contributors"><img src="https://contrib.rocks/image?repo=vstorm-co/agenticos" alt="AgenticOS'a katkıda bulunan herkesin avatarları"></a>
-
-## Yıldız Geçmişi
-
-<a href="https://www.star-history.com/?repos=vstorm-co%2Fagenticos&type=date&legend=bottom-right">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=vstorm-co/agenticos&type=date&theme=dark&legend=bottom-right" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=vstorm-co/agenticos&type=date&legend=bottom-right" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=vstorm-co/agenticos&type=date&legend=bottom-right" />
- </picture>
-</a>
+[Apache License 2.0](LICENSE). Atıflar ve birlikte gelen bileşenler için [NOTICE](NOTICE) ve [üçüncü taraf bildirimlerine](THIRD_PARTY_NOTICES.md) bakın. Inerwork, Vstorm'un [AgenticOS](https://github.com/vstorm-co/agenticos) projesinin değiştirilmiş bir sürümüdür.

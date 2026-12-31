@@ -2,7 +2,7 @@
 title: "Sprachgespräche"
 seo_title: "Sprachgespräche: mit einem veröffentlichten Agent sprechen"
 description: "Einen veröffentlichten Agent anrufen und mit ihm sprechen: Realtime-Modelle, Freigaben im Anruf, Zeitlimits und Budgets, Auflege-Sicherungen, Transkripte als Text."
-source_sha: "f34af69a7c6e"
+source_sha: "3115bebdbe20"
 ---
 
 # Sprachgespräche { #voice-conversations }
@@ -131,7 +131,7 @@ des Providers weiterläuft.
 ```mermaid
 sequenceDiagram
     participant B as Browser
-    participant S as AgenticOS
+    participant S as Inerwork
     participant P as OpenAI
     B->>S: start (agent, SDP offer)
     S->>S: refusals, run and call row, commit

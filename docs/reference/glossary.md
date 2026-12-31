@@ -37,7 +37,7 @@ rename.
 | Suggestion | One proposed change to a draft, accepted, edited or dismissed on its own | `spec_proposal_hunk` |
 | Setting change | A suggestion to change one part of an agent's configuration, such as its model or a capability | `spec_field` hunk |
 | Context file change | A new body the assistant proposed for a context file, applied or discarded on the Context page | `context_proposal` |
-| AgenticOS | The general-purpose agent a new organization opens with in Chat, and what a new agent starts as | `general/agenticos` |
+| Inerwork | The general-purpose agent a new organization opens with in Chat, and what a new agent starts as | `general/agenticos` |
 
 ## Where it runs
 
@@ -194,5 +194,5 @@ in [Capabilities](capabilities.md).
 | Visuals | `visuals` |
 | Read web pages | `web_fetch` |
 | Web search | `web_research` |
-| Tables | AgenticOS MCP: `list_virtual_tables`, `query_virtual_table` |
+| Tables | Inerwork MCP: `list_virtual_tables`, `query_virtual_table` |
 | Workflows | `workflows` |

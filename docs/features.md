@@ -1,6 +1,6 @@
 # Features
 
-AgenticOS gives you the following.
+Inerwork gives you the following.
 
 ## Code defines, configuration composes
 
@@ -69,7 +69,7 @@ March* is a question with an answer.
 
 The spec exports as YAML. Commit it, review it in a pull request, diff two
 versions, restore one. It is your file, in your git history, in a format that
-does not need AgenticOS to read.
+does not need Inerwork to read.
 
 Import goes the other way, so a spec written by hand is a first-class agent.
 
@@ -131,7 +131,7 @@ is, and a listing a check found dead, broken or duplicated is left out.
 
 ## Knowledge that stays on your hardware
 
-Upload documents, or sync a Google Drive folder or an S3 bucket. AgenticOS parses
+Upload documents, or sync a Google Drive folder or an S3 bucket. Inerwork parses
 them, chunks them, embeds them into pgvector, and keeps them in *your* Postgres.
 
 **How it reads them is yours to decide**, per collection and overridable per
@@ -259,14 +259,13 @@ destination: a model profile, an embedding or parsing provider for a collection,
 an MCP server or a channel. Model prices come from a snapshot bundled with the
 release.
 
-One report is on by default: [deployment diagnostics](configuration.md#diagnostics).
-Once an hour the worker sends the version, database and worker health, coarse
+One report exists and is off by default: [deployment diagnostics](configuration.md#diagnostics).
+Once switched on, every hour the worker sends the version, database and worker health, coarse
 usage counts and counts of failed runs, jobs and ingestions by closed category.
 Signed-in browsers and the desktop and mobile apps send a pseudonymous activity
 signal straight to the collector. No prompts, conversations, file names, account
 names, email addresses, provider keys or exception messages are sent. Set
-`DIAGNOSTICS_ENABLED=false` to turn it off, or point `DIAGNOSTICS_COLLECTOR_URL`
-at a collector you run.
+`DIAGNOSTICS_ENABLED=true` and the address of a collector you run to turn it on.
 
 ## Open source
 

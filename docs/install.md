@@ -10,7 +10,7 @@ Every step is idempotent — re-run any of them whenever you are not sure it too
 ## One command
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/vstorm-co/agenticos/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash
 ```
 
 `scripts/quickstart.sh` needs Docker and nothing else - the Compose plugin at
@@ -62,15 +62,15 @@ quickstart supports Docker; `podman-compose` 1.6.0 is unsupported.
 
 ## Run it from the published images
 
-The product is two images, `ghcr.io/vstorm-co/agenticos-backend` and
-`ghcr.io/vstorm-co/agenticos-frontend`, published by
-[every release](https://github.com/vstorm-co/agenticos/releases) for amd64 and
+The product is two images, `ghcr.io/forks-inc/agenticos-backend` and
+`ghcr.io/forks-inc/agenticos-frontend`, published by
+[every release](https://github.com/Forks-inc/agenticos/releases) for amd64 and
 arm64. `docker-compose.yml` at the root of the repository pulls them and starts
 everything around them, and it works on its own:
 
 ```bash
 mkdir agenticos && cd agenticos
-curl -fsSLO https://raw.githubusercontent.com/vstorm-co/agenticos/main/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/Forks-inc/agenticos/main/docker-compose.yml
 docker compose up -d
 ```
 
@@ -95,7 +95,7 @@ flowchart LR
 
     | | |
     |---|---|
-    | `AGENTICOS_VERSION` | Which release to run. `latest` when unset; a version such as `0.0.380` to pin one, `edge` for whatever `main` last published. Pin with that release's `docker-compose.yml` beside it (`https://raw.githubusercontent.com/vstorm-co/agenticos/v<version>/docker-compose.yml`): the file pins the `sandboxd` that release's backend speaks |
+    | `AGENTICOS_VERSION` | Which release to run. `latest` when unset; a version such as `0.0.380` to pin one, `edge` for whatever `main` last published. Pin with that release's `docker-compose.yml` beside it (`https://raw.githubusercontent.com/Forks-inc/agenticos/v<version>/docker-compose.yml`): the file pins the `sandboxd` that release's backend speaks |
     | `PUBLIC_API_URL`, `PUBLIC_WS_URL`, `PUBLIC_SITE_URL` | What the *browser* is told to call, when the host is reached by a name other than `localhost`. The backend's `FRONTEND_URL` and `CORS_ORIGINS` are the same fact from its side |
     | `OAUTH_PROVIDERS`, `CHAT_MAX_UPLOAD_SIZE_MB` | The sign-in buttons the console offers, and what the composer refuses before uploading |
     | `SECRET_KEY`, `VAULT_MASTER_KEY` | Optional on a laptop, where the defaults are a constant from the repository and a vault sealed under it. `scripts/quickstart.sh` generates both; by hand, `openssl rand -hex 32` each - and back the vault key up with the database, because a dump restored beside a different key is unreadable |
@@ -120,7 +120,7 @@ for you.)
 ## Or build it from a clone
 
 ```bash
-git clone https://github.com/vstorm-co/agenticos
+git clone https://github.com/Forks-inc/agenticos
 cd agenticos
 make dev
 ```
@@ -178,7 +178,7 @@ docker compose exec -T -e BOOTSTRAP_API_KEY=sk-... app \
 
 This is the one that turns an empty database into something you can use.
 
-An empty AgenticOS is a chicken-and-egg problem — an agent needs a model, a model
+An empty Inerwork is a chicken-and-egg problem — an agent needs a model, a model
 needs a key, a key needs an organization — and this walks that chain once:
 
 | It creates | |
@@ -187,12 +187,12 @@ needs a key, a key needs an organization — and this walks that chain once:
 | An owner | `admin@example.com` / `admin123`, or `--email` / `--password` |
 | A vault entry | Your provider key, sealed for that organization |
 | A model profile | `gpt-4.1`, `claude-sonnet-4-6`, `gemini-2.5-pro` or `openai/gpt-4.1`, whichever provider the key is for |
-| An agent | **AgenticOS**, published if there is a key. The **Architect** is off by default; **Organization → AI & services** switches it on |
+| An agent | **Inerwork**, published if there is a key. The **Architect** is off by default; **Organization → AI & services** switches it on |
 
 Now open <http://localhost:3000>, sign in as `admin@example.com` / `admin123`, and
-ask **AgenticOS** something in **Chat**.
+ask **Inerwork** something in **Chat**.
 
-AgenticOS is a general-purpose agent: it reads before it acts, plans a multi-step
+Inerwork is a general-purpose agent: it reads before it acts, plans a multi-step
 piece of work, edits files and runs commands in its sandbox, researches the web,
 delegates to its specialists and checks what it did. It also shows you what the
 platform does as you go - it offers a routine when a request will come back, says
@@ -205,17 +205,17 @@ should do to a tested, published agent, and explains why a run failed and what i
 cost. The **Architect**, an assistant in the corner of every page that does the
 same, is off by default; **Organization → AI & services** switches it on.
 
-Open AgenticOS in the Builder to see how: every one of those is a capability that was
+Open Inerwork in the Builder to see how: every one of those is a capability that was
 switched on, and the agent's instructions are a text box you can edit.
 
 !!! tip "No provider key yet?"
 
-    Leave `BOOTSTRAP_API_KEY` out. Everything is still created and AgenticOS is
+    Leave `BOOTSTRAP_API_KEY` out. Everything is still created and Inerwork is
     saved as a **draft** rather than published — an agent with no model cannot
     answer, and publishing one that fails on its first message is worse than not
     publishing it.
 
-    Add a key under **Settings → AI providers**, then publish AgenticOS.
+    Add a key under **Settings → AI providers**, then publish Inerwork.
 
 !!! note "`make seed` is a different thing"
 
@@ -244,7 +244,7 @@ failed.
 
 ```bash
 mkdir agenticos && cd agenticos
-curl -fsSLO https://raw.githubusercontent.com/vstorm-co/agenticos/main/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/Forks-inc/agenticos/main/docker-compose.yml
 docker compose up -d                                             # everything, from the published images
 docker compose exec -T -e BOOTSTRAP_API_KEY=sk-... app \
   agenticos cmd bootstrap                                       # an org, an owner, a model, an agent
@@ -260,11 +260,11 @@ code instead: `git clone`, `make dev`, `make dev-frontend`, `make platform-boots
 | Ingestion 500s with `extension "vector" is not available` | Stock Postgres instead of `pgvector/pgvector:pg16`. See below |
 | `uv run` reports a Python other than 3.15 | `backend/.venv` resolved past the pin. Delete it and re-run `uv sync` |
 | The frontend loads but every request fails | The API is still starting - it waits for the `migrate` service - or the browser was told the wrong host: `PUBLIC_API_URL` and `PUBLIC_WS_URL` have to be reachable from where the browser is. `docker compose logs migrate app` |
-| `docker compose up` fails with `unauthorized` on `ghcr.io/vstorm-co/...` | The package is private, or a stale `docker login` to GHCR is in the way. The images pull anonymously; `docker logout ghcr.io` and try again, and if it still refuses the package's visibility is the problem, not your machine |
+| `docker compose up` fails with `unauthorized` on `ghcr.io/forks-inc/...` | The package is private, or a stale `docker login` to GHCR is in the way. The images pull anonymously; `docker logout ghcr.io` and try again, and if it still refuses the package's visibility is the problem, not your machine |
 | The `app` service is `Up` and `unhealthy`, and every request hangs | A wedged event loop. The worker takes itself down after 15s and something replaces it, in all three stacks — so if it is still hanging a minute later, `EVENT_LOOP_WEDGED_AFTER` is set to `0` somewhere, which is what a debugger needs and what nothing else should. `docker inspect` shows `137` with `OOMKilled=false`, and the log line above it says which |
 | The `sandboxd` service exits immediately | No `SANDBOXD_TOKEN` in `.env` or `backend/.env`. `make sandbox-token` in a clone, or write one, then `up -d` again |
 | Files says `This host's files could not be read` and names `workspace_root` | A sandbox service started before it had one. Recreate it — `docker compose --profile sandbox up -d sandboxd` — and `docker rm` the leftover `sandboxd-*` containers: a persisted container is reattached with the mounts it was created with, so an old session keeps writing where nothing can read it |
-| `Stopped: another AgenticOS stack named 'agenticos' runs on this machine` | Compose names a project after its directory, so a clone at `~/agenticos` and an install at `./agenticos` are one project to Docker, and starting the second would take over the first's containers and database - under a freshly generated `VAULT_MASTER_KEY` that cannot read what the first sealed. The installer refuses instead; stop the other stack (`docker compose down` keeps its volumes) or install under another name with `--dir` |
+| `Stopped: another Inerwork stack named 'agenticos' runs on this machine` | Compose names a project after its directory, so a clone at `~/agenticos` and an install at `./agenticos` are one project to Docker, and starting the second would take over the first's containers and database - under a freshly generated `VAULT_MASTER_KEY` that cannot read what the first sealed. The installer refuses instead; stop the other stack (`docker compose down` keeps its volumes) or install under another name with `--dir` |
 | A port is already taken (3000, 5432, 6379, 8000, 4200) | Something else is on it. `make dev-down`, stop the other process, start again |
 | Anything stranger | `make docker-clean` wipes containers, networks **and volumes** — all local data — then `make dev` from scratch |
 

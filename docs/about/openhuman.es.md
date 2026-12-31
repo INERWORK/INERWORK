@@ -1,19 +1,19 @@
 ---
-title: "AgenticOS vs OpenHuman"
-seo_title: "AgenticOS vs OpenHuman: harness personal o plataforma"
-description: "Compara OpenHuman y AgenticOS: un harness de agents personal y rápido con GPL-3.0 frente a una plataforma Apache-2.0 con budgets, roles y auditoría."
-source_sha: "bc81d3a12c59"
+title: "Inerwork vs OpenHuman"
+seo_title: "Inerwork vs OpenHuman: harness personal o plataforma"
+description: "Compara OpenHuman y Inerwork: un harness de agents personal y rápido con GPL-3.0 frente a una plataforma Apache-2.0 con budgets, roles y auditoría."
+source_sha: "82826bdfd946"
 ---
 
-# AgenticOS vs OpenHuman { #agenticos-vs-openhuman }
+# Inerwork vs OpenHuman { #inerwork-vs-openhuman }
 
-OpenHuman, de Tiny Humans, se presenta como el harness de agents de código abierto más rápido y barato: una app de escritorio y una biblioteca en Rust y Tauri con memoria, voz, control del navegador y del escritorio, grafos de workflow duraderos con aprobaciones, 14 canales y 26 providers más modelos locales. Publica cifras de benchmark para respaldarlo. AgenticOS está pensado para una organización y no para una persona: muchos agents con propietarios, roles, budgets y un registro de auditoría.
+OpenHuman, de Tiny Humans, se presenta como el harness de agents de código abierto más rápido y barato: una app de escritorio y una biblioteca en Rust y Tauri con memoria, voz, control del navegador y del escritorio, grafos de workflow duraderos con aprobaciones, 14 canales y 26 providers más modelos locales. Publica cifras de benchmark para respaldarlo. Inerwork está pensado para una organización y no para una persona: muchos agents con propietarios, roles, budgets y un registro de auditoría.
 
-Mantenido por el equipo de AgenticOS. Fuentes revisadas el 26 de noviembre de 2026. Versión de referencia de AgenticOS: v1.95.0. Alcance de OpenHuman: el repositorio `tinyhumansai/openhuman`, su README y el repositorio de benchmarks publicado; no una instalación probada. OpenHuman se describe como beta temprana.
+Mantenido por el equipo de Inerwork. Fuentes revisadas el 26 de noviembre de 2026. Versión de referencia de Inerwork: v1.95.0. Alcance de OpenHuman: el repositorio `tinyhumansai/openhuman`, su README y el repositorio de benchmarks publicado; no una instalación probada. OpenHuman se describe como beta temprana.
 
 ## De un vistazo { #at-a-glance }
 
-| Área | OpenHuman | AgenticOS |
+| Área | OpenHuman | Inerwork |
 | --- | --- | --- |
 | Qué es | Un harness de agents personal y para desarrolladores, app de escritorio y biblioteca en Rust | Una plataforma donde un equipo de negocio crea, publica y gobierna los agents de la empresa |
 | Licencia | GPL-3.0 | Apache-2.0; consulta las [licencias de los componentes incluidos](../licenses.md) |
@@ -26,23 +26,23 @@ Mantenido por el equipo de AgenticOS. Fuentes revisadas el 26 de noviembre de 20
 | Creación de agents | Configuración y código | Un [Builder](../features.md) en el navegador para equipos de negocio, versiones y entornos |
 | Workflows | Grafos duraderos con aprobaciones | Un lienzo visual de [workflows](../workflows.md) con pasos tipados, ramas, bucles y aprobaciones |
 
-## Dónde llega más lejos AgenticOS { #where-agenticos-goes-further }
+## Dónde llega más lejos Inerwork { #where-inerwork-goes-further }
 
 ### Pensado para una organización, no para una persona { #built-for-an-organization-not-one-person }
 
-OpenHuman funciona como el harness de una persona. AgenticOS identifica a las personas con [el directorio de la empresa](../directory.md#signing-in-with-a-directory-account), les da [roles y concesiones por recurso](../permissions.md#layer-3-visibility-and-grants) y aísla [organizaciones](../concepts.md#organizations) en un despliegue. Un agent pertenece a la empresa, no a quien lo instaló.
+OpenHuman funciona como el harness de una persona. Inerwork identifica a las personas con [el directorio de la empresa](../directory.md#signing-in-with-a-directory-account), les da [roles y concesiones por recurso](../permissions.md#layer-3-visibility-and-grants) y aísla [organizaciones](../concepts.md#organizations) en un despliegue. Un agent pertenece a la empresa, no a quien lo instaló.
 
 ### Muchos agents acotados en lugar de uno que lo hace todo { #many-narrow-agents-instead-of-one-that-does-everything }
 
-En AgenticOS cada agent tiene un propósito, sus propias instrucciones, capabilities y [budget](../governance.md#budgets), y una [versión](../concepts.md#version) publicada. Ves qué agent se ejecutó, cuánto costó y qué cambió, y puedes sustituir uno sin tocar los demás.
+En Inerwork cada agent tiene un propósito, sus propias instrucciones, capabilities y [budget](../governance.md#budgets), y una [versión](../concepts.md#version) publicada. Ves qué agent se ejecutó, cuánto costó y qué cambió, y puedes sustituir uno sin tocar los demás.
 
 ### Un budget que detiene, no solo un contador { #a-budget-that-stops-not-only-a-counter }
 
-OpenHuman informa del coste de cada llamada. AgenticOS rechaza la siguiente petición al modelo cuando se alcanza el budget de un agent o el límite de la organización, y el [trabajo delegado](../governance.md#delegation-spends-the-parents-budget) gasta del budget del agent padre.
+OpenHuman informa del coste de cada llamada. Inerwork rechaza la siguiente petición al modelo cuando se alcanza el budget de un agent o el límite de la organización, y el [trabajo delegado](../governance.md#delegation-spends-the-parents-budget) gasta del budget del agent padre.
 
 ### Una licencia sobre la que construir un producto { #a-licence-you-can-build-a-product-on }
 
-La GPL-3.0 exige que las obras derivadas que se distribuyan se publiquen con la misma licencia. Apache-2.0 no tiene esa condición, así que AgenticOS puede integrarse en un producto cerrado u ofrecerse como servicio.
+La GPL-3.0 exige que las obras derivadas que se distribuyan se publiquen con la misma licencia. Apache-2.0 no tiene esa condición, así que Inerwork puede integrarse en un producto cerrado u ofrecerse como servicio.
 
 ## Cuándo encaja mejor OpenHuman { #when-openhuman-is-the-better-fit }
 
@@ -56,17 +56,17 @@ Los benchmarks miden un harness con tareas de programación. Para el uso en una 
 
 ## Preguntas frecuentes { #frequently-asked-questions }
 
-### ¿Es OpenHuman una alternativa a AgenticOS? { #is-openhuman-an-alternative-to-agenticos }
+### ¿Es OpenHuman una alternativa a Inerwork? { #is-openhuman-an-alternative-to-inerwork }
 
-Para los agents de una persona, puede serlo. Para una empresa, AgenticOS añade lo que OpenHuman no describe: tenants, roles, inicio de sesión con directorio, un budget aplicado antes de cada petición al modelo, aprobaciones por otra persona y un registro de auditoría de toda la organización.
+Para los agents de una persona, puede serlo. Para una empresa, Inerwork añade lo que OpenHuman no describe: tenants, roles, inicio de sesión con directorio, un budget aplicado antes de cada petición al modelo, aprobaciones por otra persona y un registro de auditoría de toda la organización.
 
-### ¿Puede AgenticOS ejecutar también modelos locales? { #can-agenticos-run-local-models-too }
+### ¿Puede Inerwork ejecutar también modelos locales? { #can-inerwork-run-local-models-too }
 
-Sí. AgenticOS funciona con modelos de chat locales, embeddings locales y procesamiento local de documentos, y la app de escritorio puede usar modelos y servidores MCP locales en tu ordenador.
+Sí. Inerwork funciona con modelos de chat locales, embeddings locales y procesamiento local de documentos, y la app de escritorio puede usar modelos y servidores MCP locales en tu ordenador.
 
 ## Comparativas relacionadas { #related-comparisons }
 
-[AgenticOS vs OpenAgents](openagents.md) · [AgenticOS vs OpenClaw](openclaw.md) · [Todas las comparativas](comparison.md)
+[Inerwork vs OpenAgents](openagents.md) · [Inerwork vs OpenClaw](openclaw.md) · [Todas las comparativas](comparison.md)
 
 ## Fuentes { #sources }
 

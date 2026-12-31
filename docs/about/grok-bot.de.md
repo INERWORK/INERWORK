@@ -1,18 +1,18 @@
 ---
-title: "AgenticOS vs Grok Bot"
-description: "Grok Bot und AgenticOS: verwaltete Cloud-Teammates oder eigene Agent-Plattform. Vergleichen Sie Betrieb, Modelle, Kontrollen und Kosten."
-source_sha: "f50b2ceabd60"
+title: "Inerwork vs Grok Bot"
+description: "Grok Bot und Inerwork: verwaltete Cloud-Teammates oder eigene Agent-Plattform. Vergleichen Sie Betrieb, Modelle, Kontrollen und Kosten."
+source_sha: "775162648c7b"
 ---
 
-# AgenticOS vs Grok Bot { #agenticos-vs-grok-bot }
+# Inerwork vs Grok Bot { #inerwork-vs-grok-bot }
 
-Quellen am 2. November 2026 geprüft. AgenticOS v1.35.0; Funktionsangaben am 27. November 2026 anhand von v1.95.0 aktualisiert. Anbieter-Dokumentation; kein Grok-Bot-Konto getestet.
+Quellen am 2. November 2026 geprüft. Inerwork v1.35.0; Funktionsangaben am 27. November 2026 anhand von v1.95.0 aktualisiert. Anbieter-Dokumentation; kein Grok-Bot-Konto getestet.
 
 Grok Bot ist ein verwalteter KI-Teammate-Dienst von xAI. Die aktuelle Dokumentation beschreibt dauerhafte Cloud-Computer, verbundene Apps, Routinen, Freigaben und Unternehmensverwaltung. Die alte Aussage, es gebe kein Audit-Protokoll, ist überholt: Audit-Logs und OpenTelemetry-Export sind als Enterprise-Funktionen dokumentiert.
 
 ## Auf einen Blick { #at-a-glance }
 
-| Bereich | Grok Bot | AgenticOS |
+| Bereich | Grok Bot | Inerwork |
 | --- | --- | --- |
 | Hosting | Anbieter-Cloud | Eigene Infrastruktur |
 | Modelle | Anbieterdienst; aktuellen Tarif prüfen | Vom Betreiber gewählte Modellanbieter |
@@ -22,9 +22,9 @@ Grok Bot ist ein verwalteter KI-Teammate-Dienst von xAI. Die aktuelle Dokumentat
 
 ## Wann welches Produkt passt { #when-to-choose-each }
 
-Wähle Grok Bot für verwaltete KI-Teammates ohne Plattformbetrieb. Wähle AgenticOS für eigene Infrastruktur, Modellwahl und gemeinsam konfigurierte Agents. Vergleiche die konkreten Freigaberegeln und Tool-Berechtigungen; Dokumentation beweist keinen umfassenden Schutz vor unsicheren Aktionen.
+Wähle Grok Bot für verwaltete KI-Teammates ohne Plattformbetrieb. Wähle Inerwork für eigene Infrastruktur, Modellwahl und gemeinsam konfigurierte Agents. Vergleiche die konkreten Freigaberegeln und Tool-Berechtigungen; Dokumentation beweist keinen umfassenden Schutz vor unsicheren Aktionen.
 
-[AgenticOS](comparison.md) · [Muse](muse.md) · [Claude Duet](claude-duet.md)
+[Inerwork](comparison.md) · [Muse](muse.md) · [Claude Duet](claude-duet.md)
 
 ## Quellen { #sources }
 

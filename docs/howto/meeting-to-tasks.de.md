@@ -1,5 +1,5 @@
 ---
-source_sha: "70839ec256fb"
+source_sha: "10c582236a53"
 title: "Meeting-Aufgaben mit Genehmigung in Tasks umwandeln"
 description: "Lassen Sie einen Agent aus einem Meeting-Transkript einen Tracker-Task pro echter Aufgabe vorschlagen, und verlangen Sie, dass ein Mensch jeden genehmigt, bevor er angelegt wird."
 ---
@@ -88,7 +88,7 @@ Jeder Anlege-Aufruf parkt für sich: Ein Modell, das in einem Schritt zwei Tasks
 
 ## Den Versuch festhalten { #record-the-trial }
 
-Bewahren Sie das Transkript, jeden vorgeschlagenen Task, welche genehmigt oder abgelehnt wurden, und den späteren Zustand des Trackers selbst auf. Das Genehmigungsprotokoll von AgenticOS hält fest, was vorgeschlagen wurde und wer entschieden hat, nicht, ob der Tracker später noch so aussieht. Ein Mensch liest weiterhin jeden Vorschlag, korrigiert eine falsche zugewiesene Person vor dem Genehmigen statt danach und entscheidet, wer einem Agent überhaupt eine Tracker-Verbindung mit Anlegerechten binden darf.
+Bewahren Sie das Transkript, jeden vorgeschlagenen Task, welche genehmigt oder abgelehnt wurden, und den späteren Zustand des Trackers selbst auf. Das Genehmigungsprotokoll von Inerwork hält fest, was vorgeschlagen wurde und wer entschieden hat, nicht, ob der Tracker später noch so aussieht. Ein Mensch liest weiterhin jeden Vorschlag, korrigiert eine falsche zugewiesene Person vor dem Genehmigen statt danach und entscheidet, wer einem Agent überhaupt eine Tracker-Verbindung mit Anlegerechten binden darf.
 
 ## Nächste Schritte { #next-steps }
 

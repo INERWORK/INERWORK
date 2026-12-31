@@ -1,17 +1,17 @@
 ---
-title: "AgenticOS vs Grok Bot"
-description: "Grok Bot and AgenticOS: managed cloud teammates or a self-hosted AI agent platform. Compare deployment, models, controls and operation."
+title: "Inerwork vs Grok Bot"
+description: "Grok Bot and Inerwork: managed cloud teammates or a self-hosted AI agent platform. Compare deployment, models, controls and operation."
 ---
 
-# AgenticOS vs Grok Bot
+# Inerwork vs Grok Bot
 
-Sources checked 2 November 2026. AgenticOS baseline v1.35.0; feature statements refreshed on 27 November 2026 against v1.95.0. Vendor documentation only; no Grok Bot account was tested.
+Sources checked 2 November 2026. Inerwork baseline v1.35.0; feature statements refreshed on 27 November 2026 against v1.95.0. Vendor documentation only; no Grok Bot account was tested.
 
 Grok Bot is a managed AI teammate service from xAI. Its current documentation describes persistent cloud computers, connected apps, routines, approvals and enterprise administration. Old claims that it has no audit log are obsolete: audit logs and OpenTelemetry export are documented as Enterprise-only.
 
 ## At a glance
 
-| Area | Grok Bot | AgenticOS |
+| Area | Grok Bot | Inerwork |
 | --- | --- | --- |
 | Hosting | Vendor cloud | Your infrastructure |
 | Models | Vendor service; check the current plan | Model providers selected by the operator |
@@ -21,9 +21,9 @@ Grok Bot is a managed AI teammate service from xAI. Its current documentation de
 
 ## When to choose each
 
-Choose Grok Bot if you want managed AI teammates without operating the platform. Choose AgenticOS if owning the deployment, model choice and shared agent configuration matters. Compare the exact approval policies and tool permissions your task needs; documentation alone does not prove either system prevents all unsafe actions.
+Choose Grok Bot if you want managed AI teammates without operating the platform. Choose Inerwork if owning the deployment, model choice and shared agent configuration matters. Compare the exact approval policies and tool permissions your task needs; documentation alone does not prove either system prevents all unsafe actions.
 
-[AgenticOS](comparison.md) · [Muse](muse.md) · [Claude Duet](claude-duet.md)
+[Inerwork](comparison.md) · [Muse](muse.md) · [Claude Duet](claude-duet.md)
 
 ## Sources
 

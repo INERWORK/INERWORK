@@ -1,10 +1,10 @@
 ---
-source_sha: "d8f1a51c851b"
+source_sha: "0fd33e68c942"
 ---
 
 # Pruebas de carga y resiliencia { #load-and-resilience-testing }
 
-AgenticOS transmite, ejecuta trabajo en segundo plano y mantiene sockets
+Inerwork transmite, ejecuta trabajo en segundo plano y mantiene sockets
 abiertos, y nada de eso dice cuánto de todo ello puede hacer a la vez un
 despliegue. El código asíncrono no es un resultado de capacidad, y una suite
 unitaria en verde no es una prueba de carga. Por eso hay una suite que lo mide,

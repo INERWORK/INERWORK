@@ -1,19 +1,19 @@
 ---
-title: "AgenticOS vs OpenAgents"
-seo_title: "AgenticOS vs OpenAgents: nadzór agentów czy współpraca"
-description: "Porównaj OpenAgents i AgenticOS, oba na Apache-2.0: workspace, w którym współpracują ludzie i zewnętrzni agenci, a platforma, która buduje i nadzoruje agentów."
-source_sha: "27048ef8f806"
+title: "Inerwork vs OpenAgents"
+seo_title: "Inerwork vs OpenAgents: nadzór agentów czy współpraca"
+description: "Porównaj OpenAgents i Inerwork, oba na Apache-2.0: workspace, w którym współpracują ludzie i zewnętrzni agenci, a platforma, która buduje i nadzoruje agentów."
+source_sha: "de83e1918b96"
 ---
 
-# AgenticOS vs OpenAgents { #agenticos-vs-openagents }
+# Inerwork vs OpenAgents { #inerwork-vs-openagents }
 
-OpenAgents nazywa się „systemem operacyjnym współpracy dla ludzi i agentów AI”. Jego workspace'y działają jak czat zespołu, w którym ludzie i agenci dzielą wątki, przeglądarkę, zgłoszenia i rutyny, a launcher podpina około 27 runtime'ów agentów, takich jak Claude Code, Codex, Gemini CLI i Cursor. Oba produkty są na Apache-2.0, działają self-hosted i mają aplikacje desktop i na telefon. Różnica: OpenAgents koordynuje agentów zbudowanych gdzie indziej, a AgenticOS buduje, uruchamia i nadzoruje własnych agentów firmy.
+OpenAgents nazywa się „systemem operacyjnym współpracy dla ludzi i agentów AI”. Jego workspace'y działają jak czat zespołu, w którym ludzie i agenci dzielą wątki, przeglądarkę, zgłoszenia i rutyny, a launcher podpina około 27 runtime'ów agentów, takich jak Claude Code, Codex, Gemini CLI i Cursor. Oba produkty są na Apache-2.0, działają self-hosted i mają aplikacje desktop i na telefon. Różnica: OpenAgents koordynuje agentów zbudowanych gdzie indziej, a Inerwork buduje, uruchamia i nadzoruje własnych agentów firmy.
 
-Utrzymuje zespół AgenticOS. Źródła sprawdzono 26 listopada 2026. Wersja bazowa AgenticOS: v1.95.0. Zakres OpenAgents: openagents.org i repozytorium `openagents-org/openagents`, a nie przetestowany workspace. OpenAgents Inc. pod adresem openagents.com to inna firma.
+Utrzymuje zespół Inerwork. Źródła sprawdzono 26 listopada 2026. Wersja bazowa Inerwork: v1.95.0. Zakres OpenAgents: openagents.org i repozytorium `openagents-org/openagents`, a nie przetestowany workspace. OpenAgents Inc. pod adresem openagents.com to inna firma.
 
 ## W skrócie { #at-a-glance }
 
-| Obszar | OpenAgents | AgenticOS |
+| Obszar | OpenAgents | Inerwork |
 | --- | --- | --- |
 | Czym jest | Wspólny workspace dla ludzi i agentów z wielu runtime'ów | Platforma, w której zespół biznesowy buduje, publikuje i nadzoruje agentów firmy |
 | Licencja | Apache-2.0; launcher MIT | Apache-2.0; zobacz [licencje dołączonych komponentów](../licenses.md) |
@@ -26,43 +26,43 @@ Utrzymuje zespół AgenticOS. Źródła sprawdzono 26 listopada 2026. Wersja baz
 | Wiedza | Nieopisana | [Bazy wiedzy](../file-processing.md) z parsowaniem i synchronizowanymi konektorami |
 | Kanały | Własne aplikacje web, desktop i na telefon | Czat webowy, widget, hostowana strona, HTTP API, WebSocket, Slack, Microsoft Teams, Telegram, Mattermost, Discord, Matrix, SMS, e-mail, iMessage, połączenia telefoniczne; aplikacje desktop i na telefon |
 
-## Gdzie AgenticOS idzie dalej { #where-agenticos-goes-further }
+## Gdzie Inerwork idzie dalej { #where-inerwork-goes-further }
 
 ### Osobni agenci, każdy z właścicielem { #separate-agents-each-with-an-owner }
 
-OpenAgents wprowadza istniejących agentów do wspólnego pokoju. AgenticOS to miejsce, z którego ci agenci pochodzą: każdy ma instrukcje, profil modelu, capabilities, [budżet](../governance.md#budgets) i właściciela, i jest publikowany w [wersjach](../concepts.md#version). Zamiast jednego asystenta, od którego oczekuje się wszystkiego, firma buduje kilku wąskich agentów i widzi, który co zrobił.
+OpenAgents wprowadza istniejących agentów do wspólnego pokoju. Inerwork to miejsce, z którego ci agenci pochodzą: każdy ma instrukcje, profil modelu, capabilities, [budżet](../governance.md#budgets) i właściciela, i jest publikowany w [wersjach](../concepts.md#version). Zamiast jednego asystenta, od którego oczekuje się wszystkiego, firma buduje kilku wąskich agentów i widzi, który co zrobił.
 
 ### Governance, o które pyta przegląd w firmie { #governance-a-company-review-asks-for }
 
-AgenticOS sprawdza wydatki [przed każdym wywołaniem modelu](../governance.md#enforcement-is-before-the-request), zapisuje każdą akcję w [logu audytowym wykrywającym manipulacje](../governance.md#audit), loguje ludzi przez [katalog firmy](../directory.md#signing-in-with-a-directory-account) i obsługuje [wiele organizacji](../concepts.md#organizations) z jednego wdrożenia. OpenAgents nie opisuje budżetów, audytu ani SSO.
+Inerwork sprawdza wydatki [przed każdym wywołaniem modelu](../governance.md#enforcement-is-before-the-request), zapisuje każdą akcję w [logu audytowym wykrywającym manipulacje](../governance.md#audit), loguje ludzi przez [katalog firmy](../directory.md#signing-in-with-a-directory-account) i obsługuje [wiele organizacji](../concepts.md#organizations) z jednego wdrożenia. OpenAgents nie opisuje budżetów, audytu ani SSO.
 
 ### Wiedza, modele i kanały w jednym miejscu { #knowledge-models-and-channels-in-one-place }
 
-Agenci AgenticOS odpowiadają z baz wiedzy i docierają do ludzi w Slacku, Microsoft Teams, przez e-mail, SMS, telefon i widget na stronie. Agenci OpenAgents przynoszą własne klucze i żyją w aplikacjach OpenAgents.
+Agenci Inerwork odpowiadają z baz wiedzy i docierają do ludzi w Slacku, Microsoft Teams, przez e-mail, SMS, telefon i widget na stronie. Agenci OpenAgents przynoszą własne klucze i żyją w aplikacjach OpenAgents.
 
 ## Kiedy OpenAgents pasuje lepiej { #when-openagents-is-the-better-fit }
 
 - Twoi ludzie już używają wielu agentów do kodu i chcą dla nich jednego wspólnego pokoju ze wspólną przeglądarką.
 - Chcesz koordynować agentów, a nie ich budować i nadzorować.
-- Potrzebujesz runtime'ów innych niż te, które AgenticOS obsługuje lokalnie.
+- Potrzebujesz runtime'ów innych niż te, które Inerwork obsługuje lokalnie.
 
 ## Lepiej razem { #better-together }
 
-AgenticOS jest [serwerem MCP](../mcp.md#agenticos-as-an-mcp-server) i obsługuje [A2A](../channels.md#a2a), więc do agenta AgenticOS z governance można dotrzeć z narzędzi w innym workspace'ie, a jego budżet, zatwierdzenia i audyt zostają w AgenticOS. Sprawdź, co Twoja konfiguracja OpenAgents potrafi wywołać, zanim na tym polegniesz.
+Inerwork jest [serwerem MCP](../mcp.md#inerwork-as-an-mcp-server) i obsługuje [A2A](../channels.md#a2a), więc do agenta Inerwork z governance można dotrzeć z narzędzi w innym workspace'ie, a jego budżet, zatwierdzenia i audyt zostają w Inerwork. Sprawdź, co Twoja konfiguracja OpenAgents potrafi wywołać, zanim na tym polegniesz.
 
 ## Najczęściej zadawane pytania { #frequently-asked-questions }
 
-### Czy OpenAgents to alternatywa dla AgenticOS? { #is-openagents-an-alternative-to-agenticos }
+### Czy OpenAgents to alternatywa dla Inerwork? { #is-openagents-an-alternative-to-inerwork }
 
-Częściowo. Oba są na Apache-2.0, działają self-hosted i mają aplikacje desktop i na telefon. OpenAgents to warstwa współpracy dla agentów zbudowanych gdzie indziej; AgenticOS buduje agentów i nimi zarządza, z budżetami, zatwierdzeniami, audytem i logowaniem przez katalog.
+Częściowo. Oba są na Apache-2.0, działają self-hosted i mają aplikacje desktop i na telefon. OpenAgents to warstwa współpracy dla agentów zbudowanych gdzie indziej; Inerwork buduje agentów i nimi zarządza, z budżetami, zatwierdzeniami, audytem i logowaniem przez katalog.
 
-### Czy AgenticOS może uruchamiać Claude Code albo Codex? { #can-agenticos-run-claude-code-or-codex }
+### Czy Inerwork może uruchamiać Claude Code albo Codex? { #can-inerwork-run-claude-code-or-codex }
 
 Tak. Aplikacja desktop uruchamia Claude Code, Codex i kilka innych runtime'ów na Twoim komputerze w zatwierdzonym folderze, a capability coding agent przekazuje pracę programistyczną do Claude Code albo Codex w sandboksie.
 
 ## Powiązane porównania { #related-comparisons }
 
-[AgenticOS vs OpenHuman](openhuman.md) · [AgenticOS vs Claude Code](claude-code.md) · [AgenticOS vs Codex](codex.md) · [Wszystkie porównania](comparison.md)
+[Inerwork vs OpenHuman](openhuman.md) · [Inerwork vs Claude Code](claude-code.md) · [Inerwork vs Codex](codex.md) · [Wszystkie porównania](comparison.md)
 
 ## Źródła { #sources }
 

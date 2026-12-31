@@ -1,20 +1,20 @@
 ---
-source_sha: "91e0fa67de40"
+source_sha: "348b5bb3269a"
 ---
 
 # Dlaczego macOS pokazuje ostrzeżenie { #why-macos-shows-a-warning }
 
-Wydania AgenticOS na Maca są podpisane certyfikatem Developer ID Application firmy VSTORM SP Z O O i notaryzowane przez Apple. DMG pobrany ze [strony wydań](https://github.com/vstorm-co/agenticos/releases/latest) otwiera się bez okna **Apple nie może zweryfikować tej aplikacji**. Otwarcie aplikacji nie przyznaje jej dostępu do ekranu ani mikrofonu.
+Aplikacja na Maca otwiera się bez okna **Apple nie może zweryfikować tej aplikacji** tylko wtedy, gdy jest podpisana certyfikatem Developer ID i notaryzowana przez Apple. Notatki każdego [wydania](https://github.com/Forks-inc/agenticos/releases/latest) mówią, czy tak jest. Otwarcie aplikacji nie przyznaje jej dostępu do ekranu ani mikrofonu.
 
 ## Jeśli ostrzeżenie nadal się pojawia { #if-the-warning-still-appears }
 
-Wydania do 1.117.0 używały samopodpisanego certyfikatu i nie były notaryzowane. Jeśli instalujesz jedno z nich, przenieś aplikację do Applications, spróbuj otworzyć ją raz, a potem użyj **Ustawienia systemowe → Prywatność i ochrona → Otwórz mimo to**, jeżeli zezwala na to organizacja. Zobacz [instrukcję Apple](https://support.apple.com/pl-pl/102445). Nie wyłączaj globalnie Gatekeepera.
+Wydanie bez notaryzacji pokazuje ostrzeżenie przy pierwszym uruchomieniu. Przenieś aplikację do Applications, spróbuj otworzyć ją raz, a potem użyj **Ustawienia systemowe → Prywatność i ochrona → Otwórz mimo to**, jeżeli zezwala na to organizacja. Zobacz [instrukcję Apple](https://support.apple.com/pl-pl/102445). Nie wyłączaj globalnie Gatekeepera.
 
-Bieżące wydanie, które nadal pokazuje ostrzeżenie, nie zostało pobrane z projektu albo zmieniono je po podpisaniu. Usuń je i pobierz ponownie ze strony wydań.
+Notaryzowane wydanie, które nadal pokazuje ostrzeżenie, zmieniono po podpisaniu. Usuń je i pobierz ponownie ze strony wydań.
 
 ## Instalacja z wiersza poleceń { #install-from-the-command-line }
 
-`brew install --cask vstorm-co/agenticos/agenticos` i [instalator projektu](https://github.com/vstorm-co/agenticos/blob/main/scripts/install_macos.sh) instalują wydanie właściwe dla twojego Maca. Skrypt sprawdza checksumę i zapisany fingerprint wydawcy. Brak lub błędna odpowiedź pliku pin, niezgodny podpis albo checksuma zatrzymują instalację. Przed opublikowaniem checksumy Homebrew workflow wydania montuje oba obrazy Mac i weryfikuje każdą aplikację względem zapisanego fingerprintu wydawcy. Brak pinu, błędny podpis lub inny podpisujący zatrzymują publikację.
+[Instalator projektu](https://github.com/Forks-inc/agenticos/blob/main/scripts/install_macos.sh) instaluje wydanie właściwe dla twojego Maca. Skrypt sprawdza checksumę i zapisany fingerprint wydawcy. Brak lub błędna odpowiedź pliku pin, niezgodny podpis albo checksuma zatrzymują instalację. Przed opublikowaniem checksumy Homebrew workflow wydania montuje oba obrazy Mac i weryfikuje każdą aplikację względem zapisanego fingerprintu wydawcy. Brak pinu, błędny podpis lub inny podpisujący zatrzymują publikację.
 
 ## Zachowaj uprawnienia po aktualizacji { #keep-permissions-across-updates }
 

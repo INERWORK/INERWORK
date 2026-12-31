@@ -121,7 +121,7 @@ nonzero exits, timeouts, enforced memory/CPU/PID limits and runtime image builds
 The shipped workbench image also read/wrote XLSX, rendered a plot and ran Node
 and LibreOffice. The model was a deterministic OpenAI-compatible test server;
 the desktop runtime and every Linux distribution were not tested. See the
-[recorded checks](https://github.com/vstorm-co/agenticos/blob/main/docs/audits/podman-2026-11-03.md)
+[recorded checks](https://github.com/Forks-inc/agenticos/blob/main/docs/audits/podman-2026-11-03.md)
 for versions, scope and the migration failure reproduction.
 
 ## Sizing the host
@@ -205,7 +205,7 @@ dig +short app.example.com api.example.com
 
 ```bash
 sudo install -d -o "$USER" -g "$USER" /opt/agenticos
-git clone https://github.com/vstorm-co/agenticos.git /opt/agenticos
+git clone https://github.com/Forks-inc/agenticos.git /opt/agenticos
 cd /opt/agenticos
 bash scripts/server-init.sh
 ```
@@ -222,8 +222,8 @@ it. What runs is the two images the repository publishes.
 
 | | |
 |---|---|
-| `ghcr.io/vstorm-co/agenticos-backend` | The API, the worker and the migrations - one image, three commands |
-| `ghcr.io/vstorm-co/agenticos-frontend` | The console |
+| `ghcr.io/forks-inc/agenticos-backend` | The API, the worker and the migrations - one image, three commands |
+| `ghcr.io/forks-inc/agenticos-frontend` | The console |
 
 Both are built for `linux/amd64` and `linux/arm64` by `.github/workflows/images.yml`.
 A release (`v0.0.380`) publishes `0.0.380` and moves `latest`; every commit on
@@ -452,7 +452,7 @@ embedded chat and voice, and phone media. Ordinary HTTP keeps `Connection: close
 
     The two projects still meet on a network with a fixed name - `agenticos_edge`
     in production, `agenticos_backend` on the dev server - because the frontend
-    joins it as an external network. A host running **two** AgenticOS stacks sets
+    joins it as an external network. A host running **two** Inerwork stacks sets
     `AGENTICOS_EDGE_NETWORK` and `AGENTICOS_DATA_NETWORK` (or `AGENTICOS_NETWORK`)
     apart in each stack's `backend/.env`; otherwise both stacks' `db`, `redis`
     and `app` resolve on one bridge, and a request can reach the neighbour's
@@ -490,7 +490,7 @@ organization, from the vault.
     cannot see.
 
 Then, once, by hand: sign in, invite somebody (which proves `SMTP_*`), and send
-AgenticOS a message (which proves the provider key and the WebSocket). Each
+Inerwork a message (which proves the provider key and the WebSocket). Each
 exercises a path nothing else here checks.
 
 !!! info "The security headers come from the backend, so any proxy is covered"
@@ -649,7 +649,7 @@ the site is unavailable for the few seconds that takes.
 ### Release image retention
 
 Before pulling, the script removes old, unused release images from only
-`ghcr.io/vstorm-co/agenticos-backend`, `agenticos-frontend` and `agenticos-browser`.
+`ghcr.io/forks-inc/agenticos-backend`, `agenticos-frontend` and `agenticos-browser`.
 It keeps two additional unused image IDs per repository, newest first; several
 SHA or version tags on one ID count as one image. Only `sha-<hex>` and numeric
 version tags are eligible. All aliases of a removable ID are removed together,
@@ -794,7 +794,7 @@ otherwise get an empty file and an error nobody reads on the way past.
 | **Code** | Deploy the previous commit: `workflow_dispatch` with its sha, or `scripts/deploy.sh`. The images are still in the registry, so this is a pull, not a build. A commit with no `sha-<short>` images - older than `images.yml`, or its run lost - is published first with `gh workflow run images.yml --ref main -f sha=<commit>`; the deploy names that command when it gives up waiting |
 | **Schema** | `agenticos db downgrade --revision=-1`, then deploy the code that matches |
 | **Data** | `pg_restore` the dump, then check the migration the code expects |
-| **Sandbox service** | Comes back with the code: the previous release's compose files name its `sandboxd`, so deploy from that tag, as `scripts/deploy.sh` does. Retained workspaces and Browser profiles stay in `SANDBOX_WORKSPACE_ROOT`. A host using the updater follows its [operator guide](https://github.com/vstorm-co/agenticos/tree/main/deploy/updater#returning-to-the-previous-sandboxd) |
+| **Sandbox service** | Comes back with the code: the previous release's compose files name its `sandboxd`, so deploy from that tag, as `scripts/deploy.sh` does. Retained workspaces and Browser profiles stay in `SANDBOX_WORKSPACE_ROOT`. A host using the updater follows its [operator guide](https://github.com/Forks-inc/agenticos/tree/main/deploy/updater#returning-to-the-previous-sandboxd) |
 
 Rolling code back **across a migration is a decision, not a command**. The old
 code meets a schema it has never seen; whether that works depends on the
@@ -817,7 +817,7 @@ migration. Read it before assuming.
 ## Fork images and local verification
 
 Compose and `scripts/deploy.sh` accept `AGENTICOS_IMAGE_PREFIX`, defaulting to
-`ghcr.io/vstorm-co/agenticos`. Set it to the fork's application image prefix and
+`ghcr.io/forks-inc/agenticos`. Set it to the fork's application image prefix and
 set `AGENTICOS_SOURCE_REPOSITORY` to its GitHub `owner/repository`. Backend,
 frontend and browser images use that prefix; the separately versioned sandbox
 daemon stays an upstream dependency. The Images workflow defaults to its own
@@ -827,4 +827,4 @@ name can override it; package permissions must cover that destination.
 Forking does not configure SSH secrets, environment reviewers or repository
 protections. Verify those before enabling release-triggered deployment.
 For the plugin and a disposable, published-image local check, see
-[Operate AgenticOS with an AI client](howto/operate-with-ai.md).
+[Operate Inerwork with an AI client](howto/operate-with-ai.md).

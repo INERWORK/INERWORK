@@ -1,5 +1,5 @@
 ---
-source_sha: "5934fb8b7d8c"
+source_sha: "0b21ac484377"
 ---
 
 **Modelle aktualisieren** (Refresh models) im Anbieterkatalog lädt die Liste erneut und behält Suche und Auswahl bei. Bei gespeicherten Organisationsmodellen werden stattdessen die gespeicherten Profile neu geladen. Aktualisieren speichert kein Modell und startet keinen Agenten. Endpoint, Vault-Schlüssel, API-Typ und Region erscheinen entsprechend den Fähigkeiten des Anbieters; persönliche Abonnements verwenden die Einstellungen ihres verbundenen Kontos.
@@ -394,7 +394,7 @@ stehen. Die API liefert dieselben Zahlen: siehe
 
 **Agents: genutzt und vergessen** (Agents: adopted and forgotten) nennt die
 veröffentlichten Agents, die im Zeitraum nichts getan haben. Die Karte lässt einen Agent
-aus, auf dem die aktive Beobachtung einer Person läuft, und **AgenticOS**, unter dem die
+aus, auf dem die aktive Beobachtung einer Person läuft, und **Inerwork**, unter dem die
 nächtlichen Vorschläge erfasst werden. Auf dem Dashboard einer Gruppe nennt sie die
 Agents, die für die Personen dieser Gruppe nichts getan haben.
 
@@ -416,14 +416,14 @@ des Dashboards.
 Das Dashboard öffnet mit **Erste Schritte**, bis jeder Schritt erledigt ist:
 Agents etwas über sich erzählen, ein Gespräch beginnen, einen Dienst mit dem
 eigenen Konto verbinden, eine Routine einrichten und einen Agent bauen -
-Letzteres ist eine Frage an AgenticOS, der ihn mit Ihnen baut. Wer Agents
+Letzteres ist eine Frage an Inerwork, der ihn mit Ihnen baut. Wer Agents
 baut, hat danach die Schritte der Organisation: einen Agent veröffentlichen, ihm
 eine Wissensbasis geben, Abteilungen hinzufügen, jemanden aus dem Team einladen
 und - wer darf - einen Agent in eine Chat-App bringen. Jeder Schritt wird nach dem
 abgehakt, was existiert, wo auch immer er erledigt wurde, nicht nach einem Klick
 auf die Karte; wer die Karte schließt, blendet sie in diesem Browser aus.
 
-Ihre eigene Ansicht zeigt außerdem **AgenticOS entdecken**. Zuerst erscheinen
+Ihre eigene Ansicht zeigt außerdem **Inerwork entdecken**. Zuerst erscheinen
 persönliche Claude Code-, ChatGPT (Codex)- und Antigravity-Abonnements, eine erste
 Chat-Aufgabe und die Nutzung aus einem vorhandenen Coding-Client. Weitere Kacheln
 zeigen persönliche Werkzeugverbindungen, Projekte und Erinnerungen, danach
@@ -697,12 +697,12 @@ Seite.
 
 Auf dem Smartphone sitzt der **Architekt** oben neben den Benachrichtigungen,
 auf dem Desktop unten rechts, sobald ein Administrator ihn einschaltet. Standardmäßig
-ist er aus: Eine neue Organisation bekommt keinen Architekt-Agent, und **AgenticOS**
+ist er aus: Eine neue Organisation bekommt keinen Architekt-Agent, und **Inerwork**
 erledigt dieselbe Arbeit im **Chat**. **Organisation → KI und Dienste → AI Architect**
 schaltet ihn ein und installiert ihn damit; eine Organisation, die ihn schon hatte,
 behält ihn. Eingeschaltet ist er gemeinsam für alle, die Agents ausführen dürfen
 (`agents:run`). Er ist an
-[den MCP-Server dieser Plattform](mcp.md#agenticos-as-an-mcp-server) gebunden.
+[den MCP-Server dieser Plattform](mcp.md#inerwork-as-an-mcp-server) gebunden.
 Fragen Sie ihn, welche Agents Erstattungsfragen beantworten, warum der Run von
 letzter Nacht fehlschlug oder was in einer Wissensbasis steht.
 
@@ -789,28 +789,28 @@ Sicherheit**.
 
 ## Mitgelieferte Agenten { #shipped-agent-defaults }
 
-AgenticOS, Architect und die Vorgaben für neue Agenten enthalten keine Werkzeuge für vorläufige Arbeitspläne. Agenten melden ihren Fortschritt im Chat und verwenden verwaltete Tasks über AgenticOS MCP für dauerhaft zu speichernde Arbeit.
+Inerwork, Architect und die Vorgaben für neue Agenten enthalten keine Werkzeuge für vorläufige Arbeitspläne. Agenten melden ihren Fortschritt im Chat und verwenden verwaltete Tasks über Inerwork MCP für dauerhaft zu speichernde Arbeit.
 
 Beide Startagenten und neue Konsolenagenten enthalten Watch a command, Background topics, Work while tools run und lokale BM25-Werkzeugsuche mit fünf Ergebnissen. Sie erhalten research-, explore- und review-Spezialisten, dynamische Spezialisten und automatische sync/async-Delegation. Monitore benötigen eine dauerhafte Shell und enden mit dem Turn; Hintergrundthemen bleiben danach bestehen. Beide mitgelieferten Agenten bieten eine begrenzte Suche in früheren Gesprächen. Für neue Konsolenagenten lässt sie sich aktivieren. Wenn sie aktiv ist, liefert sie zuerst Ausschnitte und anschließend begrenzte Transkriptfenster. Gruppen und unbeaufsichtigte Läufe können keine private Historie durchsuchen.
 
-Nur der mitgelieferte AgenticOS enthält Computer use, Webbrowser und Coding agent. Desktop-Steuerung und Programmierung verwenden standardmäßig den genehmigten Desktop; Sandbox-Programmierung benötigt konfigurierte Zugangsdaten. Auch der mitgelieferte Browser verwendet den gekoppelten Desktop; alternativ kann ein Administrator einen Browser-Endpunkt des Deployments konfigurieren. Neue Agenten erben die gemeinsame Einrichtung ohne diese drei Werkzeuge. AgenticOS beantwortet Plattformfragen direkt mit seinem Leitfaden und AgenticOS MCP. Die Vorgaben pinnen Architect nicht mehr; die Aktualisierung entfernt den unveränderten mitgelieferten Pin und behält eigene Delegierte.
+Nur der mitgelieferte Inerwork enthält Computer use, Webbrowser und Coding agent. Desktop-Steuerung und Programmierung verwenden standardmäßig den genehmigten Desktop; Sandbox-Programmierung benötigt konfigurierte Zugangsdaten. Auch der mitgelieferte Browser verwendet den gekoppelten Desktop; alternativ kann ein Administrator einen Browser-Endpunkt des Deployments konfigurieren. Neue Agenten erben die gemeinsame Einrichtung ohne diese drei Werkzeuge. Inerwork beantwortet Plattformfragen direkt mit seinem Leitfaden und Inerwork MCP. Die Vorgaben pinnen Architect nicht mehr; die Aktualisierung entfernt den unveränderten mitgelieferten Pin und behält eigene Delegierte.
 
-Jede Organisation erhält **AgenticOS** für allgemeine Aufgaben, mit Gedächtnis.
+Jede Organisation erhält **Inerwork** für allgemeine Aufgaben, mit Gedächtnis.
 **Architect** für die Einrichtung der Plattform ist standardmäßig aus; eine
 Organisation, die ihn einschaltet, bekommt ihn ebenfalls mit Gedächtnis. Neue
-Agenten in der Konsole beginnen mit der aktuellen AgenticOS-Vorlage; anschließend
+Agenten in der Konsole beginnen mit der aktuellen Inerwork-Vorlage; anschließend
 lassen sich Prompt und Werkzeuge anpassen. Wo der Architect eingeschaltet ist, kann
-AgenticOS ihn über AgenticOS MCP um Hilfe bitten. Berechtigungen, Budgets und Genehmigungen
+Inerwork ihn über Inerwork MCP um Hilfe bitten. Berechtigungen, Budgets und Genehmigungen
 gelten weiterhin.
 
 Eine neue Organisation wird mit beiden angelegt, installiert für ihren Eigentümer.
 Sie bleiben Entwürfe, bis die Organisation ein Modell hat: Das erste gemeinsame
 Modell veröffentlicht sie beim nächsten Öffnen der Konsole, und die erste Aufgabe
-veröffentlicht AgenticOS auf dem dort gewählten Modell. Eine fehlgeschlagene
+veröffentlicht Inerwork auf dem dort gewählten Modell. Eine fehlgeschlagene
 Installation - etwa an der Agent-Obergrenze des Deployments - wird protokolliert
 und beim nächsten Blick der Konsole erneut versucht, statt die Organisation
 abzulehnen. Eine früher angelegte Organisation erhält beide beim ersten Öffnen der
-Konsole. Ein neuer Chat beginnt mit AgenticOS, sofern Sie keinen anderen Agent als
+Konsole. Ein neuer Chat beginnt mit Inerwork, sofern Sie keinen anderen Agent als
 Standard markiert haben.
 
 Beim Öffnen der Konsole werden mitgelieferte Einstellungen geprüft. Unveränderte
@@ -832,7 +832,7 @@ Prüfung vor der Aktivierung. Ausführungs- und Zustelloptionen stehen unter
 
 Eine offene Seite hält mit Änderungen Schritt, die anderswo gemacht werden: in
 der Konsole eines Kollegen, durch ein Skript mit einem [API-Schlüssel](api.md),
-durch Claude Code über den [MCP-Server der Plattform](mcp.md#agenticos-as-an-mcp-server)
+durch Claude Code über den [MCP-Server der Plattform](mcp.md#inerwork-as-an-mcp-server)
 oder durch den Architekten. Jeder erfolgreiche Schreibvorgang wird den offenen
 Konsolen der Organisation gemeldet, sobald er festgeschrieben ist, auch die, die
 nur die Konsole macht — Freigaben, Routinen, Kanal-Bots, Gruppenfreigaben,
@@ -989,9 +989,9 @@ mit **Verwalten (Manage)** zu [den Notizen selbst](reference/capabilities.md#mem
 **Eine Anfrage behalten, die funktioniert hat.** Fahren Sie über Ihre eigene
 Nachricht: Der Kalender macht daraus eine Routine - derselbe Prompt, standardmäßig
 wöchentlich, auf dem Agent, der geantwortet hat -, und der Roboter öffnet für alle,
-die Agents bearbeiten und veröffentlichen dürfen, einen neuen Chat mit AgenticOS
+die Agents bearbeiten und veröffentlichen dürfen, einen neuen Chat mit Inerwork
 mit der Bitte, einen Agent zu bauen, der das erledigt. Fahren Sie über die Antwort,
-und das Lesezeichen öffnet einen Chat, der AgenticOS bittet, einen [Skill](skills.md) daraus zu
+und das Lesezeichen öffnet einen Chat, der Inerwork bittet, einen [Skill](skills.md) daraus zu
 machen, wie es erledigt wurde, damit jeder Agent es beim nächsten Mal genauso
 macht; er bekommt Ihre Anfrage und die Antwort, und angeboten wird es, wer Skills
 schreiben darf.
@@ -1001,7 +1001,7 @@ schreiben darf.
 Konsole neu zu laden, und ein `?highlight=` darin zeigt auf das Bedienelement, das
 er nennt, wie die Links des Architect.
 
-**AgenticOS beantwortet eine Begrüßung wie ein Kollege.** Ein bloßes Hallo
+**Inerwork beantwortet eine Begrüßung wie ein Kollege.** Ein bloßes Hallo
 bekommt ein oder zwei Sätze zurück, mit Ihrem Namen, wenn er ihn kennt, und zwei
 oder drei Dingen, die er als Nächstes tun könnte und die zu dem passen, was er
 schon weiß: Ihre Rolle und Arbeit aus dem Profil, was er sich über Sie gemerkt hat,
@@ -1935,7 +1935,7 @@ dem ein echtes Problem als ein stilles gelesen wird.
 
 Administratoren der Installation sehen die Build-Version der Konsole unten im Kontomenü. Die Fußzeile der Seitenleiste zeigt sie nur, wenn ein Update verfügbar ist; in der eingeklappten Leiste meldet dieses Update ein grüner Pfeil. Sie stammt aus der im Build eingebetteten Frontend-Paketversion und benötigt keine Netzwerkanfrage. Der Tooltip kennzeichnet sie als Konsolenversion; ein separat aktualisierter API-Prozess kann eine andere Version ausführen.
 
-Eine neuere stabile AgenticOS-Version hebt die Versionsnummer mit einem grünen Punkt hervor. Ein Klick zeigt die laufende und verfügbare Version sowie einen Link zum offiziellen Release. Die Hintergrundprüfung läuft beim Öffnen der Konsole, während der Nutzung alle 30 Minuten und bei veralteten Daten nach erneutem Fokus oder Wiederherstellung der Verbindung. Der Server teilt öffentliche Prüfergebnisse fünf Minuten lang und sendet keine Konto-, Organisations- oder Bereitstellungsdaten an GitHub. Bei Netzwerkfehlern bleibt die laufende Version sichtbar, ohne als aktuell bezeichnet zu werden. Der Hinweis lädt die Seite nicht neu und installiert kein Update automatisch.
+Eine neuere stabile Inerwork-Version hebt die Versionsnummer mit einem grünen Punkt hervor. Ein Klick zeigt die laufende und verfügbare Version sowie einen Link zum offiziellen Release. Die Hintergrundprüfung läuft beim Öffnen der Konsole, während der Nutzung alle 30 Minuten und bei veralteten Daten nach erneutem Fokus oder Wiederherstellung der Verbindung. Der Server teilt öffentliche Prüfergebnisse fünf Minuten lang und sendet keine Konto-, Organisations- oder Bereitstellungsdaten an GitHub. Bei Netzwerkfehlern bleibt die laufende Version sichtbar, ohne als aktuell bezeichnet zu werden. Der Hinweis lädt die Seite nicht neu und installiert kein Update automatisch.
 
 Nach der Anmeldung zeigt **Was ist neu** einmal pro Konto auf diesem Gerät die öffentlichen GitHub-Versionshinweise der installierten Version. Das Fenster wartet, bis das Onboarding geschlossen ist. Ein Konto, das am letzten Tag angelegt wurde, überspringt es und beginnt mit der installierten Version, denn eine Liste von Änderungen ist für jemanden, der gerade angekommen ist, nichts Neues. Schließen markiert die Version als gelesen; fehlende Hinweise oder Netzwerkfehler unterbrechen die Sitzung nicht. Funktionen einer neueren, noch nicht installierten Version stehen nur hinter dem Update-Hinweis. Die Abschnitte **Upgrading** und **Notes for operators** mit Migrationen und Upgrade-Schritten sehen nur Administratoren des Deployments; eine Version, die nichts anderes enthält, öffnet für alle anderen kein Fenster.
 
@@ -1955,9 +1955,9 @@ Die Einrichtung hat drei unabhängige Bereiche in dieser Reihenfolge: **Deployme
 
 Jeder Bereich speichert seinen eigenen Abschlusszeitpunkt und den zuletzt besuchten Bildschirm. Ein Besuch ist kein Nachweis gespeicherter Einstellungen. Gleichzeitige Abschlüsse behalten den ersten Zeitpunkt; spätere Besuche öffnen den Abschluss nicht erneut. Persönlicher Aufschub pausiert keine gemeinsame Einrichtung für andere Administratoren. Ein Upgrade führt unvollständige Deployment- und Organisationsbereiche auch für bestehende Administratoren ein; persönliche Abschlüsse und Aufschübe bleiben erhalten. Das Speichern eines Abschlusses erfordert weder Agenten, Anbieteraufrufe, Einladungen noch optionale Konfiguration.
 
-In einer neuen Organisation beginnt ein neuer Chat mit dem mitgelieferten **AgenticOS**, sofern Sie keinen anderen Agent als Standard markiert haben. Solange er kein Chatmodell hat, öffnet sich der leere Chat trotzdem als Chat: Begrüßung, vorgeschlagene Einstiege und Eingabefeld. Die erste Nachricht, auch ein vorgeschlagener Einstieg, erhält eine Einrichtungsantwort mit einer Karte, gespeichert im Chatverlauf, ohne den Entwurf auszuführen oder einen KI-Anbieter aufzurufen. Wer ein Modell verbinden darf (`connections:manage` und `agents:edit`), bekommt drei Wege angeboten. Alle anderen lesen, dass ein Administrator es für das Team verbindet, mit einem Link für eine E-Mail an den Eigentümer der Organisation. Gewöhnliche Entwürfe und archivierte Agenten bleiben von der Ausführung ausgeschlossen.
+In einer neuen Organisation beginnt ein neuer Chat mit dem mitgelieferten **Inerwork**, sofern Sie keinen anderen Agent als Standard markiert haben. Solange er kein Chatmodell hat, öffnet sich der leere Chat trotzdem als Chat: Begrüßung, vorgeschlagene Einstiege und Eingabefeld. Die erste Nachricht, auch ein vorgeschlagener Einstieg, erhält eine Einrichtungsantwort mit einer Karte, gespeichert im Chatverlauf, ohne den Entwurf auszuführen oder einen KI-Anbieter aufzurufen. Wer ein Modell verbinden darf (`connections:manage` und `agents:edit`), bekommt drei Wege angeboten. Alle anderen lesen, dass ein Administrator es für das Team verbindet, mit einem Link für eine E-Mail an den Eigentümer der Organisation. Gewöhnliche Entwürfe und archivierte Agenten bleiben von der Ausführung ausgeschlossen.
 
-Eine erste Aufgabe legt nie einen eigenen Agent an. Ihre Vorbereitung veröffentlicht den mitgelieferten AgenticOS auf dem gewählten gemeinsamen Chatmodell und erfordert `agents:edit` und `agents:publish`. Ein im Entwurf bereits gesetztes Modell bleibt als bewusste Wahl erhalten, ein bereits veröffentlichter AgenticOS wird unverändert verwendet, und ein archivierter muss zuerst unter **Agents** wiederhergestellt werden. Die Veröffentlichung durchläuft die üblichen Prüfungen für Modell, Budget und Scopes. Gewöhnliche Entwürfe und unzugängliche Agenten werden durch das Onboarding nicht ausführbar.
+Eine erste Aufgabe legt nie einen eigenen Agent an. Ihre Vorbereitung veröffentlicht den mitgelieferten Inerwork auf dem gewählten gemeinsamen Chatmodell und erfordert `agents:edit` und `agents:publish`. Ein im Entwurf bereits gesetztes Modell bleibt als bewusste Wahl erhalten, ein bereits veröffentlichter Inerwork wird unverändert verwendet, und ein archivierter muss zuerst unter **Agents** wiederhergestellt werden. Die Veröffentlichung durchläuft die üblichen Prüfungen für Modell, Budget und Scopes. Gewöhnliche Entwürfe und unzugängliche Agenten werden durch das Onboarding nicht ausführbar.
 
 Das Schließen des persönlichen Startangebots pausiert es nach Serverzeit für das wirksame Intervall dieser Mitgliedschaft von 1, 3 oder 7 Tagen. Es kann zurückkehren, wenn die Einrichtung unvollständig und Erinnerungen eingeschaltet sind. Das Verlassen der letzten Runde des Gesprächs über ihre Schaltfläche **Go to the chat** speichert den Abschluss für diese Mitgliedschaft. Optionale Felder, Einladungen, ein Modell, ein Agent oder ein KI-Run sind nicht erforderlich. Abgeschlossene Einrichtung und erfolgreiche Aufgabe sind getrennte Zustände.
 
@@ -1978,7 +1978,7 @@ Der Einstieg berücksichtigt Berechtigungen und bestehende Arbeit:
 | Bestehendes Konto in einer weiteren Organisation | Dasselbe Gespräch in dieser Organisation; ein gespeicherter Name und eine gespeicherte Sprache werden nicht erneut abgefragt. |
 
 Wer das Deployment oder eine Organisation einrichtet, solange deren Phase offen
-ist, führt ein einziges Gespräch mit AgenticOS, das sich wie `/chat` liest, in
+ist, führt ein einziges Gespräch mit Inerwork, das sich wie `/chat` liest, in
 Kapiteln nach Rolle. Die Leiste nennt Kapitel und Frage, etwa
 **Deployment · Sign-up**.
 
@@ -2014,13 +2014,13 @@ Kapiteln nach Rolle. Die Leiste nennt Kapitel und Frage, etwa
   Arbeit lassen sich überspringen. Der Schwerpunkt - Agents nutzen, Agents bauen
   oder die Plattform betreiben - legt die Seitenleiste fest, so weit die
   Berechtigungen reichen. Die letzte Runde hat eine Schaltfläche, **Go to the
-  chat**, die einen neuen Chat mit AgenticOS öffnet, oder mit einem anderen
-  veröffentlichten Agent, der antworten kann, solange AgenticOS es noch nicht kann.
+  chat**, die einen neuen Chat mit Inerwork öffnet, oder mit einem anderen
+  veröffentlichten Agent, der antworten kann, solange Inerwork es noch nicht kann.
 
 Das Öffnen der letzten Runde speichert jede noch offene Phase als
 abgeschlossen. War die Deployment-Phase noch offen und durfte sich jeder
 registrieren, wechselt die Registrierung auf nur mit Einladung. Gibt es noch
-keinen Agent, aber ein gemeinsames Chatmodell, wird AgenticOS veröffentlicht,
+keinen Agent, aber ein gemeinsames Chatmodell, wird Inerwork veröffentlicht,
 und die Schaltfläche wartet, bis das geschehen ist; ohne Modell sagt die Runde
 das, und der Chat zeigt die Wege, eines zu verbinden. Budget und Branding behalten funktionierende
 Standardwerte und warten auf der Liste **Einrichtung abschließen** im Dashboard.
@@ -2054,11 +2054,11 @@ E-Mail an den Eigentümer der Organisation.
 
 Die letzte Runde hat eine Schaltfläche, **Go to the chat**: Sie öffnet einen neuen
 Chat mit dem Agent, den ein Administrator für Mitglieder gewählt hat, oder mit
-AgenticOS. Die Zeile des
+Inerwork. Die Zeile des
 Mitglieds in der Seitenleiste verschwindet, sobald es in dieser Organisation eine
 Nachricht in einem Chat gesendet hat.
 
-Ein AgenticOS-Begleiter erklärt Entscheidungen mit vorbereiteten Oberflächentexten.
+Ein Inerwork-Begleiter erklärt Entscheidungen mit vorbereiteten Oberflächentexten.
 Das sind keine Modellantworten und keine KI-Aufrufe. Profil und Arbeitskontext gelten
 in allen Organisationen des Kontos. Optionale Angaben lassen sich überspringen. Ein
 erfolgreiches Speichern führt weiter; ein Fehler wird an Ort und Stelle beantwortet,
@@ -2110,7 +2110,7 @@ Mikrofon, Sandbox noch ein externes Konto.
 
 Die Beispielvorschau bleibt auch ohne Agenten verfügbar.
 Es ruft kein Modell auf, verarbeitet keine Änderungen und zählt nicht als
-erfolgreicher Lauf. Berechtigte Builder können den mitgelieferten AgenticOS auf
+erfolgreicher Lauf. Berechtigte Builder können den mitgelieferten Inerwork auf
 einem bewusst gewählten gemeinsamen Chatmodell vorbereiten, wie oben beschrieben;
 ein eigener Assistent oder ein eigenes Budget entsteht dabei nicht. Andere Mitglieder
 sehen den Kontakt des Eigentümers.
@@ -2153,9 +2153,9 @@ Die Deployment- und Organisationsphase haben drei Layouts, die sich unter `/onbo
 
 Das Einrichtungsgespräch und diese Layouts verbinden ein Modell über den normalen Anbieterkatalog, vorhandene Vault-Schlüssel und Verbindungsformulare und zeigen danach den bestehenden MCP-Katalog mit persönlichen und gemeinsamen Konten. Mitglieder ohne Berechtigung zum Verwalten von Verbindungen verwenden das mit dem Agenten veröffentlichte Modell. Ein Startagent ohne eigenes Modell kann die gespeicherte Modellauswahl der Person verwenden. Eine MCP-Verbindung bindet Werkzeuge nicht an alle Agenten.
 
-Unter **AI & services → Einrichtung für Mitglieder** können Organisationsadmins **Modelle** und **Erste Aufgabe** für eingeladene Mitglieder ausblenden und einen veröffentlichten, freigegebenen Agenten für den Chat nach der Einrichtung auswählen. Mitglieder sehen ihn, wenn sie Zugriff haben. Im Mitgliedergespräch entfällt die Einrichtung von Werkzeugen bereits. Wenn **Modelle** ausgeblendet ist, verwendet der AgenticOS-Startagent das Standardmodell für Chats, sofern er kein Modell veröffentlicht hat.
+Unter **AI & services → Einrichtung für Mitglieder** können Organisationsadmins **Modelle** und **Erste Aufgabe** für eingeladene Mitglieder ausblenden und einen veröffentlichten, freigegebenen Agenten für den Chat nach der Einrichtung auswählen. Mitglieder sehen ihn, wenn sie Zugriff haben. Im Mitgliedergespräch entfällt die Einrichtung von Werkzeugen bereits. Wenn **Modelle** ausgeblendet ist, verwendet der Inerwork-Startagent das Standardmodell für Chats, sofern er kein Modell veröffentlicht hat.
 
-Administratoren können Team- und Bereitstellungseinstellungen prüfen oder direkt zu AgenticOS wechseln, und zum Architect, wo die Organisation ihn eingeschaltet hat. Beim Öffnen wird keine KI-Anfrage gesendet; nicht verfügbare Agenten behalten ihre Einrichtungshinweise.
+Administratoren können Team- und Bereitstellungseinstellungen prüfen oder direkt zu Inerwork wechseln, und zum Architect, wo die Organisation ihn eingeschaltet hat. Beim Öffnen wird keine KI-Anfrage gesendet; nicht verfügbare Agenten behalten ihre Einrichtungshinweise.
 
 Studio ist das Standardlayout dieser Phasen - geöffnet über einen Punkt von **Einrichtung abschließen** oder von einem Organisationsadministrator -, und die anderen Layouts bleiben über Vorschauparameter erreichbar. Studio zeigt eine Formularspalte und eine kompakte Navigation ohne wiederholte dekorative Figuren. Das Aussehen lässt sich in einem Karussell der tatsächlichen Avatarfarben des Kontos wählen: Blättern speichert nichts, erst die Auswahl nutzt den bisherigen Kontospeicher. Bewegung respektiert die Einstellungen der App und des Betriebssystems.
 

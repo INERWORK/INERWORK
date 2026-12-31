@@ -87,7 +87,7 @@ Each create call parks on its own - a model that proposes two tasks in one step 
 
 ## Record the trial
 
-Keep the transcript, every proposed task, which were approved or rejected, and the tracker's own state afterward - AgenticOS's approval log records what was proposed and who decided, not whether the tracker still looks that way later. A person still reads every proposal, corrects a wrong assignee before approving rather than after, and decides who may bind a create-capable tracker connection to an agent at all.
+Keep the transcript, every proposed task, which were approved or rejected, and the tracker's own state afterward - Inerwork's approval log records what was proposed and who decided, not whether the tracker still looks that way later. A person still reads every proposal, corrects a wrong assignee before approving rather than after, and decides who may bind a create-capable tracker connection to an agent at all.
 
 ## Next steps
 

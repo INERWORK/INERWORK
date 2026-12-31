@@ -1,12 +1,12 @@
 ---
-source_sha: "40b5934ed4c8"
+source_sha: "6f6022425968"
 ---
 
 # Logowanie katalogowe i grupy { #directory-sign-in-and-groups }
 
 Firma, która prowadzi Active Directory, OpenLDAP albo FreeIPA, już wie, kto w niej
 pracuje i do jakich zespołów należy. Ta strona opisuje trzy sposoby, na jakie
-AgenticOS może z tej wiedzy skorzystać. Ludzie mogą logować się kontem
+Inerwork może z tej wiedzy skorzystać. Ludzie mogą logować się kontem
 katalogowym. Przeglądarka na komputerze w domenie może zalogować ich biletem
 Kerberos. A grupy katalogowe mogą decydować, do których organizacji ludzie
 dołączają, z jaką rolą i w jakich grupach się znajdują.
@@ -162,7 +162,7 @@ jak i `roles:manage`, zdecydował, że każdy w tej grupie tu należy. Wdrożeni
 
 Ustaw `LDAP_URL`, a strona logowania pokaże formularz katalogowy. Ludzie wpisują
 nazwę użytkownika, której używają wszędzie indziej, i swoje hasło katalogowe.
-AgenticOS sprawdza hasło standardowym dwuetapowym bindem:
+Inerwork sprawdza hasło standardowym dwuetapowym bindem:
 
 1. Przeszukuje `LDAP_USER_BASE_DN` filtrem `LDAP_USER_FILTER`, używając konta
    serwisowego (`LDAP_BIND_DN`), w poszukiwaniu dokładnie jednego konta
@@ -233,7 +233,7 @@ LDAP_GROUP_FILTER=(member:1.2.840.113556.1.4.1941:={dn})
 ```
 
 Żeby w ogóle logować się mogła tylko jedna grupa, umieść ją w `LDAP_USER_FILTER`:
-`(&(objectClass=user)(sAMAccountName={username})(memberOf=CN=AgenticOS Users,OU=Groups,DC=corp,DC=example,DC=com))`.
+`(&(objectClass=user)(sAMAccountName={username})(memberOf=CN=Inerwork Users,OU=Groups,DC=corp,DC=example,DC=com))`.
 
 ## Zintegrowane logowanie Windows (Kerberos) { #integrated-windows-sign-in-kerberos }
 
@@ -242,7 +242,7 @@ odpowiada na `WWW-Authenticate: Negotiate` biletem Kerberos. Przy
 `KERBEROS_ENABLED=true` strona logowania pokazuje przycisk, który loguje osobę tym
 biletem, i nikt nie wpisuje hasła.
 
-Bilet wskazuje principal, `jane@CORP.EXAMPLE.COM`. AgenticOS rozwiązuje go przez
+Bilet wskazuje principal, `jane@CORP.EXAMPLE.COM`. Inerwork rozwiązuje go przez
 opisany wyżej katalog, filtrem `LDAP_KERBEROS_FILTER`
 (domyślnie `(userPrincipalName={principal})`), do **tego samego konta**, do
 którego prowadzi logowanie hasłem LDAP. Kerberos wymaga więc również `LDAP_URL`,
@@ -282,7 +282,7 @@ Akceptowany jest wyłącznie bilet przyjęty w jednym kroku. NTLM nie jest ofero
 ## Zamiast tego przez dostawcę tożsamości { #through-an-identity-provider-instead }
 
 Jeśli twoja firma już stawia dostawcę tożsamości przed swoim katalogiem, skieruj
-AgenticOS na niego, przez [OIDC](configuration.md#single-sign-on-generic-oidc).
+Inerwork na niego, przez [OIDC](configuration.md#single-sign-on-generic-oidc).
 Do mapowań użyj jego claimu grup. Natywne logowanie LDAP i Kerberos nie są wtedy
 potrzebne. To także odpowiedź w sprawie uwierzytelniania wieloskładnikowego,
 którego natywne logowanie nie zapewnia.
@@ -290,7 +290,7 @@ którego natywne logowanie nie zapewnia.
 **Keycloak** federuje oba. W **User federation** dodaj providera **LDAP** dla
 swojego katalogu i włącz tam **Allow Kerberos authentication**, jeśli chcesz
 zintegrowanego logowania. Jego **group-ldap-mapper** przenosi grupy z katalogu.
-Potem daj klientowi AgenticOS mapper **Group Membership**, którego claim w tokenie
+Potem daj klientowi Inerwork mapper **Group Membership**, którego claim w tokenie
 to `groups`, i ustaw:
 
 ```bash
@@ -351,4 +351,4 @@ członkostwa nadane przez drugie, więc proces z oboma odmawia startu.
   jedyną drogą wejścia, trzymaj te adresy pod kontrolą samej firmy, tak jak
   zrobiłbyś to dla kont OIDC.
 - **Brak SAML.** Dostawca tożsamości obsługujący wyłącznie SAML może dotrzeć do
-  AgenticOS przez Keycloak, który mówi do niego po SAML, a do AgenticOS po OIDC.
+  Inerwork przez Keycloak, który mówi do niego po SAML, a do Inerwork po OIDC.

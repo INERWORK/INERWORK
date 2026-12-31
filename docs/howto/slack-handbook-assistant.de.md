@@ -1,5 +1,5 @@
 ---
-source_sha: "d1599ab21791"
+source_sha: "62ea1481a0bb"
 title: "Eine Handbuchfrage in Slack beantworten"
 description: "Setzen Sie den Dokumenten-Agent in einen Slack-Testkanal, stellen Sie dieselben Fragen und prüfen Sie, wem jeder Run gehörte."
 ---
@@ -60,7 +60,7 @@ Ein Absender, der kein Slack-Konto mit einem Mitglied verknüpft hat, bekommt in
 
 !!! info "Die Mitglieder des Kanals sind das Publikum des Dokuments"
 
-    Der Agent durchsucht die Sammlungen, die sein Spec bindet, egal wer fragt. Die eigenen Berechtigungen eines Slack-Nutzers in AgenticOS schränken das nicht ein. Wählen Sie Kanal und Sammlung gemeinsam, und testen Sie Zugriffsregeln nie mit einem privaten Dokument.
+    Der Agent durchsucht die Sammlungen, die sein Spec bindet, egal wer fragt. Die eigenen Berechtigungen eines Slack-Nutzers in Inerwork schränken das nicht ein. Wählen Sie Kanal und Sammlung gemeinsam, und testen Sie Zugriffsregeln nie mit einem privaten Dokument.
 
 Um Ihr eigenes Konto zu verknüpfen, senden Sie dem Bot eine Direktnachricht. Er antwortet mit einem Link. Öffnen Sie ihn in dem Browser, in dem Sie in der Konsole angemeldet sind, und bestätigen Sie **Dieses Konto verbinden** (Connect this account). Ab dann laufen Ihre Nachrichten als Sie, mit Ihren Berechtigungen und Ihrem Namen im Audit-Trail. Budgets bleiben die des Agents und der Organisation: Die Verknüpfung gibt Ihnen kein eigenes Ausgabenlimit. Der Link gilt fünfzehn Minuten und funktioniert einmal. Verknüpfte Konten stehen unter **Settings → Profile → Chat accounts**.
 
@@ -82,7 +82,7 @@ Antwortet der Bot, aber falsch, funktioniert der Slack-Weg. Prüfen Sie das Retr
 
 Bewahren Sie Folgendes zusammen auf, damit eine andere Person den Versuch wiederholen und vergleichen kann:
 
-- die AgenticOS-Version, die Agent-Version, das Modellprofil und die Sammlung mit ihrem Dokumentstatus;
+- die Inerwork-Version, die Agent-Version, das Modellprofil und die Sammlung mit ihrem Dokumentstatus;
 - das eingefügte Slack-Manifest, ohne Tokens, und den Transport;
 - jede Frage, die Antwort, wie sie in Slack gepostet wurde, und den passenden Run in Activity;
 - jeden Fehler, auch einen stillen Bot, und was ihn behoben hat;

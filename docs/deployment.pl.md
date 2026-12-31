@@ -1,5 +1,5 @@
 ---
-source_sha: "bd1a0be5e3c3"
+source_sha: "3eda274d773b"
 ---
 
 # Samo wdrożenie { #the-deployment-itself }
@@ -48,7 +48,7 @@ rozstrzyga null względem `APP_NAME` i `SITE` w `frontend/src/lib/`; backend
 rozstrzyga go względem `settings.PROJECT_NAME` dla poczty, którą wysyła sam.
 
 Nazwa trafia też tam, gdzie backend nazywa coś od produktu. Każde z tych miejsc
-zachowuje własną nazwę produktu, `AgenticOS`, dopóki nie ustawi się innej:
+zachowuje własną nazwę produktu, `Inerwork`, dopóki nie ustawi się innej:
 
 | Gdzie | Kiedy dociera tam zmiana nazwy |
 |---|---|
@@ -190,7 +190,7 @@ Administrator wdrożenia może wymagać weryfikacji dwuetapowej w **Administracj
 
 Administracja i udostępnianie w sesji osobistej podlegają polityce organizacji będącej właścicielem zasobu, nawet gdy wybrano inną organizację. Własne zaproszenie można nadal odrzucić, gdy MFA wymaga tylko organizacja; wymóg MFA całego wdrożenia nadal obowiązuje. Eksport własnych danych zawierający jakiekolwiek treści chronionej organizacji wymaga zweryfikowanej sesji i jest bez niej odrzucany w całości. Eksport zawierający wyłącznie metadane konta, samo członkostwo lub treści organizacji bez tego wymogu pozostaje dostępny.
 
-Istniejąca sesja bez potwierdzenia MFA daje dostęp do konfiguracji aplikacji uwierzytelniającej. Dostęp wraca po jej skonfigurowaniu lub ponownym logowaniu z MFA. Dla OIDC AgenticOS sprawdza akceptowany kontekst w tokenie ID. Istniejące klucze API i tożsamości usług zachowują swoje uprawnienia. Linki publiczne celowo dostępne anonimowo pozostają publiczne.
+Istniejąca sesja bez potwierdzenia MFA daje dostęp do konfiguracji aplikacji uwierzytelniającej. Dostęp wraca po jej skonfigurowaniu lub ponownym logowaniu z MFA. Dla OIDC Inerwork sprawdza akceptowany kontekst w tokenie ID. Istniejące klucze API i tożsamości usług zachowują swoje uprawnienia. Linki publiczne celowo dostępne anonimowo pozostają publiczne.
 
 Lista użytkowników wdrożenia oraz lista członków widoczna dla administratorów organizacji pokazują aktywację lokalnej aplikacji i wcześniejsze potwierdzenie MFA przez OIDC. Odznaka OIDC wskazuje ostatnie potwierdzenie. Kontrola dostępu opiera się na bieżącej sesji.
 

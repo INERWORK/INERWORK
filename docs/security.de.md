@@ -1,5 +1,5 @@
 ---
-source_sha: "f16b6643ffb9"
+source_sha: "922257976257"
 ---
 
 # Sicherheit { #security }
@@ -13,7 +13,7 @@ Test, der sie hält.
 Sie beschreibt, was **ist**, nicht was schön wäre. Eine Zeile ohne Mechanismus
 sagt das und verlinkt das Issue, das ihn bauen würde. Wie man eine Schwachstelle
 meldet und wie die Härtungs-Checkliste für die Produktion aussieht, steht in
-[`SECURITY.md`](https://github.com/vstorm-co/agenticos/blob/main/SECURITY.md) im
+[`SECURITY.md`](https://github.com/Forks-inc/agenticos/blob/main/SECURITY.md) im
 Wurzelverzeichnis des Repositorys; diese Seite ist alles andere, in einer Kopie.
 
 Zwei benachbarte Seiten beantworten die Fragen, die eine Prüfung als Nächstes
@@ -57,14 +57,14 @@ Telefonnummern dürfen nur für Kunden der öffentlichen Leitung gespeichert wer
 ## Was das Deployment verlässt { #what-leaves-the-deployment }
 
 Abgesehen von der [Deployment-Diagnose](configuration.md#diagnostics), die
-standardmäßig aktiv ist, ist jeder ausgehende Aufruf einer, den das Deployment
+standardmäßig aus ist, ist jeder ausgehende Aufruf einer, den das Deployment
 konfiguriert hat, und jeder ist eine Grenze, nach der die Prüfung eines Kunden
 fragen wird.
 
 | Wohin | Was | Wann |
 |---|---|---|
 | Der konfigurierte Modell-Provider | Der Prompt, die Ausgabe des Modells, Tool-Argumente und -Ergebnisse | Jeder Run — außer das Modell läuft auf der eigenen Infrastruktur des Betreibers, dann verlässt nichts das Deployment |
-| Der konfigurierte Kanal (Slack, Teams, Telegram, Mattermost, Discord, WhatsApp, Feishu / Lark, Zalo) | Die generierten Antworten des Agents — Text, Bilder und Anhänge; die von WhatsApp gehen an `graph.facebook.com`, die eines Feishu- oder Lark-Bots je nach dessen Edition an `open.feishu.cn` oder `open.larksuite.com`, die eines Zalo-Bots an `bot-api.zaloplatforms.com`, und AgenticOS speichert über einen Absender nur die Business-scoped ID, den Profilnamen und die maskierte Nummer, nie eine Nachrichten-ID oder Telefonnummer in einem Log | Immer wenn ein Agent über diesen Kanal exponiert ist; jedes `send_message` postet beim Provider (`app/services/channels/`) |
+| Der konfigurierte Kanal (Slack, Teams, Telegram, Mattermost, Discord, WhatsApp, Feishu / Lark, Zalo) | Die generierten Antworten des Agents — Text, Bilder und Anhänge; die von WhatsApp gehen an `graph.facebook.com`, die eines Feishu- oder Lark-Bots je nach dessen Edition an `open.feishu.cn` oder `open.larksuite.com`, die eines Zalo-Bots an `bot-api.zaloplatforms.com`, und Inerwork speichert über einen Absender nur die Business-scoped ID, den Profilnamen und die maskierte Nummer, nie eine Nachrichten-ID oder Telefonnummer in einem Log | Immer wenn ein Agent über diesen Kanal exponiert ist; jedes `send_message` postet beim Provider (`app/services/channels/`) |
 | Logfire | Traces, die Prompts und Ausgaben tragen, sofern der Agent nichts anderes sagt | Zwei unabhängige Pfade. Ein Observability-Token pro Agent traced diesen Agent, und sein `content`-Modus entscheidet, wie viel der Span trägt - `none` reduziert ihn auf Zeit, Tokens, Kosten und Tool-Namen (#1413). Ein deploymentweites `LOGFIRE_TOKEN` instrumentiert **jeden** Run, in der API wie im Worker (`app/core/logfire_setup.py`), mit ihm verlässt also der Inhalt jedes Agenten das Deployment, der nicht `none` verlangt hat; ein Agent, der es verlangt hat, wird auch auf diesem Tracer an eine inhaltsfreie Instrumentierung geheftet (`suppress_content`), der Modus hält also auf beiden Pfaden, und ein Spezialist dieses Agenten erbt ihn - inline geschrieben oder mitten im Run erfunden. Eine Lücke, die er nicht abdeckt: ein fehlgeschlagenes Anheften, das protokolliert und belassen wird. Keiner der beiden Pfade ist standardmäßig an. Ein gefiltertes Dazwischen gibt es bewusst nicht - ein teilweise bereinigter Export ist eine Zusicherung, die niemand prüfen kann ([#1616](https://github.com/vstorm-co/agenticos/issues/1616)) |
 | MCP-Server | Tool-Aufrufe und ihre Argumente | Nur für die Tools, an die ein Agent gebunden ist |
 | Ein Websuche-Anbieter (Tavily, DuckDuckGo) | Die Suchanfrage | Nur wenn die Such-Capability gewährt ist |
@@ -72,7 +72,7 @@ fragen wird.
 | Der Kartenkachelserver, den `VISUAL_MAP_TILES` nennt | Von diesem Deployment, nie von einer Seite: die Koordinaten jeder Kachel, die eine Karte zeigt und die noch nicht im Cache liegt | Nur wenn die Einstellung gesetzt ist und jemand eine Karte öffnet. Eine Seite schickt dem Deployment drei Zahlen, jede gegen ihre Zoomstufe geprüft; Adresse und Schlüssel des Servers bleiben auf dem Server ([Apps](artifacts.md#how-the-page-is-isolated)) |
 | Ein Realtime-Sprach-Provider (OpenAI, Azure OpenAI, Google, xAI) | Während eines [Sprachanrufs](voice.md): das Audio des Anrufers, die Anweisungen des Agents, Tool-Definitionen und -Ergebnisse sowie die früheren Züge der Unterhaltung als Text, wenn ein Anruf beginnt oder sich neu verbindet | Nur für einen Agent, dessen Abschnitt „Sprachgespräche“ diesen Provider benennt, solange ein Anruf offen ist. Hier wird kein Audio gespeichert; was der Provider behält, regelt Ihre Vereinbarung mit ihm |
 | Ein Speech-to-Text-Provider | Eine Aufnahme: eine Sprachnachricht aus einem Kanal, ein Diktat in `/chat` oder die eines Besuchers auf einer gehosteten Seite oder einem Widget, die auf `server` stehen | Immer wenn eine transkribiert wird. Das Diktat eines Besuchers ist anonym und liegt außerhalb jedes Modell-Budgets, begrenzt wird es also durch das Rate-Limit des Links mal das längste Diktat. Standardmäßig ist ein Diktat rohes PCM, dessen Samples gezählt und über dem Limit vor dem Senden abgelehnt werden, diese Grenze ist also exakt; ein Deployment, das [komprimiertes Audio annimmt](deployment.md#what-a-dictation-may-be-uploaded-as), liest die Länge stattdessen aus dem Header der Datei, den eine von Hand gebaute Datei zu kurz angeben kann - [Kanäle](channels.md#dictation-on-a-widget-or-a-hosted-page) rechnet den schlimmsten Fall in beiden Fällen durch. Bei `browser` schickt der Browser des Besuchers das Audio stattdessen an seinen eigenen Anbieter, und nichts geht hier durch |
-| Der Diagnose-Kollektor | Version, Zustand von Datenbank und Worker, grobe Nutzungszähler, Zähler fehlgeschlagener Runs, Jobs und Ingestionen nach geschlossenen Kategorien und ein pseudonymes Aktivitätssignal; nie Prompts, Konversationen, Dateinamen, Kontonamen, E-Mail-Adressen, Provider-Schlüssel oder Ausnahmemeldungen | Stündlich vom Worker und, von jedem Browser oder jeder App, solange jemand aktiv ist; aus mit `DIAGNOSTICS_ENABLED=false`, oder an einen Kollektor, den Sie betreiben, mit `DIAGNOSTICS_COLLECTOR_URL` ([Konfiguration](configuration.md#diagnostics)) |
+| Der Diagnose-Kollektor | Version, Zustand von Datenbank und Worker, grobe Nutzungszähler, Zähler fehlgeschlagener Runs, Jobs und Ingestionen nach geschlossenen Kategorien und ein pseudonymes Aktivitätssignal; nie Prompts, Konversationen, Dateinamen, Kontonamen, E-Mail-Adressen, Provider-Schlüssel oder Ausnahmemeldungen | Stündlich vom Worker und, von jedem Browser oder jeder App, solange jemand aktiv ist; erst nach dem Einschalten, an einen Kollektor, den Sie betreiben ([Konfiguration](configuration.md#diagnostics)) |
 
 ## Was wo verschlüsselt ist { #what-is-encrypted-where }
 
@@ -715,7 +715,7 @@ und kein Vorschlag.
   selben Atemzug ihre Lücken: der Manipulationsnachweis verlinkt das Issue, das
   ihn bauen würde.
 - Schwachstellen meldest du und die Härtungs-Checkliste führst du aus über
-  [`SECURITY.md`](https://github.com/vstorm-co/agenticos/blob/main/SECURITY.md);
+  [`SECURITY.md`](https://github.com/Forks-inc/agenticos/blob/main/SECURITY.md);
   lies [Datenschutz](data-protection.md) und [Lizenzen](licenses.md) neben dieser
   Seite.
 
@@ -729,8 +729,8 @@ Prüfen Sie den vorgesehenen Digest, den GitHub-Aussteller und die genaue Workfl
 IMAGE_DIGEST=sha256:...
 cosign verify \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity https://github.com/vstorm-co/agenticos/.github/workflows/images.yml@refs/heads/main \
-  "ghcr.io/vstorm-co/agenticos-backend@$IMAGE_DIGEST"
+  --certificate-identity https://github.com/Forks-inc/agenticos/.github/workflows/images.yml@refs/heads/main \
+  "ghcr.io/forks-inc/agenticos-backend@$IMAGE_DIGEST"
 ```
 
 Compose und das Deployment-Skript erzwingen die Signaturprüfung nicht automatisch. Ein Verifikationsfehler muss die vom Betreiber gesteuerte Bereitstellung stoppen. Release-SBOMs bleiben separate Inventardokumente.

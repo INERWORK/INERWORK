@@ -1,5 +1,5 @@
 ---
-source_sha: "e147a4c780da"
+source_sha: "9f85327c5614"
 ---
 
 # Einen Event-Trigger einrichten { #setting-up-an-event-trigger }
@@ -257,7 +257,7 @@ Diese Verfahren authentifizieren keinen Zeitstempel; abgefangene Anfragen sind e
 
 Shopify und Hookdeck senden normalerweise kein `X-Delivery-ID`; Wiederholungen können daher erneut auslösen. Ihre eigenen Delivery-IDs prüft dieser Trigger nicht. Body-Signaturen binden weder Ziel-URL noch Provider-Header: Verwenden Sie für jede Vertrauensgrenze ein eigenes Secret und verlassen Sie sich zur Autorisierung nicht auf unsignierte Shop- oder Topic-Header. Shopifys App-Secret kann für mehrere Shops gelten; verwenden Sie diesen Modus nicht, wenn die Signatur den Shop oder das Abonnement nachweisen muss.
 
-Rotate erzeugt ein neues AgenticOS-Secret; ein vom Provider ausgestellter Ersatz lässt sich nicht einsetzen. Erstellen Sie bei einem Provider-Secret einen neuen Trigger und ändern Sie nach dem Secret-Wechsel die URL beim Provider. Hookdecks zweite Signatur bei verzögerter Rotation wird nicht geprüft.
+Rotate erzeugt ein neues Inerwork-Secret; ein vom Provider ausgestellter Ersatz lässt sich nicht einsetzen. Erstellen Sie bei einem Provider-Secret einen neuen Trigger und ändern Sie nach dem Secret-Wechsel die URL beim Provider. Hookdecks zweite Signatur bei verzögerter Rotation wird nicht geprüft.
 
 !!! danger "Die Signatur ist keine Zierde"
 
@@ -542,7 +542,7 @@ Text wird als Teil der Adresse gesucht. DMARC authentifiziert keinen Anzeigename
 ## Linear { #linear }
 
 1. Erzeugen Sie ein starkes Signatur-Secret und halten Sie es geheim. Erstellen Sie
-   in AgenticOS einen Event-Trigger mit Quelle **Linear** und geben Sie das Secret ein.
+   in Inerwork einen Event-Trigger mit Quelle **Linear** und geben Sie das Secret ein.
    Kopieren Sie dessen Webhook-URL.
 2. Verwenden Sie die Mutation `webhookCreate` der GraphQL-API von Linear mit dieser URL
    und demselben `secret`. Geben Sie mindestens einen Eintrag in `resourceTypes` und
@@ -551,13 +551,13 @@ Text wird als Teil der Adresse gesucht. DMARC authentifiziert keinen Anzeigename
 
 Alternativ erstellen Sie einen deaktivierten Linear-Webhook mit einer vorläufigen
 öffentlichen HTTPS-URL und kopieren dessen erzeugtes Secret in einen neuen Linear-Trigger
-in AgenticOS. Setzen Sie dann mit `webhookUpdate` in Linear die Trigger-URL und aktivieren
+in Inerwork. Setzen Sie dann mit `webhookUpdate` in Linear die Trigger-URL und aktivieren
 Sie die Zustellung. Verwenden Sie keinen vorläufigen Endpunkt, den Sie nicht kontrollieren.
 Diese Einrichtungswege wurden nicht mit echten Linear-Zustellungen getestet.
 
 Die API unterstützt zusätzlich optionale Filter `event_types` und `actions` in `event_config`.
 
-AgenticOS prüft `Linear-Signature` über den exakten Body und kontrolliert, ob der
+Inerwork prüft `Linear-Signature` über den exakten Body und kontrolliert, ob der
 im Body signierte `webhookTimestamp` höchstens 60 Sekunden abweicht. `200` heißt
 angenommen oder nichts zu tun, nicht dass der Agent fertig ist. Identische Bodys
 werden bei verfügbarem Redis 15 Minuten lang dedupliziert.
@@ -717,10 +717,10 @@ von der Plattform beim Anlegen hinzugefügt.
 
 ```bash
 uv run agenticos cmd github-app-setup --base-url https://agents.example.com \
-  --org ORGANIZATION_UUID --name "AgenticOS triggers" --github-org YOUR_GITHUB_ORG
+  --org ORGANIZATION_UUID --name "Inerwork triggers" --github-org YOUR_GITHUB_ORG
 ```
 
-Der Befehl fragt nach einem kurzlebigen AgenticOS-Zugriffstoken mit `secrets:view` und `secrets:edit`
+Der Befehl fragt nach einem kurzlebigen Inerwork-Zugriffstoken mit `secrets:view` und `secrets:edit`
 (verdeckte Eingabe oder `--access-token-file`) und erstellt ein temporäres
 Registrierungsformular. Öffnen Sie es im Browser und bestätigen Sie die private
 App auf GitHub. Der zustandsgebundene Callback lauscht nur auf localhost; PEM und
@@ -1022,7 +1022,7 @@ hindurch:
 - Die Signatur ist ein `HMAC-SHA256` über die **exakten rohen Bytes**, im Schema
   des jeweiligen Providers, und sie ist das, was eine Zustellung authentisch macht
   statt bloß korrekt adressiert. Verwenden Sie dasselbe Signatur-Secret beim Provider und
-  in AgenticOS.
+  in Inerwork.
 - Eine Erfolgsantwort (`202`, bei Linear `200`) bedeutet **angenommen**, nicht fertig. Lesen Sie den Run in Aktivität.
 - **Postfächer, Dateien und Kalender werden abgefragt**, sie haben also überhaupt
   keine URL und kein Secret - verbinden Sie das Konto, und das ist die Einrichtung.

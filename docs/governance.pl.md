@@ -1,5 +1,5 @@
 ---
-source_sha: "5235b9fbf7a5"
+source_sha: "08a1bd36b700"
 ---
 
 # Governance { #governance }
@@ -51,7 +51,7 @@ Rutyny GitHub pokazują filtr autorów przy tworzeniu i edycji triggerów issue,
 pull requestów i komentarzy. **Członkowie repozytorium (domyślnie)** dopuszcza
 `OWNER`, `MEMBER` i `COLLABORATOR`; **Członkowie i contributorzy** dopuszcza też
 `CONTRIBUTOR`. **Każdy** obejmuje osoby wnoszące pierwszy wkład i innych
-zgłaszających. To powiązania autorów w GitHub, a nie role organizacji AgenticOS.
+zgłaszających. To powiązania autorów w GitHub, a nie role organizacji Inerwork.
 Boty i jawnie wykluczony login podłączonego konta pozostają zablokowane w każdej
 opcji. Filtr autorów nie dotyczy pushy, runów workflow ani wydań. Istniejące rutyny
 zachowują swoją politykę; brak `authors` w konfiguracji nadal oznacza `members`.
@@ -102,7 +102,7 @@ Formularz rutyny pozwala ustawić lub usunąć datę zakończenia. Data używa p
 
 Rutyna przed każdym narzędziem ponownie sprawdza twórcę, aktywne członkostwo, rolę i granty uruchamiania, także w delegacjach i po zatwierdzeniu. Pauza, usunięcie, wygaśnięcie, cofnięcie zgody na osobiste konta lub zmiana tych uprawnień odmawia kolejnych wywołań. Kontrola nie cofa efektu już wysłanego do zewnętrznej usługi. Migracja `0260_routine_run_origin` zachowuje pochodzenie po usunięciu rutyny; starszy zaparkowany harmonogram, który utracił pochodzenie, jest odrzucany zamiast pożyczać uprawnienia zatwierdzającego.
 
-Wbudowany serwer MCP AgenticOS wymaga opcji **Uruchamiaj jako ja**, również gdy używa go opublikowany delegat. Bez tożsamości użytkownika przegląd dostępu i tworzenie procedury odrzucają tę konfigurację z jasnym wyjaśnieniem. Włącz tę opcję albo usuń powiązanie platformowego MCP z agenta i jego delegatów. Platforma nigdy nie pożycza automatycznie tożsamości twórcy.
+Wbudowany serwer MCP Inerwork wymaga opcji **Uruchamiaj jako ja**, również gdy używa go opublikowany delegat. Bez tożsamości użytkownika przegląd dostępu i tworzenie procedury odrzucają tę konfigurację z jasnym wyjaśnieniem. Włącz tę opcję albo usuń powiązanie platformowego MCP z agenta i jego delegatów. Platforma nigdy nie pożycza automatycznie tożsamości twórcy.
 
 Historia procedury pokazuje też zablokowane i nieudane próby zakończone przed utworzeniem runu agenta. Każda ma czas, etap i wskazówkę naprawy. Nie naliczają kosztów modelu ani nie zawierają promptów, błędów dostawcy lub poświadczeń. Rekordy pozostają do usunięcia procedury lub organizacji. Błąd dostarczenia powiadomienia nie usuwa historii. Zadanie workera fire-trigger zapisuje osobny wynik zablokowany lub nieudany; zakończenie zadania kolejki nie oznacza poprawnego uruchomienia agenta.
 
@@ -666,7 +666,7 @@ wydatki umierają razem z jego procesem.
 ### Praca z własnej inicjatywy { #proactive-work }
 
 Runy, które przygotowują nocne sugestie, są zapisywane pod opublikowanym agentem
-startowym **AgenticOS** organizacji (slug `agenticos`), żeby każdy miał wiersz, koszt i
+startowym **Inerwork** organizacji (slug `agenticos`), żeby każdy miał wiersz, koszt i
 ślad. Agent startowy się nie wykonuje i nie wybiera modelu: każdy taki run niesie
 [rolę systemową](#system-agents), która wykonała pracę. Model i limity wybierasz w
 **Organizacja → AI i usługi**, na karcie **Codzienny briefing i sugestie**.
@@ -890,7 +890,7 @@ unieważnia stary token przekazania. Inne błędy czatu są końcowe. E-mail i p
 zachowują swoje reguły ponawiania.
 
 Powiadomienia Slack używają ograniczonych bloków zwykłego tekstu i przycisku
-**Open in AgenticOS** do tej samej autoryzowanej sprawy w konsoli. Nazwy i treść
+**Open in Inerwork** do tej samej autoryzowanej sprawy w konsoli. Nazwy i treść
 nie tworzą wzmianek ani automatycznych podglądów. Osoba bez prawa decyzji otrzymuje
 tylko informację o oczekiwaniu, bez odnośnika do decyzji. Dostarczenie oznacza
 przyjęcie przez platformę; potwierdzenie pozostaje jawną decyzją we wspólnej sprawie.
@@ -959,7 +959,7 @@ co wywołanie robi teraz, łącznie z zatwierdzeniami samego agenta.
 **Agenci-delegaci** to jeszcze jeden wiersz, dla delegatów jako całości: ich
 narzędzia, które coś zmieniają, pytają, chyba że ustawiono **Działaj swobodnie**, co wymaga
 tego samego uprawnienia i ustawienia organizacji. Delegatów nie konfiguruje się
-narzędzie po narzędziu. Zapisy do Virtual Tables w AgenticOS działają w granicach
+narzędzie po narzędziu. Zapisy do Virtual Tables w Inerwork działają w granicach
 aktualnych uprawnień do tabel i operacji; jawna polityka zatwierdzania agenta nadal
 ich dotyczy. Code mode pozostaje wyłączony dla rutyn.
 
@@ -1108,7 +1108,7 @@ miesiącu i ostatnimi wykonaniami.
 
 Nocny przegląd czyta pamięć profilu osoby, jej pamięć z agentem startowym i starsze notatki. Żeby zaproponować rutynę, wystarczy jedna wyraźna prośba o automatyzację albo ta sama prośba w dwóch różnych tygodniach. Każda propozycja cytuje swoje źródło i jest porównywana z wcześniejszymi propozycjami oraz istniejącymi rutynami. Memory maintenance porównuje aktualne wpisy w zakresie rozmowy i wymaga cytatu z wypowiedzi użytkownika przed zapisem. Wiadomość danej osoby czyta tak, jak zostawił ją wejściowy [guardrail](reference/capabilities.md#guardrails) agenta, do którego ją wysłano, a pomija tę, którą guardrail odrzucił.
 
-Utrzymanie pamięci nie wymaga startowego agenta AgenticOS. Przebieg zachowuje agenta źródłowego jako referencję zapisu i jest rozliczany jako `memory_maintenance`; wykonują się wyłącznie platformowe instrukcje ekstrakcji na modelu wybranym dla roli. Usunięcie lub wycofanie publikacji agenta startowego nie wyłącza ekstrakcji innych opublikowanych agentów.
+Utrzymanie pamięci nie wymaga startowego agenta Inerwork. Przebieg zachowuje agenta źródłowego jako referencję zapisu i jest rozliczany jako `memory_maintenance`; wykonują się wyłącznie platformowe instrukcje ekstrakcji na modelu wybranym dla roli. Usunięcie lub wycofanie publikacji agenta startowego nie wyłącza ekstrakcji innych opublikowanych agentów.
 
 Rolę się wyłącza, nie usuwa. **Utrzymanie pamięci** wymaga wybranego modelu i
 respektuje własny budżet miesięczny oraz limit organizacji. Czyta zakończone tury,
@@ -1270,7 +1270,7 @@ Dwa agregaty biorą drugą stronę i oba są pytaniami o jednego agenta:
 | `?group_by=version` — karta porównania wersji | **włączone.** Specjalista, który wykonuje się wyłącznie jako delegat, inaczej nie miałby czego porównywać między swoimi wersjami. `include_delegations=false` je pomija, na potrzeby kart nad listą, która też je pomija |
 
 Agenta z `agents_on_duty` karta nigdy nie wymienia wśród bezczynnych: działa na nim czyjaś
-włączona obserwacja albo jest to **AgenticOS**, pod którym platforma zapisuje własną pracę.
+włączona obserwacja albo jest to **Inerwork**, pod którym platforma zapisuje własną pracę.
 
 Niezmiennik, który przeżywa w obu wariantach: segmenty pierścienia wyników dalej
 sumują się do `total_runs`, a jego segment `awaiting_approval` dalej liczy te
@@ -1953,7 +1953,7 @@ wstrzymany. Wywołanie, które system kończy później, na przykład eksport, o
 wyniku zadanie da znać, nadal na to czeka.
 Przejrzane uprawnienie rutyny nadal uruchamia to, co nazywa; wywołanie, które zawsze
 pyta, zostaje odrzucone. Agenci utworzeni z szablonu lub przez **Nowy agent**, w tym
-AgenticOS, zaczynają od `continue`; zmienia to przełącznik Buildera **Czekaj na
+Inerwork, zaczynają od `continue`; zmienia to przełącznik Buildera **Czekaj na
 zatwierdzenie, gdy nikt nie śledzi przebiegu**. Czaty, kanały, API i kroki workflowu
 zawsze czekają.
 
@@ -2302,7 +2302,7 @@ przekazuje to osobie. Klient pyta swoją osobę przed każdym `decide_approval`.
 
 ### Jedno zatwierdzenie dla planu { #plan-approval }
 
-Gdy prośba wymaga kilku zapisów na platformie, agent AgenticOS najpierw pokazuje
+Gdy prośba wymaga kilku zapisów na platformie, agent Inerwork najpierw pokazuje
 plan przez `propose_plan`: każdy obiekt, czy jest nowy, zmieniany, użyty ponownie
 czy usuwany, narzędzie i dokładne argumenty każdego zapisu oraz tygodniowy koszt
 działania. To wywołanie niczego nie zmienia i zawsze pyta.
@@ -3298,7 +3298,7 @@ monitorowania w trybie odczytu. Trigger określa, _kiedy_ uruchomić rutynę;
 wariant monitorujący ogranicza, _co_ może zrobić. Jedna odpowiedzialność powinna
 mieć jedną rutynę, bez dublowania obserwacji i zadania czasowego dla tej samej poczty.
 
-Ustalenia trafiają do Inboxu wyłącznie przez narzędzie MCP AgenticOS `publish_inbox_finding`. Każda rutyna i monitor dostają je automatycznie, również bez powiązania platformy. Niejawny klucz raportowania nie ma ogólnych uprawnień platformy: jest przypisany do jednego aktywnego przebiegu i publikuje tylko dla właściciela rutyny. Nie może wskazać innego odbiorcy, czytać prywatnego Inboxu ani administrować organizacją. Każdy zapis sprawdza członkostwo, zgodę na źródła, wstrzymanie i wygaśnięcie. Monitor musi najpierw poprawnie odczytać źródło; nierozwiązany błąd odczytu blokuje publikację. Pilność respektuje ustawienie właściciela monitora.
+Ustalenia trafiają do Inboxu wyłącznie przez narzędzie MCP Inerwork `publish_inbox_finding`. Każda rutyna i monitor dostają je automatycznie, również bez powiązania platformy. Niejawny klucz raportowania nie ma ogólnych uprawnień platformy: jest przypisany do jednego aktywnego przebiegu i publikuje tylko dla właściciela rutyny. Nie może wskazać innego odbiorcy, czytać prywatnego Inboxu ani administrować organizacją. Każdy zapis sprawdza członkostwo, zgodę na źródła, wstrzymanie i wygaśnięcie. Monitor musi najpierw poprawnie odczytać źródło; nierozwiązany błąd odczytu blokuje publikację. Pilność respektuje ustawienie właściciela monitora.
 
 Agent podaje stałe identyfikatory elementu i rewizji, kontekst oraz pełny zamówiony szkic. Niezmieniona rewizja nie tworzy kolejnej karty; nowa aktualizuje tę samą rozmowę roboczą i otwiera sprawę ponownie, a wyciszenie nadal obowiązuje. Przebieg publikuje najwyżej osiem ustaleń. Odpowiedź końcowa zostaje w logu lub jawnie wybranym czacie; nie jest parsowana na karty Inboxu. Stare pole `result_mode` pozostaje odczytywalne, lecz nie wybiera już automatycznego dostarczania strukturalnego. Gdy nie ma zmian, nie publikuj karty, chyba że monitor ma raportować każde sprawdzenie.
 

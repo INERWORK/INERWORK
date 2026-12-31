@@ -1,22 +1,22 @@
 ---
-title: "AgenticOS vs OpenClaw"
-seo_title: "AgenticOS vs OpenClaw and NemoClaw: agents for a company"
-description: "OpenClaw is an open-source personal agent; NVIDIA NemoClaw hardens it for companies. Compare them with AgenticOS: many governed agents, built in a browser."
+title: "Inerwork vs OpenClaw"
+seo_title: "Inerwork vs OpenClaw and NemoClaw: agents for a company"
+description: "OpenClaw is an open-source personal agent; NVIDIA NemoClaw hardens it for companies. Compare them with Inerwork: many governed agents, built in a browser."
 ---
 
-# AgenticOS vs OpenClaw
+# Inerwork vs OpenClaw
 
-OpenClaw is an open-source personal AI agent, among the most-starred projects on GitHub: one assistant that runs on your own machine or server, with skills written by its community. NVIDIA's NemoClaw is a distribution of it for companies, adding credential isolation, sandboxed skills, network policies, audit and role-based access. AgenticOS starts where a company starts: many agents for many teams, built in a browser, with permissions, budgets, approvals and an audit log from the first install.
+OpenClaw is an open-source personal AI agent, among the most-starred projects on GitHub: one assistant that runs on your own machine or server, with skills written by its community. NVIDIA's NemoClaw is a distribution of it for companies, adding credential isolation, sandboxed skills, network policies, audit and role-based access. Inerwork starts where a company starts: many agents for many teams, built in a browser, with permissions, budgets, approvals and an audit log from the first install.
 
-If you want one personal assistant you run yourself, OpenClaw is the obvious open-source choice. If a company needs agents for its teams, governed and shared, AgenticOS is built for that, and is open source too.
+If you want one personal assistant you run yourself, OpenClaw is the obvious open-source choice. If a company needs agents for its teams, governed and shared, Inerwork is built for that, and is open source too.
 
-Maintained by the AgenticOS team. Sources checked 21 October 2026. AgenticOS baseline: v1.10.0. OpenClaw and NemoClaw scope: public reporting on the projects, including NVIDIA's announcement of 16 March 2026, not a tested deployment.
+Maintained by the Inerwork team. Sources checked 21 October 2026. Inerwork baseline: v1.10.0. OpenClaw and NemoClaw scope: public reporting on the projects, including NVIDIA's announcement of 16 March 2026, not a tested deployment.
 
-AgenticOS feature statements refreshed on 27 November 2026 against v1.95.0. The vendor source-check date above is unchanged; this is not a fresh vendor pricing audit.
+Inerwork feature statements refreshed on 27 November 2026 against v1.95.0. The vendor source-check date above is unchanged; this is not a fresh vendor pricing audit.
 
 ## At a glance
 
-| Area | OpenClaw / NemoClaw | AgenticOS |
+| Area | OpenClaw / NemoClaw | Inerwork |
 | --- | --- | --- |
 | What you get | One personal agent; NemoClaw hardens it for companies | Any number of agents, each a versioned spec, for many teams |
 | Who builds | The person who runs it, in files and skills | Anyone with the right role, in a browser; engineers extend it in Python |
@@ -26,39 +26,39 @@ AgenticOS feature statements refreshed on 27 November 2026 against v1.95.0. The 
 | Governance | Minimal in OpenClaw; credential isolation, audit and RBAC in NemoClaw | Six roles and per-resource grants, approvals, budgets before each model request, a tamper-evident audit log |
 | Multi-tenant | One person | Organizations isolated in one deployment |
 
-## Where AgenticOS goes further
+## Where Inerwork goes further
 
 ### Built for a company, not a person
 
-OpenClaw is one person's assistant. AgenticOS runs [organizations](../permissions.md#the-built-in-roles) with roles and grants, so an HR agent, a sales agent and a support agent live side by side, each visible to the people it is for.
+OpenClaw is one person's assistant. Inerwork runs [organizations](../permissions.md#the-built-in-roles) with roles and grants, so an HR agent, a sales agent and a support agent live side by side, each visible to the people it is for.
 
 ### Governance in the open-source product
 
-Reporting on OpenClaw counted tens of thousands of instances exposed to the internet and community skills with security flaws, which is the gap NemoClaw exists to close. In AgenticOS, [approvals](../governance.md#approvals), [budgets](../governance.md#enforcement-is-before-the-request), the [vault](../secrets.md) and the [audit log](../governance.md#audit) are in the Apache-2.0 product, and the [sandbox](../sandbox.md) runs code apart from the platform.
+Reporting on OpenClaw counted tens of thousands of instances exposed to the internet and community skills with security flaws, which is the gap NemoClaw exists to close. In Inerwork, [approvals](../governance.md#approvals), [budgets](../governance.md#enforcement-is-before-the-request), the [vault](../secrets.md) and the [audit log](../governance.md#audit) are in the Apache-2.0 product, and the [sandbox](../sandbox.md) runs code apart from the platform.
 
 ### Built in a browser
 
-An OpenClaw assistant is configured in files. An AgenticOS agent is built in the console - instructions, model, tools, knowledge, budget - and published in versions that answer in web chat, Slack, Microsoft Teams, Telegram, Mattermost, email, SMS, a widget and the API.
+An OpenClaw assistant is configured in files. An Inerwork agent is built in the console - instructions, model, tools, knowledge, budget - and published in versions that answer in web chat, Slack, Microsoft Teams, Telegram, Mattermost, email, SMS, a widget and the API.
 
 ## When OpenClaw is enough
 
 - You want one personal assistant on your own machine, and you are comfortable securing it yourself.
 - Its community skills cover what you need.
-- For a company deployment of OpenClaw itself, NemoClaw adds the controls AgenticOS ships with.
+- For a company deployment of OpenClaw itself, NemoClaw adds the controls Inerwork ships with.
 
 ## Frequently asked questions
 
-### Is AgenticOS like OpenClaw?
+### Is Inerwork like OpenClaw?
 
-Both are open source and run on your own infrastructure. OpenClaw is one personal agent; AgenticOS runs many agents for a company's teams, with roles, budgets, approvals and an audit log built in.
+Both are open source and run on your own infrastructure. OpenClaw is one personal agent; Inerwork runs many agents for a company's teams, with roles, budgets, approvals and an audit log built in.
 
-### Is AgenticOS an alternative to NemoClaw?
+### Is Inerwork an alternative to NemoClaw?
 
-For a company that wants governed agents it hosts itself, yes. NemoClaw hardens one personal agent for enterprise use; AgenticOS is built around many agents, teams and permissions from the start.
+For a company that wants governed agents it hosts itself, yes. NemoClaw hardens one personal agent for enterprise use; Inerwork is built around many agents, teams and permissions from the start.
 
 ## Related comparisons
 
-[AgenticOS vs Grok Bot](grok-bot.md) · [AgenticOS vs OpenCode](opencode.md) · [AgenticOS vs Dify](dify.md) · [All comparisons](comparison.md)
+[Inerwork vs Grok Bot](grok-bot.md) · [Inerwork vs OpenCode](opencode.md) · [Inerwork vs Dify](dify.md) · [All comparisons](comparison.md)
 
 ## Sources
 

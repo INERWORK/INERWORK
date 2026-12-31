@@ -1,5 +1,5 @@
 ---
-source_sha: "e147a4c780da"
+source_sha: "9f85327c5614"
 ---
 
 # Configurar un trigger de evento { #setting-up-an-event-trigger }
@@ -253,7 +253,7 @@ Estos modos no autentican una marca de tiempo, por lo que se pueden repetir soli
 
 Shopify y Hookdeck no suelen enviar `X-Delivery-ID`, así que los reintentos pueden ejecutar el trigger otra vez. Este trigger no comprueba sus ID de entrega. Las firmas del cuerpo no vinculan la URL de destino ni las cabeceras del proveedor: usa un secreto distinto por límite de confianza y no autorices entregas con cabeceras de tienda o tema sin firmar. El secreto de la aplicación Shopify puede compartirse entre tiendas; no uses este modo si la firma debe demostrar la tienda o suscripción de origen.
 
-Rotate genera un secreto nuevo de AgenticOS; no permite instalar uno emitido por el proveedor. Si el proveedor controla el secreto, crea un trigger nuevo y actualiza su URL en el proveedor después del cambio. No se comprueba la segunda firma de Hookdeck durante una rotación diferida.
+Rotate genera un secreto nuevo de Inerwork; no permite instalar uno emitido por el proveedor. Si el proveedor controla el secreto, crea un trigger nuevo y actualiza su URL en el proveedor después del cambio. No se comprueba la segunda firma de Hookdeck durante una rotación diferida.
 
 !!! danger "La firma no es un adorno"
 
@@ -522,21 +522,21 @@ texto se busca dentro de la dirección. DMARC no autentica el nombre visible.
 
 ## Linear { #linear }
 
-1. Genera un secreto de firma robusto y mantenlo privado. En AgenticOS, crea un
+1. Genera un secreto de firma robusto y mantenlo privado. En Inerwork, crea un
    trigger de evento con la fuente **Linear** e introduce ese secreto. Copia la URL del webhook.
 2. Usa la mutación `webhookCreate` de la API GraphQL de Linear con esa URL y el mismo
    `secret`. Indica al menos una entrada en `resourceTypes` y un `teamId` o
    `allPublicTeams: true`. Consulta los campos en el [esquema de webhooks de Linear](https://github.com/linear/linear/blob/master/packages/sdk/src/schema.graphql).
 
 También puedes crear un webhook de Linear desactivado con una URL HTTPS pública
-temporal, copiar su secreto generado a un trigger nuevo de Linear en AgenticOS y usar
+temporal, copiar su secreto generado a un trigger nuevo de Linear en Inerwork y usar
 `webhookUpdate` en Linear para establecer la URL del trigger y activar las entregas.
 No uses un endpoint temporal que no controles. Estas formas de configuración no se
 han probado con entregas reales de Linear.
 
 La API también admite filtros opcionales `event_types` y `actions` en `event_config`.
 
-AgenticOS verifica `Linear-Signature` sobre el cuerpo exacto y comprueba que el
+Inerwork verifica `Linear-Signature` sobre el cuerpo exacto y comprueba que el
 `webhookTimestamp` firmado en el cuerpo esté dentro de 60 segundos. `200` indica
 una entrega aceptada o sin trabajo, no que el agent haya terminado. Los cuerpos
 idénticos se deduplican durante 15 minutos mientras Redis esté disponible.
@@ -692,10 +692,10 @@ plataforma al crearlo.
 
 ```bash
 uv run agenticos cmd github-app-setup --base-url https://agents.example.com \
-  --org ORGANIZATION_UUID --name "AgenticOS triggers" --github-org YOUR_GITHUB_ORG
+  --org ORGANIZATION_UUID --name "Inerwork triggers" --github-org YOUR_GITHUB_ORG
 ```
 
-El comando pide un token temporal de AgenticOS con `secrets:view` y `secrets:edit` (entrada oculta
+El comando pide un token temporal de Inerwork con `secrets:view` y `secrets:edit` (entrada oculta
 o `--access-token-file`) y crea un formulario temporal de registro. Ábrelo en el
 navegador y aprueba la aplicación privada en GitHub. El callback vinculado al
 estado solo escucha en localhost; el PEM y el secreto del webhook van directamente
@@ -981,7 +981,7 @@ cualquier relé alojado - no pueden ver tu máquina. Dos maneras de salvarlo:
   el secreto es una credencial. Cambiar el secreto de Linear requiere un trigger nuevo.
 - La firma es un `HMAC-SHA256` sobre los **bytes crudos exactos**, en el esquema
   de cada provider, y es lo que hace que una entrega sea auténtica y no solo esté
-  bien dirigida. Usa el mismo secreto de firma en el provider y en AgenticOS.
+  bien dirigida. Usa el mismo secreto de firma en el provider y en Inerwork.
 - Una respuesta de éxito (`202`, o `200` para Linear) significa **aceptado**, no terminado. Lee el run en Activity.
 - **Los buzones, los archivos y los calendarios se sondean**, así que no tienen
   URL ni secreto alguno - conecta la cuenta y ese es todo el montaje.

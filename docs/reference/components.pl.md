@@ -1,10 +1,10 @@
 ---
-source_sha: "767b18fe1f07"
+source_sha: "e1763b59f35b"
 ---
 
 # Inwentarz komponentów { #the-component-inventory }
 
-Z czego składa się wdrożenie AgenticOS: części pisane w tym projekcie,
+Z czego składa się wdrożenie Inerwork: części pisane w tym projekcie,
 zewnętrzne pakiety, od których zależą, obrazy, w których działają, zasoby, które
 dostarczają, oraz modele i usługi podłączane przez operatora później. To czytelna
 połowa SBOM-u wydania i odpowiedź na pytanie „co jest w środku”, gdy pada ono
@@ -24,7 +24,7 @@ dokumenty [CycloneDX](https://cyclonedx.org/) — po jednym na obraz **na
 architekturę**, bo opublikowany tag jest listą manifestów, a oba warianty nie
 zawierają tych samych pakietów. Dowody licencyjne dla każdego
 komponentu znajdziesz w
-[`THIRD_PARTY_NOTICES.md`](https://github.com/vstorm-co/agenticos/blob/main/THIRD_PARTY_NOTICES.md),
+[`THIRD_PARTY_NOTICES.md`](https://github.com/Forks-inc/agenticos/blob/main/THIRD_PARTY_NOTICES.md),
 a przegląd tego, do czego te licencje zobowiązują — w [Licencjach i notach
 o oprogramowaniu firm trzecich](../licenses.md).
 
@@ -41,9 +41,9 @@ czytać oba z tego samego tagu, a nie z `main`.
 | `sbom-api-amd64.cdx.json`, `sbom-api-arm64.cdx.json` | zasoby wydania GitHub | tag `v*`, do którego są dołączone |
 | `sbom-frontend-amd64.cdx.json`, `sbom-frontend-arm64.cdx.json` | tam samo | tak samo |
 | `sbom-browser-amd64.cdx.json`, `sbom-browser-arm64.cdx.json` | tam samo | tak samo |
-| `ghcr.io/vstorm-co/agenticos-backend` | GHCR | `<version>`, `latest`, `edge`, `sha-<short>` |
-| `ghcr.io/vstorm-co/agenticos-frontend` | GHCR | tak samo |
-| `ghcr.io/vstorm-co/agenticos-browser` | GHCR | tak samo |
+| `ghcr.io/forks-inc/agenticos-backend` | GHCR | `<version>`, `latest`, `edge`, `sha-<short>` |
+| `ghcr.io/forks-inc/agenticos-frontend` | GHCR | tak samo |
+| `ghcr.io/forks-inc/agenticos-browser` | GHCR | tak samo |
 | `THIRD_PARTY_NOTICES.md` | repozytorium, na tym tagu | pliki lock w tym commicie |
 
 ## Komponenty pisane w tym projekcie { #components-this-project-writes }

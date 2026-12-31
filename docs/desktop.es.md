@@ -1,5 +1,5 @@
 ---
-source_sha: "f53065f4ac63"
+source_sha: "946e822ace01"
 ---
 
 # La app de escritorio { #the-desktop-app }
@@ -10,7 +10,7 @@ Al desconectar, cerrar sesión o cambiar de servidor se eliminan los permisos de
 
 Un delegado publicado que necesite este equipo puede pedir permiso en el mismo chat, aunque el agente principal se ejecute en la nube. El consentimiento pertenece al agente principal que inicia la ejecución. Los delegados de programación locales piden acceso completo; los delegados anidados usan ese espacio aprobado del dispositivo sin compartirlo con otros delegados en la nube. Cancelar un comando o superar su tiempo límite también termina sus procesos secundarios.
 
-AgenticOS funciona en el navegador, y así lo usa la mayoría. La app de escritorio
+Inerwork funciona en el navegador, y así lo usa la mayoría. La app de escritorio
 es para quien quiere más en su propio ordenador: la consola en una ventana propia,
 una pregunta rápida desde cualquier sitio, Blobby en el escritorio y - lo que un
 navegador no puede hacer - los agents de uno trabajando en una carpeta de este
@@ -45,11 +45,11 @@ Un pin del certificado del editor registrado exige el material de firma correspo
 
 ## Instalar la aplicación { #installing-the-app }
 
-Descarga el paquete para tu ordenador desde la [versión en GitHub](https://github.com/vstorm-co/agenticos/releases/latest). Instalar una versión no requiere Rust ni herramientas de desarrollo.
+Descarga el paquete para tu ordenador desde la [versión en GitHub](https://github.com/Forks-inc/agenticos/releases/latest). Instalar una versión no requiere Rust ni herramientas de desarrollo.
 
-- **macOS:** elige Apple silicon o Intel, abre el `.dmg` y arrastra AgenticOS a **Applications** siguiendo la flecha. Inícialo desde Applications y expulsa la imagen de disco.
-- **macOS desde la línea de comandos:** `curl -fsSL https://raw.githubusercontent.com/vstorm-co/agenticos/main/scripts/install_macos.sh | bash` descarga la versión, comprueba su SHA-256 con el publicado junto a ella, copia la aplicación a Applications y quita la marca de descarga de esa sola aplicación. `brew install --cask vstorm-co/agenticos/agenticos` hace lo mismo mediante [el tap del proyecto](https://github.com/vstorm-co/homebrew-agenticos). El script también rechaza una aplicación que no esté firmada con el certificado que el proyecto fija en `scripts/macos_signing_identity.txt`.
-- **Windows:** abre el instalador `setup.exe`. Utiliza el idioma del sistema e instala para tu usuario sin permisos de administrador. Abre AgenticOS desde el menú Inicio. También hay un paquete `.msi` para instalaciones administradas.
+- **macOS:** elige Apple silicon o Intel, abre el `.dmg` y arrastra Inerwork a **Applications** siguiendo la flecha. Inícialo desde Applications y expulsa la imagen de disco.
+- **macOS desde la línea de comandos:** `curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/install_macos.sh | bash` descarga la versión, comprueba su SHA-256 con el publicado junto a ella, copia la aplicación a Applications y quita la marca de descarga de esa sola aplicación. El script también rechaza una aplicación que no esté firmada con el certificado que el proyecto fija en `scripts/macos_signing_identity.txt`.
+- **Windows:** abre el instalador `setup.exe`. Utiliza el idioma del sistema e instala para tu usuario sin permisos de administrador. Abre Inerwork desde el menú Inicio. También hay un paquete `.msi` para instalaciones administradas.
 - **Linux:** abre `.deb` o `.rpm` en el instalador de software de tu distribución. Para una instalación portátil, permite ejecutar el `.AppImage` en sus propiedades y ábrelo.
 
 El primer inicio te guía para conectarte a un servidor o crear una instancia local. Solo las instancias locales necesitan Docker; el asistente lo detecta y ofrece descargarlo si falta. La instalación no concede acceso a la pantalla ni al micrófono.
@@ -58,9 +58,9 @@ El primer inicio te guía para conectarte a un servidor o crear una instancia lo
 
 ### Widgets de escritorio en macOS { #desktop-widgets-on-macos }
 
-En macOS 14 o posterior, inicia una vez la aplicación instalada, haz clic derecho en el escritorio, elige **Editar widgets** y busca **AgenticOS**. El pequeño abre Quick Ask; el mediano también Chat, Inbox y Activity. Siguen la apariencia del sistema y solo contienen accesos directos, sin datos de la cuenta. Un clic nunca inicia una grabación ni una llamada.
+En macOS 14 o posterior, inicia una vez la aplicación instalada, haz clic derecho en el escritorio, elige **Editar widgets** y busca **Inerwork**. El pequeño abre Quick Ask; el mediano también Chat, Inbox y Activity. Siguen la apariencia del sistema y solo contienen accesos directos, sin datos de la cuenta. Un clic nunca inicia una grabación ni una llamada.
 
-La CI de versiones crea paquetes nativos para Mac (Apple silicon e Intel), Windows y Linux. Los paquetes macOS están firmados con el certificado Developer ID Application de VSTORM SP Z O O y notarizados por Apple, así que un DMG descargado en el navegador se abre sin el diálogo **Apple no ha podido verificar**. Las actualizaciones descargadas siguen requiriendo una firma válida con la clave de actualización de la versión.
+La CI de versiones crea paquetes nativos para Mac (Apple silicon e Intel), Windows y Linux. Los paquetes macOS se abren sin el diálogo **Apple no ha podido verificar** solo si la versión está firmada con un certificado Developer ID y notarizada por Apple; consulta [por qué macOS muestra un aviso](howto/macos-warning.md). Las actualizaciones descargadas siguen requiriendo una firma válida con la clave de actualización de la versión.
 
 Tras una actualización con firma ad-hoc, macOS puede volver a solicitar acceso al micrófono, grabación de pantalla, accesibilidad o llavero. Si se pierde el emparejamiento del dispositivo, vuelve a conectarlo. Las firmas de actualización verifican el paquete, pero no proporcionan una identidad de firma estable de Apple.
 
@@ -107,7 +107,7 @@ make desktop-build   # a .app / .dmg, .msi or .deb/.AppImage for this machine
 make desktop-check   # rustfmt, clippy with warnings denied, and the tests
 ```
 
-La primera vez, la app pregunta dónde está AgenticOS:
+La primera vez, la app pregunta dónde está Inerwork:
 
 - **En este ordenador.** La app comprueba Docker, prepara las imágenes publicadas
   con la consola y la API solo en loopback, crea tu organización y su propietario,
@@ -131,8 +131,8 @@ conexión TCP antes de dirigir el webview a ningún sitio, porque WebKit pinta u
 conexión rechazada como una ventana blanca vacía.
 
 Los ajustes están en `server.json`, en el directorio de configuración de la app -
-`~/Library/Application Support/co.vstorm.agenticos/` en macOS,
-`%APPDATA%\\co.vstorm.agenticos\\` en Windows, `~/.config/co.vstorm.agenticos/` en
+`~/Library/Application Support/app.inerwork.desktop/` en macOS,
+`%APPDATA%\\app.inerwork.desktop\\` en Windows, `~/.config/app.inerwork.desktop/` en
 Linux. Un archivo que ya no se puede leer se aparta como `server.json.invalid` y
 se escribe uno nuevo. El servidor se cambia en **Ajustes…** (`⌘,`), desde el menú
 de la bandeja o arrancando con `--server <address>`.
@@ -149,12 +149,12 @@ propietario y proveedor. **Cancel** vuelve a la lista de instancias. Blobby se
 oculta durante la configuración y regresa con la consola según su preferencia
 de visibilidad guardada.
 
-Elige **Set up this computer** para preparar el entorno local. AgenticOS descarga
+Elige **Set up this computer** para preparar el entorno local. Inerwork descarga
 Docker Desktop 4.97.0 para tu procesador y verifica su suma SHA-256 fijada. macOS
 comprueba el instalador con Gatekeeper, verifica la identidad de firma de Docker
 Inc y solicita autorización del sistema.
 Windows ejecuta el instalador firmado y prepara las funciones WSL que falten con
-autorización del sistema. Si Windows solicita reiniciarse, vuelve a abrir AgenticOS
+autorización del sistema. Si Windows solicita reiniciarse, vuelve a abrir Inerwork
 para continuar. Ubuntu, Debian y Fedora en x86-64 usan el instalador de paquetes
 del sistema. Completa los términos propios de Docker al iniciarlo por primera
 vez.
@@ -164,7 +164,7 @@ falta y solicita autorización de administrador para los paquetes y el acceso a 
 Reinicia cuando se solicite. Una comprobación de estado nunca instala software por
 sí sola.
 
-Antes de instalar, AgenticOS comprueba que haya 4 GB de almacenamiento libre. El
+Antes de instalar, Inerwork comprueba que haya 4 GB de almacenamiento libre. El
 entorno local también requiere al menos 3 GB de memoria visibles para su motor.
 Son comprobaciones de inicio, no garantías de capacidad para cualquier tarea. Las
 descargas de imágenes muestran progreso y tienen un límite de 30 minutos.
@@ -193,7 +193,7 @@ bloquea la actualización. Las copias contienen datos personales y requieren
 protección. Se notifican los errores de migración; no se revierte automáticamente
 el esquema de la base de datos.
 
-Al abrir AgenticOS se inicia automáticamente el espacio local administrado y
+Al abrir Inerwork se inicia automáticamente el espacio local administrado y
 guardado si está detenido, incluido el entorno instalado en sistemas compatibles. No se inician
 servidores externos ni entornos de desarrollo no administrados. La app transmite
 a los procesos secundarios los directorios de la CLI y de los asistentes de
@@ -234,7 +234,7 @@ El asistente nativo usa un foco de teclado neutro y no enfoca automáticamente
 los botones de selección.
 
 La aplicación de escritorio y el espacio de trabajo se actualizan por separado.
-En el menú principal de macOS, elige **AgenticOS → Update local workspace…**; en
+En el menú principal de macOS, elige **Inerwork → Update local workspace…**; en
 Windows y Linux, usa el menú de la bandeja. La acción también aparece junto a cada
 instancia instalada en **Change server… → On this computer**. La lista muestra la
 versión de la aplicación, la versión configurada del espacio y la versión de destino
@@ -351,10 +351,10 @@ autoalojada no iba a ir de todos modos.
 
 ## Pregunta rápida y voz { #quick-ask-and-voice }
 
-**Abrir AgenticOS** (`⌘⇧O` en macOS, `Ctrl+Shift+O` en los demás sistemas) trae
+**Abrir Inerwork** (`⌘⇧O` en macOS, `Ctrl+Shift+O` en los demás sistemas) trae
 la consola al frente desde cualquier app. Cambia o borra la combinación en
 **Ajustes → Atajos**. La barra de menús y los menús de la bandeja y de Blobby
-muestran los atajos activos para abrir AgenticOS, Pregunta rápida y Captura a un
+muestran los atajos activos para abrir Inerwork, Pregunta rápida y Captura a un
 chat nuevo. Se actualizan al cambiar una combinación. El menú no anuncia atajos
 que no se hayan podido registrar.
 
@@ -362,7 +362,7 @@ que no se hayan podido registrar.
 a cualquier agent desde cualquier sitio, sin traer la consola al frente. En macOS
 puede llevarse lo que estabas mirando: el texto seleccionado en otra app, el
 portapapeles o los archivos seleccionados en el Finder - cada uno mostrado antes de
-enviarlo y solo si has permitido a AgenticOS leer la selección.
+enviarlo y solo si has permitido a Inerwork leer la selección.
 
 Mantén `⌥⇧Space` para dictar en la pregunta rápida; una llamada de voz con el
 agent por defecto tiene su propio atajo. **Ajustes → Atajos** los reasigna todos:
@@ -509,7 +509,7 @@ por defecto - es esta pantalla; `local` no pide otra cosa.
   la tiene.
 - **Se detiene al instante.** `⌘⌥Esc` (`Ctrl+Alt+Esc` en otros sistemas) recupera
   la pantalla; la siguiente acción se rechaza hasta que lo vuelvas a permitir.
-- **El sistema también pregunta.** macOS necesita AgenticOS en Privacidad y
+- **El sistema también pregunta.** macOS necesita Inerwork en Privacidad y
   seguridad, tanto en Grabación de pantalla como en Accesibilidad; un rechazo los
   nombra.
 
@@ -554,7 +554,7 @@ Lo que ocurre, en orden:
    extensiones y el segundo factor que uses.
 4. El callback del despliegue ve que este intento era de escritorio - anotado en
    la sesión al _principio_ bajo el `state` OAuth de ese intento, nunca leído del
-   retorno - y redirige a `agenticos://auth/callback?code=…` con un código de un
+   retorno - y redirige a `inerwork://auth/callback?code=…` con un código de un
    solo uso que caduca en un minuto, más el nonce que recibió.
 5. El sistema operativo entrega ese enlace a la app. El shell envía la ventana de
    la consola a `<your server>/auth/callback?code=…`, que canjea el código por el
@@ -602,7 +602,7 @@ despliegue tiene que coincidir en el esquema - `DESKTOP_DEEP_LINK_SCHEME`,
 estado de sesión. **Set up** prepara Node.js 24.19.0 privado y los adaptadores
 fijados mediante un archivo de bloqueo, con comprobaciones de integridad. No
 necesitas instalar herramientas de desarrollo por separado. **Sign in** inicia el
-flujo OAuth propio del agente en el navegador; AgenticOS no lee ni copia
+flujo OAuth propio del agente en el navegador; Inerwork no lee ni copia
 credenciales. **Refresh status** comprueba la sesión de forma explícita. Volver
 a la app no consulta repetidamente el almacén de credenciales; el inicio de sesión
 y la preparación correctos actualizan el estado automáticamente.
@@ -637,7 +637,7 @@ Entre las fuentes activadas, los nombres coincidentes se resuelven por `.agents`
 
 Después se leen `AGENTS.md` y `CLAUDE.md` de la carpeta aprobada. Antes de trabajar en una subcarpeta, el agente puede usar `load_local_instructions` para leer la jerarquía desde la raíz aprobada hasta ella. Los archivos específicos siguen a los de sus padres. El lector no sale de la carpeta aprobada ni sigue enlaces simbólicos del proyecto. Las instrucciones no amplían los permisos del run.
 
-El texto de skills e instrucciones cargado pasa por tu servidor al modelo configurado del agente. El selector controla ese contexto de AgenticOS; los coding agents locales conservan su propia configuración y búsqueda de instrucciones.
+El texto de skills e instrucciones cargado pasa por tu servidor al modelo configurado del agente. El selector controla ese contexto de Inerwork; los coding agents locales conservan su propia configuración y búsqueda de instrucciones.
 
 ## Diagnóstico { #diagnostics }
 
@@ -839,7 +839,7 @@ Solo se admite el chat web de texto privado y no compartido del miembro iniciado
 
 ## Reenviar herramientas de plataforma { #runtime-platform-tools }
 
-**External ACP agent → Forward platform tools** está desactivado de forma predeterminada. Permite al programa registrado llamar a herramientas ya admitidas en esta ejecución de AgenticOS. Requiere una conversación privada, no compartida, del miembro y su ordenador autorizado. Desktop solicita un consentimiento nativo separado; autorizar una carpeta no activa el puente. Las descripciones de proveedores siguientes se refieren a la configuración predeterminada salvo que se active esta opción.
+**External ACP agent → Forward platform tools** está desactivado de forma predeterminada. Permite al programa registrado llamar a herramientas ya admitidas en esta ejecución de Inerwork. Requiere una conversación privada, no compartida, del miembro y su ordenador autorizado. Desktop solicita un consentimiento nativo separado; autorizar una carpeta no activa el puente. Las descripciones de proveedores siguientes se refieren a la configuración predeterminada salvo que se active esta opción.
 
 Un endpoint MCP de bucle local, propiedad del proceso, envía solicitudes mediante el gestor de herramientas preparado de Pydantic AI. Pi usa una extensión de la aplicación; Muse, la configuración MCP de sesión de su SDK. Se mantienen validación, permisos de recursos, presupuestos, aprobaciones y revisión de resultados. Se excluyen herramientas de delegación a runtimes y las llamadas se ejecutan de forma secuencial. Sin descubrir el catálogo limitado se rechaza el prompt ACP. El programa no recibe un token de acceso a la plataforma.
 
@@ -880,9 +880,9 @@ no compatible falla de forma explícita.
 
 Esto ejecuta tareas delegadas con las herramientas nativas de Antigravity. Es
 independiente de los perfiles de modelo de Gemini API y no reenvía herramientas de
-la plataforma AgenticOS de forma predeterminada. El uso no tiene precio en
-AgenticOS. Google restringe algunos modelos de terceros a clientes concretos;
-AgenticOS se identifica como AgenticOS y no promete acceso más allá de su propio
+la plataforma Inerwork de forma predeterminada. El uso no tiene precio en
+Inerwork. Google restringe algunos modelos de terceros a clientes concretos;
+Inerwork se identifica como Inerwork y no promete acceso más allá de su propio
 catálogo anunciado.
 
 ### Agentes registrados como entorno de conversación { #external-runtime }
@@ -908,7 +908,7 @@ no prueba derechos ni cuota restante.
 El entorno está disponible salvo que el operador establezca
 `EXTERNAL_NATIVE_CONVERSATION_ENABLED=false`. Las CLI registradas no prometen
 confinamiento de solo lectura, así que el entorno siempre se ejecuta con su propio
-acceso a herramientas, y las herramientas de la plataforma AgenticOS mantienen la
+acceso a herramientas, y las herramientas de la plataforma Inerwork mantienen la
 política de aprobación del agente. Hermes recibe el mismo directorio privado por
 conversación que en las tareas delegadas. Un registro que no habla ACP se rechaza
 antes de enviar ningún prompt, y cambiar el registro o el modelo inicia una sesión
@@ -925,9 +925,9 @@ los métodos de autenticación admitidos y las restricciones de clientes.
 Instala OpenCode, ejecuta `opencode auth login` en una terminal y registra la ruta
 absoluta del ejecutable con la plantilla **OpenCode** en **Agentes ACP externos**.
 La plantilla inicia `opencode acp`. Las credenciales, los endpoints propios y la
-configuración del proyecto permanecen en OpenCode; AgenticOS no copia claves ni
+configuración del proyecto permanecen en OpenCode; Inerwork no copia claves ni
 reescribe ajustes. La integración delega tareas nativas, no reenvía herramientas
-de AgenticOS ni sustituye el runtime principal de la conversación.
+de Inerwork ni sustituye el runtime principal de la conversación.
 
 `inspect_acp_agent` devuelve una instantánea de los modelos configurados en la
 sesión. Espera brevemente actualizaciones tardías del catálogo ACP;
@@ -945,7 +945,7 @@ filtra otros providers. Un rechazo no cambia automáticamente el provider princi
 
 Go está destinado a tareas de programación. La restricción afecta al modelo
 principal; los modelos auxiliares de OpenCode y **Extra Usage** de Go pueden
-generar cargos adicionales. AgenticOS registra el gasto externo sin valorar.
+generar cargos adicionales. Inerwork registra el gasto externo sin valorar.
 El inicio de sesión, la cuota Go, la revocación y la reanudación tras reiniciar
 requieren pruebas con una cuenta real. Consulta la
 [guía ACP](https://opencode.ai/docs/cli/acp/) y la
@@ -957,7 +957,7 @@ Instala Cursor CLI, ejecuta `agent login` y comprueba `agent status`. Registra l
 ruta absoluta del ejecutable con la plantilla **Cursor**. Inicia `agent acp`,
 exige el método anunciado `cursor_login` y elimina los valores heredados
 `CURSOR_API_KEY` y `CURSOR_AUTH_TOKEN`. Cursor conserva el inicio de sesión;
-AgenticOS no lee archivos de tokens, no cambia ajustes ni instala el CLI. La
+Inerwork no lee archivos de tokens, no cambia ajustes ni instala el CLI. La
 plantilla admite la cuenta CLI, no el registro de una clave API. La plantilla separada **Clave API de Cursor** se describe [abajo](#native-account-controls-and-launch-models).
 
 `inspect_acp_agent` lee los modelos de la sesión; **ID del modelo externo** acepta
@@ -971,7 +971,7 @@ no revoca por sí solo un proceso activo.
 Las preguntas nativas y los planes completos aparecen en el chat en vivo. Solo se
 devuelve tu respuesta explícita. Consulta [preguntas del runtime](#runtime-questions). Los permisos ACP estándar siguen la política de delegación
 existente. La integración exige acceso local completo y no reenvía herramientas
-de AgenticOS. El inicio de sesión, los modelos, el rechazo por cuota y la
+de Inerwork. El inicio de sesión, los modelos, el rechazo por cuota y la
 reanudación tras reiniciar siguen pendientes de pruebas reales. Consulta
 [Cursor ACP](https://cursor.com/docs/cli/acp) y la
 [autenticación CLI](https://cursor.com/docs/cli/reference/authentication).
@@ -987,7 +987,7 @@ Para **Cline**, ejecuta antes `cline auth`. El proceso elimina `CLINE_API_KEY`
 heredado y autentica la cuenta con el método anunciado `cline`. Para **Clave API
 Cline**, inicia Desktop con `CLINE_API_KEY` en su entorno. No se aceptan claves en
 el spec, los argumentos de registro ni los mensajes del servidor. Una clave
-ausente o vacía impide iniciar la sesión. El CLI recibe esa clave; AgenticOS no
+ausente o vacía impide iniciar la sesión. El CLI recibe esa clave; Inerwork no
 recurre al inicio de sesión guardado. La integración no persiste credenciales.
 
 `inspect_acp_agent` consulta el catálogo sin inferencia. Introduce un ID exacto en
@@ -1034,17 +1034,17 @@ Mistral Vibe informa `configuration_policy=launch`: elige un ID de modelo extern
 
 Instala Grok Build, completa `grok login` (o `grok login --device-auth`) y registra la ruta absoluta de `grok` con la plantilla **Grok**. Ejecuta `--no-auto-update agent stdio`, elimina `XAI_API_KEY` y `GROK_CODE_XAI_API_KEY` heredadas y establece `GROK_DISABLE_API_KEY_AUTH=true` solo para ese proceso hijo.
 
-AgenticOS exige el método anunciado `cached_token`, rechaza un runtime que siga anunciando `xai.api_key` y solicita autenticación sin interacción. No importa archivos de tokens ni cambia a una clave u otro inicio de sesión. Consulta los modelos mediante `inspect_acp_agent`; cuenta, gateway y plan determinan disponibilidad y cargos. La plantilla no promete Build en todos los planes Grok. Las preguntas al usuario aparecen en el chat en vivo; una respuesta final vacía es un fallo explícito.
+Inerwork exige el método anunciado `cached_token`, rechaza un runtime que siga anunciando `xai.api_key` y solicita autenticación sin interacción. No importa archivos de tokens ni cambia a una clave u otro inicio de sesión. Consulta los modelos mediante `inspect_acp_agent`; cuenta, gateway y plan determinan disponibilidad y cargos. La plantilla no promete Build en todos los planes Grok. Las preguntas al usuario aparecen en el chat en vivo; una respuesta final vacía es un fallo explícito.
 
 La plantilla separada **Clave API de Grok** aísla la clave de las cuentas guardadas; consulta los [controles nativos](#native-account-controls-and-launch-models).
 
 ## Kimi Code mediante ACP { #kimi-acp }
 
-Instala Kimi Code CLI, completa `kimi login` y registra la ruta absoluta de `kimi` con **Kimi Code**. La plantilla ejecuta `acp` y exige el método anunciado `login`. Comprueba la autenticación del CLI; AgenticOS no abre un terminal de acceso ni importa tokens. Credenciales ausentes o caducadas detienen la tarea sin probar otro método.
+Instala Kimi Code CLI, completa `kimi login` y registra la ruta absoluta de `kimi` con **Kimi Code**. La plantilla ejecuta `acp` y exige el método anunciado `login`. Comprueba la autenticación del CLI; Inerwork no abre un terminal de acceso ni importa tokens. Credenciales ausentes o caducadas detienen la tarea sin probar otro método.
 
 Elige un ID exacto de Kimi desde `inspect_acp_agent`. El host verifica el código y cambia solo la configuración en memoria; Kimi conserva credenciales, renovación y facturación. Las preguntas siguen apareciendo en el chat.
 
-Registra de nuevo tras cambiar de cuenta. Permisos, cuotas, reconexión, cancelación y modelos con cuenta real siguen como criterios de aceptación. Es ejecución local delegada sin herramientas de plataforma AgenticOS de forma predeterminada. Consulta [Kimi ACP](https://www.kimi.com/code/docs/en/kimi-code-cli/reference/kimi-acp).
+Registra de nuevo tras cambiar de cuenta. Permisos, cuotas, reconexión, cancelación y modelos con cuenta real siguen como criterios de aceptación. Es ejecución local delegada sin herramientas de plataforma Inerwork de forma predeterminada. Consulta [Kimi ACP](https://www.kimi.com/code/docs/en/kimi-code-cli/reference/kimi-acp).
 
 ## Suscripción Qwen mediante ACP { #qwen-subscription-acp }
 
@@ -1056,7 +1056,7 @@ Qwen Plus/Pro es distinto de claves API Alibaba Model Studio y endpoints Coding/
 
 ## Devin CLI mediante ACP { #devin-acp }
 
-Instala Devin CLI, completa `devin auth login` y comprueba `devin auth status`. Registra la ruta absoluta de `devin` con **Devin**. La plantilla ejecuta `--permission-mode normal acp`, exige el método anunciado `devin-browser` y rechaza flags adicionales de nube u omisión de permisos. Las credenciales quedan en el CLI; AgenticOS no las importa.
+Instala Devin CLI, completa `devin auth login` y comprueba `devin auth status`. Registra la ruta absoluta de `devin` con **Devin**. La plantilla ejecuta `--permission-mode normal acp`, exige el método anunciado `devin-browser` y rechaza flags adicionales de nube u omisión de permisos. Las credenciales quedan en el CLI; Inerwork no las importa.
 
 Esto delega al CLI local, no a la API de tareas Devin Cloud. Un modelo opcional anunciado se pasa mediante `--model` al iniciar y debe confirmarse antes de inferir. Las políticas de cuenta determinan acceso y facturación.
 
@@ -1072,7 +1072,7 @@ La finalización espera a `agent_settled`, incluidos los reintentos y la compact
 
 ## Muse mediante el SDK oficial { #muse-sdk }
 
-Elige **Muse** o **Muse API key** en Ajustes → Aplicación Desktop con la ruta absoluta a la CLI Muse **1.4.23**. AgenticOS incluye el `@muse-code/sdk` compatible con licencia MIT en su entorno Node administrado. El SDK gestiona negociación MSP, reconstrucción de eventos, repetición y resultados de turnos; un adaptador conecta con el transporte de tareas existente. Inicia su propio proceso `muse serve` en primer plano. No se conecta a un demonio ni trata una cuenta Meta como un token genérico de modelo.
+Elige **Muse** o **Muse API key** en Ajustes → Aplicación Desktop con la ruta absoluta a la CLI Muse **1.4.23**. Inerwork incluye el `@muse-code/sdk` compatible con licencia MIT en su entorno Node administrado. El SDK gestiona negociación MSP, reconstrucción de eventos, repetición y resultados de turnos; un adaptador conecta con el transporte de tareas existente. Inicia su propio proceso `muse serve` en primer plano. No se conecta a un demonio ni trata una cuenta Meta como un token genérico de modelo.
 
 Configura la cuenta primero en `muse`. Muse prioriza claves del entorno, luego claves guardadas y finalmente el inicio de sesión del navegador. La inspección muestra la fuente efectiva de clave API u OAuth sin copiar tokens ni etiquetas de cuenta al informe. El modo de clave requiere `META_API_KEY` en Desktop y confirmación de esa fuente; una clave guardada o sesión del navegador no puede sustituirla silenciosamente. El acceso del navegador no demuestra derechos ni facturación. Las cuentas Meta administradas pueden requerir claves API. El coste permanece desconocido.
 
@@ -1098,7 +1098,7 @@ Solo el ordenador privado de la persona que inicia la tarea, aprobado con acceso
 
 Pi usa configuración privada temporal sin cuentas guardadas, extensiones descubiertas, habilidades, plantillas de prompts ni servidores MCP. Una extensión sin clave escrita recibe la clave en el entorno del proceso hijo, elimina variables iniciales y sobrescribe la autenticación, incluidos ambos encabezados de OpenRouter. La clave nunca entra en argumentos, archivos generados, parámetros de herramientas del modelo ni informes. Las herramientas nativas conservan acceso local completo; no hay sandbox del sistema. Los fragmentos de texto esperan a poder redactar la respuesta completa; la actividad de herramientas sigue visible.
 
-Los identificadores, límites de contexto/salida y precios de chat Inception provienen de su catálogo autenticado actual. DeepSeek y OpenRouter usan catálogo y transporte de la versión fijada de Pi. Cambiar modelo requiere confirmación nativa exacta. La inspección devuelve hasta 128 opciones, mantiene primero el modelo actual e indica truncamiento. Un catálogo no prueba derechos ni crédito. Los cargos siguen sin precio calculado en AgenticOS. Claves inválidas, falta de crédito y modelos desconocidos no cambian a otra cuenta o facturación.
+Los identificadores, límites de contexto/salida y precios de chat Inception provienen de su catálogo autenticado actual. DeepSeek y OpenRouter usan catálogo y transporte de la versión fijada de Pi. Cambiar modelo requiere confirmación nativa exacta. La inspección devuelve hasta 128 opciones, mantiene primero el modelo actual e indica truncamiento. Un catálogo no prueba derechos ni crédito. Los cargos siguen sin precio calculado en Inerwork. Claves inválidas, falta de crédito y modelos desconocidos no cambian a otra cuenta o facturación.
 
 Los archivos privados de sesión se limitan a persona, agente, chat, carpeta, registro y revisión de clave. La configuración temporal se elimina con el proceso propio. Elimina o registra de nuevo la entrada para revocar continuaciones. Pruebas con claves reales cubren streaming, 401/402, cuotas, reinicio/reanudación y Stop. Reenviar herramientas es una [opción explícita](#runtime-platform-tools). Consulta [extensiones de proveedor Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/custom-provider.md) y [modelos Inception](https://www.inceptionlabs.ai/models).
 

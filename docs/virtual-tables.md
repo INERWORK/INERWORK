@@ -1285,7 +1285,7 @@ When creating an empty table, required columns do not need defaults: every new r
 
 ## Durable tasks {#durable-tasks}
 
-An **agent** can also have a shared task board. Its audience follows current agent access; editing tasks additionally requires table edit access and permission to run that agent. The agent owner or an agent editor can manage the board. An agent assigned to a private task does not make that task shared. Through AgenticOS MCP, use `create_task` or `ensure_task_board`: the scope’s existing table is reused and a missing board is created on first use. Choose private for personal follow-ups, project for project deliverables, and agent for an explicitly requested agent backlog. Ask when scope is ambiguous; do not share personal content implicitly.
+An **agent** can also have a shared task board. Its audience follows current agent access; editing tasks additionally requires table edit access and permission to run that agent. The agent owner or an agent editor can manage the board. An agent assigned to a private task does not make that task shared. Through Inerwork MCP, use `create_task` or `ensure_task_board`: the scope’s existing table is reused and a missing board is created on first use. Choose private for personal follow-ups, project for project deliverables, and agent for an explicitly requested agent backlog. Ask when scope is ambiguous; do not share personal content implicitly.
 
 You can create a project task from a private conversation outside that project. Leave the working conversation unspecified: the task opens its own conversation in the project, without linking your private transcript. Explicitly linking a conversation from another project is refused.
 
@@ -1326,7 +1326,7 @@ an action already sent to an external provider cannot be undone by cancellation.
 Drafting a mail does not send it: authorize the send in chat, and complete the task
 only after the send succeeds.
 
-AgenticOS MCP exposes `list_task_boards`, `ensure_task_board`, `list_tasks`,
+Inerwork MCP exposes `list_task_boards`, `ensure_task_board`, `list_tasks`,
 `get_task`, `create_task` and `update_task`. Creation accepts a stable `external_id`
 for source deduplication. Updates require `expected_revision`; a stale edit returns
 409. HTTP uses `/tasks/boards`, `/tasks` and `/tasks/{id}` under `/api/v1`.

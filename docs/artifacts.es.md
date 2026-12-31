@@ -1,5 +1,5 @@
 ---
-source_sha: "d2574e208566"
+source_sha: "f15e3a733586"
 ---
 
 # Aplicaciones { #artifacts }
@@ -218,7 +218,7 @@ mano. Para modificar las etiquetas HTML, usa el editor de código fuente.
 
 ## Identificación de páginas compartidas { #shared-page-attribution }
 
-Los visores públicos de aplicaciones muestran por defecto una insignia flotante con el logotipo de AgenticOS y un enlace a GitHub. Las conversaciones compartidas muestran la misma insignia debajo de la conversación. Un Owner o Admin puede ocultar el pie para toda la organización en **Configuración de la organización → Gobernanza → AgenticOS en páginas compartidas**. La siguiente carga de la página usa la configuración actual. Las aplicaciones protegidas con contraseña muestran el pie solo después de desbloquearlas. El pie pertenece al visor; no se modifican los archivos descargados ni el contenido de la aplicación incrustada.
+Los visores públicos de aplicaciones muestran por defecto una insignia flotante con el logotipo de Inerwork y un enlace a GitHub. Las conversaciones compartidas muestran la misma insignia debajo de la conversación. Un Owner o Admin puede ocultar el pie para toda la organización en **Configuración de la organización → Gobernanza → Inerwork en páginas compartidas**. La siguiente carga de la página usa la configuración actual. Las aplicaciones protegidas con contraseña muestran el pie solo después de desbloquearlas. El pie pertenece al visor; no se modifican los archivos descargados ni el contenido de la aplicación incrustada.
 
 ## Apariencia de la app { #app-appearance }
 

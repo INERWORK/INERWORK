@@ -1,6 +1,6 @@
 # Every screen in the console
 
-Current screenshots from the Northwind Labs demo, captured on 2 November 2026 with AgenticOS 1.35.3. Company data, sales figures, deliveries and equipment are fictional. Prepared Visuals are labelled; no live CRM, ERP or machine connection is implied. Screens preserve the full application viewport.
+Current screenshots from the Northwind Labs demo, captured on 2 November 2026 with Inerwork 1.35.3. Company data, sales figures, deliveries and equipment are fictional. Prepared Visuals are labelled; no live CRM, ERP or machine connection is implied. Screens preserve the full application viewport.
 
 ## Where you land
 

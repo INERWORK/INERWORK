@@ -2,7 +2,7 @@
 source_sha: "d2293366e316"
 ---
 
-<!-- source_sha: d2293366e316 -->
+<!-- source_sha: 0ae5bd1ce229 -->
 
 # Kodeks postępowania
 
@@ -33,7 +33,7 @@ ktoś reprezentuje projekt.
 
 ## Zgłaszanie
 
-Napisz na **kacper.wlodarczyk@vstorm.co**. Zgłoszenia czyta maintainer i są one
+Wyślij [prywatne zgłoszenie](https://github.com/Forks-inc/agenticos/security/advisories/new). Zgłoszenia czyta maintainer i są one
 traktowane poufnie. Dostaniesz odpowiedź; jeśli sprawa dotyczy maintainera,
 napisz o tym, a zajmie się nią ktoś inny.
 

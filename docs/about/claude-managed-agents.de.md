@@ -1,23 +1,23 @@
 ---
-title: "AgenticOS vs Claude Managed Agents"
-seo_title: "AgenticOS vs Claude Managed Agents: eine selbst gehostete Laufzeit"
-description: "Claude Managed Agents ist die gehostete Agent-Laufzeit von Anthropic für Entwickler. Vergleichen Sie AgenticOS: eine Laufzeit samt Konsole auf Ihren Servern."
-source_sha: "dbddddca4568"
+title: "Inerwork vs Claude Managed Agents"
+seo_title: "Inerwork vs Claude Managed Agents: eine selbst gehostete Laufzeit"
+description: "Claude Managed Agents ist die gehostete Agent-Laufzeit von Anthropic für Entwickler. Vergleichen Sie Inerwork: eine Laufzeit samt Konsole auf Ihren Servern."
+source_sha: "23915ed735fd"
 ---
 
-# AgenticOS vs Claude Managed Agents { #agenticos-vs-claude-managed-agents }
+# Inerwork vs Claude Managed Agents { #inerwork-vs-claude-managed-agents }
 
-Claude Managed Agents ist die von Anthropic gehostete Laufzeit für Entwickler: Sie führt einen Agent in einer Sandbox aus, hält seinen Zustand und seine Checkpoints und berechnet zusätzlich zu den Tokens eine Sitzungsstunde. AgenticOS ist ebenfalls eine Laufzeit, aber mit allem, was ein Unternehmen darum herum braucht - einer Konsole, um Agents ohne Code zu bauen, Berechtigungen, Budgets, Freigaben, Wissensdatenbanken und Kanälen - und es läuft auf Ihren eigenen Servern mit jedem Modell, Claude eingeschlossen.
+Claude Managed Agents ist die von Anthropic gehostete Laufzeit für Entwickler: Sie führt einen Agent in einer Sandbox aus, hält seinen Zustand und seine Checkpoints und berechnet zusätzlich zu den Tokens eine Sitzungsstunde. Inerwork ist ebenfalls eine Laufzeit, aber mit allem, was ein Unternehmen darum herum braucht - einer Konsole, um Agents ohne Code zu bauen, Berechtigungen, Budgets, Freigaben, Wissensdatenbanken und Kanälen - und es läuft auf Ihren eigenen Servern mit jedem Modell, Claude eingeschlossen.
 
-Wenn Sie als Entwickler ein Produkt auf Claude bauen und die Laufzeit von Anthropic hosten lassen möchten, ist Managed Agents der kürzeste Weg. Wenn die Agents eines Unternehmens von den Menschen gebaut werden sollen, die sie brauchen, an einem Ort gesteuert und auf Ihrer Infrastruktur gehalten, ist AgenticOS genau dafür gebaut.
+Wenn Sie als Entwickler ein Produkt auf Claude bauen und die Laufzeit von Anthropic hosten lassen möchten, ist Managed Agents der kürzeste Weg. Wenn die Agents eines Unternehmens von den Menschen gebaut werden sollen, die sie brauchen, an einem Ort gesteuert und auf Ihrer Infrastruktur gehalten, ist Inerwork genau dafür gebaut.
 
-Gepflegt vom AgenticOS-Team. Quellen geprüft am 21. Oktober 2026. AgenticOS-Basisversion: v1.10.0. Umfang Managed Agents: die am 8. und 9. April 2026 angekündigte öffentliche Beta und die veröffentlichten Preise, kein getestetes Konto.
+Gepflegt vom Inerwork-Team. Quellen geprüft am 21. Oktober 2026. Inerwork-Basisversion: v1.10.0. Umfang Managed Agents: die am 8. und 9. April 2026 angekündigte öffentliche Beta und die veröffentlichten Preise, kein getestetes Konto.
 
-Die AgenticOS-Funktionsangaben wurden am 27. November 2026 anhand von v1.95.0 aktualisiert. Das Prüfdatum der Anbieterquellen oben bleibt unverändert; dies ist keine neue Preisprüfung.
+Die Inerwork-Funktionsangaben wurden am 27. November 2026 anhand von v1.95.0 aktualisiert. Das Prüfdatum der Anbieterquellen oben bleibt unverändert; dies ist keine neue Preisprüfung.
 
 ## Auf einen Blick { #at-a-glance }
 
-| Bereich | Claude Managed Agents | AgenticOS |
+| Bereich | Claude Managed Agents | Inerwork |
 | --- | --- | --- |
 | Was Sie bekommen | Eine gehostete Laufzeit und API für Agents, die Sie programmieren | Eine Laufzeit, eine Konsole zum Bauen von Agents und die Steuerung darum herum |
 | Wer baut | Entwickler, über die API | Jeder mit der passenden Rolle, im Browser; Entwickler erweitern es in Python |
@@ -27,11 +27,11 @@ Die AgenticOS-Funktionsangaben wurden am 27. November 2026 anhand von v1.95.0 ak
 | Sandbox | Verwaltet, pro Sitzung | Eine Sandbox pro Unterhaltung, auf Ihrem eigenen Docker-Host |
 | Preise | Tokens plus 0,08 $ pro Sitzungsstunde | Keine Lizenzgebühr; Sie bezahlen Modell-Provider und Infrastruktur |
 
-## Wo AgenticOS weiter geht { #where-agenticos-goes-further }
+## Wo Inerwork weiter geht { #where-inerwork-goes-further }
 
 ### Im Browser gebaut, nicht nur im Code { #built-in-a-browser-not-only-in-code }
 
-Managed Agents ist eine API. In AgenticOS ist ein Agent ein [in der Konsole gebauter Spec](../concepts.md#version): Anweisungen, Modell, Capabilities, Wissen und Budget, in Versionen veröffentlicht - und derselbe Agent antwortet im [Web-Chat, in Slack, Telegram, einem Widget und über die API](../channels.md).
+Managed Agents ist eine API. In Inerwork ist ein Agent ein [in der Konsole gebauter Spec](../concepts.md#version): Anweisungen, Modell, Capabilities, Wissen und Budget, in Versionen veröffentlicht - und derselbe Agent antwortet im [Web-Chat, in Slack, Telegram, einem Widget und über die API](../channels.md).
 
 ### Die Unternehmensschicht um die Laufzeit { #the-company-layer-around-the-runtime }
 
@@ -49,17 +49,17 @@ Die [Sandbox](../sandbox.md) läuft auf Ihrem Docker-Host, die Daten bleiben in 
 
 ## Häufig gestellte Fragen { #frequently-asked-questions }
 
-### Ist AgenticOS eine Alternative zu Claude Managed Agents? { #is-agenticos-an-alternative-to-claude-managed-agents }
+### Ist Inerwork eine Alternative zu Claude Managed Agents? { #is-inerwork-an-alternative-to-claude-managed-agents }
 
-Ja, wenn Sie Agents selbst betreiben möchten. AgenticOS führt Agents mit Sandbox, Zustand und Werkzeugen auf Ihrer Infrastruktur aus und ergänzt die Konsole, Berechtigungen, Budgets und Kanäle, die ein Unternehmen braucht. Es arbeitet auch mit Claude-Modellen.
+Ja, wenn Sie Agents selbst betreiben möchten. Inerwork führt Agents mit Sandbox, Zustand und Werkzeugen auf Ihrer Infrastruktur aus und ergänzt die Konsole, Berechtigungen, Budgets und Kanäle, die ein Unternehmen braucht. Es arbeitet auch mit Claude-Modellen.
 
-### Kann AgenticOS Claude verwenden? { #can-agenticos-use-claude }
+### Kann Inerwork Claude verwenden? { #can-inerwork-use-claude }
 
 Ja. Anthropic ist einer von 28 Providern; Sie hinterlegen einmal einen Schlüssel und wählen Claude in einem Modellprofil.
 
 ## Verwandte Vergleiche { #related-comparisons }
 
-[AgenticOS vs Claude](claude-apps.md) · [AgenticOS vs Claude Code](claude-code.md) · [AgenticOS vs OpenAI Frontier](openai-frontier.md) · [Alle Vergleiche](comparison.md)
+[Inerwork vs Claude](claude-apps.md) · [Inerwork vs Claude Code](claude-code.md) · [Inerwork vs OpenAI Frontier](openai-frontier.md) · [Alle Vergleiche](comparison.md)
 
 ## Quellen { #sources }
 

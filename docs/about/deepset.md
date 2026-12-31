@@ -1,18 +1,18 @@
 ---
-title: "AgenticOS vs deepset"
-seo_title: "AgenticOS vs deepset Haystack Enterprise Platform"
-description: "Compare deepset's Haystack Enterprise Platform with AgenticOS: sovereign AI pipelines with public-sector references against an open platform for company agents."
+title: "Inerwork vs deepset"
+seo_title: "Inerwork vs deepset Haystack Enterprise Platform"
+description: "Compare deepset's Haystack Enterprise Platform with Inerwork: sovereign AI pipelines with public-sector references against an open platform for company agents."
 ---
 
-# AgenticOS vs deepset
+# Inerwork vs deepset
 
-deepset's Haystack Enterprise Platform, formerly the deepset AI Platform, calls itself "the platform for sovereign AI". It builds, runs and governs agents and pipelines on the open-source Haystack framework, in the cloud, self-hosted or air-gapped, and since October 2026 on STACKIT. It powers AI@EC, the European Commission's AI platform. AgenticOS is the open-source alternative in which the whole application, not only the framework, is Apache-2.0, and in which agents reach employees in their own channels.
+deepset's Haystack Enterprise Platform, formerly the deepset AI Platform, calls itself "the platform for sovereign AI". It builds, runs and governs agents and pipelines on the open-source Haystack framework, in the cloud, self-hosted or air-gapped, and since October 2026 on STACKIT. It powers AI@EC, the European Commission's AI platform. Inerwork is the open-source alternative in which the whole application, not only the framework, is Apache-2.0, and in which agents reach employees in their own channels.
 
-Maintained by the AgenticOS team. Sources checked 26 November 2026. AgenticOS baseline: v1.95.0. deepset scope: its product page, the European Commission case study and partner announcements, not a tested deployment. Pricing is not published.
+Maintained by the Inerwork team. Sources checked 26 November 2026. Inerwork baseline: v1.95.0. deepset scope: its product page, the European Commission case study and partner announcements, not a tested deployment. Pricing is not published.
 
 ## At a glance
 
-| Area | deepset Haystack Enterprise Platform | AgenticOS |
+| Area | deepset Haystack Enterprise Platform | Inerwork |
 | --- | --- | --- |
 | What it is | A platform to build, run and govern Haystack agents and pipelines | A platform for company agents, workflows, apps and tables |
 | Licence | Proprietary platform; Haystack framework Apache-2.0 | Apache-2.0 for the whole application; see [bundled component licences](../licenses.md) |
@@ -26,23 +26,23 @@ Maintained by the AgenticOS team. Sources checked 26 November 2026. AgenticOS ba
 | References | European Commission (AI@EC); partners Celonis, HPE, NTT DATA, Materna | Earlier stage: no comparable public-sector reference yet |
 | Pricing | Through sales | No licence fee; model usage at your provider's rates |
 
-## Where AgenticOS goes further
+## Where Inerwork goes further
 
 ### Open source all the way up
 
-Haystack is open, but the platform built on it is proprietary. AgenticOS publishes the whole application under Apache-2.0: the console, governance, channels and workers. A public body or integrator can audit every control and keep running the code if the vendor relationship ends.
+Haystack is open, but the platform built on it is proprietary. Inerwork publishes the whole application under Apache-2.0: the console, governance, channels and workers. A public body or integrator can audit every control and keep running the code if the vendor relationship ends.
 
 ### Agents in the channels employees use
 
-deepset delivers pipelines and applications. A published AgenticOS agent answers in [Slack](../channels.md#slack), [Microsoft Teams](../channels.md#microsoft-teams), [email](../channels.md#email), [SMS](../channels.md#sms), [telephone calls](../voice.md#telephone-calls) and a [website widget](../channels.md#the-website-widget), with [desktop](../desktop.md) and [phone](../mobile.md) apps for approvals.
+deepset delivers pipelines and applications. A published Inerwork agent answers in [Slack](../channels.md#slack), [Microsoft Teams](../channels.md#microsoft-teams), [email](../channels.md#email), [SMS](../channels.md#sms), [telephone calls](../voice.md#telephone-calls) and a [website widget](../channels.md#the-website-widget), with [desktop](../desktop.md) and [phone](../mobile.md) apps for approvals.
 
 ### Budgets and approvals on every agent
 
-AgenticOS stops an agent's next model request at its [budget](../governance.md#enforcement-is-before-the-request), parks a tool call until the right person [approves](../governance.md#approvals) it and records both in the [audit log](../governance.md#audit).
+Inerwork stops an agent's next model request at its [budget](../governance.md#enforcement-is-before-the-request), parks a tool call until the right person [approves](../governance.md#approvals) it and records both in the [audit log](../governance.md#audit).
 
 ### No sales process to start
 
-You can install AgenticOS today from its repository and run a pilot on your own hardware. deepset is sold through its sales team and partners.
+You can install Inerwork today from its repository and run a pilot on your own hardware. deepset is sold through its sales team and partners.
 
 ## When deepset is the better fit
 
@@ -52,17 +52,17 @@ You can install AgenticOS today from its repository and run a pilot on your own 
 
 ## Frequently asked questions
 
-### Is AgenticOS a sovereign AI platform like deepset?
+### Is Inerwork a sovereign AI platform like deepset?
 
-Both run on your infrastructure, including air-gapped, with any model. In AgenticOS the whole application is Apache-2.0, apart from bundled components with their own licences such as the AGPL-3.0 PDF parser; at deepset the Haystack framework is open and the platform is proprietary.
+Both run on your infrastructure, including air-gapped, with any model. In Inerwork the whole application is Apache-2.0, apart from bundled components with their own licences such as the AGPL-3.0 PDF parser; at deepset the Haystack framework is open and the platform is proprietary.
 
-### Can AgenticOS run on STACKIT or another European cloud?
+### Can Inerwork run on STACKIT or another European cloud?
 
-AgenticOS runs with Docker Compose or its [Helm chart](../kubernetes.md) on any infrastructure that provides the resources in the [deployment guide](../deploy.md). Validate the specific provider before relying on it; no STACKIT deployment has been documented by the AgenticOS team yet.
+Inerwork runs with Docker Compose or its [Helm chart](../kubernetes.md) on any infrastructure that provides the resources in the [deployment guide](../deploy.md). Validate the specific provider before relying on it; no STACKIT deployment has been documented by the Inerwork team yet.
 
 ## Related comparisons
 
-[AgenticOS vs Mistral](mistral.md) · [AgenticOS vs Langdock](langdock.md) · [AgenticOS vs Dust](dust.md) · [All comparisons](comparison.md)
+[Inerwork vs Mistral](mistral.md) · [Inerwork vs Langdock](langdock.md) · [Inerwork vs Dust](dust.md) · [All comparisons](comparison.md)
 
 ## Sources
 

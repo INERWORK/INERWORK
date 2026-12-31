@@ -1,5 +1,5 @@
 ---
-source_sha: "05dacfb995cc"
+source_sha: "67233a0e5eef"
 ---
 
 # Workflows { #workflows }
@@ -109,7 +109,7 @@ HTTP request, upload y download comparten el panel **Authentication**: sin auten
 
 La búsqueda de aplicaciones también consulta el registro MCP replicado, incluidos los servicios aún no conectados. Un servidor conectado sin inventario ofrece **Refresh tools** a quienes administran conexiones. Los pasos de canales permiten crear y seleccionar una cuenta de bot dentro del workflow; solo los miembros con permiso para administrar canales ven esta acción.
 
-El Architect puede descubrir el catálogo de pasos, crear y modificar borradores privados de workflows, probarlos y revisar los resultados de los runs. También crea Virtual Tables tipadas y consulta o actualiza registros. Los skills workflow-builder y virtual-tables explican cuándo usar estas funciones. Si un servicio no aparece en la galería MCP, el Architect puede envolver su API documentada con un paso HTTP request y ofrecer un workflow publicado e invocable como herramienta de un agente mediante las herramientas de AgenticOS MCP. Las credenciales permanecen en la bóveda. Las pruebas pueden realizar acciones reales; publicar con autoridad humana retenida sigue requiriendo una sesión humana.
+El Architect puede descubrir el catálogo de pasos, crear y modificar borradores privados de workflows, probarlos y revisar los resultados de los runs. También crea Virtual Tables tipadas y consulta o actualiza registros. Los skills workflow-builder y virtual-tables explican cuándo usar estas funciones. Si un servicio no aparece en la galería MCP, el Architect puede envolver su API documentada con un paso HTTP request y ofrecer un workflow publicado e invocable como herramienta de un agente mediante las herramientas de Inerwork MCP. Las credenciales permanecen en la bóveda. Las pruebas pueden realizar acciones reales; publicar con autoridad humana retenida sigue requiriendo una sesión humana.
 
 Bajo su nombre el editor dice dónde está el workflow: **Draft, not published**, o
 **Live · version 3**, con **Unpublished changes** al lado cuando el borrador difiere
@@ -129,7 +129,7 @@ Los pasos de agentes conservan conversaciones privadas para el historial del mod
 
 Un paso de agent puede llamar a `ask_user_question` para pausarse con **Esperando al usuario**. Responde en la tarjeta de la pregunta del chat de origen o en la página del run. Tu respuesta completa la llamada pendiente a la herramienta y el worker del workflow reanuda la misma conversación del agent. El agent puede volver a preguntar antes de devolver el resultado final. Otras ramas independientes pueden continuar mientras este paso espera.
 
-Los agentes llamados desde flujos pueden usar sus herramientas de AgenticOS MCP tanto en el worker en segundo plano como en el chat web.
+Los agentes llamados desde flujos pueden usar sus herramientas de Inerwork MCP tanto en el worker en segundo plano como en el chat web.
 
 ## El lienzo y cómo añadir pasos { #the-canvas-and-the-palette }
 
@@ -1042,7 +1042,7 @@ falla. Un agent que terminó antes de que llegara la parada conserva su resultad
 
 Si la parada interrumpió una llamada que pudo cambiar algo, nadie puede confirmar su efecto.
 El paso termina entonces como incierto y no como fallido: requiere atención o, en un run
-cancelado, sigue en la lista. AgenticOS no repite la llamada por su cuenta. Comprueba su
+cancelado, sigue en la lista. Inerwork no repite la llamada por su cuenta. Comprueba su
 efecto antes de reintentar.
 
 En **Archivos** puedes descargar lo que guardó el run, como una página renderizada o la salida de un script.
@@ -1570,7 +1570,7 @@ revocados del hijo siguen siendo fallos que una rama de error no puede ocultar.
 
 ### Desde un agente { #from-an-agent }
 
-Configura nuevas herramientas del agente mediante AgenticOS MCP y selecciona las herramientas necesarias para descubrir workflows, `run_workflow` y leer ejecuciones. Pasa las entradas declaradas del workflow publicado como `fields` y consulta la ejecución hasta que termine. MCP usa los permisos del miembro solicitante y mantiene la aprobación de escrituras. Un agente dentro de un workflow llama a otro mediante un nodo `workflow.run`. Los bindings existentes conservan sus IDs explícitos, límite de espera y permisos para acciones de páginas.
+Configura nuevas herramientas del agente mediante Inerwork MCP y selecciona las herramientas necesarias para descubrir workflows, `run_workflow` y leer ejecuciones. Pasa las entradas declaradas del workflow publicado como `fields` y consulta la ejecución hasta que termine. MCP usa los permisos del miembro solicitante y mantiene la aprobación de escrituras. Un agente dentro de un workflow llama a otro mediante un nodo `workflow.run`. Los bindings existentes conservan sus IDs explícitos, límite de espera y permisos para acciones de páginas.
 
 Una ejecución sin un miembro detrás (un visitante de un widget, un embed o una página
 alojada, un remitente de canal no vinculado, la entrega de un trigger de eventos de un

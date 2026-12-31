@@ -1,5 +1,5 @@
 ---
-source_sha: "d2574e208566"
+source_sha: "f15e3a733586"
 ---
 
 # Apps { #artifacts }
@@ -228,7 +228,7 @@ HTML-Markup bearbeiten Sie im Quelltexteditor.
 
 ## Kennzeichnung geteilter Seiten { #shared-page-attribution }
 
-Öffentliche App-Ansichten zeigen standardmäßig ein schwebendes Badge mit dem AgenticOS-Logo und einem GitHub-Link. Geteilte Unterhaltungen zeigen dasselbe Badge unter der Unterhaltung. Owner oder Admins können die Fußzeile für die gesamte Organisation unter **Organisationseinstellungen → Governance → AgenticOS auf geteilten Seiten** ausblenden. Beim nächsten Seitenaufruf gilt die aktuelle Einstellung. Passwortgeschützte Apps zeigen die Fußzeile erst nach dem Entsperren. Die Fußzeile gehört zur Ansicht; heruntergeladene Dateien und eingebettete App-Inhalte werden nicht verändert.
+Öffentliche App-Ansichten zeigen standardmäßig ein schwebendes Badge mit dem Inerwork-Logo und einem GitHub-Link. Geteilte Unterhaltungen zeigen dasselbe Badge unter der Unterhaltung. Owner oder Admins können die Fußzeile für die gesamte Organisation unter **Organisationseinstellungen → Governance → Inerwork auf geteilten Seiten** ausblenden. Beim nächsten Seitenaufruf gilt die aktuelle Einstellung. Passwortgeschützte Apps zeigen die Fußzeile erst nach dem Entsperren. Die Fußzeile gehört zur Ansicht; heruntergeladene Dateien und eingebettete App-Inhalte werden nicht verändert.
 
 ## App-Darstellung { #app-appearance }
 

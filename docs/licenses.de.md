@@ -1,5 +1,5 @@
 ---
-source_sha: "f8709f8b3cd5"
+source_sha: "fe9a8b918524"
 ---
 
 # Lizenzen und Drittanbieter-Hinweise { #licences-and-third-party-notices }
@@ -15,7 +15,7 @@ source_sha: "f8709f8b3cd5"
     wurden geprüft und abgeschlossen - die AGPL-Komponente, die einen eigenen
     Abschnitt hat, und das Redis-Image, das ersetzt wurde.
 
-AgenticOS selbst ist Apache-2.0 (`LICENSE`, `NOTICE`). Was ein Deployment
+Inerwork selbst ist Apache-2.0 (`LICENSE`, `NOTICE`). Was ein Deployment
 tatsächlich ausführt, ist dieser Code plus rund fünfhundert Drittanbieter-Pakete,
 zwei Debian-basierte Images, eine Handvoll Fonts und Icons sowie alle Dienste und
 Modelle, die das Deployment anbindet. Diese Seite ist die Prüfung all dessen: was
@@ -52,7 +52,7 @@ eigenen Lizenzen aus.
 
 Zwei Dateien tragen es, und ein Skript hält sie ehrlich.
 
-**[`THIRD_PARTY_NOTICES.md`](https://github.com/vstorm-co/agenticos/blob/main/THIRD_PARTY_NOTICES.md)**
+**[`THIRD_PARTY_NOTICES.md`](https://github.com/Forks-inc/agenticos/blob/main/THIRD_PARTY_NOTICES.md)**
 wird generiert und eingecheckt. Für jede Distribution in einem der beiden Images
 hält die Datei Namen, Version, SPDX-Lizenzausdruck, Quell-URL und den Nachweis
 fest, aus dem die Lizenz gelesen wurde: einen `License-Expression`-Header, einen
@@ -179,7 +179,7 @@ ihn hinter ein Opt-in zu legen oder ihn mit benannten Bedingungen zu behalten.
 **Er wird behalten, und die Bedingungen stehen hier.** Was das in der Praxis
 bedeutet:
 
-- **Ein unverändertes Release betreiben.** Es ist nichts geschuldet. AgenticOS ist
+- **Ein unverändertes Release betreiben.** Es ist nichts geschuldet. Inerwork ist
   öffentlich und Apache-2.0, der Quellcode, auf den ein Angebot nach Abschnitt 13
   zeigen würde, ist also bereits veröffentlicht.
 - **Die Plattform verändern und über ein Netzwerk ausliefern** - der Fall, zu dem

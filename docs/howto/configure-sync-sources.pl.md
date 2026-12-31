@@ -1,5 +1,5 @@
 ---
-source_sha: "1fa58c568cd5"
+source_sha: "2b0a5ea6dd83"
 ---
 
 # Konfiguracja źródeł synchronizacji { #configure-sync-sources }
@@ -410,7 +410,7 @@ uv run agenticos cmd rag-source-add \
   loopback, link-local albo metadanych chmury, jest zawsze odrzucany przy zapisie źródła.
   Taki, który rozwiązuje się na adres prywatny, też jest odrzucany, chyba że operator wpisał jego host do [`OUTBOUND_PRIVATE_ALLOWLIST`](../configuration.md#project-settings).
 - **robots.txt jest przestrzegany** dla sitemap i stron, łącznie z `Crawl-delay`
-  do dziesięciu sekund. Crawler przedstawia się jako `AgenticOS-Crawler`. Między
+  do dziesięciu sekund. Crawler przedstawia się jako `Inerwork-Crawler`. Między
   żądaniami czeka co najmniej pół sekundy, a strona oznaczona `noindex` lub
   `nofollow` jest respektowana. Strona, którą sitemapa wciąż wypisuje, choć jest
   oznaczona `noindex` albo już nie istnieje, jest usuwana z kolekcji.
@@ -535,7 +535,7 @@ Twojego tenanta tworzy jednorazowo.
 ### 1. Zarejestruj aplikację w Microsoft Entra { #1-register-an-app-in-microsoft-entra }
 
 W [Microsoft Entra admin center](https://entra.microsoft.com) otwórz
-**App registrations → New registration**. Nadaj jej nazwę, na przykład *AgenticOS
+**App registrations → New registration**. Nadaj jej nazwę, na przykład *Inerwork
 sync*, zostaw **Accounts in this organizational directory only** i nie wypełniaj
 redirect URI. Źródło loguje się jako sama aplikacja, a nie jako osoba.
 
@@ -563,7 +563,7 @@ Content-Type: application/json
 {
   "roles": ["read"],
   "grantedToIdentities": [
-    {"application": {"id": "<client-id>", "displayName": "AgenticOS sync"}}
+    {"application": {"id": "<client-id>", "displayName": "Inerwork sync"}}
   ]
 }
 ```
@@ -1136,7 +1136,7 @@ potem użyj adresu, pod którym się kończy, jako `root_url`.
 
 Witryna prosi crawlery, by trzymały się z dala od tej ścieżki. Wybierz początkowy
 adres URL, na który witryna pozwala, albo poproś jej właściciela o dopuszczenie
-`AgenticOS-Crawler`.
+`Inerwork-Crawler`.
 
 ### Website: "… answered HTTP 403" or "… could not be reached" { #website-answered-http-403-or-could-not-be-reached }
 

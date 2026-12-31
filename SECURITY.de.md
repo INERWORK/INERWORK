@@ -1,4 +1,4 @@
-<!-- source_sha: 05c8f5741f87 -->
+<!-- source_sha: 1f42648a4d99 -->
 
 # Sicherheit
 
@@ -11,7 +11,7 @@
 
 ## Eine Schwachstelle melden
 
-Melden Sie Schwachstellen über ein [privates Security Advisory](https://github.com/vstorm-co/agenticos/security/advisories/new). Veröffentlichen Sie keine Exploit-Details in öffentlichen Issues. Bitte geben Sie an:
+Melden Sie Schwachstellen über ein [privates Security Advisory](https://github.com/Forks-inc/agenticos/security/advisories/new). Veröffentlichen Sie keine Exploit-Details in öffentlichen Issues. Bitte geben Sie an:
 
 - Betroffene Version / betroffener Commit
 - Schritte zur Reproduktion
@@ -27,7 +27,7 @@ Das Bedrohungsmodell, die Datenfluss-Erklärung (was das Deployment verlässt un
 an wen), was wo verschlüsselt ist, und die Kontrollmatrix — jede Kontrolle auf den
 Mechanismus abgebildet, der sie erfüllt, und auf den Test, der sie hält — stehen
 in einer einzigen Kopie auf der Seite
-[Sicherheit](https://vstorm-co.github.io/agenticos/de/security/) (`docs/security.md`).
+[Sicherheit](https://inerwork-docs.vercel.app/de/security/) (`docs/security.md`).
 Diese Datei behält nur die zwei Dinge, für die man die `SECURITY.md` eines
 Repositorys liest: wie man eine Schwachstelle meldet, oben, und die
 Härtungs-Checkliste für die Produktion, unten. Wo personenbezogene Daten liegen

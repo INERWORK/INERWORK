@@ -2,7 +2,7 @@
 title: Proyectos
 seo_title: Proyectos - archivos e instrucciones compartidos
 description: Un proyecto da al trabajo en curso un contenedor de archivos y unas instrucciones que comparte cada chat iniciado en él, responda el agent que responda.
-source_sha: "52199ea9dbdf"
+source_sha: "baa14bbfdb50"
 ---
 
 # Proyectos { #projects }
@@ -30,7 +30,7 @@ Para crear un tablero de tareas necesitas `tables:create` y `tables:edit`.
 Para configurar el seguimiento automático debes poder usar el proyecto,
 crear y publicar agentes, crear tablas y editar el tablero del proyecto.
 Puedes recibir el permiso de edición para ese tablero en concreto.
-AgenticOS vuelve a comprobarlo al publicar.
+Inerwork vuelve a comprobarlo al publicar.
 
 ## Planificar trabajo continuo con Architect { #planning-ongoing-work-with-architect }
 
@@ -83,7 +83,7 @@ Dos formas de entrar:
 Un chat se queda en el proyecto en el que empezó. En un chat existente, el menú
 **+** nombra el proyecto y lo abre.
 
-AgenticOS y Architect usan la conexión integrada de AgenticOS MCP para buscar
+Inerwork y Architect usan la conexión integrada de Inerwork MCP para buscar
 un proyecto, seleccionarlo durante la ejecución y trabajar con sus archivos.
 Si un agente personalizado usaba Projects, activa las herramientas necesarias
 en la conexión MCP y revisa las aprobaciones. La actualización no añade conexiones.
@@ -207,7 +207,7 @@ Los proyectos nuevos empiezan con **Contenedor → Automático**. Elige una cone
 
 Para subir archivos de varios gigabytes, elige una conexión sandboxd con espacio suficiente. Los [límites de subida](file-processing.md#size-limits) se aplican al proyecto compartido. Cambiar el destino de ejecución no mueve los archivos. Puedes seguir trabajando en la pestaña durante la subida.
 
-En el chat del proyecto, usa `ensure_task_board` con `scope` igual a `project`. AgenticOS añade el ID del proyecto actual si se omite. Si falla, revisa el acceso o pregunta al usuario antes de elegir un tablero privado.
+En el chat del proyecto, usa `ensure_task_board` con `scope` igual a `project`. Inerwork añade el ID del proyecto actual si se omite. Si falla, revisa el acceso o pregunta al usuario antes de elegir un tablero privado.
 
 La selección automática conserva la conexión elegida al crear el proyecto; si no hay ninguna, almacena archivos. Elegir una conexión requiere `connections:view` y una conexión
 activa de tu organización. Los ajustes muestran su nombre y entorno de ejecución.
@@ -340,7 +340,7 @@ Limitaciones:
 La comprobación se ejecuta antes de cada solicitud al modelo, así que su tiempo
 se suma a cada paso de un run. La tabla da el tiempo p95 por comprobación,
 medido con el harness
-[`evals/stale_file_check`](https://github.com/vstorm-co/agenticos/tree/main/evals/stale_file_check):
+[`evals/stale_file_check`](https://github.com/Forks-inc/agenticos/tree/main/evals/stale_file_check):
 5 series de 200 comprobaciones en un portátil Apple M1 Pro. Postgres y sandboxd
 0.3.0 se ejecutaron en la máquina virtual de Docker Desktop en el mismo
 portátil, y las propias comprobaciones de sandboxd elevaron la carga media por
@@ -590,7 +590,7 @@ sustitúyala antes de exportar los registros o copie solo el esquema.
 
 ## Libro compartido con una habilidad privada { #private-skill-workbook }
 
-El [ejemplo de libro](https://github.com/vstorm-co/agenticos/tree/main/examples/project-workbook)
+El [ejemplo de libro](https://github.com/Forks-inc/agenticos/tree/main/examples/project-workbook)
 incluye una habilidad importable con instrucciones, generador Python, referencias,
 prueba y una plantilla XLSX binaria real. Importa `quote-builder`, mantenla privada
 y vincula su versión publicada a un agente que los usuarios puedan ejecutar. Usa

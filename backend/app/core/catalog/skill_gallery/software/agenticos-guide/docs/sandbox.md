@@ -7,7 +7,7 @@ repository, or keeps notes between messages.
 
 !!! info "Released managed environments"
 
-    AgenticOS uses the published `pydantic-ai-backend` client and `ghcr.io/vstorm-co/sandboxd` image at version `0.3.0`. Compose pulls the released image; no Git source build is needed. Run the matching daemon version on external hosts before enabling managed Browser or Computer sessions. Keep the frozen Python lock and service image version together when upgrading.
+    Inerwork uses the published `pydantic-ai-backend` client and `ghcr.io/vstorm-co/sandboxd` image at version `0.3.0`. Compose pulls the released image; no Git source build is needed. Run the matching daemon version on external hosts before enabling managed Browser or Computer sessions. Keep the frozen Python lock and service image version together when upgrading.
 
 !!! danger "This is the one part of the platform that runs code nobody here wrote"
 
@@ -18,10 +18,10 @@ This page is the whole picture: what runs where, what a session is, which
 environments an agent may ask for and how to change them, what isolates one
 organization from another, and how long any of it survives.
 
-[Configuration](https://vstorm-co.github.io/agenticos/configuration/#the-services-own-settings) is the
+[Configuration](https://inerwork-docs.vercel.app/configuration/#the-services-own-settings) is the
 variable-by-variable reference.
 
-Podman deployments use the [manual Docker Compose provider path](https://vstorm-co.github.io/agenticos/deploy/#podman-support),
+Podman deployments use the [manual Docker Compose provider path](https://inerwork-docs.vercel.app/deploy/#podman-support),
 with an additional override for sandbox socket and workspace permissions. The
 quickstart supports Docker; `podman-compose` 1.6.0 is unsupported.
 
@@ -57,7 +57,7 @@ none of them involves any of the above; neither does the person's own computer
 
 `sandboxd` can also run on a machine of its own, away from the API and the
 database, as a second connection beside the local one:
-[Run sandboxes on their own machine](https://vstorm-co.github.io/agenticos/howto/remote-sandbox/).
+[Run sandboxes on their own machine](https://inerwork-docs.vercel.app/howto/remote-sandbox/).
 
 ### Live project files in the agent sandbox
 
@@ -106,14 +106,14 @@ on the next start.
 
 The pin lives in the checkout, not in `AGENTICOS_VERSION`, so a host that pins
 or rolls back the backend by hand checks out that release's tag as well
-([Pin a release](https://vstorm-co.github.io/agenticos/deploy/#the-images)). An install without a checkout, as
+([Pin a release](https://inerwork-docs.vercel.app/deploy/#the-images)). An install without a checkout, as
 `scripts/quickstart.sh` sets one up, downloads that release's `docker-compose.yml`
-instead ([Install](https://vstorm-co.github.io/agenticos/install/)).
+instead ([Install](https://inerwork-docs.vercel.app/install/)).
 
 The host updater carries a new pin with its release. It refuses an image that
 differs from the release's lock, a release that changes the service's volumes,
 ports or user, and a live project exporter left on another version
-([operator guide](https://github.com/vstorm-co/agenticos/tree/main/deploy/updater#sandbox-service-versions)).
+([operator guide](https://github.com/Forks-inc/agenticos/tree/main/deploy/updater#sandbox-service-versions)).
 
 Retained state stays on the host across the change:
 moving between 0.3.0 and 0.4.0 with retained containers kept a named
@@ -190,7 +190,7 @@ A publish refused for want of a sandbox offers a fix beside the reason.
 saves it and checks it again. **Stop sharing what this agent cannot share** does the
 same for a delegation share list that names a capability the agent no longer holds,
 and drops `subagents` from it too, which a delegate never inherits. Neither publishes: that stays a click of its own. The codes travel in the refusal's
-`details.fixes` (see [architecture](https://vstorm-co.github.io/agenticos/architecture/#a-refusal-that-names-a-field)).
+`details.fixes` (see [architecture](https://inerwork-docs.vercel.app/architecture/#a-refusal-that-names-a-field)).
 
 ## A session, and what shares one
 
@@ -256,7 +256,7 @@ use's desktop - gets `TZ` set to one IANA zone, chosen when the run starts:
 1. the agent's own `time_zone`, when it names a zone rather than `system` or `user`;
 2. the person's zone: what their browser reported for this chat, or the one saved
    on their account;
-3. the deployment's [`TIMEZONE`](https://vstorm-co.github.io/agenticos/configuration/), `UTC` unless an operator sets it.
+3. the deployment's [`TIMEZONE`](https://inerwork-docs.vercel.app/configuration/), `UTC` unless an operator sets it.
 
 The zone travels on each command, not with the container: `sandboxd` takes no
 container settings from a client, and one session can serve runs for people in
@@ -265,7 +265,7 @@ as the tz database spells it is used, since the container's zone files are
 case-sensitive and an unknown `TZ` reads as UTC without a word. The person's own
 computer is left alone; it already keeps their time.
 
-The [web browser](https://vstorm-co.github.io/agenticos/reference/capabilities/#browser-automation) reports the same zone
+The [web browser](https://inerwork-docs.vercel.app/reference/capabilities/#browser-automation) reports the same zone
 when its own `timezone` is empty. A browser or desktop kept open with a private
 chat is not opened by the run, so it keeps its own clock.
 
@@ -278,7 +278,7 @@ chat is not opened by the run, so it keeps its own clock.
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | Built on          | `python:3.12-slim`                                                                                                                       |
 | Languages         | Python 3.12; Node 24.19.0 LTS with npm 11 and `tsx` for TypeScript                                                                       |
-| Coding agents     | Claude Code 2.1.288 and Codex 0.160.0, for the [coding agent](https://vstorm-co.github.io/agenticos/reference/capabilities/#coding-agent)                                    |
+| Coding agents     | Claude Code 2.1.288 and Codex 0.160.0, for the [coding agent](https://inerwork-docs.vercel.app/reference/capabilities/#coding-agent)                                    |
 | Tools             | `git`, `curl`, `ripgrep`, `fd`, `jq`, `less`, `procps`, `unzip`, `zip`, `uv`, `pdftotext`/`pdfinfo`                                      |
 | Reading           | **liteparse** (`lit`) — PDFs and images to text or markdown, OCR included; `poppler-utils` for the fast text-layer path and a page count |
 | Documents         | `pypdf`, `python-docx`, `openpyxl`, `python-pptx`, `reportlab`; **LibreOffice** headless for conversion and the legacy formats           |
@@ -289,7 +289,7 @@ chat is not opened by the run, so it keeps its own clock.
 | Memory            | 2 GiB                                                                                                                                    |
 | Network           | yes                                                                                                                                      |
 
-|          | `desktop` — for [computer use](https://vstorm-co.github.io/agenticos/reference/capabilities/#computer-use)                        |
+|          | `desktop` — for [computer use](https://inerwork-docs.vercel.app/reference/capabilities/#computer-use)                        |
 | -------- | --------------------------------------------------------------------------------------------- |
 | Built on | `python:3.12-slim`                                                                            |
 | Desktop  | Xvfb on display `:0`, XFCE, Firefox ESR; `xdotool` and `scrot`, which drive and photograph it |
@@ -748,7 +748,7 @@ A folder on this computer, in the desktop app, has no such button: it is already
 folder on this computer.
 
 Archives go the other way too: a `.zip` or `.tar.gz` attached to a chat is
-unpacked into `uploads/` — see [Archives](https://vstorm-co.github.io/agenticos/file-processing/#archives).
+unpacked into `uploads/` — see [Archives](https://inerwork-docs.vercel.app/file-processing/#archives).
 
 ## How long anything survives
 
@@ -809,17 +809,17 @@ sandboxes run, and are billed, on its own account. A sandbox is paused at the en
 of its hour rather than killed, so a longer-scoped workspace keeps its files, and
 the destroy sweep ends it as it ends a Daytona one.
 
-**An OpenSandbox connection.** Select `opensandbox` in **Settings → Sandboxes → Connections**, enter the backend-reachable server URL, choose that server’s API key from the vault, [stored for that URL](https://vstorm-co.github.io/agenticos/secrets/#where-a-key-may-be-sent), and set a sandbox image such as `python:3.12-slim`. The image needs a POSIX shell and basic file tools. The server is operated separately; both Docker and Kubernetes deployments are supported. Follow the [OpenSandbox server configuration](https://open-sandbox.ai/getting-started/configuration). Use server/execd `release-1.2.0` or later compatible releases; execd must be at least 1.1.1 for command output. AgenticOS uses SDK 1.2 with retries disabled for commands and creation.
+**An OpenSandbox connection.** Select `opensandbox` in **Settings → Sandboxes → Connections**, enter the backend-reachable server URL, choose that server’s API key from the vault, [stored for that URL](https://inerwork-docs.vercel.app/secrets/#where-a-key-may-be-sent), and set a sandbox image such as `python:3.12-slim`. The image needs a POSIX shell and basic file tools. The server is operated separately; both Docker and Kubernetes deployments are supported. Follow the [OpenSandbox server configuration](https://open-sandbox.ai/getting-started/configuration). Use server/execd `release-1.2.0` or later compatible releases; execd must be at least 1.1.1 for command output. Inerwork uses SDK 1.2 with retries disabled for commands and creation.
 
 Press **Test server and image** to create one disposable sandbox, check its shell and remove it. This explicit test can pull the image and use server capacity; opening the form never creates one. Publish an agent with the existing sandbox capability on this connection; the file and shell tools and workspace sharing scopes work as before. The connection default holds image references up to 512 characters; an agent’s optional runtime override remains limited to 64.
 
-**Secure Access** is optional and requires OpenSandbox’s Kubernetes ingress gateway. Docker rejects this mode. The setting applies to new workspaces; changing it never recreates existing files. Reset or move a workspace explicitly to change its mode. AgenticOS always uses the authenticated API-server proxy. This protects endpoint access, not workload containment or egress. The API key controls every sandbox on that server: organizations sharing a server do not gain separate server credentials or runtime isolation merely by creating separate AgenticOS connections. Operators must isolate the server, Docker socket, workloads and networks; use separate servers where a shared server is outside the trust boundary. Keep the API on a private network or behind authenticated TLS, and do not expose sandbox endpoints publicly.
+**Secure Access** is optional and requires OpenSandbox’s Kubernetes ingress gateway. Docker rejects this mode. The setting applies to new workspaces; changing it never recreates existing files. Reset or move a workspace explicitly to change its mode. Inerwork always uses the authenticated API-server proxy. This protects endpoint access, not workload containment or egress. The API key controls every sandbox on that server: organizations sharing a server do not gain separate server credentials or runtime isolation merely by creating separate Inerwork connections. Operators must isolate the server, Docker socket, workloads and networks; use separate servers where a shared server is outside the trust boundary. Keep the API on a private network or behind authenticated TLS, and do not expose sandbox endpoints publicly.
 
-A later turn attaches to its recorded workspace. A missing or unreachable workspace is refused; its ref is retained rather than silently replaced with empty files. Reset explicitly after recovering any files. Closing a turn releases HTTP clients, while the workspace survives according to its scope; explicit cleanup uses the existing durable destroy queue. Keep its connection and vault key until pending cleanup succeeds. AgenticOS does not enumerate all sandboxes on an OpenSandbox server; sandboxd-specific session/limit panels do not describe this provider.
+A later turn attaches to its recorded workspace. A missing or unreachable workspace is refused; its ref is retained rather than silently replaced with empty files. Reset explicitly after recovering any files. Closing a turn releases HTTP clients, while the workspace survives according to its scope; explicit cleanup uses the existing durable destroy queue. Keep its connection and vault key until pending cleanup succeeds. Inerwork does not enumerate all sandboxes on an OpenSandbox server; sandboxd-specific session/limit panels do not describe this provider.
 
 Validation for this integration covered the Docker lifecycle, file persistence, reattachment, missing-workspace refusal and cleanup on server/execd 1.2.0.
 
-Local OpenShift 5.0.0 validation also exercised Kubernetes BatchSandbox, Secure Access, shell probing and file persistence on server/controller/execd/gateway 1.2.1. Conversation deletion needs the cleanup-order fix described in the [Kubernetes guide](https://vstorm-co.github.io/agenticos/kubernetes/#oidc-and-sandbox-configuration); released 1.80.0 leaves remote workspaces behind. Agent tools can read/write files, but the console workspace archive API does not browse or download OpenSandbox files.
+Local OpenShift 5.0.0 validation also exercised Kubernetes BatchSandbox, Secure Access, shell probing and file persistence on server/controller/execd/gateway 1.2.1. Conversation deletion needs the cleanup-order fix described in the [Kubernetes guide](https://inerwork-docs.vercel.app/kubernetes/#oidc-and-sandbox-configuration); released 1.80.0 leaves remote workspaces behind. Agent tools can read/write files, but the console workspace archive API does not browse or download OpenSandbox files.
 
  Downgrading migration `0317_opensandbox_connections.py` is refused while OpenSandbox connections or runtime names longer than 64 characters remain.
 
@@ -835,12 +835,12 @@ the deployment itself runs in, so each organization's machines run, and are
 billed, in its own boxd organization.
 
 Every machine is created isolated: it has no route to the organization's other
-boxd machines and holds no boxd credential. AgenticOS refuses to attach to or
+boxd machines and holds no boxd credential. Inerwork refuses to attach to or
 delete a machine that is not isolated, so a tampered reference cannot point an
 agent at another machine. Machines are named `agenticos-` and a random suffix.
 Save a default snapshot from a machine on no named boxd network: a machine made
 from a snapshot keeps the networks of the machine it was saved from, and
-AgenticOS refuses a machine on one, so every turn on that connection fails.
+Inerwork refuses a machine on one, so every turn on that connection fails.
 
 A machine keeps its files between turns; when it is idle, the boxd
 organization's own settings suspend or hibernate it, and the next command wakes
@@ -917,7 +917,7 @@ Compose gives each project its own managed-browser bridge, named `${COMPOSE_PROJ
 
 Before downgrading `0387_private_browser_profiles.py`, forget all saved browser profiles and let their remote cleanup jobs finish. The downgrade refuses while any profile receipt remains, including one awaiting remote deletion.
 
-Persistence is opt-in on sandboxd: enable `SANDBOXD_PERSIST_BROWSER_PROFILES` with a durable `SANDBOXD_WORKSPACE_ROOT`. The shipped compose files enable that flag; AgenticOS still requires `BROWSER_SANDBOX_ENABLED`. Persistent modes require one sandboxd process to own the workspace root.
+Persistence is opt-in on sandboxd: enable `SANDBOXD_PERSIST_BROWSER_PROFILES` with a durable `SANDBOXD_WORKSPACE_ROOT`. The shipped compose files enable that flag; Inerwork still requires `BROWSER_SANDBOX_ENABLED`. Persistent modes require one sandboxd process to own the workspace root.
 
 The managed browser keeps a private, encrypted Chromium profile across GUI sleep: cookies, local storage and IndexedDB. Its encryption key is sealed in the person's Vault scope. User scope remains per person **per agent**, matching executor files rather than sharing one browser across all agents. The logical identity follows the executor's conversation, user or agent scope, additionally partitioned by person and connection. Without a Sandbox capability it defaults to the conversation. Run/channel scopes and shared project or editable shared conversations use ephemeral profiles without saved personal sign-ins.
 
@@ -935,7 +935,7 @@ The Builder reads the selected host’s authenticated policy without creating a 
 
 ### Testing an unpublished local build
 
-Build the SDK wheel in its checkout with `uv build --wheel`. Set `BACKEND_WHEEL` to its absolute path and `SDK_CHECKOUT` to the SDK checkout. Run the following from AgenticOS `backend/` after its normal dependency sync. The separate sandboxd environment installs the SDK lockfile’s `server` and `docker` extras, including profile encryption via `cryptography`. Overlay the exact wheel with `--no-deps` in both environments: installing it must not re-resolve or upgrade the application’s Pydantic AI dependencies. Keep existing sandboxd settings and credentials in its environment.
+Build the SDK wheel in its checkout with `uv build --wheel`. Set `BACKEND_WHEEL` to its absolute path and `SDK_CHECKOUT` to the SDK checkout. Run the following from Inerwork `backend/` after its normal dependency sync. The separate sandboxd environment installs the SDK lockfile’s `server` and `docker` extras, including profile encryption via `cryptography`. Overlay the exact wheel with `--no-deps` in both environments: installing it must not re-resolve or upgrade the application’s Pydantic AI dependencies. Keep existing sandboxd settings and credentials in its environment.
 
 ```bash
 uv pip install --python .venv/bin/python --reinstall --no-deps "$BACKEND_WHEEL"

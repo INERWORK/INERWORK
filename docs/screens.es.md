@@ -1,10 +1,10 @@
 ---
-source_sha: "dbaa92259175"
+source_sha: "e3b701fc1688"
 ---
 
 # Todas las pantallas de la consola { #every-screen-in-the-console }
 
-Capturas actuales de Northwind Labs realizadas el 2 de noviembre de 2026 con AgenticOS 1.35.3. Empresas, ventas, entregas y equipos son ficticios. Los Visuals preparados están identificados; no implican conexión con CRM, ERP ni máquinas. Las capturas conservan la ventana completa de la aplicación.
+Capturas actuales de Northwind Labs realizadas el 2 de noviembre de 2026 con Inerwork 1.35.3. Empresas, ventas, entregas y equipos son ficticios. Los Visuals preparados están identificados; no implican conexión con CRM, ERP ni máquinas. Las capturas conservan la ventana completa de la aplicación.
 
 ## Dónde aterrizas { #where-you-land }
 

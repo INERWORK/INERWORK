@@ -1,9 +1,10 @@
 # Changelog
 
-Notable changes to AgenticOS. The format follows
+Notable changes to Inerwork, a modified version of AgenticOS; releases up to
+1.137.0 were published under that name. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) with one exception:
-AgenticOS stays on major version 1, so a change a deployment has to act on ships
+Inerwork stays on major version 1, so a change a deployment has to act on ships
 in a MINOR release. Read a minor release's notes before upgrading.
 
 Two things are versioned separately from this file and worth knowing about:
@@ -109,6 +110,10 @@ Two things are versioned separately from this file and worth knowing about:
 
 ### Changed
 
+- The product is called **Inerwork**, and the desktop companion **Iner**. The
+  starter agent is still `@agenticos`, and environment variables, headers and the
+  `agenticos` command keep their names. **Source code & licences** in the account
+  menu and on the legal pages leads to the source of this version.
 - Work the platform does on its own no longer counts as use. The dashboard and
   the usage reports count fewer runs, for past periods too, while the total cost
   stays the same. The **Needs attention** mark, the **Agents** list beside the
@@ -323,6 +328,14 @@ Two things are versioned separately from this file and worth knowing about:
 
 ### Upgrading
 
+- Deployment diagnostics are off by default and no collector is built in. To keep
+  reporting, set `DIAGNOSTICS_ENABLED=true`, `DIAGNOSTICS_COLLECTOR_URL` and
+  `DIAGNOSTICS_PUBLIC_URL`.
+- Images come from `ghcr.io/forks-inc/agenticos`. Set `AGENTICOS_IMAGE_PREFIX` to
+  use others.
+- Sign-in returns to the desktop app through the `inerwork` scheme. For an app
+  that registers another, set `DESKTOP_DEEP_LINK_SCHEME`.
+- `EMAIL_FROM` has no usable default: set an address on a domain you own.
 - Apply `0525_workflow_started_by_person.py`. It adds
   `workflow_started_by_person` to `agent_runs` and fills it in for the steps of
   workflows and for what those steps delegated. Until it is done, no agent can

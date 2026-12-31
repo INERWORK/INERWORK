@@ -1,5 +1,5 @@
 ---
-source_sha: "129fde0fdc5b"
+source_sha: "c4f329e6192a"
 ---
 
 # Twój pierwszy agent { #your-first-agent }
@@ -61,7 +61,7 @@ na nowy model, nie dotykając ani jednego agenta.
 !!! tip "Albo zacznij od szablonu"
 
     **Agents → Agent templates** dostarcza dwadzieścia dziewięć gotowych agentów:
-    dwadzieścia osiem pogrupowanych według branży i **AgenticOS** w
+    dwadzieścia osiem pogrupowanych według branży i **Inerwork** w
     kategorii *Ogólnego przeznaczenia* - agenta do każdego zadania, który pracuje
     w workspace'ie, planuje, deleguje do specjalistów i szuka w sieci. Każdy ma
     napisane instrukcje, włączone capabilities i zainstalowane obok skille,
@@ -316,7 +316,7 @@ Cztery rzeczy, których ludzie szukają i nie znajdują sami:
 - **Udostępnij go jak dokument** - **Udostępnij** (Share) w nagłówku Buildera dodaje osobę lub
   grupę i ustawia, kto jeszcze go znajdzie. Zobacz [Uprawnienia](permissions.md).
 
-**AgenticOS** w **Czacie** odpowiada na te same pytania i linkuje do właściwej
+**Inerwork** w **Czacie** odpowiada na te same pytania i linkuje do właściwej
 kontrolki.
 
 ## Dalej { #next }

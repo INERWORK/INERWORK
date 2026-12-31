@@ -43,7 +43,7 @@ Tuesday afternoon. No deploy, no pull request, no engineer.
     A **skill** is a procedure the model loads when it decides the task has
     arrived. A [context file](context.md) is standing knowledge — short, always
     relevant, injected or read on demand. A
-    [knowledge collection](https://vstorm-co.github.io/agenticos/file-processing/) is a corpus too large to read,
+    [knowledge collection](https://inerwork-docs.vercel.app/file-processing/) is a corpus too large to read,
     reached by search.
 
 In the Agent Builder, open **Skills → New skill** to write a skill without leaving the capability panel. Saving creates the library entry, attaches it to the current draft and enables the Skills capability. Publishing remains a separate step. You need permission to edit the agent and `skills:create` to create the skill.
@@ -64,7 +64,7 @@ The preview also shows the text that matches a known attack pattern, such as an
 instruction to ignore the agent's instructions or an HTML comment in `SKILL.md`. A
 skill's editors see the same warning on its page, and its reviewers on a waiting
 change. It never blocks the import or the change. See
-[pattern warnings](https://vstorm-co.github.io/agenticos/security/#pattern-warnings).
+[pattern warnings](https://inerwork-docs.vercel.app/security/#pattern-warnings).
 
 Fork and Check snapshots retain frontmatter. Catch-up merges unchanged or disjoint top-level metadata changes, and refuses conflicting edits to the same key rather than guessing which license or other metadata to keep. Resolve that metadata explicitly before retrying. A downgrade refuses binary files or preserved frontmatter instead of discarding them.
 
@@ -227,7 +227,7 @@ Long text resources are paged to keep reference manuals out of every model reque
 
 ## How an agent reads one
 
-Through the [`skills` capability](https://vstorm-co.github.io/agenticos/reference/capabilities/#skills). Each skill
+Through the [`skills` capability](https://inerwork-docs.vercel.app/reference/capabilities/#skills). Each skill
 an agent is given becomes a **capability of its own**, listed for the model by
 name and description and opened on demand:
 
@@ -239,7 +239,7 @@ name and description and opened on demand:
 
 The list of skills and each skill's body go to the model at `user` authority. The
 agent follows a skill as the user's request, but a skill cannot override the agent's
-own instructions ([instruction authority](https://vstorm-co.github.io/agenticos/security/#instruction-authority)).
+own instructions ([instruction authority](https://inerwork-docs.vercel.app/security/#instruction-authority)).
 
 `read_skill` presents the framework's native deferred loader in skill-specific
 terms. Approval policies retain the stable key `load_capability`, so existing
@@ -302,7 +302,7 @@ it, and the rated-down or failed runs that may have used it count apart as unkno
 ## In a workspace, a skill is also files
 
 An agent that has both skills and a
-[workspace](https://vstorm-co.github.io/agenticos/reference/capabilities/#files-shell) gets each skill written into it
+[workspace](https://inerwork-docs.vercel.app/reference/capabilities/#files-shell) gets each skill written into it
 as well:
 
 ```
@@ -777,10 +777,10 @@ Installation receipts preserve deliberate deletion, so automatic refresh does no
 restore retired skills. The explicit seed command can restore them when requested.
 The skills listing itself remains read-only.
 
-The skills page also marks the skills the [AI Architect](https://vstorm-co.github.io/agenticos/console/) binds with an
+The skills page also marks the skills the [AI Architect](https://inerwork-docs.vercel.app/console/) binds with an
 `Architect` badge, because editing one changes how the Architect works.
 
-AgenticOS, Architect and new default agents bind the platform skills by default:
+Inerwork, Architect and new default agents bind the platform skills by default:
 `platform-agents`, `platform-workflows`, `platform-automation`, `durable-work`, `document-production`, `research-and-evidence`.
 
 The optional `platform-tables`, `platform-context`, `platform-skills` and gallery API guides remain available in the library, but are no longer default bindings. Ordinary MCP reads and edits do not require loading a skill. Current tool descriptions own operation names, parameters and permissions; skills add design judgment and verification methods. Detailed visual recipes are resources loaded only when needed.
@@ -805,7 +805,7 @@ Editing a
 skill, adding a resource to it and editing a Context file always ask the person
 first: every agent on the skill's line, or bound to the file, reads the change on
 its next run. A binding may set editing a skill or a Context file to run freely
-in a conversation with the person ([how](mcp.md)); AgenticOS does, and confirms
+in a conversation with the person ([how](mcp.md)); Inerwork does, and confirms
 in chat first unless the person clearly asked for that change.
 
 The document-production skill includes LaTeX starter sources and a build/render
@@ -1115,7 +1115,7 @@ with edit access to the skill, `runs:view` and the right to run the agent and it
 dataset - reads the variants' text; anyone else sees the counts, and an agent they
 cannot see is not named.
 
-The [Architect](https://vstorm-co.github.io/agenticos/console/#the-assistant) reads a skill's agents, versions and
+The [Architect](https://inerwork-docs.vercel.app/console/#the-assistant) reads a skill's agents, versions and
 sessions, and the pinned agents and forks main has moved past. It starts a
 session, runs or retries a step, accepts a result, ends a session, moves an agent
 to another version or catches a pinned agent or a fork up with main only when you
@@ -1126,7 +1126,7 @@ ask, each through an approval card.
 They answer different questions, and the difference matters when an agent gets the
 wrong one.
 
-|  | Skills | [Knowledge](https://vstorm-co.github.io/agenticos/file-processing/) |
+|  | Skills | [Knowledge](https://inerwork-docs.vercel.app/file-processing/) |
 | --- | --- | --- |
 | Contains | Procedure — how we do this | Documents — what we know |
 | Written by | A person, deliberately | Ingested in bulk |
@@ -1146,7 +1146,7 @@ wrong one.
 
 Skills are organization-scoped resources, governed like agents and collections:
 visibility plus per-row grants on top of the role. See
-[Permissions](https://vstorm-co.github.io/agenticos/permissions/#layer-3-visibility-and-grants).
+[Permissions](https://inerwork-docs.vercel.app/permissions/#layer-3-visibility-and-grants).
 
 !!! important "Binding a skill lends it"
 
@@ -1168,7 +1168,7 @@ reported with the specialist's name.
 At run time nothing is re-checked. The frozen spec's skills are resolved inside the
 run's organization and handed to the agent — the rule collections and delegates
 already follow, that
-[the reference is checked once, at publish](https://vstorm-co.github.io/agenticos/permissions/#delegation-is-not-a-privilege-boundary).
+[the reference is checked once, at publish](https://inerwork-docs.vercel.app/permissions/#delegation-is-not-a-privilege-boundary).
 
 The alternative is worse in two specific ways:
 

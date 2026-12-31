@@ -1,11 +1,11 @@
 ---
-title: "AgenticOS vs Claude Duet"
-source_sha: "7273a2608531"
+title: "Inerwork vs Claude Duet"
+source_sha: "f4bc236f325e"
 ---
 
-# AgenticOS vs Claude Duet { #agenticos-vs-claude-duet }
+# Inerwork vs Claude Duet { #inerwork-vs-claude-duet }
 
-Quellen am 2. November 2026 geprüft; AgenticOS v1.35.0; Funktionsangaben am 27. November 2026 anhand von v1.95.0 aktualisiert.
+Quellen am 2. November 2026 geprüft; Inerwork v1.35.0; Funktionsangaben am 27. November 2026 anhand von v1.95.0 aktualisiert.
 
 ## Auf einen Blick { #at-a-glance }
 
@@ -13,9 +13,9 @@ Claude Duet ist Anthropics proaktiver Cloud-Agent, angekündigt am 21. Oktober 2
 
 ## Was passt zu Ihrer Aufgabe? { #which-fits-your-task }
 
-Wählen Sie Duet für einen verwalteten proaktiven Assistenten, wenn Sie zur Preview zugelassen sind. AgenticOS passt, wenn ein Unternehmen Agents konfigurieren und teilen, Modellanbieter wählen und die Plattform selbst betreiben möchte. Gemeinsame Projects, Workflows, Tabellen, Budgets und Freigaben sind enthalten. Dies belegt weder Funktionsgleichheit noch bessere Antworten oder stärkere Sicherheit; ein Duet-Konto wurde nicht getestet.
+Wählen Sie Duet für einen verwalteten proaktiven Assistenten, wenn Sie zur Preview zugelassen sind. Inerwork passt, wenn ein Unternehmen Agents konfigurieren und teilen, Modellanbieter wählen und die Plattform selbst betreiben möchte. Gemeinsame Projects, Workflows, Tabellen, Budgets und Freigaben sind enthalten. Dies belegt weder Funktionsgleichheit noch bessere Antworten oder stärkere Sicherheit; ein Duet-Konto wurde nicht getestet.
 
-[AgenticOS: Projects](../projects.md) · [Workflows](../workflows.md) · [MCP](../mcp.md) · [AgenticOS](https://vstorm-co.github.io/vstormos-landing/)
+[Inerwork: Projects](../projects.md) · [Workflows](../workflows.md) · [MCP](../mcp.md)
 
 ## Quellen { #sources }
 

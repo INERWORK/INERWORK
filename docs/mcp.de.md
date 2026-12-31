@@ -1,5 +1,5 @@
 ---
-source_sha: "ea1b5e1875b4"
+source_sha: "a41d94342507"
 ---
 
 # MCP — die Tools, die hier niemand schreiben muss { #mcp-the-tools-nobody-here-has-to-write }
@@ -219,7 +219,7 @@ einzelne Tools ab der ersten Anfrage sichtbar halten. Diese Ausnahmen ändern,
 wann ein Tool-Schema angezeigt wird; die Allowlists von Connection und Binding
 entscheiden weiterhin, ob das Tool verfügbar ist.
 
-Neue Vorlagen für AgenticOS und Architect stellen auch Capability-Tools zurück,
+Neue Vorlagen für Inerwork und Architect stellen auch Capability-Tools zurück,
 lassen Fragen und Sandbox-Tools sofort sichtbar und nutzen die lokale BM25-Suche
 mit bis zu fünf Ergebnissen. Bestehende veröffentlichte Agents behalten ihre
 Konfiguration; die neuen Standardwerte lassen sich in den Einstellungen der
@@ -239,7 +239,7 @@ Für externe Server lässt `approval: none` Aufrufe durch. `writes` fragt bei To
 ohne `readOnlyHint: true`, `all` zusätzlich bei Lesezugriffen. Der Server liefert
 den Hinweis selbst; wählen Sie `all`, wenn Sie seiner Einstufung nicht vertrauen.
 Ein externer MCP-Client wie Claude Code verwendet eigene Bestätigungseinstellungen.
-Der eigene Server von AgenticOS markiert jeden Aufruf, der in AgenticOS immer eine
+Der eigene Server von Inerwork markiert jeden Aufruf, der in Inerwork immer eine
 Person fragt, jeden Schreibvorgang an Aufgaben oder Tabellendatensätzen, der Agentenarbeit
 starten kann, und jedes delete, discard, end und publish mit `destructiveHint: true`,
 und seine Anweisungen sagen dem Client, diese zuerst mit seiner Person zu bestätigen.
@@ -502,7 +502,7 @@ unterscheidet.
 
     1. **Discover** — den Server prüfen, seinen Authorization Server auflösen,
        RFC-8414-Metadaten holen.
-    2. **Register** — dynamische Client-Registrierung nach RFC 7591. AgenticOS
+    2. **Register** — dynamische Client-Registrierung nach RFC 7591. Inerwork
        registriert einen öffentlichen PKCE-Client, wenn der Authorization Server
        `none` angibt und `client_secret_post` nicht unterstützt. Ein Server ohne
        Registrierungs-Endpunkt — etwa HubSpot —
@@ -521,7 +521,7 @@ unterscheidet.
 ```mermaid
 sequenceDiagram
     participant O as An operator
-    participant P as AgenticOS
+    participant P as Inerwork
     participant S as The MCP server
     participant A as Its authorization server
     P->>S: connect
@@ -1071,7 +1071,7 @@ einschränkende Liste.
 
 **Figma:** Der vorhandene Katalogeintrag nutzt `https://mcp.figma.com/mcp` mit OAuth.
 Folge der [Einrichtung des Figma-Remoteservers](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/):
-Nur Clients aus Figmas MCP-Katalog können sich verbinden. AgenticOS steht nicht
+Nur Clients aus Figmas MCP-Katalog können sich verbinden. Inerwork steht nicht
 darauf, deshalb scheitern die automatische Registrierung, eine selbst angelegte
 OAuth-App (`mcp:connect` lässt sich nicht aktivieren) und ein persönliches
 Zugriffstoken. Der Katalogeintrag nennt diese Grenze auf der Karte und im
@@ -1617,7 +1617,7 @@ Sie dort Client-ID und Geheimnis ein. Chat benötigt zusätzlich eine konfigurie
 Chat-App, Classroom eine Testklasse und einen Testschüler.
 Siehe [Googles Anleitung](https://developers.google.com/workspace/guides/configure-mcp-servers).
 
-Verbindungen zu Googles gehosteten MCP-Servern öffnen vor der Anmeldung die erforderliche Client-Einrichtung mit Weiterleitungs-URL und einem Link zu Googles Anleitung. Client-ID und Secret sind erforderlich; AgenticOS versucht keine automatische Client-Registrierung bei Google. Lehnen andere Anbieter die Registrierung ab, erscheinen Hinweise zur Behebung statt einer allgemeinen Ablehnung.
+Verbindungen zu Googles gehosteten MCP-Servern öffnen vor der Anmeldung die erforderliche Client-Einrichtung mit Weiterleitungs-URL und einem Link zu Googles Anleitung. Client-ID und Secret sind erforderlich; Inerwork versucht keine automatische Client-Registrierung bei Google. Lehnen andere Anbieter die Registrierung ab, erscheinen Hinweise zur Behebung statt einer allgemeinen Ablehnung.
 
 Die Cloud-Einträge umfassen BigQuery, Cloud Storage, Cloud Run, Compute Engine,
 GKE, Firestore, Cloud SQL, Spanner, Logging, Monitoring und weitere Dienste.
@@ -1738,10 +1738,10 @@ hinzu. Folgen Sie der [Anleitung des Anbieters](https://mintive.com/servers),
 richten Sie Konto und Autorisierung ein, testen Sie die Verbindung und wählen Sie
 die Werkzeuge des Agenten. Verfügbarkeit, Berechtigungen und etwaige Gebühren
 hängen vom Anbieter ab. Ein Registry-Eintrag ist kein durchgängiger Integrationstest
-mit AgenticOS. Prüfen Sie vor dem Aktivieren schreibender Werkzeuge die unten
+mit Inerwork. Prüfen Sie vor dem Aktivieren schreibender Werkzeuge die unten
 beschriebenen Freigabemodi.
 
-## AgenticOS als MCP-Server { #agenticos-as-an-mcp-server }
+## Inerwork als MCP-Server { #inerwork-as-an-mcp-server }
 
 Alles oben ist die Plattform, die andere Server aufruft. Sie ist aber auch selbst
 einer: **`/mcp`** auf dem Host der API spricht MCP über streamable HTTP, sodass
@@ -1750,7 +1750,7 @@ Agents auflisten und anlegen, ausführen, Runs und ihre Kosten lesen, Wissensbas
 befüllen und durchsuchen, Mitglieder einladen.
 
 Der Server baut auf [FastMCP](https://gofastmcp.com) auf: Es bedient das Protokoll
-und die OAuth-2.1-Endpunkte, und AgenticOS liefert die Tools und jede
+und die OAuth-2.1-Endpunkte, und Inerwork liefert die Tools und jede
 Entscheidung hinter einer Anmeldung.
 
 Der Client meldet sich über den Browser an: Er registriert sich, öffnet die
@@ -1765,7 +1765,7 @@ wird nach einem Tag vergessen.
 In der Konsole zeigt **Einstellungen → MCP-Clients** die URL dieses Servers und den genauen Befehl oder die Konfiguration für Claude Code, Codex, Claude Desktop, Cursor und VS Code, für beide Arten der Anmeldung.
 
 ```bash
-claude mcp add --transport http agenticos https://<your-deployment>/mcp
+claude mcp add --transport http inerwork https://<your-deployment>/mcp
 ```
 
 Oder verbinden Sie sich mit einem
@@ -1773,7 +1773,7 @@ Oder verbinden Sie sich mit einem
 der keinen Browser öffnen kann:
 
 ```bash
-claude mcp add --transport http agenticos https://<your-deployment>/mcp \
+claude mcp add --transport http inerwork https://<your-deployment>/mcp \
   --header "Authorization: Bearer $AGENTICOS_KEY"
 ```
 
@@ -1985,7 +1985,7 @@ einzuschalten bindet ihn als `mcp_servers: [{account: platform, approval: writes
   Teilen, Sichtbarkeit, Rollen, die Organisation, Evaluierungen und Verbesserung
   gehören nie dazu.
 
-Die Vorlage **AgenticOS** bindet ihn genau so, mit diesen Werkzeugen auf frei
+Die Vorlage **Inerwork** bindet ihn genau so, mit diesen Werkzeugen auf frei
 laufen gestellt, ebenso jeder von Grund auf
 angelegte Agent, sodass ein Agent die Plattform sofort nachschlagen kann - und eine
 Routine einrichtet oder die Sprache der Konsole umstellt, wenn man ihn darum bittet.
@@ -2058,7 +2058,7 @@ Prüfe größere Verträge über den HTTP-Endpunkt außerhalb des Modellkontexts
 
 Für operative Datensätze dienen `list_virtual_tables`, `get_virtual_table`, `create_virtual_table`, `update_virtual_table_schema`, `query_virtual_table`, `add_virtual_table_record` und `update_virtual_table_record`. Schema- und Datensatzänderungen behalten Revisionsprüfungen bei. Alle Werkzeuge nutzen Organisation, Rechte und Ressourcenzugriffe des Aufrufenden; normale Entwurfs- und Datensatzänderungen folgen den vertrauenswürdigen Vorgaben; Schemaänderungen, Ausführung und Veröffentlichung fragen immer. Die Architect-Skills workflow-builder und virtual-tables erklären Triggerauswahl, das Kapseln einer dokumentierten HTTP-API ohne passenden MCP-Katalogeintrag und das Anbinden veröffentlichter aufrufbarer Workflows als Agentenwerkzeuge. Zugangsdaten werden im Tresor eingerichtet, niemals in Graphen oder Modellausgaben.
 
-Workflows und Tables nutzen den AgenticOS-MCP-Server als gemeinsame Werkzeugschnittstelle. Erlaube einem Agenten nur die benötigten Werkzeuge.
+Workflows und Tables nutzen den Inerwork-MCP-Server als gemeinsame Werkzeugschnittstelle. Erlaube einem Agenten nur die benötigten Werkzeuge.
 
 `run_workflow` startet einen veröffentlichten Workflow und gibt den angenommenen Lauf zurück; frage das Ergebnis über `get_workflow_execution` ab oder lass es: Standardmäßig erfährt der Aufrufer in seinen Benachrichtigungen, wenn er endet. Tabellen bieten `get_virtual_table_record`, `virtual_table_record_exists`, `upsert_virtual_table_record`, `delete_virtual_table_record` und `list_virtual_table_views`. Änderungen und Löschungen verwenden die gelesene Revision, normale Datensatzänderungen laufen standardmäßig frei; Löschungen fragen immer und Agentenarbeit behält ihre bedingte Freigabe. Gespeicherte Ansichten nutzen dieselbe authentifizierte öffentliche API und Tabellenzugriffsprüfung. Bestehende Workflows-Bindungen bleiben bearbeitbar. Die Tables-Capability entfällt: App-Freigaben wechseln zu `table_bindings`, und Tabellenoperationen benötigen eine ausdrücklich eingerichtete Plattform-MCP-Verbindung.
 

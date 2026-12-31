@@ -360,7 +360,7 @@ same figures: see
 [what the dashboard's aggregates show](governance.md#what-the-dashboards-aggregates-show).
 
 **Agents: adopted and forgotten** names the published agents that did no work in the
-period. It leaves out an agent that somebody's active watch runs on, and **AgenticOS**,
+period. It leaves out an agent that somebody's active watch runs on, and **Inerwork**,
 which nightly suggestions are recorded under. On a group's dashboard it names the agents
 that did nothing for the people of that group.
 
@@ -379,17 +379,17 @@ with a Quick Log has run, and it ignores the dashboard's period.
 The dashboard opens with **Get started** until each of its steps is done: tell
 agents about yourself, start a conversation, connect a service with your own
 account, set up a routine and build an agent - that one is a question to
-AgenticOS, which builds it with you. Somebody who builds agents has the
+Inerwork, which builds it with you. Somebody who builds agents has the
 organization's steps after those: publish an agent, give it a knowledge base, add
 departments, invite a teammate and - for whoever may - put an agent in a chat app.
 Each step is ticked from what exists, wherever it was done, not from a click on the
 card; closing the card hides it in that browser.
 
-Your own view also shows **Discover AgenticOS**, first on the page while you have no runs in the period. An empty card keeps its size and says what will fill it, and the summary draws its trend lines from five runs.
+Your own view also shows **Discover Inerwork**, first on the page while you have no runs in the period. An empty card keeps its size and says what will fill it, and the summary draws its trend lines from five runs.
 
 It starts with personal Claude
 Code, ChatGPT (Codex) and Antigravity subscriptions, a first chat task and using
-AgenticOS from an existing coding client. Further tiles cover personal tool
+Inerwork from an existing coding client. Further tiles cover personal tool
 connections, projects and memory, followed by sandboxes, subagents, apps,
 routines, channels, browser use, knowledge and skills. Each links to its setup or
 working view; permission-dependent actions appear only to people who can use them.
@@ -646,11 +646,11 @@ time you open the page.
 
 The **Architect** sits in the phone header beside notifications and in the
 bottom-right corner on desktop, once an administrator switches it on. It is off
-by default: a new organization gets no Architect agent, and **AgenticOS** does
+by default: a new organization gets no Architect agent, and **Inerwork** does
 the same work in **Chat**. **Organization → AI & services → AI Architect** switches
 it on, which installs it; an organization that already had it keeps it. Once on,
 it is shared with everyone who may run agents (`agents:run`). It is bound to the
-[platform's own MCP server](mcp.md#agenticos-as-an-mcp-server). Ask it which
+[platform's own MCP server](mcp.md#inerwork-as-an-mcp-server). Ask it which
 agents can answer refund questions, why last night's run failed, or what is in a
 knowledge base.
 
@@ -728,27 +728,27 @@ to the Agent Builder. Your own tips are under **Settings → Account & security*
 
 ## Shipped agent defaults
 
-AgenticOS, Architect and new-agent defaults do not include scratch planning tools. Agents report progress in chat and use managed Tasks through AgenticOS MCP for work that must persist.
+Inerwork, Architect and new-agent defaults do not include scratch planning tools. Agents report progress in chat and use managed Tasks through Inerwork MCP for work that must persist.
 
 Both starters and new console agents include Watch a command, Background topics, Work while tools run and tool search using local BM25 with five results. They include research, explore and review specialists, dynamic specialists and automatic sync/async delegation. Monitors end with the turn and require a persistent shell; background topics survive the turn. Both shipped agents include bounded past-conversation search. New console agents can opt in. When enabled, search returns snippets before bounded transcript windows. Group chats and unattended runs cannot search private history.
 
-Only the shipped AgenticOS includes Computer use, the web browser and Coding agent. Computer use and coding default to the approved desktop; sandbox coding needs its own configured credential. The shipped browser also uses the paired desktop; an administrator can instead configure a deployment browser endpoint. New console agents inherit the common setup without these three tools. AgenticOS answers platform questions directly using its guide and AgenticOS MCP. The shipped defaults no longer pin Architect; an untouched shipped pin is removed on refresh, while custom delegates remain protected.
+Only the shipped Inerwork includes Computer use, the web browser and Coding agent. Computer use and coding default to the approved desktop; sandbox coding needs its own configured credential. The shipped browser also uses the paired desktop; an administrator can instead configure a deployment browser endpoint. New console agents inherit the common setup without these three tools. Inerwork answers platform questions directly using its guide and Inerwork MCP. The shipped defaults no longer pin Architect; an untouched shipped pin is removed on refresh, while custom delegates remain protected.
 
-Every organization gets **AgenticOS**, a general-purpose coworker with memory.
+Every organization gets **Inerwork**, a general-purpose coworker with memory.
 **Architect**, the platform setup assistant, is off by default; an organization
 that switches it on gets it with memory as well. New agents created in the
-console start from the current AgenticOS template; their authors can then change
-the prompt and tools. Where the Architect is on, AgenticOS can ask it for
-platform help through the existing AgenticOS MCP tools, subject to the same
+console start from the current Inerwork template; their authors can then change
+the prompt and tools. Where the Architect is on, Inerwork can ask it for
+platform help through the existing Inerwork MCP tools, subject to the same
 permissions, budgets and approvals.
 
 A new organization is created with both, installed for its owner. They stay
 drafts until the organization has a model: the first shared model publishes them
-the next time somebody opens the console, and the first task publishes AgenticOS
+the next time somebody opens the console, and the first task publishes Inerwork
 on the model chosen there. An install that fails - at the deployment's agent
 ceiling, say - is logged and left for the console's next look rather than
 refusing the organization. An organization created before this gets both the
-first time somebody opens the console. A new chat starts on AgenticOS unless you
+first time somebody opens the console. A new chat starts on Inerwork unless you
 have starred another agent as your default.
 
 Opening the console also checks installed defaults. Unmodified instructions,
@@ -769,7 +769,7 @@ The routine and watch forms keep execution and delivery options under
 
 An open page keeps up with changes made somewhere else: a colleague's console,
 a script with an [API key](api.md), Claude Code over the
-[platform's MCP server](mcp.md#agenticos-as-an-mcp-server), or the Architect.
+[platform's MCP server](mcp.md#inerwork-as-an-mcp-server), or the Architect.
 Each successful write is announced to the organization's open consoles once it
 has committed, including the ones only the console makes — sharing, routines,
 channel bots, group shares, notification settings — and a list or detail page
@@ -913,9 +913,9 @@ asks to switch it on, or to ask the agent's owner
 
 **Keeping a request that worked.** Hover your own message: the calendar turns it
 into a routine - the same prompt, weekly by default, on the agent that answered -
-and, for whoever can edit and publish agents, the robot opens a new AgenticOS
+and, for whoever can edit and publish agents, the robot opens a new Inerwork
 chat with a request to build an agent that does it. Hover the answer
-and the bookmark opens one asking AgenticOS to make a [skill](skills.md) of how it was
+and the bookmark opens one asking Inerwork to make a [skill](skills.md) of how it was
 done, so any agent can do it the same way next time; it is handed your request
 and the answer, and offered to whoever may write skills.
 
@@ -924,7 +924,7 @@ button that connects your Gmail" - opens that page without reloading the console
 and a `?highlight=` in it points at the control it names, as the Architect's
 links do.
 
-**AgenticOS answers a greeting like a colleague.** A bare hello gets one or two
+**Inerwork answers a greeting like a colleague.** A bare hello gets one or two
 sentences back, by name when it knows yours, with two or three things it could
 do next that fit what it already knows: your role and work from your profile,
 what it remembers about you, the current project and the conversation so far. It
@@ -1782,7 +1782,7 @@ quiet one.
 
 Deployment administrators see the console build version at the foot of the account menu. The sidebar footer shows it only when an update is available, and on the collapsed rail that update appears as a green arrow. It comes from the frontend package version embedded in that build, so checking it needs no network request. The tooltip identifies it as the console version; an API process upgraded separately can run another version.
 
-A newer stable AgenticOS release highlights that version with a green dot. Click it to see the running and available versions and open the official release. A background check runs when the console opens, every 30 minutes while active, and when stale data is revisited after focus or connectivity returns. The server shares public release checks for five minutes and sends no account, organization or deployment data to GitHub. Network failures leave the running version visible without claiming it is current. The notice never reloads the page or installs an update automatically.
+A newer stable Inerwork release highlights that version with a green dot. Click it to see the running and available versions and open the official release. A background check runs when the console opens, every 30 minutes while active, and when stale data is revisited after focus or connectivity returns. The server shares public release checks for five minutes and sends no account, organization or deployment data to GitHub. Network failures leave the running version visible without claiming it is current. The notice never reloads the page or installs an update automatically.
 
 After sign-in, **What’s new** shows the installed version’s public GitHub release notes once per account on this device. It waits for onboarding dialogs to close. An account opened in the last day skips it and starts from the installed version, since a list of changes is not news to somebody who has just arrived. Dismissing it marks that version as read; missing notes or a failed request do not interrupt the session. Features in a newer, uninstalled release appear only behind the update notice. The notes' **Upgrading** and **Notes for operators** sections, which hold migrations and upgrade steps, are shown to deployment administrators only; a release with nothing else opens no dialog for anyone else.
 
@@ -1802,9 +1802,9 @@ Setup has three independent scopes, offered in order: **deployment → organizat
 
 Each scope stores its own completion timestamp and last visited screen. Visiting a screen never proves that settings were saved. Concurrent completions preserve the first completion; later visits cannot reopen it. Personal snoozing does not snooze shared setup for other administrators. Upgrading introduces unfinished deployment and organization stages even for existing administrators; existing personal completions and snoozes remain unchanged. No agent, provider call, invitation or optional configuration is required merely to record completion.
 
-In a new organization, a new chat starts on the shipped **AgenticOS** unless you have starred another default. Until it has a chat model, the empty chat still opens as a chat: the greeting, the suggested openers and the composer. The first message, an opener included, gets a setup reply with a card, saved in the chat history, without executing the draft or calling an AI provider. Somebody who may connect a model (`connections:manage` and `agents:edit`) is offered three ways to one. Anybody else reads that an administrator connects it for the team, with a link to email the organization's owner. Ordinary drafts and archived agents remain unavailable for execution.
+In a new organization, a new chat starts on the shipped **Inerwork** unless you have starred another default. Until it has a chat model, the empty chat still opens as a chat: the greeting, the suggested openers and the composer. The first message, an opener included, gets a setup reply with a card, saved in the chat history, without executing the draft or calling an AI provider. Somebody who may connect a model (`connections:manage` and `agents:edit`) is offered three ways to one. Anybody else reads that an administrator connects it for the team, with a link to email the organization's owner. Ordinary drafts and archived agents remain unavailable for execution.
 
-A first task never creates an agent of its own. Preparing one publishes the shipped AgenticOS on the chosen shared chat model, and needs `agents:edit` and `agents:publish`. A model already set in its draft is kept as somebody's choice, an AgenticOS already published is used as it is, and an archived one has to be restored under **Agents** first. Publication runs the usual model, budget and scope checks. Ordinary drafts and inaccessible agents do not become runnable through onboarding.
+A first task never creates an agent of its own. Preparing one publishes the shipped Inerwork on the chosen shared chat model, and needs `agents:edit` and `agents:publish`. A model already set in its draft is kept as somebody's choice, an Inerwork already published is used as it is, and an archived one has to be restored under **Agents** first. Publication runs the usual model, budget and scope checks. Ordinary drafts and inaccessible agents do not become runnable through onboarding.
 
 Closing the personal start offer snoozes it for this membership’s effective 1, 3 or 7 day interval, using server time. It can return if setup is unfinished and reminders are enabled. Leaving the last turn of the conversation by its **Go to the chat** button records completion for this membership. Optional fields, invitations, a model, an agent and an AI run are not required. Completion and a successful task are separate states.
 
@@ -1826,7 +1826,7 @@ The start follows the person's authority and existing work:
 | Existing account joining another organization | The same conversation in that organization; a saved name and language are not asked again.      |
 
 Whoever sets up the deployment or an organization, while its stage is
-unfinished, has one conversation with AgenticOS that reads like `/chat`, in
+unfinished, has one conversation with Inerwork that reads like `/chat`, in
 chapters by role. The bar names the chapter and the question, such as
 **Deployment · Sign-up**.
 
@@ -1858,13 +1858,13 @@ chapters by role. The bar names the chapter and the question, such as
   calls *What your agents know about you*; the role and the work can be
   skipped. Focus - use agents, build agents or run the platform - sets the
   sidebar, offered as far as their permissions reach. The last turn has one
-  button, **Go to the chat**, which opens a new chat with AgenticOS, or
-  with another published agent that can answer while AgenticOS cannot yet.
+  button, **Go to the chat**, which opens a new chat with Inerwork, or
+  with another published agent that can answer while Inerwork cannot yet.
 
 Opening the last turn records any stage still open as finished. If the
 deployment stage was still open and anyone could register, registration
 switches to invitation only. If there is no agent yet and a shared chat model
-exists, AgenticOS is published, and the button waits until it is; without a
+exists, Inerwork is published, and the button waits until it is; without a
 model the turn says so, and the chat shows the ways to connect one. The budget and
 branding keep a working default and wait on the dashboard's **Finish setup**
 list.
@@ -1894,10 +1894,10 @@ published agent can answer them, it says so: somebody who may connect a model
 administrator connects it, with a link to email the organization's owner.
 
 The last turn has one button, **Go to the chat**: it opens a new chat with the agent
-an administrator chose for members, or AgenticOS. Its sidebar row goes once the member
+an administrator chose for members, or Inerwork. Its sidebar row goes once the member
 has sent a message in a chat in that organization.
 
-A scripted AgenticOS companion explains each decision. These are interface messages,
+A scripted Inerwork companion explains each decision. These are interface messages,
 not model responses, and they make no AI calls. Personal identity and work context
 follow the account across organizations. Optional details can be skipped. A
 successful save advances; a failed save is answered in place and keeps the
@@ -1946,7 +1946,7 @@ screen, microphone, sandbox or external account is required by these text exampl
 
 The example preview remains available without an agent. It makes
 no model call, does not process your edits and does not count as a successful
-run. A permitted builder can prepare the shipped AgenticOS on a deliberately
+run. A permitted builder can prepare the shipped Inerwork on a deliberately
 selected shared chat model, as described above; no separate assistant or budget is
 created. Members without those rights see the owner's contact.
 
@@ -1988,9 +1988,9 @@ The deployment and organization stages have three layouts, compared at `/onboard
 
 The setup conversation and these layouts connect a model through the normal provider catalog, existing Vault keys and inline connection forms, followed by the existing MCP catalog with personal and shared account scopes. Members without permission to manage connections use the model published with the agent. A model-independent starter can still use the person's saved model. Connecting MCP does not bind its tools to every agent.
 
-Under **AI & services → Member setup**, organization administrators can hide **Models** and **First task** for invited members and select a published shared agent to open when they finish. Members see it when they have access. The member flow already skips tool configuration. With **Models** hidden, the selected default chat model is used for the AgenticOS starter when it has no published model.
+Under **AI & services → Member setup**, organization administrators can hide **Models** and **First task** for invited members and select a published shared agent to open when they finish. Members see it when they have access. The member flow already skips tool configuration. With **Models** hidden, the selected default chat model is used for the Inerwork starter when it has no published model.
 
-Administrators can continue to team and deployment setup or go straight to AgenticOS, and to the Architect where the organization switched it on. Opening either agent sends no AI request; unavailable agents retain their setup guidance.
+Administrators can continue to team and deployment setup or go straight to Inerwork, and to the Architect where the organization switched it on. Opening either agent sends no AI request; unavailable agents retain their setup guidance.
 
 Studio is the default layout for those stages - opened from a **Finish setup** item or by an organization administrator - and the other layouts remain available through their preview parameters. Studio uses one form column and a compact journey rail, without repeated decorative character panels. Personal appearance uses a swipeable carousel of the account’s real avatar colors: browsing does not save a choice; selecting one uses the existing account save. Motion respects the app and operating-system preferences.
 

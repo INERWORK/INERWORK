@@ -1,5 +1,5 @@
 ---
-source_sha: "1fa58c568cd5"
+source_sha: "2b0a5ea6dd83"
 ---
 
 # Sync-Quellen einrichten { #configure-sync-sources }
@@ -418,7 +418,7 @@ uv run agenticos cmd rag-source-add \
   Eine, die auf eine private Adresse auflöst, wird ebenfalls abgelehnt, es sei denn, der Betreiber hat ihren Host in [`OUTBOUND_PRIVATE_ALLOWLIST`](../configuration.md#project-settings) eingetragen.
 - **robots.txt wird befolgt**, für Sitemaps und Seiten, einschließlich
   `Crawl-delay` bis zu zehn Sekunden. Der Crawler gibt sich als
-  `AgenticOS-Crawler` zu erkennen. Er wartet zwischen Anfragen mindestens eine
+  `Inerwork-Crawler` zu erkennen. Er wartet zwischen Anfragen mindestens eine
   halbe Sekunde, und eine Seite, die `noindex` oder `nofollow` angibt, wird
   respektiert. Eine Seite, die eine Sitemap noch auflistet, nachdem sie `noindex`
   angibt oder verschwunden ist, wird aus der Collection entfernt.
@@ -545,7 +545,7 @@ Administrator Ihres Tenants einmal anlegt.
 ### 1. Eine App in Microsoft Entra registrieren { #1-register-an-app-in-microsoft-entra }
 
 Öffnen Sie im [Microsoft Entra admin center](https://entra.microsoft.com)
-**App registrations → New registration**. Geben Sie ihr einen Namen wie *AgenticOS
+**App registrations → New registration**. Geben Sie ihr einen Namen wie *Inerwork
 sync*, behalten Sie **Accounts in this organizational directory only** bei und
 lassen Sie die Redirect-URI leer. Die Quelle meldet sich als die App selbst an,
 nicht als eine Person.
@@ -575,7 +575,7 @@ Content-Type: application/json
 {
   "roles": ["read"],
   "grantedToIdentities": [
-    {"application": {"id": "<client-id>", "displayName": "AgenticOS sync"}}
+    {"application": {"id": "<client-id>", "displayName": "Inerwork sync"}}
   ]
 }
 ```
@@ -1165,7 +1165,7 @@ in einem Browser und nehmen Sie dann die Adresse, bei der sie landet, als
 ### Website: "robots.txt does not allow the start URL" { #website-robotstxt-does-not-allow-the-start-url }
 
 Die Website bittet Crawler, diesen Pfad zu meiden. Wählen Sie eine Start-URL, die
-die Website erlaubt, oder bitten Sie den Besitzer der Website, `AgenticOS-Crawler`
+die Website erlaubt, oder bitten Sie den Besitzer der Website, `Inerwork-Crawler`
 zuzulassen.
 
 ### Website: "… answered HTTP 403" oder "… could not be reached" { #website-answered-http-403-or-could-not-be-reached }

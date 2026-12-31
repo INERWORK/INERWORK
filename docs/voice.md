@@ -118,7 +118,7 @@ it created is then hung up, so it does not run on to the provider's own limit.
 ```mermaid
 sequenceDiagram
     participant B as Browser
-    participant S as AgenticOS
+    participant S as Inerwork
     participant P as OpenAI
     B->>S: start (agent, SDP offer)
     S->>S: refusals, run and call row, commit

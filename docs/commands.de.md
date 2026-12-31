@@ -1,5 +1,5 @@
 ---
-source_sha: "af33ebf1a1e5"
+source_sha: "60a31f9dfaff"
 ---
 
 # Befehle { #commands }
@@ -486,7 +486,7 @@ Eine negative Ersparnis bedeutet, dass das Packen mehr gekostet als gespart hät
 
 ```bash
 # Docker, one downloaded compose file, four questions, and a running agent.
-curl -fsSL https://raw.githubusercontent.com/vstorm-co/agenticos/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash
 # Only report what this machine is missing.
 ./scripts/quickstart.sh --check
 # Print every command it would run, run none of them.
@@ -762,7 +762,7 @@ Weitere Einzelheiten finden Sie in `docs/adding_features.md`.
 
 ## Architect aktualisieren {#refreshing-the-architect}
 
-Prüfe nach einem Upgrade die installierten Architect-Anweisungen und den AgenticOS-Leitfaden. Aktualisiere anschließend unveränderte Kopien:
+Prüfe nach einem Upgrade die installierten Architect-Anweisungen und den Inerwork-Leitfaden. Aktualisiere anschließend unveränderte Kopien:
 
 ```bash
 uv run agenticos cmd refresh-assistant --dry-run
@@ -774,7 +774,7 @@ Ohne `--org` werden alle Organisationen verarbeitet. Der Bericht unterscheidet `
 
 Geänderte Anweisungen werden als neue Agentenversion veröffentlicht. Veröffentlichungsverlauf, Modell, Budget, Fähigkeiten, Skills und Assistenteneinstellungen bleiben erhalten. Weichen andere Entwurfsfelder von der veröffentlichten Version ab, ist die gesamte Aktualisierung bis zur Veröffentlichung oder Verwerfung dieser Änderungen blockiert; auch die Ersetzungsoption umgeht diese Prüfung nicht. Ein noch nie veröffentlichter Assistent erhält aktualisierte Entwurfsanweisungen und benötigt weiterhin ein Modell und eine Veröffentlichung im Builder. Fehlende und archivierte Assistenten werden übersprungen. Ein fehlender oder abgetrennter Leitfaden wird gemeldet, ohne Skill-Bindungen zu ändern.
 
-Der Leitfaden ist ein geteilter Skill: Aktualisierte Inhalte und Ressourcen erhöhen seine Version und erreichen alle Agenten, die diese Kopie verwenden. Eigene Änderungen sind wie Anweisungen geschützt. Kopien unbekannter Herkunft bleiben `untracked`; das Upgrade erkennt nur exakt zuvor von AgenticOS ausgelieferte Anweisungen. Ein Deployment-Upgrade überschreibt den installierten Architect nicht automatisch: Übernimm die neue Vorlage mit diesem Befehl.
+Der Leitfaden ist ein geteilter Skill: Aktualisierte Inhalte und Ressourcen erhöhen seine Version und erreichen alle Agenten, die diese Kopie verwenden. Eigene Änderungen sind wie Anweisungen geschützt. Kopien unbekannter Herkunft bleiben `untracked`; das Upgrade erkennt nur exakt zuvor von Inerwork ausgelieferte Anweisungen. Ein Deployment-Upgrade überschreibt den installierten Architect nicht automatisch: Übernimm die neue Vorlage mit diesem Befehl.
 
 Ein Sammellauf meldet Organisationen ohne Eigentümer als übersprungen und verarbeitet die übrigen weiter. Ein gezielter Lauf mit `--org` schlägt ausdrücklich fehl, wenn diese Organisation keinen Eigentümer hat.
 

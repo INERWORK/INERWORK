@@ -1,5 +1,5 @@
 ---
-source_sha: "bd1a0be5e3c3"
+source_sha: "3eda274d773b"
 ---
 
 # El despliegue en sí { #the-deployment-itself }
@@ -48,7 +48,7 @@ resuelve un nulo contra `APP_NAME` y `SITE` en `frontend/src/lib/`; el backend l
 resuelve contra `settings.PROJECT_NAME` para el correo que envía él mismo.
 
 El nombre llega también a lo que el backend nombra según el producto. Cada uno
-conserva el nombre del producto, `AgenticOS`, hasta que se fija otro:
+conserva el nombre del producto, `Inerwork`, hasta que se fija otro:
 
 | Dónde | Cuándo llega allí un cambio de nombre |
 |---|---|
@@ -195,7 +195,7 @@ Los administradores de la instalación pueden exigir la verificación en dos pas
 
 La administración y las acciones de compartir desde una sesión personal siguen la política de la organización propietaria del recurso, aunque esté seleccionada otra. Sigue siendo posible rechazar una invitación propia cuando solo la organización exige MFA; el requisito de MFA para todo el despliegue sigue aplicándose. La exportación de datos propios que incluya cualquier contenido de una organización protegida requiere una sesión verificada y se rechaza por completo si no la hay. Sigue disponible una exportación que contenga únicamente metadatos de la cuenta, la mera pertenencia o contenido de organizaciones sin ese requisito.
 
-Una sesión existente sin MFA verificada permite configurar la aplicación de autenticación. El acceso se recupera al configurarla o al volver a iniciar sesión con MFA verificada. Con OIDC, AgenticOS comprueba el contexto aceptado en el token de ID. Las claves de API y las identidades de servicio conservan sus permisos. Los enlaces públicos diseñados para el acceso anónimo siguen siendo públicos.
+Una sesión existente sin MFA verificada permite configurar la aplicación de autenticación. El acceso se recupera al configurarla o al volver a iniciar sesión con MFA verificada. Con OIDC, Inerwork comprueba el contexto aceptado en el token de ID. Las claves de API y las identidades de servicio conservan sus permisos. Los enlaces públicos diseñados para el acceso anónimo siguen siendo públicos.
 
 La lista de usuarios del despliegue y la lista de miembros para los administradores de la organización muestran la aplicación local y la verificación previa de MFA mediante OIDC. La insignia de OIDC indica la última verificación. El control de acceso se basa en la sesión actual.
 

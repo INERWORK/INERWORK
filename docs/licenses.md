@@ -10,7 +10,7 @@
     reviewed and settled - the AGPL component, which has a section of its own, and
     the Redis image, which was replaced.
 
-AgenticOS itself is Apache-2.0 (`LICENSE`, `NOTICE`). What a deployment actually
+Inerwork itself is Apache-2.0 (`LICENSE`, `NOTICE`). What a deployment actually
 runs is that code plus roughly five hundred third-party packages, two Debian-based
 images, a handful of fonts and icons, and whatever services and models the
 deployment connects. This page is the review of all of that: what is in scope,
@@ -44,7 +44,7 @@ with those `EXTRAS` distributes the additional packages under their own licences
 
 Two files carry it, and a script keeps them honest.
 
-**[`THIRD_PARTY_NOTICES.md`](https://github.com/vstorm-co/agenticos/blob/main/THIRD_PARTY_NOTICES.md)**
+**[`THIRD_PARTY_NOTICES.md`](https://github.com/Forks-inc/agenticos/blob/main/THIRD_PARTY_NOTICES.md)**
 is generated and committed. For every distribution in either image it records the
 name, version, SPDX licence expression, source URL and the evidence the licence was
 read from: a `License-Expression` header, a classifier, the licence file's own text,
@@ -157,7 +157,7 @@ LiteParse (Apache-2.0, already a dependency), moving it behind an opt-in, and ke
 it with the terms stated. **It is kept, and the terms are stated here.** What that
 means in practice:
 
-- **Running an unmodified release.** Nothing is owed. AgenticOS is public and
+- **Running an unmodified release.** Nothing is owed. Inerwork is public and
   Apache-2.0, so the source a s.13 offer would point at is already published.
 - **Modifying the platform and serving it over a network** - the case a self-hosted
   product invites. AGPL-3.0 s.13 obliges that deployment to offer its users the

@@ -1,5 +1,5 @@
 ---
-source_sha: "744de5f597a3"
+source_sha: "f80f804d5ab2"
 ---
 
 # Katalog uprawnień { #the-permission-catalog }
@@ -25,5 +25,5 @@ taka, która mówi, gdzie szukać.
 
 Wzór i każde odrzucenie, jakie z niego wynika, są udokumentowane w
 [Uprawnieniach](../permissions.md#how-the-layers-combine). Źródłem jest
-[`app/services/access.py`](https://github.com/vstorm-co/agenticos/blob/main/backend/app/services/access.py),
+[`app/services/access.py`](https://github.com/Forks-inc/agenticos/blob/main/backend/app/services/access.py),
 który niesie uzasadnienie w swoich docstringach.

@@ -1,5 +1,5 @@
 ---
-source_sha: "f3dba1d7839c"
+source_sha: "bc7da72da442"
 ---
 
 # Wybór modelu { #choosing-a-model }
@@ -95,7 +95,7 @@ Gateway** i **proxy LiteLLM**, które uruchamiasz sam. Każdy daje jeden klucz
 i jeden endpoint przed wieloma modelami.
 
 Warto, gdy chcesz centralnie kontrolować wydatki także w zespołach poza
-AgenticOS, albo gdy wciąż się zastanawiasz i chcesz sprawdzić kilka modeli bez
+Inerwork, albo gdy wciąż się zastanawiasz i chcesz sprawdzić kilka modeli bez
 osobnego procesu zakupowego na każdego dostawcę. Kosztuje cię to jeden dodatkowy
 przeskok, drugie miejsce, w którym żądanie może się nie powieść, i — przy
 routerze hostowanym — drugą firmę widzącą ruch.

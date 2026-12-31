@@ -1,12 +1,12 @@
 ---
-source_sha: "40b5934ed4c8"
+source_sha: "6f6022425968"
 ---
 
 # Inicio de sesión con el directorio y grupos { #directory-sign-in-and-groups }
 
 Una empresa que usa Active Directory, OpenLDAP o FreeIPA ya sabe quién trabaja en
 ella y a qué equipos pertenece cada persona. Esta página cubre las tres formas en
-que AgenticOS puede aprovechar ese conocimiento. La gente puede iniciar sesión con
+que Inerwork puede aprovechar ese conocimiento. La gente puede iniciar sesión con
 su cuenta del directorio. Un navegador unido al dominio puede iniciarle la sesión
 con su ticket de Kerberos. Y los grupos del directorio pueden decidir a qué
 organizaciones se une cada persona, con qué rol y en qué grupos está.
@@ -163,7 +163,7 @@ sitio allí. Un despliegue `closed` lo sigue rechazando. Véase
 
 Define `LDAP_URL` y la página de inicio de sesión ofrece un formulario del
 directorio. La gente teclea el nombre de usuario que usa en todas partes y su
-contraseña del directorio. AgenticOS comprueba la contraseña con el bind estándar
+contraseña del directorio. Inerwork comprueba la contraseña con el bind estándar
 en dos pasos:
 
 1. Busca en `LDAP_USER_BASE_DN` con `LDAP_USER_FILTER`, usando la cuenta de
@@ -237,7 +237,7 @@ LDAP_GROUP_FILTER=(member:1.2.840.113556.1.4.1941:={dn})
 ```
 
 Para dejar iniciar sesión solo a un grupo, ponlo en `LDAP_USER_FILTER`:
-`(&(objectClass=user)(sAMAccountName={username})(memberOf=CN=AgenticOS Users,OU=Groups,DC=corp,DC=example,DC=com))`.
+`(&(objectClass=user)(sAMAccountName={username})(memberOf=CN=Inerwork Users,OU=Groups,DC=corp,DC=example,DC=com))`.
 
 ## Inicio de sesión integrado de Windows (Kerberos) { #integrated-windows-sign-in-kerberos }
 
@@ -246,7 +246,7 @@ su política responde a `WWW-Authenticate: Negotiate` con un ticket de Kerberos.
 `KERBEROS_ENABLED=true` la página de inicio de sesión ofrece un botón que inicia la
 sesión de la persona con ese ticket, y nadie teclea una contraseña.
 
-El ticket nombra un principal, `jane@CORP.EXAMPLE.COM`. AgenticOS lo resuelve a
+El ticket nombra un principal, `jane@CORP.EXAMPLE.COM`. Inerwork lo resuelve a
 través del directorio de arriba, con `LDAP_KERBEROS_FILTER`
 (`(userPrincipalName={principal})` por defecto), a la **misma cuenta** a la que
 llega el inicio de sesión LDAP con contraseña. Así que Kerberos necesita también
@@ -288,7 +288,7 @@ acepta un ticket aceptado en un único paso. NTLM no se ofrece.
 ## A través de un proveedor de identidad { #through-an-identity-provider-instead }
 
 Si tu empresa ya pone un proveedor de identidad delante de su directorio, apunta
-AgenticOS a él en su lugar, por [OIDC](configuration.md#single-sign-on-generic-oidc).
+Inerwork a él en su lugar, por [OIDC](configuration.md#single-sign-on-generic-oidc).
 Usa su claim de grupos para los mapeos. El inicio de sesión nativo por LDAP y por
 Kerberos deja entonces de hacer falta. Esta es también la respuesta para la
 autenticación multifactor, que el inicio de sesión nativo no hace.
@@ -296,7 +296,7 @@ autenticación multifactor, que el inicio de sesión nativo no hace.
 **Keycloak** federa los dos. En **User federation**, añade un proveedor **LDAP**
 para tu directorio, y activa ahí **Allow Kerberos authentication** si quieres el
 inicio de sesión integrado. Su **group-ldap-mapper** trae los grupos del
-directorio. Después, dale al cliente de AgenticOS un mapper **Group Membership**
+directorio. Después, dale al cliente de Inerwork un mapper **Group Membership**
 cuyo claim del token sea `groups`, y define:
 
 ```bash
@@ -358,4 +358,4 @@ membresías que creó el otro, así que el proceso se niega a arrancar con ambos
   direcciones bajo el control de la propia empresa, como harías con las cuentas
   OIDC.
 - **Sin SAML.** Un proveedor de identidad que solo habla SAML puede llegar a
-  AgenticOS a través de Keycloak, que le habla SAML a él y OIDC a AgenticOS.
+  Inerwork a través de Keycloak, que le habla SAML a él y OIDC a Inerwork.

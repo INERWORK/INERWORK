@@ -1,23 +1,23 @@
 ---
-source_sha: "e7a398718c54"
-title: "AgenticOS vs Viktor"
-seo_title: "AgenticOS vs Viktor: selbst gehostete Teammate-Alternative"
-description: "Viktor ist ein KI-Teammate pro Slack- oder Teams-Workspace. AgenticOS bietet viele kontrollierte Agents, jedes Modell und Budgets pro Agent auf Ihren Servern."
+source_sha: "89be6cc2dda6"
+title: "Inerwork vs Viktor"
+seo_title: "Inerwork vs Viktor: selbst gehostete Teammate-Alternative"
+description: "Viktor ist ein KI-Teammate pro Slack- oder Teams-Workspace. Inerwork bietet viele kontrollierte Agents, jedes Modell und Budgets pro Agent auf Ihren Servern."
 ---
 
-# AgenticOS vs Viktor { #agenticos-vs-viktor }
+# Inerwork vs Viktor { #inerwork-vs-viktor }
 
-Viktor verkauft einen KI-Teammate pro Slack- oder Microsoft-Teams-Workspace, betrieben in seiner Cloud und in Credits abgerechnet. AgenticOS gibt Ihnen so viele Agents, wie Sie brauchen, jeder mit eigenen Instruktionen, eigenem Modell, eigenen Werkzeugen, eigenem Wissen, eigenem Budget und eigenen Zugriffsregeln, auf Infrastruktur, die Sie kontrollieren.
+Viktor verkauft einen KI-Teammate pro Slack- oder Microsoft-Teams-Workspace, betrieben in seiner Cloud und in Credits abgerechnet. Inerwork gibt Ihnen so viele Agents, wie Sie brauchen, jeder mit eigenen Instruktionen, eigenem Modell, eigenen Werkzeugen, eigenem Wissen, eigenem Budget und eigenen Zugriffsregeln, auf Infrastruktur, die Sie kontrollieren.
 
-Wenn Sie noch heute Nachmittag einen hilfsbereiten Kollegen im Chat haben möchten, ist Viktor schnell ausprobiert. Wenn Sie entscheiden möchten, was jeder Agent darf, was er kostet und wo die Daten liegen, gibt Ihnen AgenticOS diese Kontrolle.
+Wenn Sie noch heute Nachmittag einen hilfsbereiten Kollegen im Chat haben möchten, ist Viktor schnell ausprobiert. Wenn Sie entscheiden möchten, was jeder Agent darf, was er kostet und wo die Daten liegen, gibt Ihnen Inerwork diese Kontrolle.
 
-Verantwortlich: das AgenticOS-Team. Quellen geprüft am 21. Oktober 2026. AgenticOS-Basis: v1.10.0. Umfang bei Viktor: die öffentlichen Produkt-, Preis-, Sicherheits- und Enterprise-Seiten sowie das Changelog, kein getestetes Konto und kein verhandelter Vertrag.
+Verantwortlich: das Inerwork-Team. Quellen geprüft am 21. Oktober 2026. Inerwork-Basis: v1.10.0. Umfang bei Viktor: die öffentlichen Produkt-, Preis-, Sicherheits- und Enterprise-Seiten sowie das Changelog, kein getestetes Konto und kein verhandelter Vertrag.
 
-Die AgenticOS-Funktionsangaben wurden am 27. November 2026 anhand von v1.95.0 aktualisiert. Das Prüfdatum der Anbieterquellen oben bleibt unverändert; dies ist keine neue Preisprüfung.
+Die Inerwork-Funktionsangaben wurden am 27. November 2026 anhand von v1.95.0 aktualisiert. Das Prüfdatum der Anbieterquellen oben bleibt unverändert; dies ist keine neue Preisprüfung.
 
 ## Auf einen Blick { #at-a-glance }
 
-| Bereich | Viktor | AgenticOS |
+| Bereich | Viktor | Inerwork |
 | --- | --- | --- |
 | Was Sie bekommen | Einen gemeinsamen "KI-Mitarbeiter" pro Workspace | Beliebig viele Agents, jeder ein versionierter Spec |
 | Wo es läuft | Die Cloud von Viktor, standardmäßig in den USA gehostet | Ihre Infrastruktur, mit Docker Compose |
@@ -30,11 +30,11 @@ Die AgenticOS-Funktionsangaben wurden am 27. November 2026 anhand von v1.95.0 ak
 | Preise | Free mit Credits im Wert von bis zu 100 $; Team für 100 $ im Monat für 40.000 geteilte Credits; Enterprise individuell | Keine Lizenzgebühr; Sie bezahlen Modell-Provider und Infrastruktur |
 | Compliance-Nachweise | SOC 2 Type 1; Type II und ISO 27001 in Arbeit | Ihre Kontrollen auf Ihrer Infrastruktur; siehe [Sicherheit](../security.md) |
 
-## Wo AgenticOS weiter geht { #where-agenticos-goes-further }
+## Wo Inerwork weiter geht { #where-inerwork-goes-further }
 
 ### Viele Agents, jeder mit einer Aufgabe { #many-agents-each-with-a-job }
 
-Viktor ist ein Teammate, den sich der ganze Workspace teilt. In AgenticOS wird jeder Agent für seine eigene Aufgabe gebaut, etwa ein Agent für HR-Richtlinien, ein Vertriebsassistent oder ein Agent für die Support-Triage. Jeder hat eigene Instruktionen, [Capabilities](../reference/capabilities.md), Wissenssammlungen und ein eigenes Budget.
+Viktor ist ein Teammate, den sich der ganze Workspace teilt. In Inerwork wird jeder Agent für seine eigene Aufgabe gebaut, etwa ein Agent für HR-Richtlinien, ein Vertriebsassistent oder ein Agent für die Support-Triage. Jeder hat eigene Instruktionen, [Capabilities](../reference/capabilities.md), Wissenssammlungen und ein eigenes Budget.
 
 Der Spec eines Agents wird [bei der Veröffentlichung versioniert](../concepts.md#version) und [als YAML exportiert](../features.md#exportable-into-your-own-repository), in Ihr Git-Repository. Benannte [Umgebungen](../environments.md#what-an-environment-is) erlauben es, eine Version in Staging zu testen, bevor die Produktion damit antwortet.
 
@@ -42,26 +42,26 @@ Der Spec eines Agents wird [bei der Veröffentlichung versioniert](../concepts.m
 
 Die FAQ auf Viktors Startseite, geprüft am 21. Oktober 2026, besagt, dass alle Teammitglieder eines Tarifs eine Viktor-Instanz und einen Kontext teilen und dass ein verbundenes Werkzeug mit dem ganzen Team geteilt oder, in Slack-Workspaces, privat gehalten werden kann. Seine Enterprise-Seite nennt rollenbasierten Zugriff. Fragen Sie, was für Ihren Vertrag gilt.
 
-In AgenticOS ergibt sich der Zugriff aus dem [Berechtigungskatalog](../permissions.md#the-built-in-roles), und [Grants](../permissions.md#layer-3-visibility-and-grants) teilen einen Agent, einen Skill oder eine Sammlung mit einer Person oder einer Gruppe. Eine MCP-Bindung kann [das eigene Konto jeder Person](../mcp.md#whose-account-a-binding-speaks-through) verwenden statt eines gemeinsamen Logins. Ein verknüpfter Slack-Benutzer läuft [als er selbst](../channels.md#slack).
+In Inerwork ergibt sich der Zugriff aus dem [Berechtigungskatalog](../permissions.md#the-built-in-roles), und [Grants](../permissions.md#layer-3-visibility-and-grants) teilen einen Agent, einen Skill oder eine Sammlung mit einer Person oder einer Gruppe. Eine MCP-Bindung kann [das eigene Konto jeder Person](../mcp.md#whose-account-a-binding-speaks-through) verwenden statt eines gemeinsamen Logins. Ein verknüpfter Slack-Benutzer läuft [als er selbst](../channels.md#slack).
 
 ### Ein Budget pro Agent, nicht nur ein Credit-Pool { #a-budget-per-agent-not-only-a-credit-pool }
 
-Viktor rechnet einen Credit-Pool pro Workspace ab und gibt an, dass Credits dem entsprechen, was Modell-Provider berechnen. AgenticOS hat keine Credits. Jeder Agent hat ein [monatliches Budget](../governance.md#budgets), das [vor jeder Modellanfrage](../governance.md#enforcement-is-before-the-request) geprüft wird. Ein fehlgeschlagener Run erfasst seine Ausgaben trotzdem, und eine [Benachrichtigung](../governance.md#alerts) informiert die Personen Ihrer Wahl, wenn ein Agent seine Obergrenze erreicht.
+Viktor rechnet einen Credit-Pool pro Workspace ab und gibt an, dass Credits dem entsprechen, was Modell-Provider berechnen. Inerwork hat keine Credits. Jeder Agent hat ein [monatliches Budget](../governance.md#budgets), das [vor jeder Modellanfrage](../governance.md#enforcement-is-before-the-request) geprüft wird. Ein fehlgeschlagener Run erfasst seine Ausgaben trotzdem, und eine [Benachrichtigung](../governance.md#alerts) informiert die Personen Ihrer Wahl, wenn ein Agent seine Obergrenze erreicht.
 
 ### Ihre Daten bleiben, wo Sie sie ablegen { #your-data-stays-where-you-put-it }
 
-Viktor wird in den USA gehostet. Seine Seiten machen unterschiedliche Angaben zu EU-Datenresidenz und konfigurierbarer Aufbewahrung; lassen Sie sich daher beides schriftlich bestätigen. AgenticOS speichert Konversationen, Dokumente und Vektoren in [Ihrem eigenen Postgres](../data-protection.md#where-personal-data-lives). Sie legen die [Aufbewahrung pro Datenklasse](../governance.md#retention) fest. Mit einem lokalen Modell muss nichts Ihr Netzwerk verlassen.
+Viktor wird in den USA gehostet. Seine Seiten machen unterschiedliche Angaben zu EU-Datenresidenz und konfigurierbarer Aufbewahrung; lassen Sie sich daher beides schriftlich bestätigen. Inerwork speichert Konversationen, Dokumente und Vektoren in [Ihrem eigenen Postgres](../data-protection.md#where-personal-data-lives). Sie legen die [Aufbewahrung pro Datenklasse](../governance.md#retention) fest. Mit einem lokalen Modell muss nichts Ihr Netzwerk verlassen.
 
 ### Wissen, das Sie prüfen können { #knowledge-you-can-inspect }
 
-Viktor lernt aus Konversationen und verbundenen Werkzeugen. AgenticOS ergänzt verwaltete Dokumentensammlungen: Sie wählen [Parser](../file-processing.md#parser-selection-rag) und [Chunking](../file-processing.md#chunking-configuration) pro Sammlung. Sie können aus Google Drive, S3, SharePoint oder OneDrive, einer Website oder einem Git-Repository synchronisieren. Eine Synchronisierung [entfernt Dokumente](../howto/configure-sync-sources.md#what-a-sync-removes), die die Quelle nicht mehr aufführt.
+Viktor lernt aus Konversationen und verbundenen Werkzeugen. Inerwork ergänzt verwaltete Dokumentensammlungen: Sie wählen [Parser](../file-processing.md#parser-selection-rag) und [Chunking](../file-processing.md#chunking-configuration) pro Sammlung. Sie können aus Google Drive, S3, SharePoint oder OneDrive, einer Website oder einem Git-Repository synchronisieren. Eine Synchronisierung [entfernt Dokumente](../howto/configure-sync-sources.md#what-a-sync-removes), die die Quelle nicht mehr aufführt.
 
 ## Wann Viktor genügt { #when-viktor-is-enough }
 
 - Sie möchten einen Assistenten in Slack oder Teams, ohne Infrastruktur betreiben zu müssen.
 - Sein Katalog von mehr als 9.800 Tools und seine Code-Sandbox decken Ihre Aufgaben ab.
 - Credit-Abrechnung und Hosting in den USA erfüllen Ihre Anforderungen.
-- Sie wollen einen Teammate, der in Minuten arbeitet, ohne dass jemand einen Server betreibt, mit Tausenden fertigen Integrationen. AgenticOS deckt [Microsoft Teams](../channels.md#microsoft-teams), [E-Mail](../channels.md#email) und [Telefonanrufe](../voice.md#telephone-calls) ebenfalls ab, aber Sie stellen es selbst bereit und betreiben es.
+- Sie wollen einen Teammate, der in Minuten arbeitet, ohne dass jemand einen Server betreibt, mit Tausenden fertigen Integrationen. Inerwork deckt [Microsoft Teams](../channels.md#microsoft-teams), [E-Mail](../channels.md#email) und [Telefonanrufe](../voice.md#telephone-calls) ebenfalls ab, aber Sie stellen es selbst bereit und betreiben es.
 
 ## Eine Handbuchfrage ausprobieren { #try-one-handbook-question }
 
@@ -71,25 +71,25 @@ Betreiben Sie dann in jedem Produkt einen zweiten Agent für ein anderes Team. P
 
 ## Häufig gestellte Fragen { #frequently-asked-questions }
 
-### Ist AgenticOS eine Alternative zu Viktor? { #is-agenticos-an-alternative-to-viktor }
+### Ist Inerwork eine Alternative zu Viktor? { #is-inerwork-an-alternative-to-viktor }
 
-Ja, wenn Sie mehr als einen gemeinsamen Assistenten möchten. AgenticOS betreibt viele Agents, jeder mit eigenen Instruktionen, eigenem Zugriff, eigenem Wissen und eigenem Budget, auf Ihrer eigenen Infrastruktur. Viktor ist in Slack oder Teams schneller startklar und läuft in seiner eigenen Cloud.
+Ja, wenn Sie mehr als einen gemeinsamen Assistenten möchten. Inerwork betreibt viele Agents, jeder mit eigenen Instruktionen, eigenem Zugriff, eigenem Wissen und eigenem Budget, auf Ihrer eigenen Infrastruktur. Viktor ist in Slack oder Teams schneller startklar und läuft in seiner eigenen Cloud.
 
-### Kann AgenticOS wie Viktor in Slack antworten? { #can-agenticos-answer-in-slack-like-viktor }
+### Kann Inerwork wie Viktor in Slack antworten? { #can-inerwork-answer-in-slack-like-viktor }
 
-Ja. Ein veröffentlichter Agent antwortet in Slack, und ein verknüpfter Benutzer läuft als er selbst. AgenticOS antwortet außerdem in Microsoft Teams, Telegram, Mattermost, Discord, Matrix, per SMS, per E-Mail, über iMessage, in einem Website-Widget, auf einer gehosteten Seite und über die HTTP-API, und nimmt Telefonanrufe an.
+Ja. Ein veröffentlichter Agent antwortet in Slack, und ein verknüpfter Benutzer läuft als er selbst. Inerwork antwortet außerdem in Microsoft Teams, Telegram, Mattermost, Discord, Matrix, per SMS, per E-Mail, über iMessage, in einem Website-Widget, auf einer gehosteten Seite und über die HTTP-API, und nimmt Telefonanrufe an.
 
 ### Wie unterscheiden sich die Preise? { #how-does-pricing-compare }
 
-Viktor verkauft Credits pro Workspace: Team kostet 100 $ im Monat für 40.000, die der ganze Workspace teilt. AgenticOS hat keine Lizenzgebühr: Sie bezahlen die Modell-Provider direkt, und jeder Agent hat sein eigenes monatliches Budget.
+Viktor verkauft Credits pro Workspace: Team kostet 100 $ im Monat für 40.000, die der ganze Workspace teilt. Inerwork hat keine Lizenzgebühr: Sie bezahlen die Modell-Provider direkt, und jeder Agent hat sein eigenes monatliches Budget.
 
 ### Wo werden die Daten gespeichert? { #where-is-the-data-stored }
 
-Viktor gibt an, standardmäßig in den USA gehostet zu sein; EU-Datenresidenz bietet eine Seite in Enterprise-Verträgen an, eine andere führt sie auf der Roadmap. AgenticOS speichert Konversationen, Dokumente und Vektoren in Ihrem eigenen Postgres, wo auch immer Sie es bereitstellen.
+Viktor gibt an, standardmäßig in den USA gehostet zu sein; EU-Datenresidenz bietet eine Seite in Enterprise-Verträgen an, eine andere führt sie auf der Roadmap. Inerwork speichert Konversationen, Dokumente und Vektoren in Ihrem eigenen Postgres, wo auch immer Sie es bereitstellen.
 
 ## Verwandte Vergleiche { #related-comparisons }
 
-[AgenticOS vs Claude](claude-apps.md) · [AgenticOS vs ChatGPT](chatgpt.md) · [AgenticOS vs Wonderful](wonderful.md) · [Alle Vergleiche](comparison.md)
+[Inerwork vs Claude](claude-apps.md) · [Inerwork vs ChatGPT](chatgpt.md) · [Inerwork vs Wonderful](wonderful.md) · [Alle Vergleiche](comparison.md)
 
 ## Quellen { #sources }
 

@@ -1,10 +1,10 @@
 ---
-source_sha: "d8f1a51c851b"
+source_sha: "0fd33e68c942"
 ---
 
 # Last- und Belastbarkeitstests { #load-and-resilience-testing }
 
-AgenticOS streamt, führt Hintergrundarbeit aus und hält Sockets offen, und nichts
+Inerwork streamt, führt Hintergrundarbeit aus und hält Sockets offen, und nichts
 davon sagt etwas darüber, wie viel davon ein Deployment gleichzeitig kann.
 Asynchroner Code ist kein Kapazitätsergebnis, und eine grüne Unit-Suite ist kein
 Lasttest. Also gibt es eine Suite, die es misst, in `loadtest/`, und diese Seite

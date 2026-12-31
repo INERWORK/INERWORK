@@ -1,5 +1,5 @@
 ---
-source_sha: "48b9b7f8e22f"
+source_sha: "c73235f43f89"
 ---
 
 # Virtual Tables { #virtual-tables }
@@ -1433,7 +1433,7 @@ Beim Erstellen einer leeren Tabelle benötigen Pflichtspalten keine Vorgaben: Je
 
 ## Dauerhafte Aufgaben {#durable-tasks}
 
-Ein **Agent** kann ebenfalls eine gemeinsame Aufgabentabelle besitzen. Der Zugriff folgt den aktuellen Agent-Berechtigungen; das Bearbeiten von Aufgaben erfordert zusätzlich Tabellenbearbeitung und die Berechtigung, den Agent auszuführen. Eigentümer oder Bearbeiter des Agents können die Tabelle verwalten. Die Zuweisung eines Agents gibt eine private Aufgabe nicht frei. AgenticOS MCP verwendet mit `create_task` und `ensure_task_board` die vorhandene Bereichstabelle oder erstellt sie bei der ersten Nutzung. Persönliche Aufgaben gehören in den privaten Bereich, Projektergebnisse zum Projekt und eine ausdrücklich gewünschte Agent-Warteschlange zum Agent. Bei unklarem Bereich nachfragen; persönliche Inhalte niemals stillschweigend teilen.
+Ein **Agent** kann ebenfalls eine gemeinsame Aufgabentabelle besitzen. Der Zugriff folgt den aktuellen Agent-Berechtigungen; das Bearbeiten von Aufgaben erfordert zusätzlich Tabellenbearbeitung und die Berechtigung, den Agent auszuführen. Eigentümer oder Bearbeiter des Agents können die Tabelle verwalten. Die Zuweisung eines Agents gibt eine private Aufgabe nicht frei. Inerwork MCP verwendet mit `create_task` und `ensure_task_board` die vorhandene Bereichstabelle oder erstellt sie bei der ersten Nutzung. Persönliche Aufgaben gehören in den privaten Bereich, Projektergebnisse zum Projekt und eine ausdrücklich gewünschte Agent-Warteschlange zum Agent. Bei unklarem Bereich nachfragen; persönliche Inhalte niemals stillschweigend teilen.
 
 Sie können Projektaufgaben aus privaten Unterhaltungen außerhalb des Projekts erstellen. Lassen Sie die Arbeitsunterhaltung offen: Die Aufgabe öffnet ihre eigene Unterhaltung im Projekt, ohne Ihr privates Transkript zu verknüpfen. Eine ausdrücklich verknüpfte Unterhaltung aus einem anderen Projekt wird abgelehnt.
 
@@ -1447,7 +1447,7 @@ Eine Aufgabe hat Titel, Rich-Text-Notizen, Status, getrennte Verknüpfungen für
 
 Routine-Ergebnisse in der Inbox behalten eine private Aufgabe je Quellfall. Neue Quellrevisionen verwenden dieselbe Aufgabe und denselben Chat. Das Erledigen schließt den Inbox-Fall und umgekehrt; Bestätigen bedeutet nur gelesen. Abbrechen oder Löschen zieht wartende Erinnerungen zurück und stoppt weitere Agentenwerkzeuge, macht aber bereits an externe Anbieter gesendete Aktionen nicht rückgängig. Ein E-Mail-Entwurf ist nicht versendet: den Versand im Chat autorisieren und erst nach Erfolg abschließen.
 
-AgenticOS MCP bietet `list_task_boards`, `ensure_task_board`, `list_tasks`, `get_task`, `create_task` und `update_task`. Eine stabile `external_id` verhindert Quellduplikate. Änderungen benötigen `expected_revision`; veraltete Änderungen liefern 409. HTTP verwendet `/tasks/boards`, `/tasks` und `/tasks/{id}` unter `/api/v1`. Kernfelder und Zustände behalten ihre Identität; eigene Spalten sind möglich, aber Kerntypen und Archivierung bleiben geschützt. Die Ansichten Board, Planned, Agent tasks und Waiting for review werden angelegt. `write_plan` bleibt die interne Checkliste einer Ausführung und plant keine dauerhaften Verpflichtungen.
+Inerwork MCP bietet `list_task_boards`, `ensure_task_board`, `list_tasks`, `get_task`, `create_task` und `update_task`. Eine stabile `external_id` verhindert Quellduplikate. Änderungen benötigen `expected_revision`; veraltete Änderungen liefern 409. HTTP verwendet `/tasks/boards`, `/tasks` und `/tasks/{id}` unter `/api/v1`. Kernfelder und Zustände behalten ihre Identität; eigene Spalten sind möglich, aber Kerntypen und Archivierung bleiben geschützt. Die Ansichten Board, Planned, Agent tasks und Waiting for review werden angelegt. `write_plan` bleibt die interne Checkliste einer Ausführung und plant keine dauerhaften Verpflichtungen.
 
 
 Gruppenmitglieder dürfen das Aufgabenboard ihrer Gruppe lesen; Schreibzugriff erfordert zusätzlich Tabellen-Bearbeitungsrechte oder eine ausdrückliche Bearbeitungsfreigabe. Verliert die zugewiesene prüfende Person den Zugriff, wird die Erinnerung blockiert und ihr Ersteller erhält einen Inbox-Fall zur Übergabe. Neue Arbeitsunterhaltungen für Projektaufgaben gehören zum Projekt. Eine Tabellenquote kann die optionale Aufgabe eines Routine-Ergebnisses verhindern; Arbeitschat, Inbox-Fall und Benachrichtigung werden dennoch zugestellt.

@@ -1,5 +1,5 @@
 ---
-source_sha: "ae635034a348"
+source_sha: "922c3b614462"
 ---
 
 # Sekrety i vault { #secrets-and-the-vault }
@@ -227,7 +227,7 @@ zapieczętowana, przez 15 minut:
   Poświadczenie istnieje dopiero od tej chwili.
 - **Anuluj** (Cancel) albo zamknięcie okna odrzuca zgodę i prosi Dropbox o jej
   unieważnienie.
-- Zamknięta karta zostawia zgodę nieużytą. Po 15 minutach AgenticOS ją
+- Zamknięta karta zostawia zgodę nieużytą. Po 15 minutach Inerwork ją
   zapomina, a około 5 minut później unieważnia ją w Dropbox, więc autoryzacja,
   której nikt nie zapisał, nie pozostaje ważna. Rozpoczęcie kolejnej
   autoryzacji zastępuje i unieważnia zgodę, która jeszcze czeka.

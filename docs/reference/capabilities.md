@@ -20,13 +20,13 @@ tools listed.
 
 The Builder explains capabilities in the console’s language and groups them by task: everyday work, knowledge and memory, web research, outputs, delegation, automation and channels. Enabled capabilities appear first within each group, followed by recommended ones. Advanced run tuning is folded last and opens when searched. These UI groups do not change the registry categories or stored capability IDs.
 
-**Delegate to agents** contains subagents, **Claude Code & Codex** (`coding_agent`) and **Other installed agents** (`external_acp`). These delegate tasks to another harness; choosing a subscription model instead keeps the Pydantic AI runtime and AgenticOS tools. Coding Agent remains enabled in the default AgenticOS template.
+**Delegate to agents** contains subagents, **Claude Code & Codex** (`coding_agent`) and **Other installed agents** (`external_acp`). These delegate tasks to another harness; choosing a subscription model instead keeps the Pydantic AI runtime and Inerwork tools. Coding Agent remains enabled in the default Inerwork template.
 
 In a capability's settings, limits, cache lifetimes, prompts and other tuning sit
 folded under **Advanced settings**, which opens by itself wherever one of them was
 set.
 
-The capabilities the starter agent binds - the **AgenticOS** template, which a
+The capabilities the starter agent binds - the **Inerwork** template, which a
 fresh organization gets on its first run - carry a **Recommended** badge, and an
 agent made with **New agent** starts with exactly those switched on, configured as
 the template configures them, along with the template's instructions, skills,
@@ -843,7 +843,7 @@ Explicit work in a fresh topic that outlives its source reply. The source agent 
 
 `search_conversations`, `read_conversation`
 
-The default AgenticOS agent uses `recall` for recorded facts and conversation
+The default Inerwork agent uses `recall` for recorded facts and conversation
 search for original wording, reasoning, missing details or a disputed claim.
 In a private interactive chat, recall can link to the exact source message if
 the person can still read it. Search and source links are unavailable in group
@@ -2414,7 +2414,7 @@ the YAML export and the permission model can all see it.
 
 `allow_any_agent` optionally resolves other runnable published agents in this organization at the start of each run, using `agent-<slug>` handles. It preserves explicit pins, excludes ancestors, and honors use grants and API-key ceilings. Routines and watches use their reviewed delegates. Anonymous and publisher-fallback runs get no catalog. It is off by default; large catalogs increase setup work and context.
 
-`delegate_without_asking` lets the agent hand routine work to a fitting delegate without asking the person first; its reply says who did what. Decisions that are the person's still come back to them, and an action that needs approval still waits for it. The built-in AgenticOS agent ships with it on, which is what makes it a chief of staff; turn it off on its Delegation card to have it ask before every hand-off.
+`delegate_without_asking` lets the agent hand routine work to a fitting delegate without asking the person first; its reply says who did what. Decisions that are the person's still come back to them, and an action that needs approval still waits for it. The built-in Inerwork agent ships with it on, which is what makes it a chief of staff; turn it off on its Delegation card to have it ask before every hand-off.
 
 **The mode is the author's decision, not the model's.**
 
@@ -2903,7 +2903,7 @@ goal-reanchor line. A failed generation never blocks the run.
 
 ## Tables { #tables }
 
-Table operations are tools of **AgenticOS MCP**, not a separate capability. Connect the platform MCP in the agent’s services and discover its table tools with tool search. Reads use the current member’s access; writes follow the MCP approval policy.
+Table operations are tools of **Inerwork MCP**, not a separate capability. Connect the platform MCP in the agent’s services and discover its table tools with tool search. Reads use the current member’s access; writes follow the MCP approval policy.
 
 Spec version 14 removes stored `virtual_tables` bindings when they load. Existing grants used by published apps move to `table_bindings`; this field exposes no tools. Disabled grants stay disabled. MCP connections, allowed tools and approval settings are not widened automatically. An old agent without platform MCP needs it connected explicitly before it can operate on tables.
 
@@ -3570,7 +3570,7 @@ what a single door avoids.
 `read_channel_history` — *Read the most recent messages in this channel, newest last.*
 `send_channel_file` — *Send a requested workspace file.*
 
-Use a direct message containing plain `link` (without a slash) to connect an account. Open the private connection link while signed in to AgenticOS, then return to the channel. When earlier thread files require linking, the bot explains this without downloading them and retries after connection. Channel pictures use twice the CSS resolution; very wide horizontal Mermaid flowcharts receive a vertical layout for the PNG only.
+Use a direct message containing plain `link` (without a slash) to connect an account. Open the private connection link while signed in to Inerwork, then return to the channel. When earlier thread files require linking, the bot explains this without downloading them and retries after connection. Channel pictures use twice the CSS resolution; very wide horizontal Mermaid flowcharts receive a vertical layout for the PNG only.
 
 The one capability an agent's spec may not bind. It is granted **per binding**,
 in the Builder under *Where this agent is available*, because an organization can
@@ -3759,7 +3759,7 @@ that proposed it; an agent is a question to the Architect.
 A connection that names its server by catalog key is that service's card - its logo and its
 Connect, which goes straight to the provider's sign-in and back to the
 conversation - and one that does not opens the MCP servers page at its add
-button. The AgenticOS agent ends its welcome interview with them, and offers a
+button. The Inerwork agent ends its welcome interview with them, and offers a
 connection card whenever a request needs a service the person has not
 connected. The cards are the console's; a chat app does not draw them.
 
@@ -3827,7 +3827,7 @@ the agent is assembled:
 !!! note "All twelve are granted by default today"
 
     `DEFAULT_GRANTED_SCOPES` in `app/services/agent_registry.py`.
-    Per-organization scope management is [roadmap](https://github.com/vstorm-co/agenticos/blob/main/docs/ROADMAP.md) work; the check
+    Per-organization scope management is [roadmap](https://github.com/Forks-inc/agenticos/blob/main/docs/ROADMAP.md) work; the check
     is live and honest in the meantime rather than disabled and forgotten.
 
 !!! warning "`agents:delegate` is not the gate on *who* may be delegated to"
@@ -3995,4 +3995,4 @@ Cline has separate account and inherited-API-key templates, both locked to the C
 
 Mistral Vibe uses its own browser/key setup, with sanitized credential-source status in discovery and task reports. See [Vibe setup](../desktop.md#mistral-vibe-acp) for billing and account verification.
 
-Mistral Vibe reports `configuration_policy=cli`: keep External model ID empty and choose the model through Vibe itself. AgenticOS refuses model overrides before protocol setup because the runtime may persist them as user defaults.
+Mistral Vibe reports `configuration_policy=cli`: keep External model ID empty and choose the model through Vibe itself. Inerwork refuses model overrides before protocol setup because the runtime may persist them as user defaults.

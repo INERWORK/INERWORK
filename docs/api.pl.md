@@ -1,5 +1,5 @@
 ---
-source_sha: "3ff259f55dd7"
+source_sha: "b6e4c0dfbf31"
 ---
 
 # API HTTP { #the-http-api }
@@ -346,7 +346,7 @@ raz drugi jest odrzucana z `409`. Pozostałe trasy datasetów zostają tylko dla
 `POST /api/v1/agents` tworzy agenta ze speca w treści i zostawia puste pole
 puste. Z `"from_starter": true` uzupełnia to, czego spec nie podaje -
 instrukcje, skille, własne narzędzia platformy i budżet - z agenta startowego
-AgenticOS, tak jak robi to **Nowy agent** (New agent) w konsoli.
+Inerwork, tak jak robi to **Nowy agent** (New agent) w konsoli.
 
 **Run kontynuuje rozmowę.** Wywołanie bez `conversation_id` otwiera nową rozmowę
 dla wystawcy klucza i zwraca jej identyfikator jako `conversation_id`; wyślij go

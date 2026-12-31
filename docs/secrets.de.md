@@ -1,5 +1,5 @@
 ---
-source_sha: "ae635034a348"
+source_sha: "922c3b614462"
 ---
 
 # Secrets und der Vault { #secrets-and-the-vault }
@@ -240,7 +240,7 @@ versiegelt 15 Minuten:
 - **Abbrechen** (Cancel) oder das Schließen des Dialogs verwirft die Erteilung und
   bittet Dropbox, sie zu widerrufen.
 - Ein geschlossener Tab lässt die Erteilung ungenutzt. Nach 15 Minuten vergisst
-  AgenticOS sie, und etwa 5 Minuten später widerruft es sie bei Dropbox, sodass
+  Inerwork sie, und etwa 5 Minuten später widerruft es sie bei Dropbox, sodass
   eine Autorisierung, die niemand gespeichert hat, nicht gültig bleibt. Eine neu
   gestartete Autorisierung ersetzt und widerruft eine noch wartende Erteilung.
 

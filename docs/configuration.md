@@ -48,7 +48,7 @@ The config refuses an unset `VAULT_MASTER_KEY` outside `local`/`development`.
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `PROJECT_NAME` | `AgenticOS` | Display name for the project |
+| `PROJECT_NAME` | `Inerwork` | Display name for the project |
 | `API_V1_STR` | `/api/v1` | API version prefix |
 | `DEBUG` | `false` | Enable debug mode (verbose errors, auto-reload) |
 | `ENVIRONMENT` | `local` | One of: `development`, `local`, `staging`, `production` |
@@ -106,9 +106,9 @@ For production channel pictures, set `VISUAL_RENDER_CDP_URL=http://visual-render
 
 Interactive public browsing needs a separate browser: set `BROWSER_SIGN_IN_CDP_URL=http://browser:9222`, `BROWSER_EGRESS_PROXY=http://browser-egress:3128` and `BROWSER_CDP_ALLOWED_HOSTS=["browser","visual-render"]`. Deployment enables the `browser` profile. Agents using **Built in** inherit `BROWSER_SIGN_IN_CDP_URL` when their own `cdp_url` is empty. The interactive browser has only proxy egress; Squid refuses private and metadata destinations. Keep `VISUAL_RENDER_CDP_URL=http://visual-render:9222` for isolated drawing. A missing agent domain restriction permits public sites; an explicit domain list still applies.
 
-The default AgenticOS uses **Built in** browsing with up to 100 steps per call and **Computer use → Docker / Sandbox** on the `desktop` runtime. That runtime includes the workbench coding and document tools. Without a container connection, desktop and personal cloud coding stay disabled. A missing browser endpoint or unavailable browser container affects browser calls only; it does not prevent the agent from being published or answering with its other tools. Configured endpoints still require the operator allowlist.
+The default Inerwork uses **Built in** browsing with up to 100 steps per call and **Computer use → Docker / Sandbox** on the `desktop` runtime. That runtime includes the workbench coding and document tools. Without a container connection, desktop and personal cloud coding stay disabled. A missing browser endpoint or unavailable browser container affects browser calls only; it does not prevent the agent from being published or answering with its other tools. Configured endpoints still require the operator allowlist.
 
-AgenticOS works directly unless the user explicitly asks for subagents or parallel agent work. Its Delegates settings enable all accessible published agents in the current organization; permissions still apply, explicit pins retain their versions, and unattended routines do not gain this catalog. Dynamic specialist creation is off.
+Inerwork works directly unless the user explicitly asks for subagents or parallel agent work. Its Delegates settings enable all accessible published agents in the current organization; permissions still apply, explicit pins retain their versions, and unattended routines do not gain this catalog. Dynamic specialist creation is off.
 
 The renderer has no published port or internet route, is shared by the API and worker, and is capped at 1 CPU and 1 GiB RAM. Published backend images include the `browser` extra; a custom image needs `EXTRAS="--extra browser"`. If rendering fails, the channel reply explicitly says the picture could not be attached. Each render permits at most 256 requests and 32 pending responses; map tiles also share `RATE_LIMIT_MAP_TILES_PER_MINUTE` across renderers.
 
@@ -191,8 +191,8 @@ recovery override.
 | `GOOGLE_CLIENT_SECRET` | (empty) | Google OAuth2 client secret |
 | `GOOGLE_REDIRECT_URI` | `http://localhost:8000/api/v1/oauth/google/callback` | OAuth2 callback URL |
 | `FRONTEND_URL` | `http://localhost:3000` | Frontend URL for OAuth2 redirects |
-| `OAUTH_BRIDGE_URL` | empty | Optional trusted HTTPS OAuth broker for native accounts; see [Continue with AgenticOS](integrations.md#continue-with-agenticos). Empty uses your own provider credentials. |
-| `OAUTH_BRIDGE_ACCESS_KEY` | empty | Server-only deployment key issued after review; request access at dev@vstorm.co. Without it the shared connection option is hidden. |
+| `OAUTH_BRIDGE_URL` | empty | Optional trusted HTTPS OAuth broker for native accounts; see [Continue with Inerwork](integrations.md#continue-with-inerwork). Empty uses your own provider credentials. |
+| `OAUTH_BRIDGE_ACCESS_KEY` | empty | Server-only deployment key issued by the bridge's operator. Without it the shared connection option is hidden. |
 | `DESKTOP_DEEP_LINK_SCHEME` | `agenticos` | The scheme the desktop shell registers for a sign-in handed to the system browser ([Desktop](desktop.md#signing-in)). The callback builds a redirect out of it, so it is a setting rather than anything a caller can choose |
 
 Getting the pair: [Google Cloud console](https://console.cloud.google.com/) →
@@ -246,9 +246,9 @@ for its staff - without this, its MFA and its offboarding are solved twice.
 | `OIDC_VERIFIED_CLAIM` | (empty) | A third claim to accept as "this address is confirmed", for a provider that names it something of its own |
 | `OIDC_GROUPS_CLAIM` | (empty) | The claim listing a person's groups, usually `groups`. Set, each sign-in applies the [directory group mappings](directory.md#directory-group-mappings); empty leaves memberships alone. Refused together with `LDAP_URL` |
 | `MATRIX_OIDC_HOMESERVERS` | `{}` | A JSON object from a Matrix server name to the client URL of its homeserver, `{"example.org": "https://matrix.example.org"}`, for homeservers whose accounts are this provider's sign-in and nothing else. A sender there, writing to a bot on that URL, is linked without `link` to the member whose sign-in carried that username - see [Matrix](channels.md#matrix). Set, each sign-in records `preferred_username`. Only for a provider that never reuses a username or lets people change their own. Needs `OIDC_ISSUER` |
-| `OIDC_REQUIRED_ACR_VALUES` | (empty) | Space-separated authentication contexts that this issuer asserts after MFA. With this set, AgenticOS requests these values and requires a matching `acr` in the verified ID token. |
+| `OIDC_REQUIRED_ACR_VALUES` | (empty) | Space-separated authentication contexts that this issuer asserts after MFA. With this set, Inerwork requests these values and requires a matching `acr` in the verified ID token. |
 
-To require MFA through your identity provider, apply its MFA policy to the AgenticOS client. If the issuer sends an `acr` claim in its ID token, set `OIDC_REQUIRED_ACR_VALUES` to the values it documents for MFA. The values are issuer-specific. Missing and unaccepted values prevent sign-in. The UserInfo response supplies profile fields and has no bearing on this check.
+To require MFA through your identity provider, apply its MFA policy to the Inerwork client. If the issuer sends an `acr` claim in its ID token, set `OIDC_REQUIRED_ACR_VALUES` to the values it documents for MFA. The values are issuer-specific. Missing and unaccepted values prevent sign-in. The UserInfo response supplies profile fields and has no bearing on this check.
 
 For an OIDC-only deployment, turn off local sign-in and configure only the intended identity provider. Roll out the policy with a test account before disabling local access. Revoke existing sessions if the new policy must take effect immediately.
 
@@ -501,7 +501,7 @@ them announcing itself:
 | `SMTP_PASSWORD` | (empty) | Password for that username |
 | `SMTP_TLS` | `true` | Whether to encrypt the connection. The port picks the scheme — STARTTLS on `587`, implicit TLS on `465` — unless `SMTP_TLS_MODE` says otherwise. Set `false` only for an unencrypted relay, such as a local server on `25` |
 | `SMTP_TLS_MODE` | `auto` | How the encrypted connection is opened. `auto` lets the port choose; `implicit` opens TLS from the first byte and `starttls` negotiates the upgrade, whatever the port. Ignored when `SMTP_TLS=false` |
-| `EMAIL_FROM` | `noreply@agenticos.com` | The `From` address on every message |
+| `EMAIL_FROM` | `noreply@example.com` | The `From` address on every message |
 | `EMAIL_FROM_NAME` | `agenticos` | The display name shown beside that address |
 
 !!! note "How the connection is encrypted"
@@ -1660,14 +1660,16 @@ so a deployment that skips it should be skipping it knowingly.
 
 ## Deployment diagnostics { #diagnostics }
 
-`DIAGNOSTICS_ENABLED` defaults to `true`, including upgrades whose existing `.env`
-does not contain it. Set `DIAGNOSTICS_ENABLED=false` in the backend and frontend
-environments and restart the services to disable reporting. The deployment
+`DIAGNOSTICS_ENABLED` defaults to `false` and no collector is built in, so nothing
+is reported until an operator asks for it. To report to a collector you run, set
+`DIAGNOSTICS_ENABLED=true` and both origins below in the backend and frontend
+environments and restart the services. The deployment
 settings page shows status and the last successful report; it has no toggle.
 
 `DIAGNOSTICS_COLLECTOR_URL` is the server's collector origin;
 `DIAGNOSTICS_PUBLIC_URL` is the browser-reachable origin, also read by the frontend
-for its Content Security Policy. Both default to `https://analytics-agenticos.testapp.ovh`.
+for its Content Security Policy. Both are empty by default, and reporting stays off while
+either is.
 For a locally running collector reached from Docker Desktop, use
 `http://host.docker.internal:8010` for the server origin and keep the public origin
 at `http://localhost:8010`. Remote origins require HTTPS. Do not include paths,
@@ -1696,14 +1698,14 @@ for 90 days. Online means activity in the last ten minutes; an active installati
 means contact in the last 24 hours. No contact means unknown, not a confirmed
 outage. Collector code stores no IP addresses or GPS positions; proxy access-log
 retention is an operator responsibility. Use its separate demo mode to preview the
-map with synthetic data; AgenticOS never seeds diagnostic production records.
+map with synthetic data; Inerwork never seeds diagnostic production records.
 
 ## Updates from the administration panel
 
 The Deployment page links the newest release's changelog and shows update preparation,
 scheduling and recovery status. Updates are opt-in: install the host helper once
 on a supported single-host Linux/systemd Compose deployment, then connect API and
-worker with the updater overlay. See the [operator setup and recovery guide](https://github.com/vstorm-co/agenticos/tree/main/deploy/updater).
+worker with the updater overlay. See the [operator setup and recovery guide](https://github.com/Forks-inc/agenticos/tree/main/deploy/updater).
 
 Set `UPDATE_STATE_DIR=/run/agenticos-updater` in `backend/.env` once the helper
 is installed: `make prod` and `scripts/deploy.sh` then keep the overlay on every

@@ -1,5 +1,5 @@
 ---
-source_sha: "df2fb5b3f319"
+source_sha: "532e2893b74b"
 ---
 
 # Conceptos { #concepts }
@@ -715,7 +715,7 @@ puede delegar en qué.
 
 ## Ayudantes de evaluación { #system-agents }
 
-La calificación, la generación de casos y las propuestas de mejora utilizan ayudantes definidos en código. Se configuran en el dataset y no aparecen como agents que crear o editar en el catálogo. Architect y los asistentes de AgenticOS siguen siendo agents normales del producto.
+La calificación, la generación de casos y las propuestas de mejora utilizan ayudantes definidos en código. Se configuran en el dataset y no aparecen como agents que crear o editar en el catálogo. Architect y los asistentes de Inerwork siguen siendo agents normales del producto.
 
 **Grading** elige el modelo, las instrucciones, los criterios y el umbral. **Settings** elige modelos e instrucciones para generación y mejora, con el mismo selector y editor Markdown que Agent Builder. Las instrucciones iniciales vienen del código. Los cambios requieren `datasets:edit`; añadir un modelo también requiere `models:manage`.
 

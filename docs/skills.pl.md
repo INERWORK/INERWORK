@@ -1,5 +1,5 @@
 ---
-source_sha: "fb503dd901b4"
+source_sha: "2f5b68da7962"
 ---
 
 # Skille { #skills }
@@ -807,7 +807,7 @@ Sama lista skilli nie zapisuje danych.
 Strona skilli oznacza też skille, które przypina [Architekt AI](console.md),
 odznaką `Architekt`, bo zmiana któregoś z nich zmienia sposób pracy Architekta.
 
-AgenticOS, Architect i nowi domyślni agenci mają podpięte:
+Inerwork, Architect i nowi domyślni agenci mają podpięte:
 `platform-agents`, `platform-workflows`, `platform-automation`, `durable-work`, `document-production`, `research-and-evidence`.
 
 Opcjonalne `platform-tables`, `platform-context`, `platform-skills` i poradniki API z galerii pozostają w bibliotece, ale nie są już podpięte domyślnie. Zwykły odczyt lub edycja przez MCP nie wymaga ładowania skilla. Aktualne opisy narzędzi określają operacje, parametry i uprawnienia; skille dodają zasady projektowania i weryfikacji. Szczegółowe przepisy wizualne są zasobami ładowanymi na żądanie.
@@ -832,7 +832,7 @@ Edycja skilla, dodanie do
 niego zasobu i edycja pliku Context zawsze najpierw pytają osobę: każdy agent z
 linii skilla albo z podpiętym plikiem czyta zmianę przy kolejnym uruchomieniu.
 Binding może ustawić edycję skilla lub pliku Context na działanie bez pytania w
-rozmowie z tą osobą ([jak](mcp.md)); AgenticOS tak robi i najpierw potwierdza na
+rozmowie z tą osobą ([jak](mcp.md)); Inerwork tak robi i najpierw potwierdza na
 czacie, chyba że osoba wyraźnie poprosiła o dokładnie tę zmianę.
 
 Skill dokumentowy zawiera źródła startowe LaTeX oraz procedurę budowania i oceny

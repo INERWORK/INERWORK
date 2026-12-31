@@ -1,12 +1,12 @@
 ---
-source_sha: "6ff659040810"
-title: "Despliega y opera AgenticOS"
+source_sha: "2b98b02fb8a2"
+title: "Despliega y opera Inerwork"
 description: "Asigna responsabilidades, entiende los costes y acuerda ayuda de implementación."
 ---
 
-# Despliega y opera AgenticOS { #deploy-and-operate-agenticos }
+# Despliega y opera Inerwork { #deploy-and-operate-inerwork }
 
-AgenticOS es una aplicación que opera tu organización. Empieza con [una tarea verificable](howto/first-document-agent.md) y decide quién mantiene el despliegue y quién responde por el trabajo del agent.
+Inerwork es una aplicación que opera tu organización. Empieza con [una tarea verificable](howto/first-document-agent.md) y decide quién mantiene el despliegue y quién responde por el trabajo del agent.
 
 ## Quién mantiene cada parte { #who-maintains-what }
 
@@ -25,9 +25,9 @@ Detalles: [instalación](install.md), [despliegue](deployment.md), [secretos](se
 
 Cuenta modelos, infraestructura, servicios externos, implementación y tiempo operativo. El gasto registrado en runs es solo una parte. Revisa [licencias del proyecto y componentes](licenses.md).
 
-Puedes operar AgenticOS por tu cuenta. Vstorm puede ayudar por separado con infraestructura del cliente, documentación, procesos y desarrollo personalizado. El mantenimiento continuo requiere acordar alcance y responsabilidades. Instalar el proyecto no incluye un precio de servicio, soporte ni SLA.
+Puedes operar Inerwork por tu cuenta. El equipo de Inerwork puede ayudar por separado con infraestructura del cliente, documentación, procesos y desarrollo personalizado. El mantenimiento continuo requiere acordar alcance y responsabilidades. Instalar el proyecto no incluye un precio de servicio, soporte ni SLA.
 
-Contacta con [Vstorm](https://vstorm.co/) o Kacper indicando tarea, fuentes, restricciones y responsable operativo. No hacen falta documentos privados para la primera conversación.
+Contacta con [el equipo de Inerwork](https://github.com/Forks-inc/agenticos/issues) indicando tarea, fuentes, restricciones y responsable operativo. No hacen falta documentos privados para la primera conversación.
 
 <span id="what-your-security-review-will-ask"></span>
 

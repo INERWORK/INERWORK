@@ -1,5 +1,5 @@
 ---
-source_sha: "f34af69a7c6e"
+source_sha: "3115bebdbe20"
 title: "Conversaciones de voz"
 seo_title: "Conversaciones de voz: habla con un agent publicado"
 description: "Llama a un agent publicado y habla con él: modelos realtime, aprobaciones en la llamada, límites de tiempo y budgets, redes de seguridad y transcripciones."
@@ -125,7 +125,7 @@ siga hasta el límite propio del provider.
 ```mermaid
 sequenceDiagram
     participant B as Browser
-    participant S as AgenticOS
+    participant S as Inerwork
     participant P as OpenAI
     B->>S: start (agent, SDP offer)
     S->>S: refusals, run and call row, commit

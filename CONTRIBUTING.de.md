@@ -2,9 +2,9 @@
 source_sha: "7cb876b5ef26"
 ---
 
-<!-- source_sha: 6ba9e8a85274 -->
+<!-- source_sha: 44568c7936a6 -->
 
-# Zu AgenticOS beitragen
+# Zu Inerwork beitragen
 
 [English](CONTRIBUTING.md) · [Polski](CONTRIBUTING.pl.md) · **Deutsch** · [Español](CONTRIBUTING.es.md)
 

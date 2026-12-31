@@ -103,7 +103,7 @@ role holds `<resource>:create` exactly where it holds `<resource>:edit` at some
 scope, so an Operator holds `projects:create` and no other. MCP connections are
 the exception: `mcp:manage` covers adding one.
 
-Preparing the installed AgenticOS starter requires permission to edit and publish that agent. If the organization has no starter yet, installation also requires `agents:create`.
+Preparing the installed Inerwork starter requires permission to edit and publish that agent. If the organization has no starter yet, installation also requires `agents:create`.
 
 When you create a resource, you can choose its initial audience, including named people and groups. Changing who can access it later requires edit access to that resource.
 

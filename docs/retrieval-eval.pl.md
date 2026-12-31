@@ -1,7 +1,7 @@
 ---
 title: Ewaluacja wyszukiwania
-description: Zestaw pytań o znanych odpowiedziach do dokumentacji AgenticOS i harness mierzący na nim wyszukiwanie wiedzy według kategorii, top_k i rozszerzania zapytań.
-source_sha: "5d995318b619"
+description: Zestaw pytań o znanych odpowiedziach do dokumentacji Inerwork i harness mierzący na nim wyszukiwanie wiedzy według kategorii, top_k i rozszerzania zapytań.
+source_sha: "d4aff05203ee"
 ---
 
 # Ewaluacja wyszukiwania { #retrieval-evaluation }
@@ -14,10 +14,10 @@ który mierzy na nim wyszukiwanie — w `evals/retrieval/`. Ta strona mówi, co 
 mierzy, jak go uruchomić i ile kosztuje przebieg.
 
 Zaczęło się od jednego pytania ([#2482](https://github.com/vstorm-co/agenticos/issues/2482)).
-Zapytany *„Does AgenticOS support SAML single sign-on?”* agent działający na
+Zapytany *„Does Inerwork support SAML single sign-on?”* agent działający na
 dokumentacji pobrał tylko stronę porównania z Dify i odpowiedział, że
 dokumentacja tego nie mówi. [Logowanie przez katalog](directory.md) mówi wprost,
-że SAML nie ma, i jak zamiast tego dotrzeć do AgenticOS przez Keycloak.
+że SAML nie ma, i jak zamiast tego dotrzeć do Inerwork przez Keycloak.
 
 ## Zestaw pytań { #the-question-set }
 
@@ -26,8 +26,8 @@ dokumentacja tego nie mówi. [Logowanie przez katalog](directory.md) mówi wpros
 | Kategoria | Co sprawdza | Przykład |
 |---|---|---|
 | `factual` | Podane ustawienie, wartość domyślną lub nazwę | „If I never set a vault master key, what does the platform encrypt credentials with?” |
-| `negative` | Pytanie „czy obsługujecie X”, na które dokumentacja odpowiada wprost „nie” | „Does AgenticOS support SAML single sign-on?” |
-| `cross_language` | Pytanie po polsku, na które odpowiedź jest tylko na stronach angielskich, albo pytanie po angielsku z odpowiedzią tylko na stronach polskich | „Czy da się logować do AgenticOS przez SAML?” |
+| `negative` | Pytanie „czy obsługujecie X”, na które dokumentacja odpowiada wprost „nie” | „Does Inerwork support SAML single sign-on?” |
+| `cross_language` | Pytanie po polsku, na które odpowiedź jest tylko na stronach angielskich, albo pytanie po angielsku z odpowiedzią tylko na stronach polskich | „Czy da się logować do Inerwork przez SAML?” |
 
 Każde pytanie wskazuje oczekiwane strony i, na potrzeby sprawdzenia odpowiedzi,
 fakty, które zawiera poprawna odpowiedź. Wpis wygląda tak:
@@ -36,12 +36,12 @@ fakty, które zawiera poprawna odpowiedź. Wpis wygląda tak:
 - id: saml-single-sign-on
   category: negative
   language: en
-  question: Does AgenticOS support SAML single sign-on?
+  question: Does Inerwork support SAML single sign-on?
   expected_pages: [directory.md]
   expected_facts:
     - ["no", "not", "nie"]
     - [Keycloak*]
-  evidence: "directory.md: **No SAML.** A SAML-only identity provider can reach AgenticOS through Keycloak"
+  evidence: "directory.md: **No SAML.** A SAML-only identity provider can reach Inerwork through Keycloak"
 ```
 
 Strona jest nazwana bez języka: `directory.md` to także `directory.pl.md`, więc
@@ -272,15 +272,15 @@ dodatkowych wywołań rozwijania. Zachowaj domyślne wartości platformy:
 `default_top_k: 5` i `query_analysis_mode: off`. Jeden korpus i jeden model nie
 uzasadniają globalnego zwiększania kontekstu ani kosztu.
 
-Niezmieniony [pierwotny przebieg](https://github.com/vstorm-co/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna.json) zawiera każdą odpowiedź, znalezioną
+Niezmieniony [pierwotny przebieg](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna.json) zawiera każdą odpowiedź, znalezioną
 stronę, zapytanie, hash korpusu i ustawienia środowiska. Wykonał 272 żądania modelu,
 zużywając 872 567 tokenów wejściowych i 41 553 wyjściowych, poza embeddingami.
-[Pierwsza ponowna ocena](https://github.com/vstorm-co/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored.json) zachowuje poprawki sformułowań;
-[druga ocena](https://github.com/vstorm-co/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v2.json) zapisuje poprawione listy stron i kod
+[Pierwsza ponowna ocena](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored.json) zachowuje poprawki sformułowań;
+[druga ocena](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v2.json) zapisuje poprawione listy stron i kod
 oceny, hashe źródła, zestawu i kodu, wyniki kategorii oraz nowe werdykty wyszukiwania
 i odpowiedzi każdego pytania. Obie ponowne oceny wykonały zero żądań do providerów.
 
-[Korekta Redisa](https://github.com/vstorm-co/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v3.json) akceptuje też „managed Redis instance” jako alternatywę bez klastra. Podnosi wynik `10/hyde` z 30/34 do 31/34 kontroli faktów; pozostałe werdykty i metryki wyszukiwania są bez zmian. Zapisuje hashe źródła i poprzedniej oceny, zmienioną grupę faktów i werdykt oraz podsumowania każdej kategorii. Nie wykonuje wywołań providera i zachowuje trzy wcześniejsze pliki.
+[Korekta Redisa](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v3.json) akceptuje też „managed Redis instance” jako alternatywę bez klastra. Podnosi wynik `10/hyde` z 30/34 do 31/34 kontroli faktów; pozostałe werdykty i metryki wyszukiwania są bez zmian. Zapisuje hashe źródła i poprzedniej oceny, zmienioną grupę faktów i werdykt oraz podsumowania każdej kategorii. Nie wykonuje wywołań providera i zachowuje trzy wcześniejsze pliki.
 
 To pomiary jednego przebiegu. Trafienie wskazuje oczekiwaną stronę; zwrócony chunk
 może nadal pomijać zdanie z odpowiedzią. Trzy odpowiedzi `10/hyde` nadal nie

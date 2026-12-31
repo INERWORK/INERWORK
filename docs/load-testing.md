@@ -1,6 +1,6 @@
 # Load and resilience testing
 
-AgenticOS streams, runs background work and holds sockets open, and none of that
+Inerwork streams, runs background work and holds sockets open, and none of that
 says anything about how much of it one deployment can do at once. Asynchronous
 code is not a capacity result, and a green unit suite is not a load test. So
 there is a suite that measures it, in `loadtest/`, and this page is what it

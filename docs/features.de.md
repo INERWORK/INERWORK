@@ -1,10 +1,10 @@
 ---
-source_sha: "7f549b47ade7"
+source_sha: "427135e20c81"
 ---
 
 # Funktionen { #features }
 
-AgenticOS gibt Ihnen Folgendes an die Hand.
+Inerwork gibt Ihnen Folgendes an die Hand.
 
 ## Code definiert, Konfiguration setzt zusammen { #code-defines-configuration-composes }
 
@@ -77,7 +77,7 @@ März aus* eine Frage mit einer Antwort.
 
 Der Spec exportiert als YAML. Committen Sie ihn, prüfen Sie ihn in einem Pull
 Request, vergleichen Sie zwei Versionen, stellen Sie eine wieder her. Es ist Ihre
-Datei, in Ihrer git-Historie, in einem Format, das AgenticOS nicht braucht, um
+Datei, in Ihrer git-Historie, in einem Format, das Inerwork nicht braucht, um
 gelesen zu werden.
 
 Der Import geht den umgekehrten Weg, also ist ein von Hand geschriebener Spec ein
@@ -145,7 +145,7 @@ doppelt erkannt hat, fehlt.
 ## Wissen, das auf Ihrer Hardware bleibt { #knowledge-that-stays-on-your-hardware }
 
 Laden Sie Dokumente hoch oder synchronisieren Sie einen Google-Drive-Ordner oder
-einen S3-Bucket. AgenticOS parst sie, zerteilt sie in Chunks, bettet sie in
+einen S3-Bucket. Inerwork parst sie, zerteilt sie in Chunks, bettet sie in
 pgvector ein und behält sie in *Ihrem* Postgres.
 
 **Wie es sie liest, entscheiden Sie** — pro Collection und pro Upload
@@ -285,15 +285,15 @@ hinzufügen, das ein Ziel benennt: ein Model-Profil, einen Embedding- oder
 Parsing-Provider für eine Collection, einen MCP-Server oder einen Kanal.
 Modellpreise stammen aus einem Snapshot, der dem Release beiliegt.
 
-Ein Bericht ist standardmäßig aktiv: die [Deployment-Diagnose](configuration.md#diagnostics).
-Einmal pro Stunde sendet der Worker die Version, den Zustand von Datenbank und
+Es gibt einen Bericht, standardmäßig aus: die [Deployment-Diagnose](configuration.md#diagnostics).
+Einmal eingeschaltet, sendet der Worker stündlich die Version, den Zustand von Datenbank und
 Worker, grobe Nutzungszähler und Zähler fehlgeschlagener Runs, Jobs und
 Ingestionen nach geschlossenen Kategorien. Angemeldete Browser sowie die Desktop-
 und die Mobile-App senden ein pseudonymes Aktivitätssignal direkt an den Kollektor.
 Gesendet werden keine Prompts, Konversationen, Dateinamen, Kontonamen,
 E-Mail-Adressen, Provider-Schlüssel oder Ausnahmemeldungen. Mit
-`DIAGNOSTICS_ENABLED=false` schalten Sie sie ab, oder richten Sie
-`DIAGNOSTICS_COLLECTOR_URL` auf einen Kollektor, den Sie betreiben.
+`DIAGNOSTICS_ENABLED=true` und der Adresse eines Kollektors, den Sie betreiben,
+schalten Sie sie ein.
 
 ## Open Source { #open-source }
 

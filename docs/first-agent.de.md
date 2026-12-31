@@ -1,5 +1,5 @@
 ---
-source_sha: "129fde0fdc5b"
+source_sha: "c4f329e6192a"
 ---
 
 # Ihr erster Agent { #your-first-agent }
@@ -62,7 +62,7 @@ ein neues Model umstellen, ohne einen einzigen Agent anzufassen.
 !!! tip "Oder von einem Template ausgehen"
 
     **Agents → Agent templates** liefert neunundzwanzig fertige Agents:
-    achtundzwanzig nach Branche gruppiert und **AgenticOS** unter
+    achtundzwanzig nach Branche gruppiert und **Inerwork** unter
     *Allgemeiner Einsatz* - ein Agent für jede Aufgabe, der in einem Workspace
     arbeitet, plant, an Spezialisten delegiert und im Web recherchiert. Jeder
     kommt mit geschriebenen Instructions, eingeschalteten Capabilities und den
@@ -329,7 +329,7 @@ Vier Dinge, nach denen Leute suchen und die sie allein nicht finden:
   Person oder Gruppe hinzu und legt fest, wer ihn sonst findet. Siehe
   [Berechtigungen](permissions.md).
 
-**AgenticOS** im **Chat** beantwortet dieselben Fragen und verlinkt zum
+**Inerwork** im **Chat** beantwortet dieselben Fragen und verlinkt zum
 richtigen Bedienelement.
 
 ## Weiter { #next }

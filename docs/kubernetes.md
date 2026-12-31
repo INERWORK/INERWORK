@@ -297,7 +297,7 @@ The vendor's 1.2.1 server chart exposes container port 80. For this restricted t
 Helm 3 (tested 3.22.1); Helm 4 requires a post-renderer plugin. The workload template
 mounted private `emptyDir` volumes at `/workspace` and `/tmp` and left UID/group
 assignment to SCC. Secure Access used the private gateway and a separate keyring
-Secret. These are provider settings, not AgenticOS chart values.
+Secret. These are provider settings, not Inerwork chart values.
 
 **Cleanup needs the conversation deletion fix in this change.** Released 1.80.0
 removed workspace references before queuing remote destruction. The candidate

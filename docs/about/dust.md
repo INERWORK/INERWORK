@@ -1,18 +1,18 @@
 ---
-title: "AgenticOS vs Dust"
-seo_title: "AgenticOS vs Dust: hosted agents or agents on your servers"
-description: "Compare Dust and AgenticOS: a French SaaS for company agents against an Apache-2.0 platform you host. Hosting, spend limits, audit, channels and pricing."
+title: "Inerwork vs Dust"
+seo_title: "Inerwork vs Dust: hosted agents or agents on your servers"
+description: "Compare Dust and Inerwork: a French SaaS for company agents against an Apache-2.0 platform you host. Hosting, spend limits, audit, channels and pricing."
 ---
 
-# AgenticOS vs Dust
+# Inerwork vs Dust
 
-Dust calls itself a multiplayer operating system for enterprise AI: agents that work on company data, with MCP as client and server and agents in Slack, Microsoft Teams, email and Zendesk. It is a hosted service in a US or EU region, with single-tenant hosting on Enterprise. AgenticOS offers agents for the same buyer on infrastructure you run, under Apache-2.0, without a seat fee.
+Dust calls itself a multiplayer operating system for enterprise AI: agents that work on company data, with MCP as client and server and agents in Slack, Microsoft Teams, email and Zendesk. It is a hosted service in a US or EU region, with single-tenant hosting on Enterprise. Inerwork offers agents for the same buyer on infrastructure you run, under Apache-2.0, without a seat fee.
 
-Maintained by the AgenticOS team. Sources checked 26 November 2026. AgenticOS baseline: v1.95.0. Dust scope: its website, pricing page, administrator documentation and press coverage of its May 2026 funding, not a tested workspace.
+Maintained by the Inerwork team. Sources checked 26 November 2026. Inerwork baseline: v1.95.0. Dust scope: its website, pricing page, administrator documentation and press coverage of its May 2026 funding, not a tested workspace.
 
 ## At a glance
 
-| Area | Dust | AgenticOS |
+| Area | Dust | Inerwork |
 | --- | --- | --- |
 | What it is | A hosted workspace for company agents on company data | A platform for company agents, workflows, apps and tables that you run |
 | Licence | Proprietary | Apache-2.0; see [bundled component licences](../licenses.md) |
@@ -20,33 +20,33 @@ Maintained by the AgenticOS team. Sources checked 26 November 2026. AgenticOS ba
 | Models | Several providers | 28 providers, including local ones |
 | Spend control | Credit limits per person, group and API key, checked before each message | A monthly budget per agent and per organization, checked before each model request |
 | Audit | Tamper-evident audit on Enterprise | Tamper-evident audit log in every deployment |
-| MCP | Client and server | Client and [server](../mcp.md#agenticos-as-an-mcp-server) |
+| MCP | Client and server | Client and [server](../mcp.md#inerwork-as-an-mcp-server) |
 | Channels | Web, Slack, Microsoft Teams, email, Zendesk | Web chat, widget, hosted page, HTTP API, WebSocket, Slack, Microsoft Teams, Telegram, Mattermost, Discord, Matrix, SMS, email, iMessage, telephone calls |
 | Pricing | Pro €24, Max €120 per user a month billed annually; Enterprise custom | No licence or seat fee; model usage at your provider's rates |
 
-## Where AgenticOS goes further
+## Where Inerwork goes further
 
 ### Hosting you choose
 
-Dust runs only in its own cloud. AgenticOS runs [where you deploy it](../deploy.md), including on-premises and air-gapped, with local models if your data may not leave. See [what leaves by default](../data-protection.md#nothing-leaves-by-default).
+Dust runs only in its own cloud. Inerwork runs [where you deploy it](../deploy.md), including on-premises and air-gapped, with local models if your data may not leave. See [what leaves by default](../data-protection.md#nothing-leaves-by-default).
 
 ### Limits on the agent, not only on the person
 
-Dust limits credits per person, group and API key. AgenticOS also limits each agent: a [monthly budget](../governance.md#budgets) checked [before each model request](../governance.md#enforcement-is-before-the-request), so an agent that loops or is used heavily stops at its own cap without blocking anyone else.
+Dust limits credits per person, group and API key. Inerwork also limits each agent: a [monthly budget](../governance.md#budgets) checked [before each model request](../governance.md#enforcement-is-before-the-request), so an agent that loops or is used heavily stops at its own cap without blocking anyone else.
 
 ### Governance in the open-source product
 
-The [tamper-evident audit log](../governance.md#audit), [approvals](../governance.md#approvals), [directory sign-in](../directory.md#signing-in-with-a-directory-account) and [many organizations](../concepts.md#organizations) are in every AgenticOS deployment, not reserved for an enterprise contract.
+The [tamper-evident audit log](../governance.md#audit), [approvals](../governance.md#approvals), [directory sign-in](../directory.md#signing-in-with-a-directory-account) and [many organizations](../concepts.md#organizations) are in every Inerwork deployment, not reserved for an enterprise contract.
 
 ### No seat fee
 
-Dust charges per user. AgenticOS charges nothing per user; you pay model providers and run the infrastructure, yourself or with Vstorm.
+Dust charges per user. Inerwork charges nothing per user; you pay model providers and run the infrastructure, yourself or with the Inerwork team.
 
 ## When Dust is the better fit
 
 - You want a managed service that starts in minutes and you have no team to run servers.
 - Its connectors and its Zendesk integration cover your systems.
-- SAML and SCIM are a requirement; AgenticOS has neither yet.
+- SAML and SCIM are a requirement; Inerwork has neither yet.
 
 ## Compare a change, not only an answer
 
@@ -56,15 +56,15 @@ Build the same agent on the same documents in both products. Cap the agent's spe
 
 ### Can Dust be self-hosted?
 
-Not according to its public pages: it runs in Dust's cloud, in a US or EU region, with single-tenant hosting on Enterprise. AgenticOS is self-hosted by design.
+Not according to its public pages: it runs in Dust's cloud, in a US or EU region, with single-tenant hosting on Enterprise. Inerwork is self-hosted by design.
 
 ### Does Dust have spend limits?
 
-Yes, credit limits per person, group and API key, checked before each message. AgenticOS adds a budget per agent and per organization, checked before each model request.
+Yes, credit limits per person, group and API key, checked before each message. Inerwork adds a budget per agent and per organization, checked before each model request.
 
 ## Related comparisons
 
-[AgenticOS vs Langdock](langdock.md) · [AgenticOS vs deepset](deepset.md) · [Agents in Slack](slack-agents.md) · [All comparisons](comparison.md)
+[Inerwork vs Langdock](langdock.md) · [Inerwork vs deepset](deepset.md) · [Agents in Slack](slack-agents.md) · [All comparisons](comparison.md)
 
 ## Sources
 

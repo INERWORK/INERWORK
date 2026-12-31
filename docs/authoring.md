@@ -339,7 +339,7 @@ and are refused once it changed since, for a skill change as for a file.
 
 ## Describing a new agent { #describing-a-new-agent }
 
-The create dialog’s **Create with AgenticOS** action opens a new chat with AgenticOS, with a request to build an agent written into the message box and nothing sent. Describe what you need in that conversation; AgenticOS asks before creating an ordinary draft. **Make an agent of this** and **Make a skill of this** under a chat turn, and the agent cards of suggestions and setup proposals, open the same chat with their request written in.
+The create dialog’s **Create with Inerwork** action opens a new chat with Inerwork, with a request to build an agent written into the message box and nothing sent. Describe what you need in that conversation; Inerwork asks before creating an ordinary draft. **Make an agent of this** and **Make a skill of this** under a chat turn, and the agent cards of suggestions and setup proposals, open the same chat with their request written in.
 
 ## Cost and budget { #cost-and-budget }
 

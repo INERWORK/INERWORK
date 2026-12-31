@@ -1,5 +1,5 @@
 ---
-source_sha: "df2fb5b3f319"
+source_sha: "532e2893b74b"
 ---
 
 # Begriffe { #concepts }
@@ -747,7 +747,7 @@ wer an was delegieren darf.
 
 ## Evaluierungshelfer { #system-agents }
 
-Bewertung, Testfallgenerierung und Verbesserung verwenden im Code definierte Helfer. Ihre Konfiguration gehört zum Dataset; sie erscheinen nicht als erstellbare oder bearbeitbare Agenten im Katalog. Architect und AgenticOS-Assistenten bleiben gewöhnliche Produktagenten.
+Bewertung, Testfallgenerierung und Verbesserung verwenden im Code definierte Helfer. Ihre Konfiguration gehört zum Dataset; sie erscheinen nicht als erstellbare oder bearbeitbare Agenten im Katalog. Architect und Inerwork-Assistenten bleiben gewöhnliche Produktagenten.
 
 **Bewertung** wählt Modell, Anweisungen, Kriterien und Bestehensgrenze. **Einstellungen** wählt Modelle und Anweisungen für Generierung und Verbesserung, mit derselben Modellauswahl und demselben Markdown-Editor wie Agent Builder. Die anfänglichen Anweisungen stammen aus dem Code. Änderungen benötigen `datasets:edit`, das Hinzufügen eines Modells auch `models:manage`.
 

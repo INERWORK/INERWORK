@@ -1,5 +1,5 @@
 ---
-source_sha: "a7bfcbb34a3d"
+source_sha: "507e4d3549ac"
 ---
 
 # Die Telefon-App { #the-phone-app }
@@ -9,7 +9,7 @@ Native Datenschutzabdeckungen verbergen Kontoinhalte, bevor iOS und Android eine
 Die native OAuth-Anmeldung verwendet S256 PKCE. Die App behält einen privaten Verifier; der Callback enthält nur dessen öffentliche Challenge. Der Verifier wird im Inhalt der Austauschanfrage gesendet, niemals in einer URL. Abmelden entfernt native Benachrichtigungsvorschauen auf dem Telefon.
 
 Die Konsole funktioniert im Browser eines Telefons und lässt sich als App zum
-Startbildschirm hinzufügen. Die AgenticOS-App für iOS und Android ergänzt, was nur
+Startbildschirm hinzufügen. Die Inerwork-App für iOS und Android ergänzt, was nur
 eine App kann: den Sperrbildschirm, die Dynamic Island, Widgets, das Teilen-Menü,
 Push bei geschlossener App und eine eigene Sperre. Wie die
 [Desktop-App](desktop.md) ist sie eine Shell um die Konsole des Deployments selbst,
@@ -22,11 +22,11 @@ Swift für iOS, Kotlin für Android - unter `mobile/src-tauri/`.
 
 ## Verfügbarkeit und eigene Installation { #availability-and-self-installation }
 
-!!! info "iPhone im App Store, Android für die Entwicklung"
+!!! info "Noch nicht in den Stores"
 
-    Die iPhone-App ist im [App Store](https://apps.apple.com/app/agenticos-by-vstorm/id6841941462). Sie verbindet sich mit einem
-    eigenen oder vom Unternehmen betriebenen AgenticOS-Deployment; ein gehosteter
-    AgenticOS-Server wird nicht mitgeliefert. Android gibt es weder bei Google Play
+    Die App ist noch nicht im App Store. Sie verbindet sich mit einem
+    eigenen oder vom Unternehmen betriebenen Inerwork-Deployment; ein gehosteter
+    Inerwork-Server wird nicht mitgeliefert. Android gibt es weder bei Google Play
     noch als unterstützten Release-Download: selbst bauen und installieren, wie unten beschrieben.
 
 Der Workflow **Apps** baut eine Android-Debug-APK und eine unsignierte iOS-Simulator-App.
@@ -51,11 +51,11 @@ Die [Browser-/Startbildschirm-Version](#installing-the-console-instead) funktion
 auch ohne eigenen nativen Build.
 
 Der Begrüßungsbildschirm bietet **Scan a code** und **Enter the address**, darunter
-**I don't have a server**. Dieser Bildschirm erklärt, dass AgenticOS auf einem
+**I don't have a server**. Dieser Bildschirm erklärt, dass Inerwork auf einem
 Server läuft, mit dem sich das Telefon verbindet, dass eine Firma vielleicht schon
-einen betreibt und dass die Desktop-App AgenticOS auf einem Computer ausführt.
+einen betreibt und dass die Desktop-App Inerwork auf einem Computer ausführt.
 **Desktop-App herunterladen** (Get the desktop app) öffnet das
-[GitHub-Release](https://github.com/vstorm-co/agenticos/releases/latest) im
+[GitHub-Release](https://github.com/Forks-inc/agenticos/releases/latest) im
 Systembrowser. Der lokale Workspace der Desktop-App antwortet nur auf dem Loopback
 dieses Computers; deshalb sagt der Bildschirm klar, dass das Telefon einen Server
 braucht, den es erreichen kann. Mit dem lokalen Workspace kann sich das Telefon
@@ -82,7 +82,7 @@ Sitzung übersteht Neustarts, und die App sperrt sich nach fünf Minuten Abwesen
 hinter Face ID, Touch ID oder dem Fingerabdruck.
 
 **Aktive Sitzungen** unter Einstellungen → Konto und Sicherheit listet jedes angemeldete Gerät:
-„AgenticOS for iOS 0.2.0“ für die App, sonst den Browser, und welche davon Push
+„Inerwork for iOS 0.2.0“ für die App, sonst den Browser, und welche davon Push
 erhalten. Wer dort eine widerruft, meldet diese App sofort ab.
 
 Um ein reguläres Konto zu löschen, öffnen Sie **Einstellungen → Konto und Sicherheit → Konto löschen**. Bestätigen Sie Ihre Identität, wenn Ihre Anmeldung länger zurückliegt.
@@ -215,7 +215,7 @@ die Aktionstaste und das Kontrollzentrum auf iOS sowie eine Kachel in den
 Schnelleinstellungen auf Android starten einen Sprachanruf, ein Diktat, einen neuen
 Chat oder die Freigaben.
 
-**Mit AgenticOS teilen.** Das Teilen-Menü jeder App bietet AgenticOS an: Text,
+**Mit Inerwork teilen.** Das Teilen-Menü jeder App bietet Inerwork an: Text,
 Links, Fotos und Dateien (bis 20 MB je Stück) landen in einer neuen Nachricht.
 Solange die App gesperrt ist, wird nichts angehängt.
 

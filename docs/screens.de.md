@@ -1,10 +1,10 @@
 ---
-source_sha: "dbaa92259175"
+source_sha: "e3b701fc1688"
 ---
 
 # Jeder Bildschirm der Konsole { #every-screen-in-the-console }
 
-Aktuelle Aufnahmen der Demo-Organisation Northwind Labs vom 2. November 2026 mit AgenticOS 1.35.3. Unternehmensdaten, Umsätze, Lieferungen und Anlagen sind fiktiv. Vorbereitete Visuals sind gekennzeichnet; es besteht keine Verbindung zu CRM, ERP oder Maschinen. Die Aufnahmen zeigen das vollständige Anwendungsfenster.
+Aktuelle Aufnahmen der Demo-Organisation Northwind Labs vom 2. November 2026 mit Inerwork 1.35.3. Unternehmensdaten, Umsätze, Lieferungen und Anlagen sind fiktiv. Vorbereitete Visuals sind gekennzeichnet; es besteht keine Verbindung zu CRM, ERP oder Maschinen. Die Aufnahmen zeigen das vollständige Anwendungsfenster.
 
 ## Wo Sie landen { #where-you-land }
 

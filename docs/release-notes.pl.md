@@ -1,20 +1,23 @@
 ---
-source_sha: "53c45109ee05"
+source_sha: "0d58006ab1a5"
 ---
 
 # Informacje o wydaniach { #release-notes }
 
-Każda istotna zmiana w AgenticOS, od najnowszej. Ta strona *jest*
-plikiem [`CHANGELOG.md`](https://github.com/vstorm-co/agenticos/blob/main/CHANGELOG.md)
+Każda istotna zmiana w Inerwork, od najnowszej. Ta strona *jest*
+plikiem [`CHANGELOG.md`](https://github.com/Forks-inc/agenticos/blob/main/CHANGELOG.md)
 z repozytorium — czytanym w czasie budowania, a nie kopiowanym, więc plik i
 strona nie mogą się rozjechać. Wpisy pozostają po angielsku, bo są historią
 commitów.
 
 Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), a
 wersje z [Semantic Versioning](https://semver.org/spec/v2.0.0.html) z jednym
-wyjątkiem: AgenticOS zostaje przy wersji głównej 1, więc zmiana, na którą
+wyjątkiem: Inerwork zostaje przy wersji głównej 1, więc zmiana, na którą
 deployment musi zareagować, trafia do wydania MINOR. Przed aktualizacją przeczytaj
 informacje o wydaniu MINOR.
+
+Wydania do 1.137.0 ukazały się jako AgenticOS, a ich wpisy zachowują tę nazwę i
+jej linki.
 
 Dwie rzeczy są wersjonowane niezależnie od poniższej listy.
 

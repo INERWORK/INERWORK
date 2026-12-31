@@ -31,7 +31,7 @@ In Agent Builder, **Build** contains the configuration and **Test** opens the in
 
 ## What it reads { #what-it-reads }
 
-An assistant can draw on several [rooms](https://vstorm-co.github.io/agenticos/console/#rooms) in one request. To read a stored report or decide on a suggestion, you need to belong to every room it used, including rooms the suggestion does not quote. This also applies to skills and context files. Leaving a room removes access to these results.
+An assistant can draw on several [rooms](https://inerwork-docs.vercel.app/console/#rooms) in one request. To read a stored report or decide on a suggestion, you need to belong to every room it used, including rooms the suggestion does not quote. This also applies to skills and context files. Leaving a room removes access to these results.
 
 If a search uses training examples from a room, the same rule covers the variants it generates, their explanations and any edits you select. People outside the room can still see scores and progress.
 
@@ -48,7 +48,7 @@ A [later outcome](#outcomes) counts as a rating: a `bad` one with the answers
 rated down, its label and note read as their comment, a `good` one as the
 contrast. An unrated run that succeeded says nothing either way and is not read. Neither is
 a test from the Builder's test panel, a delegate's run or
-[platform work](https://vstorm-co.github.io/agenticos/governance/#what-the-dashboards-aggregates-show).
+[platform work](https://inerwork-docs.vercel.app/governance/#what-the-dashboards-aggregates-show).
 
 The built-in assistant has no tools. A helper agent picked in its place may bind
 `thinking`, `knowledge`, `context` or `skills` and nothing that reaches further, and one that
@@ -237,7 +237,7 @@ capability or MCP server it refers to, never an identifier.
 | Step limit | Set `max_steps` |
 | Capabilities | Add or remove one, or change its settings - only where the settings are about quality alone, such as how much knowledge to retrieve or when to compact; settings that reach a URL, a domain, a connection, a provider or personal data never change, and Subagents are never added or reconfigured. A capability whose tools reach beyond the deployment - the web, a browser or a desktop, a messaging channel or a phone, a mounted service, a native account such as Gmail or Teams, a sandbox, a workflow or another agent - is never added. A safeguard - Guardrails - can only be added: never removed or reconfigured, however the suggestion names it |
 | Approval | Make a capability or one of its tools ask first |
-| Specialists | Rewrite the description of an inline [specialist](https://vstorm-co.github.io/agenticos/reference/capabilities/#delegation) |
+| Specialists | Rewrite the description of an inline [specialist](https://inerwork-docs.vercel.app/reference/capabilities/#delegation) |
 | Knowledge bases | Bind or unbind one |
 | Context files | Bind or unbind one |
 | MCP tools | Change which tools of a bound server the agent may call |
@@ -339,7 +339,7 @@ and are refused once it changed since, for a skill change as for a file.
 
 ## Describing a new agent { #describing-a-new-agent }
 
-The create dialog’s **Create with AgenticOS** action opens a new chat with AgenticOS, with a request to build an agent written into the message box and nothing sent. Describe what you need in that conversation; AgenticOS asks before creating an ordinary draft. **Make an agent of this** and **Make a skill of this** under a chat turn, and the agent cards of suggestions and setup proposals, open the same chat with their request written in.
+The create dialog’s **Create with Inerwork** action opens a new chat with Inerwork, with a request to build an agent written into the message box and nothing sent. Describe what you need in that conversation; Inerwork asks before creating an ordinary draft. **Make an agent of this** and **Make a skill of this** under a chat turn, and the agent cards of suggestions and setup proposals, open the same chat with their request written in.
 
 ## Cost and budget { #cost-and-budget }
 
@@ -552,7 +552,7 @@ The API answers any change to a finished session with `409`, except repeating th
 
 #### Asking the Architect { #asking-the-architect }
 
-The [Architect](https://vstorm-co.github.io/agenticos/console/#the-assistant) reads an agent's sessions, test runs and
+The [Architect](https://inerwork-docs.vercel.app/console/#the-assistant) reads an agent's sessions, test runs and
 test questions, and explains a result in plain words: what an attempt fixed and
 broke, whether a change was confirmed by asking again, and how the held-out
 questions moved. It links the wizard rather than retelling it.

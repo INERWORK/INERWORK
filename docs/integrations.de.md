@@ -1,5 +1,5 @@
 ---
-source_sha: "7f444189ef5f"
+source_sha: "133477938437"
 ---
 
 # Integrierte Integrationen { #built-in-integrations }
@@ -9,9 +9,9 @@ Persönliche Konten verbinden Sie unter **Chat-Steuerung → Einstellungen → I
 Sie können Ihr Konto auch direkt in den Produkteinstellungen in der **Toolbox** eines Agenten verbinden.
 
 
-## Mit AgenticOS fortfahren { #continue-with-agenticos }
+## Mit Inerwork fortfahren { #continue-with-inerwork }
 
-Die gemeinsame Option **Mit AgenticOS fortfahren** zeigt beim Verbinden eines Kontos, wie Sie Zugriff erhalten. Die Anbieterzustimmung erfordert einen Bridge-Zugangscode für Ihre Installation. Fordern Sie einen Zugangscode unter **kacper.wlodarczyk@vstorm.co** an und nennen Sie Ihre Organisation, die genaue öffentliche AgenticOS-URL, die gewünschten Anbieter und einen Kontakt für Sicherheitsvorfälle. Vstorm prüft jeden Antrag einzeln; Zugang wird nicht automatisch erteilt. Konfigurieren Sie nach Freigabe im Backend `OAUTH_BRIDGE_URL=https://bridge-agenticos.testapp.ovh` und den erhaltenen `OAUTH_BRIDGE_ACCESS_KEY`. Der Schlüssel gehört ausschließlich in die geheime Serverkonfiguration, niemals in Frontend-Variablen, Agentenspezifikationen oder die Versionsverwaltung. Die Zustimmung ist erst möglich, wenn Schlüssel, Ziel und Anbieter zugelassen sind. **Eigene Zugangsdaten verwenden** bleibt ohne Vstorm-Freigabe oder Bridge-Schlüssel verfügbar.
+Die gemeinsame Option **Mit Inerwork fortfahren** verbindet ein Konto über eine OAuth-Bridge, sodass eine Organisation keine eigene Anbieter-App braucht. Eine Bridge ist nicht eingebaut: Die Option erscheint, sobald der Betreiber dieser Installation im Backend `OAUTH_BRIDGE_URL=https://bridge.example.com` und den vom Bridge-Betreiber ausgestellten `OAUTH_BRIDGE_ACCESS_KEY` setzt. Der Schlüssel gehört ausschließlich in die geheime Serverkonfiguration, niemals in Frontend-Variablen, Agentenspezifikationen oder die Versionsverwaltung. Die Zustimmung ist erst möglich, wenn Schlüssel, Ziel und Anbieter zugelassen sind. **Eigene Zugangsdaten verwenden** bleibt ohne Bridge verfügbar.
 
 Nur OAuth-Codeaustausch und Erneuerung laufen über die Bridge. Tokens liegen verschlüsselt im eigentümergebundenen Vault dieser Instanz; Arbeitsdaten gehen direkt an Google, Microsoft oder Slack. Die Bridge speichert App-Zugangsdaten und einen Verschlüsselungsschlüssel in der Serverkonfiguration, ohne Benutzertoken-Datenbank. Verschlüsselte, befristete Übergabetickets verlangen PKCE; Erneuerungen benötigen eine an Token und OAuth-App gebundene Bestätigung. Der Betreiber bleibt vertrauenswürdig, da Tokens vorübergehend im Prozessspeicher existieren. Anbieterprüfung, Vertriebsregeln und Mandantenzustimmung gelten weiterhin.
 
@@ -37,11 +37,11 @@ Google: Cloud-Projekt anlegen, die aufgeführten APIs aktivieren (`gcloud servic
 
 Microsoft: Registrieren Sie eine Entra-App, wählen Sie Kontotypen und Mandant aus und fügen Sie die im Assistenten angezeigte Web-Umleitungs-URI und die delegierten Graph-Berechtigungen hinzu. Speichern Sie `microsoft_oauth_app`. Für private Konten und Geschäfts-, Schul- oder Unikonten stehen die jeweils von Graph unterstützten Vorgänge zur Verfügung. Teams und die Verfügbarkeitsabfrage im Outlook-Kalender benötigen ein Geschäfts-, Schul- oder Unikonto.
 
-Wenn Sie Teams auswählen, fordert AgenticOS `ChannelMessage.Read.All` zum Lesen von Kanälen an. Ein Mandantenadministrator muss diese Berechtigung auch für die gemeinsame Bridge-App erteilen. Die Mandantenrichtlinie kann für weitere delegierte Berechtigungen eine Zustimmung verlangen. Siehe die [Microsoft Graph-Berechtigungen](https://learn.microsoft.com/en-us/graph/permissions-reference#channelmessagereadall).
+Wenn Sie Teams auswählen, fordert Inerwork `ChannelMessage.Read.All` zum Lesen von Kanälen an. Ein Mandantenadministrator muss diese Berechtigung auch für die gemeinsame Bridge-App erteilen. Die Mandantenrichtlinie kann für weitere delegierte Berechtigungen eine Zustimmung verlangen. Siehe die [Microsoft Graph-Berechtigungen](https://learn.microsoft.com/en-us/graph/permissions-reference#channelmessagereadall).
 
 Der Assistent fordert für Dateien und Word Zugriff auf die eigenen Dateien des angemeldeten Benutzers an. Freigegebene Bibliotheken können weitergehende delegierte Berechtigungen erfordern, die der Assistent nicht anfordert. Für die Synchronisierung einer einzelnen SharePoint-Website verwenden Sie eine Entra-App mit `Sites.Selected` und einer expliziten Freigabe für diese Website. Mit dieser Berechtigung können Sie Ordner auflisten oder bekannte Element-IDs verwenden. Die Laufwerksuche in Graph erfordert weitergehende Berechtigungen. [OneDrive-Berechtigungen](https://learn.microsoft.com/en-us/onedrive/developer/rest-api/concepts/permissions_reference) · [Laufwerksuche in Graph](https://learn.microsoft.com/en-us/graph/api/driveitem-search?view=graph-rest-1.0#permissions)
 
-Für das Lesen von Excel-Arbeitsblättern verlangt Microsoft Graph die delegierte Berechtigung `Files.ReadWrite`. Mit einem schreibgeschützt verbundenen Konto können Sie Arbeitsblätter auflisten. AgenticOS blockiert das Anhängen von Zeilen. [Berechtigungen für Excel-Arbeitsblätter](https://learn.microsoft.com/en-us/graph/api/worksheet-list?view=graph-rest-1.0#permissions)
+Für das Lesen von Excel-Arbeitsblättern verlangt Microsoft Graph die delegierte Berechtigung `Files.ReadWrite`. Mit einem schreibgeschützt verbundenen Konto können Sie Arbeitsblätter auflisten. Inerwork blockiert das Anhängen von Zeilen. [Berechtigungen für Excel-Arbeitsblätter](https://learn.microsoft.com/en-us/graph/api/worksheet-list?view=graph-rest-1.0#permissions)
 
 Slack: Die Anbieter-Konsole öffnet ein Manifest mit Callback und unterstützten Benutzerrechten. Prüfen Sie die Rechte vor der Registrierung; jede Kontoanmeldung fordert weiterhin nur den gewählten Lese-/Schreibzugriff an. Speichern Sie `slack_oauth_app`. Eine Channel-Bot-App kann durch Benutzerrechte und Callback ergänzt werden. Workspace-App-Limits und Administratorfreigaben bleiben bestehen. **Agents → MCP Server** wird nur für den gehosteten Slack-MCP-Server benötigt.
 
@@ -55,11 +55,11 @@ Microsoft unterstützt ein `entra_app`-Client-Geheimnis und Anwendungsrechte mit
 
 Microsoft-Anwendungskonten speichern nur die vom Tenant zurückgegebenen Graph-Rollen für die ausgewählten Produkte. Der schreibgeschützte Modus blockiert Schreibvorgänge zusätzlich lokal, auch wenn Entra eine umfassendere Rolle erteilt hat. Jede Erneuerung prüft die gespeicherten Rollen erneut; nach geänderter Zustimmung das Konto neu verbinden.
 
-Diese Einrichtung benötigt einen lesbaren Graph-Rollen-Claim im Token des festen Microsoft-Token-Endpunkts. Opake oder verschlüsselte Anwendungstoken werden mit einem Hinweis auf delegiertes OAuth abgelehnt; AgenticOS fordert keine verzeichnisweiten Rechte zur Prüfung der Zustimmung an. Der Claim ist Konfigurationsmetadatum und authentifiziert keinen Plattformbenutzer; Microsoft Graph validiert das Bearer-Token.
+Diese Einrichtung benötigt einen lesbaren Graph-Rollen-Claim im Token des festen Microsoft-Token-Endpunkts. Opake oder verschlüsselte Anwendungstoken werden mit einem Hinweis auf delegiertes OAuth abgelehnt; Inerwork fordert keine verzeichnisweiten Rechte zur Prüfung der Zustimmung an. Der Claim ist Konfigurationsmetadatum und authentifiziert keinen Plattformbenutzer; Microsoft Graph validiert das Bearer-Token.
 
 Slack akzeptiert vorhandene Benutzertokens `xoxp-` und Bottokens `xoxb-`. Ein Bot schreibt als App, kann aber keine benutzerexklusive Suche verwenden. Tatsächliche Scopes werden vor jeder Operation geprüft. Tokens und Schlüssel bleiben verschlüsselt im Vault, niemals in der Agentenspezifikation.
 
-Vor dem Speichern eines Slack-Triggers, Watches oder einer Wissensquelle prüft AgenticOS den Verlaufzugriff jeder ausgewählten Unterhaltung. So werden die passenden Rechte für öffentliche/private Kanäle und Direkt-/Gruppennachrichten sowie die Mitgliedschaft ohne zusätzliche Verzeichnisrechte geprüft. Unlesbare Unterhaltungen werden bei der Einrichtung abgelehnt.
+Vor dem Speichern eines Slack-Triggers, Watches oder einer Wissensquelle prüft Inerwork den Verlaufzugriff jeder ausgewählten Unterhaltung. So werden die passenden Rechte für öffentliche/private Kanäle und Direkt-/Gruppennachrichten sowie die Mitgliedschaft ohne zusätzliche Verzeichnisrechte geprüft. Unlesbare Unterhaltungen werden bei der Einrichtung abgelehnt.
 
 **IMAP** ist eine getrennte, nur lesende Mailverbindung: Host, Port mit geprüftem TLS, Benutzername, App-Passwort und fester Ordner. Der Betreiber muss den exakten Host in `MIRAGE_ALLOWED_HOSTS` zulassen. Der installierte Mirage-Mailclient wird wiederverwendet. Microsoft-365-IMAP mit Basic Auth wird hier nicht als OAuth-Alternative angeboten.
 
@@ -71,7 +71,7 @@ Rufe bei langen Threads `gmail_read_thread` mit `format=metadata`, `metadataHead
 
 Microsoft: Outlook-Mail, Calendar, OneDrive/SharePoint-Dateien, Excel, Word-Dokumente sowie Teams-Chats und -Kanäle. Slack bietet Suche, eigene Erwähnungen, Verlauf/Threads, Kanäle/Benutzer, Nachschlagen, Beiträge/Antworten, DMs und Reaktionen. IMAP liest und sucht, ohne Nachrichten als gelesen zu markieren.
 
-Ein verbundener Google- oder Outlook-Kalender kann Sie als **In einer Besprechung** anzeigen ([Wer erreichbar ist](console.md#presence)). Nach Ihrer Zustimmung prüft AgenticOS etwa alle fünf Minuten die Belegtzeiten der nächsten acht Stunden und speichert nur die Endzeit der laufenden Besprechung. Outlook erfordert ein Geschäfts- oder Schulkonto. Die Freigabe ist standardmäßig aus. Aktivieren Sie unter **Status** die Option **Besprechungen aus meinem Kalender zeigen**. Die Einstellung gilt für alle Ihre Organisationen. Belegtzeiten sieht jeweils nur die Organisation, in der Sie den Kalender verbunden haben.
+Ein verbundener Google- oder Outlook-Kalender kann Sie als **In einer Besprechung** anzeigen ([Wer erreichbar ist](console.md#presence)). Nach Ihrer Zustimmung prüft Inerwork etwa alle fünf Minuten die Belegtzeiten der nächsten acht Stunden und speichert nur die Endzeit der laufenden Besprechung. Outlook erfordert ein Geschäfts- oder Schulkonto. Die Freigabe ist standardmäßig aus. Aktivieren Sie unter **Status** die Option **Besprechungen aus meinem Kalender zeigen**. Die Einstellung gilt für alle Ihre Organisationen. Belegtzeiten sieht jeweils nur die Organisation, in der Sie den Kalender verbunden haben.
 
 Verbundene Drive-, SharePoint- und Slack-Leser beziehen vor jeder Provideranfrage das Token des autorisierten Kontos erneut. Lange Synchronisierungen können OAuth dadurch erneuern, ohne Refresh-Secrets in der Connector-Konfiguration zu speichern. Der Entzug der Eingabekontofreigabe stoppt auch natives Trigger-Polling vor dem Tokenzugriff. Microsoft-Dateitrigger erkennen eigene Änderungen von Anwendungskonten anhand des konfigurierten Benutzers und der Anwendungs-ID; der standardmäßige Eigenänderungsfilter unterdrückt sie.
 
@@ -111,9 +111,9 @@ Bei delegierten Teams-Konten überspringt das Polling Nachrichten des verbundene
 
 ## Verbindung ohne Browser { #connect-without-a-browser }
 
-IMAP und Odoo lassen sich über die HTTP-API verbinden. Kopieren Sie die [IMAP-Vorlage](assets/setup/imap-account.example.json) oder [Odoo-Vorlage](assets/setup/odoo-account.example.json) und die [curl-Authentifizierungsvorlage](assets/setup/agenticos-auth.example.conf) außerhalb des Repositorys. Ersetzen Sie alle Beispielwerte durch das genehmigte Testkonto und ein [AgenticOS-Zugriffstoken](api.md). Beschränken Sie den Zugriff auf beide Dateien auf den Betreiber (`chmod 600 account.json auth.conf`); committen Sie keine ausgefüllten Zugangsdaten. Die Vorlagen enthalten keine gültigen Zugangsdaten.
+IMAP und Odoo lassen sich über die HTTP-API verbinden. Kopieren Sie die [IMAP-Vorlage](assets/setup/imap-account.example.json) oder [Odoo-Vorlage](assets/setup/odoo-account.example.json) und die [curl-Authentifizierungsvorlage](assets/setup/agenticos-auth.example.conf) außerhalb des Repositorys. Ersetzen Sie alle Beispielwerte durch das genehmigte Testkonto und ein [Inerwork-Zugriffstoken](api.md). Beschränken Sie den Zugriff auf beide Dateien auf den Betreiber (`chmod 600 account.json auth.conf`); committen Sie keine ausgefüllten Zugangsdaten. Die Vorlagen enthalten keine gültigen Zugangsdaten.
 
-Ergänzen Sie den genauen IMAP-Host in `MIRAGE_ALLOWED_HOSTS` oder den Odoo-Host in `ODOO_ALLOWED_HOSTS` im Backend, ohne vorhandene Einträge zu entfernen. IMAP nutzt geprüftes TLS; Odoo benötigt HTTPS und JSON-2 ab Version 19. Senden Sie die Anfrage an Ihre AgenticOS-Instanz:
+Ergänzen Sie den genauen IMAP-Host in `MIRAGE_ALLOWED_HOSTS` oder den Odoo-Host in `ODOO_ALLOWED_HOSTS` im Backend, ohne vorhandene Einträge zu entfernen. IMAP nutzt geprüftes TLS; Odoo benötigt HTTPS und JSON-2 ab Version 19. Senden Sie die Anfrage an Ihre Inerwork-Instanz:
 
 ```bash
 curl --fail-with-body --config auth.conf --json @account.json \
@@ -124,7 +124,7 @@ Für Odoo endet der Pfad auf `/odoo`; Schreibzugriff bleibt in der Vorlage ausge
 
 ### Routinen im Terminal konfigurieren { #configure-polled-routines-from-the-terminal }
 
-Für ein bereits verbundenes Konto zeigt `integration-trigger-setup --list` die nativen Polling-Vorlagen aus dem Plattformkatalog ohne Netzwerkzugriff. `--accounts` liest verfügbare Konto-IDs, Eigentümer sowie Wiederverbindungs- und Polling-Status von der eigenen Instanz. Google, Microsoft und andere Anbieter werden dabei nicht kontaktiert. Es ist keine vollständige Kontoliste: nicht verfügbare Konten oder Konten ohne erforderliche Berechtigungen können fehlen. Das persönliche AgenticOS-Zugriffstoken wird verdeckt eingegeben oder mit `--access-token-file` gelesen. Die Kontoliste erfordert `agents:view`; beim Erstellen prüft die bestehende API den Zugriff auf Agent und Konto.
+Für ein bereits verbundenes Konto zeigt `integration-trigger-setup --list` die nativen Polling-Vorlagen aus dem Plattformkatalog ohne Netzwerkzugriff. `--accounts` liest verfügbare Konto-IDs, Eigentümer sowie Wiederverbindungs- und Polling-Status von der eigenen Instanz. Google, Microsoft und andere Anbieter werden dabei nicht kontaktiert. Es ist keine vollständige Kontoliste: nicht verfügbare Konten oder Konten ohne erforderliche Berechtigungen können fehlen. Das persönliche Inerwork-Zugriffstoken wird verdeckt eingegeben oder mit `--access-token-file` gelesen. Die Kontoliste erfordert `agents:view`; beim Erstellen prüft die bestehende API den Zugriff auf Agent und Konto.
 
 ```bash
 uv run agenticos cmd integration-trigger-setup --list

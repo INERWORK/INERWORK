@@ -780,7 +780,7 @@ The skills listing itself remains read-only.
 The skills page also marks the skills the [AI Architect](console.md) binds with an
 `Architect` badge, because editing one changes how the Architect works.
 
-AgenticOS, Architect and new default agents bind the platform skills by default:
+Inerwork, Architect and new default agents bind the platform skills by default:
 `platform-agents`, `platform-workflows`, `platform-automation`, `durable-work`, `document-production`, `research-and-evidence`.
 
 The optional `platform-tables`, `platform-context`, `platform-skills` and gallery API guides remain available in the library, but are no longer default bindings. Ordinary MCP reads and edits do not require loading a skill. Current tool descriptions own operation names, parameters and permissions; skills add design judgment and verification methods. Detailed visual recipes are resources loaded only when needed.
@@ -805,7 +805,7 @@ Editing a
 skill, adding a resource to it and editing a Context file always ask the person
 first: every agent on the skill's line, or bound to the file, reads the change on
 its next run. A binding may set editing a skill or a Context file to run freely
-in a conversation with the person ([how](mcp.md)); AgenticOS does, and confirms
+in a conversation with the person ([how](mcp.md)); Inerwork does, and confirms
 in chat first unless the person clearly asked for that change.
 
 The document-production skill includes LaTeX starter sources and a build/render

@@ -27,7 +27,7 @@ existing authorization; a missing optional preference does not block preparation
 For Claude Code, the console lists the command under Settings → MCP clients:
 
 ```bash
-claude mcp add --transport http agenticos https://<api-host>/mcp
+claude mcp add --transport http inerwork https://<api-host>/mcp
 ```
 
 Finish OAuth in the browser. The consenting member selects the organization and

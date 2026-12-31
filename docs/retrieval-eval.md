@@ -1,6 +1,6 @@
 ---
 title: Retrieval evaluation
-description: A question set over the AgenticOS docs with known answers, and the harness that measures knowledge retrieval on it, by category, top_k and query expansion.
+description: A question set over the Inerwork docs with known answers, and the harness that measures knowledge retrieval on it, by category, top_k and query expansion.
 ---
 
 # Retrieval evaluation
@@ -13,10 +13,10 @@ retrieval on it, in `evals/retrieval/`. This page is what it measures, how to
 run it, and what a run costs.
 
 It started with one question ([#2482](https://github.com/vstorm-co/agenticos/issues/2482)).
-Asked *"Does AgenticOS support SAML single sign-on?"*, an agent over the docs
+Asked *"Does Inerwork support SAML single sign-on?"*, an agent over the docs
 retrieved only the Dify comparison page and answered that the documentation does
 not say. [Directory sign-in](directory.md) says plainly that there is no SAML, and
-how to reach AgenticOS through Keycloak instead.
+how to reach Inerwork through Keycloak instead.
 
 ## The question set
 
@@ -25,8 +25,8 @@ how to reach AgenticOS through Keycloak instead.
 | Category | What it tests | Example |
 |---|---|---|
 | `factual` | A stated setting, default or name | "If I never set a vault master key, what does the platform encrypt credentials with?" |
-| `negative` | A "do you support X" question the docs answer with a plain no | "Does AgenticOS support SAML single sign-on?" |
-| `cross_language` | A Polish question answered from the English pages only, or an English question from the Polish pages only | "Czy da się logować do AgenticOS przez SAML?" |
+| `negative` | A "do you support X" question the docs answer with a plain no | "Does Inerwork support SAML single sign-on?" |
+| `cross_language` | A Polish question answered from the English pages only, or an English question from the Polish pages only | "Czy da się logować do Inerwork przez SAML?" |
 
 Each question names its expected pages and, for the answer check, the facts a
 correct answer contains. An entry looks like this:
@@ -35,12 +35,12 @@ correct answer contains. An entry looks like this:
 - id: saml-single-sign-on
   category: negative
   language: en
-  question: Does AgenticOS support SAML single sign-on?
+  question: Does Inerwork support SAML single sign-on?
   expected_pages: [directory.md]
   expected_facts:
     - ["no", "not", "nie"]
     - [Keycloak*]
-  evidence: "directory.md: **No SAML.** A SAML-only identity provider can reach AgenticOS through Keycloak"
+  evidence: "directory.md: **No SAML.** A SAML-only identity provider can reach Inerwork through Keycloak"
 ```
 
 A page is named without its language: `directory.md` is also `directory.pl.md`,
@@ -265,16 +265,16 @@ additional expansion calls. Retain platform defaults of `default_top_k: 5` and
 `query_analysis_mode: off`: one corpus and one model do not justify a global
 context or cost increase.
 
-The unchanged [original run](https://github.com/vstorm-co/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna.json) holds every answer, retrieved page,
+The unchanged [original run](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna.json) holds every answer, retrieved page,
 query, corpus hash and environment setting. It made 272 model requests using
 872,567 input and 41,553 output tokens, plus embeddings. The
-[first rescoring](https://github.com/vstorm-co/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored.json) preserves the answer-wording corrections;
-the [second rescoring](https://github.com/vstorm-co/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v2.json) records the revised answer-page
+[first rescoring](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored.json) preserves the answer-wording corrections;
+the [second rescoring](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v2.json) records the revised answer-page
 lists and scorer, with source/dataset/scorer hashes, category scores and each
 question's new retrieval and answer verdicts. Both rescoring passes made zero
 provider requests.
 
-The [Redis correction](https://github.com/vstorm-co/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v3.json) also accepts “managed Redis instance” as the non-cluster alternative. It raises `10/hyde` from 30/34 to 31/34 fact checks; all other answer verdicts and retrieval metrics are unchanged. This correction records source and previous-result hashes, the changed fact group and verdict, and every category summary. It makes zero provider calls and preserves all three earlier files.
+The [Redis correction](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v3.json) also accepts “managed Redis instance” as the non-cluster alternative. It raises `10/hyde` from 30/34 to 31/34 fact checks; all other answer verdicts and retrieval metrics are unchanged. This correction records source and previous-result hashes, the changed fact group and verdict, and every category summary. It makes zero provider calls and preserves all three earlier files.
 
 These are single-run measurements. A hit names an expected page; its returned
 chunk may still miss the answering sentence. Three `10/hyde` answers still fail

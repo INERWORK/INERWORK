@@ -1,12 +1,12 @@
 ---
-source_sha: "6ff659040810"
-title: "Wdrożenie i utrzymanie AgenticOS"
+source_sha: "2b98b02fb8a2"
+title: "Wdrożenie i utrzymanie Inerwork"
 description: "Przypisz odpowiedzialność, poznaj koszty utrzymania i określ zakres pomocy wdrożeniowej."
 ---
 
-# Wdrożenie i utrzymanie AgenticOS { #deploy-and-operate-agenticos }
+# Wdrożenie i utrzymanie Inerwork { #deploy-and-operate-inerwork }
 
-AgenticOS jest aplikacją utrzymywaną przez Twoją organizację. Zacznij od [sprawdzalnego zadania](howto/first-document-agent.md), potem określ odpowiedzialność za wdrożenie i pracę agenta.
+Inerwork jest aplikacją utrzymywaną przez Twoją organizację. Zacznij od [sprawdzalnego zadania](howto/first-document-agent.md), potem określ odpowiedzialność za wdrożenie i pracę agenta.
 
 ## Kto utrzymuje poszczególne elementy { #who-maintains-what }
 
@@ -25,9 +25,9 @@ Szczegóły: [instalacja](install.md), [wdrożenie](deployment.md), [sekrety](se
 
 Uwzględnij modele, infrastrukturę, usługi zewnętrzne, wdrożenie i czas utrzymania. Koszt runów to tylko część sumy. Sprawdź [licencje projektu i komponentów](licenses.md).
 
-Możesz utrzymywać AgenticOS samodzielnie. Vstorm osobno pomaga we wdrożeniu w infrastrukturze klienta, dokumentacji, tworzeniu procesów i rozwoju customowym. Stałe utrzymanie wymaga uzgodnienia zakresu. Instalacja projektu nie obejmuje automatycznie ceny usługi, wsparcia ani SLA.
+Możesz utrzymywać Inerwork samodzielnie. Zespół Inerwork osobno pomaga we wdrożeniu w infrastrukturze klienta, dokumentacji, tworzeniu procesów i rozwoju customowym. Stałe utrzymanie wymaga uzgodnienia zakresu. Instalacja projektu nie obejmuje automatycznie ceny usługi, wsparcia ani SLA.
 
-Skontaktuj się z [Vstorm](https://vstorm.co/) lub Kacprem, opisując zadanie, źródła, ograniczenia infrastruktury i właściciela utrzymania. Prywatne dokumenty nie są potrzebne na pierwszą rozmowę.
+Skontaktuj się z [zespołem Inerwork](https://github.com/Forks-inc/agenticos/issues), opisując zadanie, źródła, ograniczenia infrastruktury i właściciela utrzymania. Prywatne dokumenty nie są potrzebne na pierwszą rozmowę.
 
 <span id="what-your-security-review-will-ask"></span>
 

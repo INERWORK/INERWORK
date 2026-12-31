@@ -1,11 +1,11 @@
 ---
-source_sha: "9d1f1fd46d6d"
+source_sha: "fa2342848dc3"
 ---
 
 # Abteilungen und Gruppen { #departments-and-groups }
 
 Unternehmen sind in Abteilungen organisiert: Vertrieb, Finanzen, Personal,
-Support. In AgenticOS ist eine Abteilung eine [Gruppe](directory.md#groups), und
+Support. In Inerwork ist eine Abteilung eine [Gruppe](directory.md#groups), und
 eine Gruppe entscheidet, wer was nutzen darf. Die Finanzabteilung kann eigene
 Agents, Skills, Kontextdateien, Wissensdatenbanken und MCP-Server haben, die der
 Vertrieb nie sieht, während das, was alle brauchen, für die ganze Organisation

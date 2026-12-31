@@ -89,7 +89,7 @@ Gateway** and a **LiteLLM proxy** you run. Each gives one key and one endpoint i
 front of many models.
 
 That is worth it when you want central spend control across teams outside
-AgenticOS too, or when you are still deciding and want to try several models
+Inerwork too, or when you are still deciding and want to try several models
 without a procurement cycle per vendor. It costs you a hop, a second place a
 request can fail, and — for a hosted router — a second company seeing the
 traffic.

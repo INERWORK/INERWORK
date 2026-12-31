@@ -1,5 +1,5 @@
 ---
-source_sha: "a50b5e38d5aa"
+source_sha: "09523f4f96d4"
 ---
 
 # Glossar { #glossary }
@@ -41,7 +41,7 @@ nicht bricht.
 | Vorschlag | Eine vorgeschlagene Änderung am Draft, einzeln angenommen, bearbeitet oder verworfen | `spec_proposal_hunk` |
 | Einstellungsänderung | Ein Vorschlag, einen Teil der Konfiguration eines Agents zu ändern, etwa sein Modell oder eine Capability | `spec_field`-Hunk |
 | Änderung an einer Context-Datei | Ein neuer Inhalt, den der Assistent für eine Context-Datei vorschlägt, auf der Context-Seite angewendet oder verworfen | `context_proposal` |
-| AgenticOS | Der Allzweck-Agent, mit dem eine neue Organisation im Chat beginnt, und das, womit ein neuer Agent startet | `general/agenticos` |
+| Inerwork | Der Allzweck-Agent, mit dem eine neue Organisation im Chat beginnt, und das, womit ein neuer Agent startet | `general/agenticos` |
 
 ## Wo es läuft { #where-it-runs }
 
@@ -198,5 +198,5 @@ Jede ist unter [Capabilities](capabilities.md) beschrieben.
 | Visuals | `visuals` |
 | Webseiten lesen | `web_fetch` |
 | Websuche | `web_research` |
-| Tabellen | AgenticOS MCP: `list_virtual_tables`, `query_virtual_table` |
+| Tabellen | Inerwork MCP: `list_virtual_tables`, `query_virtual_table` |
 | Workflows | `workflows` |

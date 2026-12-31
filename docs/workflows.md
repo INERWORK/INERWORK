@@ -99,7 +99,7 @@ HTTP request, upload and download share an **Authentication** panel: no authenti
 
 Searching apps also searches the mirrored MCP registry, including services not yet connected. A connected server without a tool inventory offers **Refresh tools** to connection managers. Channel steps can create and select a bot account inline; only members allowed to manage channels see that action.
 
-The Architect can discover the node catalog, create and revise private workflow drafts, test them and inspect run results. It also creates typed Virtual Tables and queries or updates records. Its workflow-builder and virtual-tables skills explain when to use these features. If a service is absent from the MCP gallery, the Architect can wrap its documented API using an HTTP request step and expose a published callable workflow through the AgenticOS MCP server. Credentials stay in the vault. Tests can perform real actions; publishing unattended authority still requires a human session.
+The Architect can discover the node catalog, create and revise private workflow drafts, test them and inspect run results. It also creates typed Virtual Tables and queries or updates records. Its workflow-builder and virtual-tables skills explain when to use these features. If a service is absent from the MCP gallery, the Architect can wrap its documented API using an HTTP request step and expose a published callable workflow through the Inerwork MCP server. Credentials stay in the vault. Tests can perform real actions; publishing unattended authority still requires a human session.
 
 Under its name the editor says where the workflow stands: **Draft, not published**,
 or **Live · version 3**, with **Unpublished changes** beside it once the draft
@@ -118,7 +118,7 @@ Agent steps keep private conversations for their model history and conversation-
 
 An agent step can call `ask_user_question` to pause with **Waiting for user**. Answer its question card in the originating chat or on the run page. Your answer completes the pending tool call, and the workflow worker resumes the same agent conversation. The agent can ask again before returning its final result. Other independent branches may continue while this step waits.
 
-Agents called from workflows can use their AgenticOS MCP tools in the background worker as well as in the web chat.
+Agents called from workflows can use their Inerwork MCP tools in the background worker as well as in the web chat.
 
 ## The canvas and adding steps { #the-canvas-and-the-palette }
 
@@ -980,7 +980,7 @@ An agent that finished before the stop reached it keeps its result.
 
 If the stop cut off a call that may have changed something, nobody can confirm its effect.
 The step then ends as uncertain rather than failed: it needs attention, or, in a cancelled
-run, stays listed. AgenticOS does not repeat the call by itself. Check its effect before you
+run, stays listed. Inerwork does not repeat the call by itself. Check its effect before you
 retry.
 
 Use **Files** to download what the run stored, such as a rendered page or a script's output.
@@ -1476,7 +1476,7 @@ also remain failures that an error branch cannot hide.
 
 ### From an agent { #from-an-agent }
 
-For new agent tools, bind the AgenticOS platform MCP server and select the workflow discovery, `run_workflow` and execution-reading tools needed. The published workflow's declared input is passed as `fields`; the returned run must be read until it finishes. MCP calls use the requesting member's permissions and retain write approval. An agent executing inside a workflow must call another workflow through a `workflow.run` node. Existing Workflows capability bindings remain compatible: they keep their explicit workflow IDs, wait limit and page-action grants.
+For new agent tools, bind the Inerwork platform MCP server and select the workflow discovery, `run_workflow` and execution-reading tools needed. The published workflow's declared input is passed as `fields`; the returned run must be read until it finishes. MCP calls use the requesting member's permissions and retain write approval. An agent executing inside a workflow must call another workflow through a `workflow.run` node. Existing Workflows capability bindings remain compatible: they keep their explicit workflow IDs, wait limit and page-action grants.
 
 A run with no member behind it (a widget, embed or hosted-page visitor, an
 unlinked channel sender, an agent event trigger's delivery) starts none.

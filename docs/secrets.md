@@ -215,7 +215,7 @@ When Dropbox sends the browser back, nothing is stored yet. The dialog says
   dialog. The credential exists only from this moment.
 - **Cancel**, or closing the dialog, discards the grant and asks Dropbox to
   revoke it.
-- A closed tab leaves the grant unused. After 15 minutes AgenticOS forgets it,
+- A closed tab leaves the grant unused. After 15 minutes Inerwork forgets it,
   and about 5 minutes later it revokes it at Dropbox, so an authorization
   nobody saved does not stay valid. Starting another authorization replaces and
   revokes a grant still waiting.

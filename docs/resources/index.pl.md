@@ -1,5 +1,5 @@
 ---
-source_sha: "322ecdc03ee2"
+source_sha: "260718d8ddd3"
 ---
 
 # Zasoby { #resources }
@@ -7,24 +7,24 @@ source_sha: "322ecdc03ee2"
 Wszystko wokół produktu, a nie w nim: jak uzyskać pomoc, jak współtworzyć i jak
 rozszerzać platformę.
 
-## Pomóż AgenticOS { #help-agenticos }
+## Pomóż Inerwork { #help-inerwork }
 
 Projekt jest młody, a najszybszym sposobem, żeby mu pomóc, jest używać go i
 mówić, co się zepsuło.
 
 <div class="grid cards" markdown>
 
-- :material-bug:{ .lg .middle } **[Zgłoś błąd](https://github.com/vstorm-co/agenticos/issues/new)**
+- :material-bug:{ .lg .middle } **[Zgłoś błąd](https://github.com/Forks-inc/agenticos/issues/new)**
 
     Co się psuje, jaka sekwencja to wywołuje i po czym poznasz, że zostało
     naprawione. Tego trzeciego brakuje w większości zgłoszeń.
 
-- :material-lightbulb-on:{ .lg .middle } **[Zaproponuj coś](https://github.com/vstorm-co/agenticos/issues)**
+- :material-lightbulb-on:{ .lg .middle } **[Zaproponuj coś](https://github.com/Forks-inc/agenticos/issues)**
 
     Najpierw sprawdź [mapę zgłoszeń](https://github.com/vstorm-co/agenticos/issues/168)
     — mówi, co jest już zaplanowane, a co nie ma jeszcze zakresu.
 
-- :material-star:{ .lg .middle } **[Daj gwiazdkę repozytorium](https://github.com/vstorm-co/agenticos)**
+- :material-star:{ .lg .middle } **[Daj gwiazdkę repozytorium](https://github.com/Forks-inc/agenticos)**
 
     To najtańszy sygnał, że warto to ciągnąć dalej.
 
@@ -55,7 +55,7 @@ co czytają kontrybutorzy.
 
 ## Rozszerzanie platformy { #extending-the-platform }
 
-Dokładanie do tego, co potrafi samo AgenticOS, w Pythonie. To są przepisy dla
+Dokładanie do tego, co potrafi samo Inerwork, w Pythonie. To są przepisy dla
 kontrybutorów — potrzebujesz sklonowanego repozytorium.
 
 - [Dodaj capability](../howto/add-capability.md) — nowe narzędzie, które model może wywołać
@@ -73,7 +73,7 @@ kontrybutorów — potrzebujesz sklonowanego repozytorium.
 
 ## Zbudowane na { #built-on }
 
-AgenticOS jest wygenerowany z
+Inerwork jest wygenerowany z
 [Full-Stack AI Agent Template](https://github.com/vstorm-co/full-stack-ai-agent-template)
 i stoi na:
 
@@ -86,4 +86,4 @@ i stoi na:
 ## Licencja { #licence }
 
 Apache 2.0. Zobacz
-[`LICENSE`](https://github.com/vstorm-co/agenticos/blob/main/LICENSE).
+[`LICENSE`](https://github.com/Forks-inc/agenticos/blob/main/LICENSE).

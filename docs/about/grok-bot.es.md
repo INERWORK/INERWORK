@@ -1,18 +1,18 @@
 ---
-title: "AgenticOS vs Grok Bot"
-description: "Grok Bot y AgenticOS: compañeros de IA en la nube o tu propia plataforma. Compara despliegue, modelos, controles y operación."
-source_sha: "f50b2ceabd60"
+title: "Inerwork vs Grok Bot"
+description: "Grok Bot y Inerwork: compañeros de IA en la nube o tu propia plataforma. Compara despliegue, modelos, controles y operación."
+source_sha: "775162648c7b"
 ---
 
-# AgenticOS vs Grok Bot { #agenticos-vs-grok-bot }
+# Inerwork vs Grok Bot { #inerwork-vs-grok-bot }
 
-Fuentes revisadas el 2 de noviembre de 2026. AgenticOS v1.35.0; funciones actualizadas el 27 de noviembre de 2026 con v1.95.0. Documentación del proveedor; no se ha probado una cuenta Grok Bot.
+Fuentes revisadas el 2 de noviembre de 2026. Inerwork v1.35.0; funciones actualizadas el 27 de noviembre de 2026 con v1.95.0. Documentación del proveedor; no se ha probado una cuenta Grok Bot.
 
 Grok Bot es un servicio gestionado de compañeros de IA de xAI. La documentación actual describe computadoras persistentes en la nube, apps conectadas, rutinas, aprobaciones y administración empresarial. La antigua afirmación de que no tiene auditoría está obsoleta: los logs de auditoría y la exportación OpenTelemetry se documentan como funciones Enterprise.
 
 ## De un vistazo { #at-a-glance }
 
-| Área | Grok Bot | AgenticOS |
+| Área | Grok Bot | Inerwork |
 | --- | --- | --- |
 | Hosting | Nube del proveedor | Tu infraestructura |
 | Modelos | Servicio del proveedor; consulta el plan vigente | Proveedores elegidos por el operador |
@@ -22,9 +22,9 @@ Grok Bot es un servicio gestionado de compañeros de IA de xAI. La documentació
 
 ## Cuándo elegir cada producto { #when-to-choose-each }
 
-Elige Grok Bot para compañeros de IA gestionados sin operar la plataforma. Elige AgenticOS si importan tu despliegue, los modelos y la configuración compartida de agentes. Compara las políticas de aprobación y permisos de herramientas concretos; la documentación no demuestra protección frente a toda acción insegura.
+Elige Grok Bot para compañeros de IA gestionados sin operar la plataforma. Elige Inerwork si importan tu despliegue, los modelos y la configuración compartida de agentes. Compara las políticas de aprobación y permisos de herramientas concretos; la documentación no demuestra protección frente a toda acción insegura.
 
-[AgenticOS](comparison.md) · [Muse](muse.md) · [Claude Duet](claude-duet.md)
+[Inerwork](comparison.md) · [Muse](muse.md) · [Claude Duet](claude-duet.md)
 
 ## Fuentes { #sources }
 

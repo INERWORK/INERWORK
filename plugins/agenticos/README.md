@@ -20,7 +20,7 @@ The full list, with the tool chain behind each one, is in [`skills/operating-age
 The plugin does not bundle a connection, because the address is your own deployment. Connect the Inerwork MCP server first:
 
 ```bash
-claude mcp add --transport http agenticos https://<your-deployment>/mcp
+claude mcp add --transport http inerwork https://<your-deployment>/mcp
 ```
 
 Claude Code opens the console's consent page, where you choose the organization and what the connection may do. The console lists the exact command for every client under **Settings → MCP clients**. A claude.ai connector pointing at the same URL works too; the skill matches tools by name, whatever the server is called.

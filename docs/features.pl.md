@@ -1,10 +1,10 @@
 ---
-source_sha: "7f549b47ade7"
+source_sha: "427135e20c81"
 ---
 
 # Funkcje { #features }
 
-AgenticOS daje Ci to, co poniżej.
+Inerwork daje Ci to, co poniżej.
 
 ## Kod definiuje, konfiguracja komponuje { #code-defines-configuration-composes }
 
@@ -74,7 +74,7 @@ marcu* jest pytaniem, na które istnieje odpowiedź.
 
 Spec eksportuje się jako YAML. Zacommituj go, przejrzyj w pull requeście,
 porównaj dwie wersje, przywróć jedną. To Twój plik, w Twojej historii gita, w
-formacie, który do odczytu nie potrzebuje AgenticOS.
+formacie, który do odczytu nie potrzebuje Inerwork.
 
 Import działa w drugą stronę, więc spec napisany ręcznie jest pełnoprawnym
 agentem.
@@ -138,7 +138,7 @@ zdublowany, na niej nie ma.
 
 ## Wiedza, która zostaje na Twoim sprzęcie { #knowledge-that-stays-on-your-hardware }
 
-Wgraj dokumenty albo zsynchronizuj folder Google Drive czy bucket S3. AgenticOS
+Wgraj dokumenty albo zsynchronizuj folder Google Drive czy bucket S3. Inerwork
 je parsuje, dzieli na fragmenty, osadza w pgvector i trzyma w *Twoim* Postgresie.
 
 **To, jak je czyta, należy do Ciebie**, per kolekcja i z możliwością nadpisania
@@ -274,14 +274,14 @@ i magazynie. Nie trafiają nigdzie, dopóki nie dodasz czegoś, co wskazuje cel:
 profilu modelu, dostawcy embeddingów albo parsowania dla kolekcji, serwera MCP
 albo kanału. Ceny modeli pochodzą ze snapshotu dołączonego do wydania.
 
-Jeden raport jest domyślnie włączony: [diagnostyka wdrożenia](configuration.md#diagnostics).
-Raz na godzinę worker wysyła wersję, stan bazy i workera, zgrubne liczniki użycia
+Istnieje jeden raport, domyślnie wyłączony: [diagnostyka wdrożenia](configuration.md#diagnostics).
+Po włączeniu co godzinę worker wysyła wersję, stan bazy i workera, zgrubne liczniki użycia
 oraz liczby nieudanych runów, zadań i ingestii według zamkniętej kategorii.
 Zalogowane przeglądarki oraz aplikacje desktopowe i mobilne wysyłają
 pseudonimowy sygnał aktywności prosto do kolektora. Nie są wysyłane prompty,
 rozmowy, nazwy plików, nazwy kont, adresy e-mail, klucze providerów ani
-komunikaty wyjątków. Ustaw `DIAGNOSTICS_ENABLED=false`, żeby go wyłączyć, albo
-wskaż `DIAGNOSTICS_COLLECTOR_URL` na kolektor, który prowadzisz.
+komunikaty wyjątków. Ustaw `DIAGNOSTICS_ENABLED=true` i adres kolektora,
+który prowadzisz, żeby go włączyć.
 
 ## Open source { #open-source }
 
