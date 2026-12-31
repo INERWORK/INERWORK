@@ -19,7 +19,7 @@ describe("McpConnect", () => {
     renderCard();
     await userEvent.click(screen.getByRole("combobox", { name: "MCP client" }));
     await userEvent.click(screen.getByRole("option", { name: "Codex" }));
-    expect(screen.getByText(/codex mcp login agenticos/)).toBeInTheDocument();
+    expect(screen.getByText(/codex mcp login inerwork/)).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Codex" })).toHaveAttribute("aria-selected", "true");
     expect(screen.queryByText(/^claude mcp add/)).not.toBeInTheDocument();
   });
@@ -28,14 +28,14 @@ describe("McpConnect", () => {
     renderCard();
 
     expect(screen.getByText("http://localhost:8000/mcp")).toBeInTheDocument();
-    expect(screen.getByText(/^claude mcp add --transport http agenticos /)).toBeInTheDocument();
+    expect(screen.getByText(/^claude mcp add --transport http inerwork /)).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: "Through the browser" })).toHaveAttribute(
       "aria-checked",
       "true",
     );
     expect(screen.getByRole("link", { name: "What the MCP server can do" })).toHaveAttribute(
       "href",
-      expect.stringContaining("/mcp/#agenticos-as-an-mcp-server"),
+      expect.stringContaining("/mcp/#inerwork-as-an-mcp-server"),
     );
   });
 
@@ -73,6 +73,6 @@ describe("McpConnect", () => {
     renderCard();
 
     await userEvent.click(screen.getByRole("tab", { name: "Codex" }));
-    expect(screen.getByText(/codex mcp login agenticos/)).toBeInTheDocument();
+    expect(screen.getByText(/codex mcp login inerwork/)).toBeInTheDocument();
   });
 });

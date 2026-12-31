@@ -134,7 +134,7 @@ describe("ChatEmptyState", () => {
   });
 
   it("opens the starter agent's chat on the person's own first messages", async () => {
-    env.agents = [{ ...AGENT, slug: "agenticos", name: "AgenticOS", starters: [] }];
+    env.agents = [{ ...AGENT, slug: "agenticos", name: "Inerwork", starters: [] }];
     env.personal = ["Show my pipeline", "Plan my Monday"];
     const onPick = vi.fn();
     render(<ChatEmptyState onPick={onPick} />);

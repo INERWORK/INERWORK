@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_NAME } from "@/lib/brand";
 import { useBranding } from "@/components/branding/branding-provider";
 import {
   MARK_DARK_DATA_URI,
@@ -45,7 +46,7 @@ export function BrandMark({ className, size = 24 }: { className?: string; size?:
     );
   }
 
-  // The AgenticOS character, drawn twice - for a light and a dark surface - and
+  // The product's mark, drawn twice - for a light and a dark surface - and
   // shown by the console's theme. Data URIs from `brand/`, the same drawings the
   // favicon and the docs read.
   const glyph = (src: string, tone: "light" | "dark") => (
@@ -72,7 +73,7 @@ export function BrandMark({ className, size = 24 }: { className?: string; size?:
 }
 
 /**
- * The full AgenticOS logo - the character as the name's first letter - for the
+ * The full logo - the mark beside the name - for the
  * built-in identity where there is room for it. A deployment with its own name or
  * logo keeps its mark beside its name instead.
  */
@@ -84,7 +85,7 @@ export function BrandWordmark({ height = 20, className }: { height?: number; cla
       key={tone}
       src={src}
       // i18n-exempt: the product's name, written the same in every language.
-      alt="AgenticOS"
+      alt={APP_NAME}
       width={width}
       height={height}
       className={cn("shrink-0", tone === "light" ? "brand-on-light" : "brand-on-dark", className)}

@@ -125,7 +125,7 @@ describe("AgentPresenceSection", () => {
           for_agent_id: "a3",
         }),
       ]),
-      agent("a3", "AgenticOS", [run({ run_id: "r3" })]),
+      agent("a3", "Inerwork", [run({ run_id: "r3" })]),
       agent("a4", "Writer", [], true),
       agent("a5", "Coordinator", [run({ run_id: "r5", state: "working", step: "task" })]),
     ]);
@@ -138,9 +138,9 @@ describe("AgentPresenceSection", () => {
       "waiting",
     );
     // A delegation names who it works for, and how long the step has run.
-    expect(row("Researcher")).toHaveTextContent("Search knowledge · For AgenticOS");
+    expect(row("Researcher")).toHaveTextContent("Search knowledge · For Inerwork");
     expect(screen.getAllByText(/^1m( 5s)?/).length).toBeGreaterThan(0);
-    expect(row("AgenticOS")).toHaveTextContent("Thinking");
+    expect(row("Inerwork")).toHaveTextContent("Thinking");
     // A step the chat has words for reads as what the agent is doing, not the tool's name.
     expect(row("Coordinator")).toHaveTextContent("Handing work to a delegate");
     expect(row("Writer").querySelector("[data-presence]")).toHaveAttribute("data-presence", "idle");
@@ -444,7 +444,7 @@ describe("AgentPresenceSection", () => {
   it("lists every run an agent stands for, each opening its own place", async () => {
     const user = userEvent.setup();
     listed.mockReturnValue([
-      agent("a1", "AgenticOS", [
+      agent("a1", "Inerwork", [
         run({ state: "waiting", waiting_for: "answer", place_label: "Pricing" }),
         run({
           run_id: "r2",
@@ -456,9 +456,9 @@ describe("AgentPresenceSection", () => {
     ]);
     const { onOpenConversation } = renderSection();
 
-    expect(row("AgenticOS")).toHaveTextContent("Has a question for you");
-    await openRuns(user, "AgenticOS");
-    const runs = await screen.findByText("AgenticOS's runs");
+    expect(row("Inerwork")).toHaveTextContent("Has a question for you");
+    await openRuns(user, "Inerwork");
+    const runs = await screen.findByText("Inerwork's runs");
     const list = runs.parentElement as HTMLElement;
     expect(within(list).getByText("Pricing")).toBeInTheDocument();
     await user.click(within(list).getByText("Morning briefing"));
@@ -469,14 +469,14 @@ describe("AgentPresenceSection", () => {
 
   it("counts an agent's runs beside its name when it has more than one, beside the elapsed time", () => {
     listed.mockReturnValue([
-      agent("a1", "AgenticOS", [run(), run({ run_id: "r2", place_label: "Solar system" })]),
+      agent("a1", "Inerwork", [run(), run({ run_id: "r2", place_label: "Solar system" })]),
       agent("a2", "Scout", [run({ run_id: "r3" })]),
     ]);
     renderSection();
 
-    expect(row("AgenticOS")).toHaveTextContent("×2");
-    expect(within(row("AgenticOS")).getByText("2 runs")).toHaveClass("sr-only");
-    expect(row("AgenticOS").parentElement).toHaveTextContent("1m");
+    expect(row("Inerwork")).toHaveTextContent("×2");
+    expect(within(row("Inerwork")).getByText("2 runs")).toHaveClass("sr-only");
+    expect(row("Inerwork").parentElement).toHaveTextContent("1m");
     expect(row("Scout").querySelector("[data-agent-run-count]")).toBeNull();
   });
 });

@@ -155,7 +155,7 @@ export function ApnsKeyCard() {
               value={topic}
               onChange={(event) => setTopic(event.target.value)}
               // i18n-exempt: a bundle identifier, the same in every language
-              placeholder="com.example.agenticos"
+              placeholder="com.example.inerwork"
               autoComplete="off"
             />
           </FormField>

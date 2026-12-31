@@ -5,7 +5,7 @@ import { expect, it, vi } from "vitest";
 import { LOGO_DATA_URI } from "@/lib/logo.generated";
 import { AccountCredentialsSource } from "./account-credentials-source";
 
-it("shows the canonical AgenticOS mark and lets the user change the connection method", async () => {
+it("shows the canonical Inerwork mark and lets the user change the connection method", async () => {
   const onChange = vi.fn();
   render(
     <AccountCredentialsSource
@@ -16,7 +16,7 @@ it("shows the canonical AgenticOS mark and lets the user change the connection m
     />,
   );
   expect(screen.getByAltText("")).toHaveAttribute("src", LOGO_DATA_URI);
-  const managed = screen.getByRole("radio", { name: /Continue with AgenticOS/ });
+  const managed = screen.getByRole("radio", { name: /Continue with Inerwork/ });
   await userEvent.click(managed);
   expect(onChange).toHaveBeenCalledWith("agenticos");
   expect(managed).toHaveClass("sr-only");
@@ -32,7 +32,7 @@ it("explains where tokens go when the shared application is selected", () => {
     />,
   );
   expect(screen.getByText(/Tokens are exchanged through our bridge/)).toBeInTheDocument();
-  expect(screen.getByRole("radio", { name: /Continue with AgenticOS/ })).toBeChecked();
+  expect(screen.getByRole("radio", { name: /Continue with Inerwork/ })).toBeChecked();
 });
 
 it("keeps an unavailable managed account locked during repair", () => {
@@ -59,9 +59,10 @@ it.each(["disabled", "unconfigured"] as const)(
         bridgeStatus={bridgeStatus}
         locked={false}
         onChange={onChange}
+        bridgeContact="bridge@acme.example"
       />,
     );
-    const agenticos = screen.getByRole("radio", { name: /Continue with AgenticOS/ });
+    const agenticos = screen.getByRole("radio", { name: /Continue with Inerwork/ });
     expect(agenticos).toBeEnabled();
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
     await userEvent.click(agenticos);
@@ -72,12 +73,29 @@ it.each(["disabled", "unconfigured"] as const)(
         bridgeStatus={bridgeStatus}
         locked={false}
         onChange={onChange}
+        bridgeContact="bridge@acme.example"
       />,
     );
     expect(screen.getByRole("radio", { name: /Use your own credentials/ })).toBeEnabled();
-    expect(screen.getByRole("link", { name: "kacper.wlodarczyk@vstorm.co" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "bridge@acme.example" })).toHaveAttribute(
       "href",
-      "mailto:kacper.wlodarczyk@vstorm.co",
+      "mailto:bridge@acme.example",
     );
+  },
+);
+
+it.each(["disabled", "unconfigured"] as const)(
+  "offers only the organization's own app when Bridge is %s and nobody grants access",
+  (bridgeStatus) => {
+    render(
+      <AccountCredentialsSource
+        value="own"
+        bridgeStatus={bridgeStatus}
+        locked={false}
+        onChange={vi.fn()}
+      />,
+    );
+    expect(screen.getAllByRole("radio")).toHaveLength(1);
+    expect(screen.getByRole("radio", { name: /Use your own credentials/ })).toBeChecked();
   },
 );

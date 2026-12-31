@@ -203,12 +203,12 @@ describe("the call row", () => {
     const run = vi.fn();
     render(
       <MainChatContext.Provider value>
-        <ComposerSheet onAttach={vi.fn()} call={{ label: "Call AgenticOS", run }} />
+        <ComposerSheet onAttach={vi.fn()} call={{ label: "Call Inerwork", run }} />
       </MainChatContext.Provider>,
     );
 
     await userEvent.click(screen.getByRole("button", { name: "Add to message" }));
-    await userEvent.click(screen.getByRole("button", { name: "Call AgenticOS" }));
+    await userEvent.click(screen.getByRole("button", { name: "Call Inerwork" }));
     expect(run).toHaveBeenCalledOnce();
   });
 
@@ -218,13 +218,13 @@ describe("the call row", () => {
       <MainChatContext.Provider value>
         <ComposerSheet
           onAttach={vi.fn()}
-          call={{ label: "Call AgenticOS", off: "Turn on calls on its Voice card", run }}
+          call={{ label: "Call Inerwork", off: "Turn on calls on its Voice card", run }}
         />
       </MainChatContext.Provider>,
     );
 
     await userEvent.click(screen.getByRole("button", { name: "Add to message" }));
-    const row = screen.getByRole("button", { name: /Call AgenticOS/ });
+    const row = screen.getByRole("button", { name: /Call Inerwork/ });
     expect(row).toHaveTextContent("Turn on calls on its Voice card");
     await userEvent.click(row);
     expect(run).toHaveBeenCalledOnce();

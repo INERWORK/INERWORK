@@ -65,7 +65,7 @@ it("is off for a new chat, and says so, with what each folder holds", () => {
   expect(screen.getByText("2 skills")).toBeInTheDocument();
   expect(screen.getAllByText("1 skill")).toHaveLength(2);
   expect(
-    screen.getByText(/Off: AgenticOS does not load your local skills or instructions/),
+    screen.getByText(/Off: Inerwork does not load your local skills or instructions/),
   ).toBeInTheDocument();
   expect(screen.queryByText(/skill is hidden by one of the same name/)).not.toBeInTheDocument();
 });

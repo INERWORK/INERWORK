@@ -26,7 +26,7 @@ export function RecoveryCodeActions({ codes }: { codes: readonly string[] }) {
     try {
       saveBlob(
         new Blob([text], { type: "text/plain;charset=utf-8" }),
-        "agenticos-recovery-codes.txt",
+        "inerwork-recovery-codes.txt",
       );
     } catch {
       setError(t("recoveryDownloadFailed"));

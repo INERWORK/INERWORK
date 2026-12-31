@@ -408,7 +408,7 @@ function chooseAgent(id = "a-1", fields: Partial<Agent> = {}) {
   get.mockImplementation((url: string) =>
     url === "/agents"
       ? Promise.resolve({
-          items: [{ id, name: "AgenticOS", status: "published", slug: "agenticos", ...fields }],
+          items: [{ id, name: "Inerwork", status: "published", slug: "agenticos", ...fields }],
           total: 1,
         })
       : base(url),
@@ -2699,7 +2699,7 @@ describe("the chat container - a conversation shared with the reader", () => {
         url === "/agents"
           ? Promise.resolve({
               items: [
-                { id: "a-1", name: "AgenticOS", slug: "agenticos", status: "published" },
+                { id: "a-1", name: "Inerwork", slug: "agenticos", status: "published" },
                 { id: "a-2", name: "Writer", slug: "writer", status: "published" },
                 { id: "a-3", name: "Unavailable", status: "published", can_run: false },
                 { id: "a-4", name: "Personal", status: "published", personal_model_key: true },
@@ -2718,7 +2718,7 @@ describe("the chat container - a conversation shared with the reader", () => {
       expect(await screen.findByRole("option", { name: /Writer/ })).toBeVisible();
       expect(screen.queryByRole("option", { name: /Unavailable/ })).not.toBeInTheDocument();
       expect(screen.queryByRole("option", { name: /Personal/ })).not.toBeInTheDocument();
-      await user.click(screen.getByRole("option", { name: /AgenticOS/ }));
+      await user.click(screen.getByRole("option", { name: /Inerwork/ }));
       await user.type(editor, " what shipped?{Enter}");
 
       await waitFor(() =>
@@ -3523,7 +3523,7 @@ describe("the chat container - a conversation shared with the reader", () => {
           })
         : url === "/agents"
           ? Promise.resolve({
-              items: [{ id: "a-1", name: "AgenticOS", slug: "agenticos", status: "published" }],
+              items: [{ id: "a-1", name: "Inerwork", slug: "agenticos", status: "published" }],
               total: 1,
             })
           : read(url),
@@ -3545,7 +3545,7 @@ describe("the chat container - a conversation shared with the reader", () => {
     await user.click(screen.getByRole("button", { name: "Options for Launch" }));
     await user.click(await screen.findByRole("menuitem", { name: "Add an agent" }));
 
-    expect(await screen.findByRole("option", { name: /AgenticOS/ })).toBeVisible();
+    expect(await screen.findByRole("option", { name: /Inerwork/ })).toBeVisible();
     expect(editor).toHaveTextContent("@");
   });
 
@@ -3559,14 +3559,14 @@ describe("the chat container - a conversation shared with the reader", () => {
         { name: "Message #Launch, @ to mention" },
         SETTLE,
       );
-      await userEvent.type(box, "Ask @age");
-      fireEvent.mouseDown(await screen.findByRole("option", { name: /AgenticOS/ }));
+      await userEvent.type(box, "Ask @ine");
+      fireEvent.mouseDown(await screen.findByRole("option", { name: /Inerwork/ }));
       await userEvent.type(box, "about lunch");
       fireEvent.submit(box.closest("form")!);
-      expect(messageOf(box)).toBe("Ask @AgenticOS about lunch");
+      expect(messageOf(box)).toBe("Ask @Inerwork about lunch");
       expect(screen.getByRole("button", { name: "Agree and continue" })).toBeVisible();
       expect(socket.send).not.toHaveBeenCalledWith(
-        expect.objectContaining({ message: "Ask @AgenticOS about lunch" }),
+        expect.objectContaining({ message: "Ask @Inerwork about lunch" }),
       );
     } finally {
       shell.ios = false;
@@ -4446,7 +4446,7 @@ it("sends a message naming another agent as that agent, past this computer's che
           items: [
             {
               id: "a-1",
-              name: "AgenticOS",
+              name: "Inerwork",
               slug: "agenticos",
               status: "published",
               local_workspace: true,

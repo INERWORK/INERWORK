@@ -152,11 +152,11 @@ describe("the context file buttons", () => {
 });
 
 describe("DescribeWithAgenticOS", () => {
-  it("opens a new AgenticOS chat with the request written for the person to send", async () => {
+  it("opens a new Inerwork chat with the request written for the person to send", async () => {
     const onAsked = vi.fn();
     render(<DescribeWithAgenticOS onAsked={onAsked} />);
     expect(screen.queryByRole("textbox")).toBeNull();
-    await userEvent.click(screen.getByRole("button", { name: "Create with AgenticOS" }));
+    await userEvent.click(screen.getByRole("button", { name: "Create with Inerwork" }));
     expect(state.ask).toHaveBeenCalledExactlyOnceWith(
       "Help me build a new agent. Ask me what it should do.",
     );

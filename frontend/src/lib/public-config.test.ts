@@ -141,9 +141,21 @@ describe("readPublicConfig", () => {
   });
 });
 
-it("defaults to the hosted diagnostics collector and supports explicit opt-out", () => {
-  expect(readPublicConfig({}).diagnosticsUrl).toBe("https://analytics-agenticos.testapp.ovh");
+it("sends no diagnostics unless the operator turns them on and names a collector", () => {
+  const DIAGNOSTICS_PUBLIC_URL = "https://collector.acme.example/";
+  expect(readPublicConfig({}).diagnosticsUrl).toBeUndefined();
+  expect(readPublicConfig({ DIAGNOSTICS_PUBLIC_URL }).diagnosticsUrl).toBeUndefined();
   for (const value of ["false", "0", " OFF ", "no"]) {
-    expect(readPublicConfig({ DIAGNOSTICS_ENABLED: value }).diagnosticsUrl).toBeUndefined();
+    expect(
+      readPublicConfig({ DIAGNOSTICS_ENABLED: value, DIAGNOSTICS_PUBLIC_URL }).diagnosticsUrl,
+    ).toBeUndefined();
   }
+  for (const url of [undefined, "", "  "]) {
+    expect(
+      readPublicConfig({ DIAGNOSTICS_ENABLED: "true", DIAGNOSTICS_PUBLIC_URL: url }).diagnosticsUrl,
+    ).toBeUndefined();
+  }
+  expect(
+    readPublicConfig({ DIAGNOSTICS_ENABLED: " True ", DIAGNOSTICS_PUBLIC_URL }).diagnosticsUrl,
+  ).toBe("https://collector.acme.example");
 });

@@ -48,7 +48,7 @@ it("applies the server preference to an opened app", () => {
   const { rerender } = render(<PublicArtifact artifact={artifact} publicKey="key" />);
   expect(screen.getByRole("link")).toHaveAttribute(
     "href",
-    "https://github.com/vstorm-co/agenticos",
+    "https://github.com/Forks-inc/agenticos",
   );
   rerender(
     <PublicArtifact

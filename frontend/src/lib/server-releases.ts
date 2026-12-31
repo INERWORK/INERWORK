@@ -1,8 +1,9 @@
 import { version } from "../../package.json";
 import { unstable_cache } from "next/cache";
+import { SOURCE_REPOSITORY, SOURCE_URL } from "@/lib/brand";
 import { parseVersion, type AppRelease, type ReleaseNotes } from "@/lib/releases";
 
-const RELEASE_API = "https://api.github.com/repos/vstorm-co/agenticos/releases/latest";
+const RELEASES_API = `https://api.github.com/repos/${SOURCE_REPOSITORY}/releases`;
 interface GithubRelease {
   tag_name: string;
   draft: boolean;
@@ -58,12 +59,12 @@ async function fetchRelease(
 function releaseSummary(release: GithubRelease): AppRelease {
   return {
     version: release.tag_name.replace(/^v/, ""),
-    url: `https://github.com/vstorm-co/agenticos/releases/tag/${encodeURIComponent(release.tag_name)}`,
+    url: `${SOURCE_URL}/releases/tag/${encodeURIComponent(release.tag_name)}`,
   };
 }
 
 export async function fetchLatestRelease(): Promise<ReleaseCheck> {
-  const result = await fetchRelease(RELEASE_API);
+  const result = await fetchRelease(`${RELEASES_API}/latest`);
   return result.ok
     ? { ok: true, latest: result.release ? releaseSummary(result.release) : null }
     : result;
@@ -73,9 +74,7 @@ export async function fetchCurrentRelease(): Promise<
   { ok: true; release: ReleaseNotes | null } | { ok: false }
 > {
   if (!parseVersion(version)) return { ok: true, release: null };
-  const result = await fetchRelease(
-    `https://api.github.com/repos/vstorm-co/agenticos/releases/tags/v${encodeURIComponent(version)}`,
-  );
+  const result = await fetchRelease(`${RELEASES_API}/tags/v${encodeURIComponent(version)}`);
   if (!result.ok) return result;
   const release = result.release;
   if (!release || typeof release.body !== "string" || !release.body.trim())

@@ -176,7 +176,7 @@ it("blocks personal consent until an administrator registers the organization cl
   expect(secrets).toHaveBeenCalledWith({ enabled: false, kindsEnabled: false });
 });
 
-it("connects through AgenticOS without asking for an organization OAuth app", async () => {
+it("connects through Inerwork without asking for an organization OAuth app", async () => {
   setup.mockReturnValue({
     data: { ...info, bridge_status: "ready", oauth_client_status: "missing" },
     error: null,
@@ -189,7 +189,7 @@ it("connects through AgenticOS without asking for an organization OAuth app", as
       onClose={vi.fn()}
     />,
   );
-  expect(screen.getByRole("radio", { name: /Continue with AgenticOS/ })).toBeChecked();
+  expect(screen.getByRole("radio", { name: /Continue with Inerwork/ })).toBeChecked();
   expect(screen.queryByText(/Ask an administrator/)).not.toBeInTheDocument();
   await userEvent.click(screen.getByRole("button", { name: "Continue to account consent" }));
   expect(connect).toHaveBeenCalledWith(
@@ -218,7 +218,7 @@ it("lets a person choose their organization app instead of the ready bridge", as
   });
 });
 
-it("shows access instructions when the managed method is selected without a bridge key", async () => {
+it("offers only the organization's own app while the bridge has no key", () => {
   setup.mockReturnValue({ data: { ...info, bridge_status: "disabled" }, error: null });
   render(
     <IntegrationSetupDialog
@@ -228,10 +228,8 @@ it("shows access instructions when the managed method is selected without a brid
       onClose={vi.fn()}
     />,
   );
-  await userEvent.click(screen.getByRole("radio", { name: /Continue with AgenticOS/ }));
-  expect(screen.getByText(/Tokens are exchanged through our bridge/)).toBeVisible();
-  expect(screen.getByRole("link", { name: "kacper.wlodarczyk@vstorm.co" })).toBeVisible();
-  expect(screen.getByRole("button", { name: "Continue to account consent" })).toBeDisabled();
+  expect(screen.queryByRole("radio", { name: /Continue with Inerwork/ })).not.toBeInTheDocument();
+  expect(screen.getByRole("radio", { name: /Use your own credentials/ })).toBeChecked();
   expect(connect).not.toHaveBeenCalled();
 });
 
@@ -255,7 +253,7 @@ it("keeps managed reconnects on their original source when the bridge is unavail
       }}
     />,
   );
-  expect(screen.getByRole("radio", { name: /Continue with AgenticOS/ })).toBeChecked();
+  expect(screen.getByRole("radio", { name: /Continue with Inerwork/ })).toBeChecked();
   expect(screen.getByRole("radio", { name: /Use your own credentials/ })).toBeDisabled();
   expect(screen.getByRole("button", { name: "Continue to account consent" })).toBeDisabled();
 });

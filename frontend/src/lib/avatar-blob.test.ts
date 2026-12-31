@@ -15,7 +15,7 @@ import {
   themedDisc,
 } from "./avatar-blob";
 
-const SEEDS = ["AgenticOS", "Architect", "Support triage", "Invoice clerk", "u-1", "u-2", "ada"];
+const SEEDS = ["Inerwork", "Architect", "Support triage", "Invoice clerk", "u-1", "u-2", "ada"];
 
 describe("blobLook", () => {
   it("is a pure function of the seed", () => {

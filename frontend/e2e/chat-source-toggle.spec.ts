@@ -44,7 +44,7 @@ for (const width of [1440, 390]) {
           tool_call_id: title,
           content: JSON.stringify({
             kind: "web_search",
-            results: [{ title, url: "https://github.com/vstorm-co/agenticos" }],
+            results: [{ title, url: "https://github.com/Forks-inc/agenticos" }],
           }),
         });
         send("final_result", { output: `Answer from ${title}.` });

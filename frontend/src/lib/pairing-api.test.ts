@@ -31,7 +31,7 @@ describe("pairing", () => {
 
   it("links the app to this console with the code, escaped", () => {
     expect(pairingLink("https://agenticos.acme.com", "a+b/c")).toBe(
-      "agenticos://pair?server=https%3A%2F%2Fagenticos.acme.com&code=a%2Bb%2Fc",
+      "inerwork://pair?server=https%3A%2F%2Fagenticos.acme.com&code=a%2Bb%2Fc",
     );
   });
 });

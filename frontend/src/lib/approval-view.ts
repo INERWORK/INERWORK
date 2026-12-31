@@ -8,6 +8,7 @@
  * folded behind it and the empty fields an MCP schema always sends left out.
  */
 
+import { APP_NAME } from "@/lib/brand";
 import { BRAND_GLYPHS } from "@/lib/brand-glyphs.generated";
 import { MCP_LOGOS } from "@/lib/mcp-logos.generated";
 
@@ -76,7 +77,7 @@ export function quotedPrice(
 export function serviceAction(toolName: string, known: boolean): ServiceAction {
   if (isPlatformTool(toolName)) {
     return {
-      service: "AgenticOS",
+      service: APP_NAME,
       action: sentence(toolName.slice("agenticos_".length).split("_")),
     };
   }

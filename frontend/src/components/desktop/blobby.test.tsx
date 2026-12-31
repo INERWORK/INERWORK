@@ -65,7 +65,7 @@ function show(
   );
 }
 
-const body = () => screen.getByRole("button", { name: /^Blobby\./ });
+const body = () => screen.getByRole("button", { name: /^Iner\./ });
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "performance"] });

@@ -16,13 +16,13 @@ describe("gen-logo", () => {
     for (const [path, text] of wanted()) expect(readFileSync(path, "utf8"), path).toBe(text);
   });
 
-  it("names the identity AgenticOS and nothing else", () => {
+  it("names the identity Inerwork and nothing else", () => {
     // The designer's files carried their variant's name; a screen reader reads
     // the product's name, and a second A is never added to the full logo.
     for (const [, text] of wanted()) {
       expect(text).not.toMatch(/Blobby|Sygnet|<desc>/);
     }
-    expect(buildAppIcon()).toContain('aria-label="AgenticOS"');
+    expect(buildAppIcon()).toContain('aria-label="Inerwork"');
   });
 
   it("puts the app icon on its ground and the desktop icon on the dock's grid", () => {

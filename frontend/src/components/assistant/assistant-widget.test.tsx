@@ -222,7 +222,7 @@ describe("the Architect widget", () => {
   it("is the Architect in the reader's language until it is renamed, and uses its generated face when its picture is cleared", () => {
     // Installed beside an agent that took its handle: the name had to differ,
     // the console still calls it the Architect.
-    state.assistant = assistant({ name: "Architect (AgenticOS)" });
+    state.assistant = assistant({ name: "Architect (Inerwork)" });
     const { unmount } = render(<AssistantWidget />);
     expect(screen.getByRole("button", { name: "Open Architect" })).toBeInTheDocument();
     expect(document.querySelector("g.mo-root")).not.toBeNull();

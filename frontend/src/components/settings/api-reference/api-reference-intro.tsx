@@ -54,7 +54,7 @@ export function ApiReferenceIntro({
         </a>
         <a
           href="/api/public/openapi.json"
-          download="agenticos-openapi.json"
+          download="inerwork-openapi.json"
           className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 underline underline-offset-2"
         >
           <Download className="h-3.5 w-3.5" aria-hidden />

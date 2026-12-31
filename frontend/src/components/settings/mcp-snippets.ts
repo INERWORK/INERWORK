@@ -10,6 +10,8 @@
  * so none of it is copy to translate.
  */
 
+import { APP_NAME, MCP_SERVER_NAME } from "@/lib/brand";
+
 export const MCP_CLIENTS = ["claude-code", "codex", "claude-desktop", "cursor", "vscode"] as const;
 export type McpClient = (typeof MCP_CLIENTS)[number];
 export type McpAuth = "browser" | "key";
@@ -26,14 +28,14 @@ export const MCP_CLIENT_NAME: Record<McpClient, string> = {
   vscode: "VS Code",
 };
 
-const SERVER = "agenticos";
+const SERVER = MCP_SERVER_NAME;
 const KEY_VARIABLE = "AGENTICOS_API_KEY";
 // i18n-exempt: a placeholder value in the reader's own config file
 const KEY_PLACEHOLDER = "Bearer aos_…";
 // i18n-exempt: VS Code's input reference syntax, written into the reader's config
-const VSCODE_KEY_REFERENCE = "Bearer ${input:agenticos-key}";
+const VSCODE_KEY_REFERENCE = "Bearer ${input:inerwork-key}";
 // i18n-exempt: the prompt VS Code shows, written into the reader's own config file
-const VSCODE_KEY_PROMPT = "AgenticOS API key";
+const VSCODE_KEY_PROMPT = `${APP_NAME} API key`;
 
 function json(value: unknown): string {
   return JSON.stringify(value, null, 2);
@@ -60,7 +62,7 @@ function vscode(auth: McpAuth, url: string): string {
   if (auth === "browser") return json({ servers: { [SERVER]: { type: "http", url } } });
   return json({
     inputs: [
-      { type: "promptString", id: "agenticos-key", description: VSCODE_KEY_PROMPT, password: true },
+      { type: "promptString", id: "inerwork-key", description: VSCODE_KEY_PROMPT, password: true },
     ],
     servers: { [SERVER]: { type: "http", url, headers: { Authorization: VSCODE_KEY_REFERENCE } } },
   });

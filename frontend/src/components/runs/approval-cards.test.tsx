@@ -269,7 +269,7 @@ describe("PendingApproval - a call from an MCP server", () => {
     inIntl(
       <PendingApproval
         approval={approval({
-          agent_name: "AgenticOS",
+          agent_name: "Inerwork",
           tool_id: "notion_notion-search",
           tool_args: { query: "what's new", page_url: "" },
         })}

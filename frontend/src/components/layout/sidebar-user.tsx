@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { ChevronsUpDown, LogOut, ShieldCheck, UserCircle } from "lucide-react";
+import { ChevronsUpDown, LogOut, Scale, ShieldCheck, UserCircle } from "lucide-react";
 
 import {
   DropdownMenu,
@@ -17,6 +17,7 @@ import { DesktopSetupMenuItem } from "@/components/desktop/desktop-setup-menu-it
 import { ServerSwitch } from "@/components/desktop/server-switch";
 import { useAuth } from "@/hooks";
 import { cn, isAppAdmin } from "@/lib/utils";
+import { SOURCE_URL } from "@/lib/brand";
 import { ROUTES } from "@/lib/constants";
 import { AccountPreferences } from "@/components/layout/account-preferences";
 import { CustomStatusDialog } from "@/components/layout/custom-status-dialog";
@@ -53,6 +54,7 @@ export function SidebarUser({
   const { user, logout } = useAuth();
   const avatarVersion = useAuthStore((s) => s.avatarVersion);
   const t = useTranslations("nav");
+  const legal = useTranslations("legal");
   const [customStatus, setCustomStatus] = useState(false);
 
   // Everything below this component sits inside `AuthGuard`, which holds the
@@ -143,6 +145,14 @@ export function SidebarUser({
           )}
           <DesktopSetupMenuItem />
           <ServerSwitch />
+          {/* For everyone, not only operators: the API includes AGPL software, so
+              whoever uses this deployment is owed the way to its source. */}
+          <DropdownMenuItem asChild>
+            <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">
+              <Scale className="h-4 w-4" aria-hidden />
+              {legal("sourceAndLicences")}
+            </a>
+          </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem
             onClick={() => useUnsavedChangesStore.getState().leave(() => void logout())}

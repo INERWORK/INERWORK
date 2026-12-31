@@ -7,6 +7,7 @@
  * this decides what each message from the page gets back.
  */
 
+import { APP_NAME } from "./brand";
 import { ApiError } from "./api-error";
 
 export const MCP_APPS_PROTOCOL = "2026-01-26";
@@ -62,7 +63,7 @@ export function asMessage(data: unknown): JsonRpcMessage | null {
 function initializeResult(context: HostContext) {
   return {
     protocolVersion: MCP_APPS_PROTOCOL,
-    hostInfo: { name: "AgenticOS", version: "1" },
+    hostInfo: { name: APP_NAME, version: "1" },
     hostCapabilities: { serverTools: {}, serverResources: {}, openLinks: {} },
     hostContext: hostContext(context),
   };

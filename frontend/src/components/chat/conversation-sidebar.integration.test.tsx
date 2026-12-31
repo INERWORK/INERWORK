@@ -1340,7 +1340,7 @@ describe("conversations opened over the API (#2122)", () => {
 
 describe("who a row is with", () => {
   it.each(["answerer=agenticos", "agent=agenticos"])(
-    "shows all agents when a link addresses AgenticOS using %s",
+    "shows all agents when a link addresses Inerwork using %s",
     async (query) => {
       urlParams = new URLSearchParams(query);
       mount();
@@ -1391,15 +1391,15 @@ it("lets the chat header drag the desktop window while keeping its actions acces
 it("shows the coding harness kept by the list API after reopening the sidebar", async () => {
   const saved: Conversation = {
     ...conversation("coding-history", "Landing page"),
-    agents: [{ id: "assistant", slug: "assistant", name: "AgenticOS", has_avatar: false }],
+    agents: [{ id: "assistant", slug: "assistant", name: "Inerwork", has_avatar: false }],
     coding_agents: ["claude_code"],
   };
   serve([saved]);
   const view = mount();
-  expect(await screen.findByText(/AgenticOS · Claude Code/)).toBeVisible();
+  expect(await screen.findByText(/Inerwork · Claude Code/)).toBeVisible();
   view.unmount();
   mount();
-  expect(await screen.findByText(/AgenticOS · Claude Code/)).toBeVisible();
+  expect(await screen.findByText(/Inerwork · Claude Code/)).toBeVisible();
 });
 
 it("shows a failed shared list and retries without hiding the reader's own conversations", async () => {

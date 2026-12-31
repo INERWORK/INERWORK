@@ -278,7 +278,7 @@ describe("DesktopBridge", () => {
     });
     expect(env.notify).toHaveBeenCalledWith({
       kind: "inbox",
-      title: "AgenticOS",
+      title: "Inerwork",
       body: "Your run finished.",
       path: "/dashboard",
     });

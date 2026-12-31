@@ -145,11 +145,11 @@ it("overlaps two full-size faces without shrinking either one", () => {
 
 it("keeps the platform agent and identifies the coding harness by name and brand", () => {
   render(
-    <ConversationAgents agents={[agent("AgenticOS")]} codingAgents={["claude_code"]} size="md" />,
+    <ConversationAgents agents={[agent("Inerwork")]} codingAgents={["claude_code"]} size="md" />,
   );
-  expect(screen.getByText("AgenticOS · Claude Code")).toBeVisible();
+  expect(screen.getByText("Inerwork · Claude Code")).toBeVisible();
   expect(screen.getByRole("img", { name: "Claude Code" })).toBeVisible();
-  expect(screen.getByTitle("AgenticOS → Claude Code")).toBeVisible();
+  expect(screen.getByTitle("Inerwork → Claude Code")).toBeVisible();
 });
 it("shows coding-only history and keeps both harnesses visible ahead of extra agent portraits", () => {
   const view = render(<ConversationAgents agents={undefined} codingAgents={["codex"]} compact />);

@@ -65,7 +65,7 @@ it("lists compact built-in cards and opens provider setup from Connect", async (
   render(<NativeCards />);
   expect(screen.getAllByText("Built-in", { exact: true })).toHaveLength(5);
   expect(googleCard().getByText(/Gmail/)).toBeVisible();
-  expect(screen.queryByText("Continue with AgenticOS")).not.toBeInTheDocument();
+  expect(screen.queryByText("Continue with Inerwork")).not.toBeInTheDocument();
   await userEvent.click(googleCard().getByRole("button", { name: /^Connect$/ }));
   expect(screen.getByRole("dialog", { name: "Connect account" })).toHaveTextContent(
     "personal:google:",

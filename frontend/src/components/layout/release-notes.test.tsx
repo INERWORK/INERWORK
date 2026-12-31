@@ -34,7 +34,7 @@ beforeEach(() => {
   state.data = {
     release: {
       version,
-      url: `https://github.com/vstorm-co/agenticos/releases/tag/v${version}`,
+      url: `https://github.com/Forks-inc/agenticos/releases/tag/v${version}`,
       body: "Release improvements",
     },
   };
@@ -96,7 +96,7 @@ it("shows a release's operator sections only to whoever runs the deployment", as
   state.data = {
     release: {
       version,
-      url: `https://github.com/vstorm-co/agenticos/releases/tag/v${version}`,
+      url: `https://github.com/Forks-inc/agenticos/releases/tag/v${version}`,
       body: "### Fixed\n\n- Charts render again.\n\n### Upgrading\n\n- Migrate before restarting.",
     },
   };
@@ -117,7 +117,7 @@ it("opens nothing for a member when the release only had operator notes", async 
   state.data = {
     release: {
       version,
-      url: `https://github.com/vstorm-co/agenticos/releases/tag/v${version}`,
+      url: `https://github.com/Forks-inc/agenticos/releases/tag/v${version}`,
       body: "### Upgrading\n\n- Migrate before restarting.",
     },
   };

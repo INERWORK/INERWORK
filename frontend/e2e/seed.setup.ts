@@ -112,7 +112,7 @@ setup("the owner has finished onboarding", async ({ page }) => {
   // driver.js overlay intercepts every click behind it. Bootstrap leaves the
   // owner mid-onboarding, so a product spec that lands on the dashboard and
   // reaches for the sidebar, the account menu or a period toggle times out
-  // against the "Welcome to AgenticOS" popover instead. Mark it done — exactly
+  // against the "Welcome to Inerwork" popover instead. Mark it done — exactly
   // as the product does on dismiss — so every product spec runs as a returning
   // user. A spec that wants the tour nulls the flag itself.
   const me = await json<{ onboarding_completed_at: string | null }>(page.request, "/api/users/me");

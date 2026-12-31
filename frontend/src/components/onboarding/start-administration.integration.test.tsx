@@ -124,7 +124,7 @@ vi.mock("./start-deployment", () => ({
     if (onContinue) env.profileCallbacks.set("deployment", onContinue);
     return (
       <>
-        <input aria-label="Deployment name" defaultValue="AgenticOS" />
+        <input aria-label="Deployment name" defaultValue="Inerwork" />
         <button onClick={onBack}>Back</button>
         <button onClick={onContinue}>Save and continue</button>
       </>

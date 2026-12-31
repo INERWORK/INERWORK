@@ -8,7 +8,7 @@ import { useAgenticOSAskStore } from "@/stores/agenticos-ask-store";
 import { useAskAgenticOS } from "./use-ask-agenticos";
 
 describe("useAskAgenticOS", () => {
-  it("writes the words for AgenticOS and opens a new chat with it, one per ask", () => {
+  it("writes the words for Inerwork and opens a new chat with it, one per ask", () => {
     const { result } = renderHook(() => useAskAgenticOS());
 
     result.current("Make an agent of this");

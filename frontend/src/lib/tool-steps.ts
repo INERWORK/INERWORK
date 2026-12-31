@@ -23,6 +23,7 @@
  * module cannot reach one (#446).
  */
 
+import { APP_NAME } from "./brand";
 import { toolLookupName, type ToolIdentity } from "./tool-identity";
 import { callSummary } from "./approval-view";
 
@@ -116,7 +117,7 @@ export interface McpCall {
 export function mcpCall(toolName: string, servers: readonly McpServerRef[]): McpCall | null {
   if (toolName.startsWith("agenticos_") && toolName.length > "agenticos_".length) {
     return {
-      server: "AgenticOS",
+      server: APP_NAME,
       action: toolName.slice("agenticos_".length),
       prefix: "agenticos",
       domain: null,
@@ -202,7 +203,7 @@ export function toolStep(
     // already have an object mark and the agent's context, so their verb leads.
     return {
       label:
-        fromMcp.server === "AgenticOS"
+        fromMcp.server === APP_NAME
           ? sentence(fromMcp.action)
           : `${serverLabel(fromMcp.server)} · ${sentence(actionOf(fromMcp.action, fromMcp.prefix))}`,
       detail: mcpSubject(args),

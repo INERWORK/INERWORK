@@ -96,7 +96,7 @@ it("leaves a server's tool prefix out, and says how many capabilities typing wou
   render(
     <MentionPalette
       items={[
-        { kind: "mcp", id: "a", name: "AgenticOS", detail: "agenticos_*" },
+        { kind: "mcp", id: "a", name: "Inerwork", detail: "agenticos_*" },
         { kind: "capability", id: "c", name: "Web research", detail: "Searches the web" },
       ]}
       more={{ capability: 14 }}

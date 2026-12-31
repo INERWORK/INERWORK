@@ -15,6 +15,7 @@ const SPLIT_ORIGIN: PublicConfig = {
   ...DEFAULT_PUBLIC_CONFIG,
   apiUrl: "https://api.acme.example",
   wsUrl: "wss://ws.acme.example",
+  diagnosticsUrl: "https://collector.acme.example",
 };
 
 /** A stand-in for the per-request value the middleware generates. */
@@ -103,7 +104,7 @@ describe("the console's content security policy", () => {
       "'self'",
       "https://api.acme.example",
       "wss://ws.acme.example",
-      "https://analytics-agenticos.testapp.ovh",
+      "https://collector.acme.example",
     ]);
   });
 
@@ -117,7 +118,7 @@ describe("the console's content security policy", () => {
       "'self'",
       "https://acme.example",
       "wss://acme.example",
-      "https://analytics-agenticos.testapp.ovh",
+      "https://collector.acme.example",
     ]);
   });
 
@@ -150,5 +151,5 @@ describe("the console's content security policy", () => {
 
 it("does not allow collector connections when diagnostics is disabled", () => {
   const directives = cspDirectives({ ...SPLIT_ORIGIN, diagnosticsUrl: undefined }, NONCE);
-  expect(directives["connect-src"]).not.toContain("https://analytics-agenticos.testapp.ovh");
+  expect(directives["connect-src"]).not.toContain("https://collector.acme.example");
 });

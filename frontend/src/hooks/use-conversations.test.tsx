@@ -1825,7 +1825,7 @@ describe("starting a new chat", () => {
     expect(useAgentSelectionStore.getState().selectedAgentId).toBe("a-default");
   });
 
-  it("empties the choice when nobody starred an agent, so the picker gives it to AgenticOS", async () => {
+  it("empties the choice when nobody starred an agent, so the picker gives it to Inerwork", async () => {
     const result = await hook();
     useAgentSelectionStore.setState({ selectedAgentId: "a-other", defaultAgentId: null });
 

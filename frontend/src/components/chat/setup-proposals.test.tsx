@@ -9,7 +9,7 @@ import type { TriggerTemplate } from "@/types/trigger-templates";
 
 /**
  * What a welcome interview ends with (#2301): each proposal a card acted on in
- * one click - a routine dialog filled in, a question to AgenticOS, the MCP
+ * one click - a routine dialog filled in, a question to Inerwork, the MCP
  * servers page at its add button.
  */
 
@@ -127,7 +127,7 @@ describe("SetupProposals", () => {
 
     expect(screen.getAllByRole("group")).toHaveLength(3);
     expect(screen.getByRole("button", { name: "Set it up" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Build it with AgenticOS" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Build it with Inerwork" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Connect it" })).toBeInTheDocument();
   });
 
@@ -160,7 +160,7 @@ describe("SetupProposals", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("asks AgenticOS to build a proposed agent", async () => {
+  it("asks Inerwork to build a proposed agent", async () => {
     render(
       <SetupProposals
         agentId="a-1"

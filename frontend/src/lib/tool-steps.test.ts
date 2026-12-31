@@ -327,9 +327,9 @@ describe("reading a call's arguments", () => {
   });
 });
 
-it("names the built-in AgenticOS MCP without a configured server connection", () => {
+it("names the built-in Inerwork MCP without a configured server connection", () => {
   expect(mcpCall("agenticos_list_projects", [])).toEqual({
-    server: "AgenticOS",
+    server: "Inerwork",
     action: "list_projects",
     prefix: "agenticos",
     domain: null,

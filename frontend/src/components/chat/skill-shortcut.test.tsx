@@ -7,7 +7,7 @@ import { useAgenticOSAskStore } from "@/stores/agenticos-ask-store";
 import { Perm, type Permission } from "@/types/permissions";
 
 /**
- * "Make a skill of this" (#2301): a new AgenticOS chat, which cannot see this
+ * "Make a skill of this" (#2301): a new Inerwork chat, which cannot see this
  * one, is handed what was asked and how it was answered - and only somebody who
  * may write skills and run agents is offered it.
  */
@@ -44,7 +44,7 @@ beforeEach(() => {
 });
 
 describe("SkillShortcut", () => {
-  it("hands AgenticOS the request and the answer", async () => {
+  it("hands Inerwork the request and the answer", async () => {
     render(<SkillShortcut request={REQUEST} answer={ANSWER} />);
 
     await userEvent.click(screen.getByRole("button", { name: "Make a skill of this" }));

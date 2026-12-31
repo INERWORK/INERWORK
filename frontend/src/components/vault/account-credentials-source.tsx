@@ -6,24 +6,21 @@ import { Check, KeyRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { IntegrationSetup } from "@/hooks/use-integration-setup";
 
+import { OAUTH_BRIDGE_CONTACT } from "@/lib/brand";
 import { LOGO_DATA_URI } from "@/lib/logo.generated";
 import { SECONDARY_CONTROL } from "@/components/ui/control-styles";
 import { cn } from "@/lib/utils";
 
 type Source = "own" | "agenticos";
-const BRIDGE_ACCESS_EMAIL = "kacper.wlodarczyk@vstorm.co";
 
-function BridgeAccessRequest() {
+function BridgeAccessRequest({ contact }: { contact: string }) {
   const t = useTranslations("pages.vault.connectedAccounts.setup");
   return (
     <p className="text-muted-foreground text-sm">
       {t.rich("bridgeRequestAccess", {
         contact: () => (
-          <a
-            href={`mailto:${BRIDGE_ACCESS_EMAIL}`}
-            className="text-foreground underline underline-offset-4"
-          >
-            {BRIDGE_ACCESS_EMAIL}
+          <a href={`mailto:${contact}`} className="text-foreground underline underline-offset-4">
+            {contact}
           </a>
         ),
       })}
@@ -36,20 +33,27 @@ export function AccountCredentialsSource({
   bridgeStatus,
   locked,
   onChange,
+  bridgeContact = OAUTH_BRIDGE_CONTACT,
 }: {
   value: Source;
   bridgeStatus: IntegrationSetup["bridge_status"];
   locked: boolean;
   onChange: (source: Source) => void;
+  /** Who to ask for a bridge access code; null when nobody hands them out. */
+  bridgeContact?: string | null;
 }) {
   const t = useTranslations("pages.vault.connectedAccounts.setup");
   const id = useId();
   const available = bridgeStatus === "ready";
   const requestAccess = bridgeStatus === "disabled" || bridgeStatus === "unconfigured";
+  // A bridge this deployment does not use, with nobody to ask for access to it,
+  // is not a choice. A connection already made through it still shows its source.
+  const offersBridge = !requestAccess || bridgeContact !== null || value === "agenticos";
+  const sources: readonly Source[] = offersBridge ? ["agenticos", "own"] : ["own"];
   return (
     <fieldset className="space-y-2">
       <legend className="mb-2 text-sm font-medium">{t("credentialsSource")}</legend>
-      {(["agenticos", "own"] as const).map((source) => {
+      {sources.map((source) => {
         const managed = source === "agenticos";
         const selected = value === source;
         const disabled = locked;
@@ -107,7 +111,9 @@ export function AccountCredentialsSource({
       {value === "agenticos" && (
         <p className="text-muted-foreground pt-1 text-xs leading-relaxed">{t("bridgePrivacy")}</p>
       )}
-      {value === "agenticos" && requestAccess && <BridgeAccessRequest />}
+      {value === "agenticos" && requestAccess && bridgeContact && (
+        <BridgeAccessRequest contact={bridgeContact} />
+      )}
     </fieldset>
   );
 }

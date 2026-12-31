@@ -33,7 +33,7 @@ vi.mock("@/hooks/use-shell", () => ({
   useShell: () => (shell.desktop ? { platform: "macos", window: "main" } : null),
 }));
 
-const local = { id: "agent-1", name: "AgenticOS", local_workspace: true } as Agent;
+const local = { id: "agent-1", name: "Inerwork", local_workspace: true } as Agent;
 const cloud = { id: "agent-2", name: "Writer" } as Agent;
 const whole = {
   folder: "/Users/person",
@@ -119,10 +119,8 @@ describe("useLocalAccessGate", () => {
   it("settles an earlier question as declined when a second one is asked", async () => {
     const first = useLocalAccessStore
       .getState()
-      .request({ id: "agent-1", name: "AgenticOS", coding: false });
-    void useLocalAccessStore
-      .getState()
-      .request({ id: "agent-1", name: "AgenticOS", coding: false });
+      .request({ id: "agent-1", name: "Inerwork", coding: false });
+    void useLocalAccessStore.getState().request({ id: "agent-1", name: "Inerwork", coding: false });
     await expect(first).resolves.toBeNull();
   });
 });

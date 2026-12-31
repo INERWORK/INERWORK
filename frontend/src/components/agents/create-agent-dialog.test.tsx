@@ -14,7 +14,7 @@ vi.mock("@/lib/api-client", () => ({
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock("@/components/authoring/describe-with-agenticos", () => ({
   DescribeWithAgenticOS: ({ onAsked }: { onAsked: () => void }) => (
-    <button onClick={onAsked}>Describe it to AgenticOS</button>
+    <button onClick={onAsked}>Describe it to Inerwork</button>
   ),
 }));
 
@@ -67,7 +67,7 @@ describe("CreateAgentDialog", () => {
 
   it("closes once the description was handed to the Architect", async () => {
     const { onOpenChange } = open();
-    await userEvent.click(screen.getByRole("button", { name: "Describe it to AgenticOS" }));
+    await userEvent.click(screen.getByRole("button", { name: "Describe it to Inerwork" }));
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
@@ -129,7 +129,7 @@ describe("CreateAgentDialog", () => {
   });
 
   it("starts every agent with the starter agent's recommended capabilities", async () => {
-    // What the AgenticOS template binds, config and all - ask_user among
+    // What the Inerwork template binds, config and all - ask_user among
     // them (#2064) - and nothing the catalog does not recommend.
     const sandbox = {
       id: "sandbox",
@@ -323,6 +323,6 @@ describe("CreateAgentDialog", () => {
   it("creates user agents without a separate system-agent mode", () => {
     open();
     expect(screen.queryByRole("radio", { name: "System agent" })).toBeNull();
-    expect(screen.getByText("Describe it to AgenticOS")).toBeInTheDocument();
+    expect(screen.getByText("Describe it to Inerwork")).toBeInTheDocument();
   });
 });

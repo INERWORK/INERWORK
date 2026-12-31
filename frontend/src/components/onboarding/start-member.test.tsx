@@ -48,7 +48,7 @@ vi.mock("@/hooks/use-start", () => ({ useStart: () => ({ save: { mutateAsync: en
 vi.mock("@/hooks/use-choose-locale", () => ({ useChooseLocale: () => env.chooseLocale }));
 vi.mock("@/hooks/use-report-start-step", () => ({ useReportStartStep: env.report }));
 vi.mock("@/components/branding/branding-provider", () => ({
-  useBranding: () => ({ appName: "AgenticOS" }),
+  useBranding: () => ({ appName: "Inerwork" }),
 }));
 vi.mock("@/components/branding/brand-mark", () => ({ BrandMark: () => null }));
 vi.mock("@/components/chat/you-face", () => ({ YouFace: () => null }));
@@ -78,7 +78,7 @@ const data: Onboarding = {
   snoozed_until: null,
   has_activity: false,
   has_result: false,
-  agents: [{ id: "agent-1", name: "AgenticOS" }],
+  agents: [{ id: "agent-1", name: "Inerwork" }],
   setup_agent: null,
   can_prepare: false,
   can_configure_model: false,
@@ -306,7 +306,7 @@ it("sends someone who may connect a model to the chat to do it", async () => {
   );
 });
 
-it("finishes setup with one way on: a new chat with AgenticOS", async () => {
+it("finishes setup with one way on: a new chat with Inerwork", async () => {
   const user = userEvent.setup();
   render(<StartMember data={data} />);
   expect(screen.queryByRole("list", { name: "First task examples" })).toBeNull();
