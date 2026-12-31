@@ -20,7 +20,7 @@ from pathlib import Path
 
 MAX_WORDS = 115
 DOCS = Path(__file__).resolve().parent.parent / "docs"
-WORKING_NOTES = {"design", "plans", "audits"}
+WORKING_NOTES = {"design", "inerwork", "plans", "audits"}
 NOT_PROSE = ("|", "```", "    ", "\t", "!!!", "???", "-", "*", "=", ">", ":", "#", "<")
 
 

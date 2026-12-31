@@ -24,6 +24,7 @@ docs_dir: docs
 # status report in a tab a prospective user meets first.
 exclude_docs: |
   design/
+  inerwork/
   plans/
   audits/
   ROADMAP.md
