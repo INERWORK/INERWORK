@@ -2,7 +2,7 @@
 
 /** The Inerwork app icon: the mark on its own ground, for favicons and tiles. */
 export const LOGO_DATA_URI =
-  "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201024%201024%22%20width%3D%221024%22%20height%3D%221024%22%20role%3D%22img%22%20aria-label%3D%22Inerwork%22%3E%20%3Ctitle%3EInerwork%3C%2Ftitle%3E%20%3Crect%20width%3D%221024%22%20height%3D%221024%22%20fill%3D%22%23201A3D%22%2F%3E%20%3Cg%20transform%3D%22translate(134%20134)%20scale(2.99)%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%232DD4BF%22%20stroke-width%3D%2226%22%20stroke-linecap%3D%22round%22%20d%3D%22M163%2027.4A106%20106%200%200%200%2053%20203%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2399F6E4%22%20stroke-width%3D%2226%22%20stroke-linecap%3D%22round%22%20d%3D%22M93%20228.600A106%20106%200%200%200%20203%2053%22%2F%3E%3Crect%20x%3D%22109%22%20y%3D%22112%22%20width%3D%2238%22%20height%3D%2282%22%20rx%3D%2219%22%20fill%3D%22%23F4FBFA%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2277%22%20r%3D%2221%22%20fill%3D%22%23FFD23F%22%2F%3E%3C%2Fg%3E%20%3C%2Fsvg%3E";
+  "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201024%201024%22%20width%3D%221024%22%20height%3D%221024%22%20role%3D%22img%22%20aria-label%3D%22Inerwork%22%3E%20%3Ctitle%3EInerwork%3C%2Ftitle%3E%20%3Crect%20width%3D%221024%22%20height%3D%221024%22%20fill%3D%22%230B2B2E%22%2F%3E%20%3Cg%20transform%3D%22translate(134%20134)%20scale(2.99)%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%232DD4BF%22%20stroke-width%3D%2226%22%20stroke-linecap%3D%22round%22%20d%3D%22M163%2027.4A106%20106%200%200%200%2053%20203%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2399F6E4%22%20stroke-width%3D%2226%22%20stroke-linecap%3D%22round%22%20d%3D%22M93%20228.600A106%20106%200%200%200%20203%2053%22%2F%3E%3Crect%20x%3D%22109%22%20y%3D%22112%22%20width%3D%2238%22%20height%3D%2282%22%20rx%3D%2219%22%20fill%3D%22%23F4FBFA%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2277%22%20r%3D%2221%22%20fill%3D%22%23FFD23F%22%2F%3E%3C%2Fg%3E%20%3C%2Fsvg%3E";
 
 /** The mark alone, for a light background. */
 export const MARK_DATA_URI =
@@ -24,4 +24,4 @@ export const WORDMARK_DARK_DATA_URI =
 export const WORDMARK_RATIO = 4.544;
 
 /** Changes with the identity, so a browser holding the old favicon asks again. */
-export const LOGO_VERSION = "a83a9a92";
+export const LOGO_VERSION = "78b5a02e";

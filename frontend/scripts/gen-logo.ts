@@ -40,7 +40,7 @@ export const APP_ICON_SVG = join(here, "..", "..", "desktop", "src-tauri", "app-
 export const MOBILE_ICON_SVG = join(here, "..", "..", "mobile", "src-tauri", "app-icon.svg");
 
 /** The app icon's ground, sampled from `brand/app-icon-1024.png`. */
-const ICON_GROUND = "#201A3D";
+const ICON_GROUND = "#0B2B2E";
 /** Where the character sits on the 1024 icon, as `brand/app-icon-1024.png` places it. */
 const ICON_OFFSET = 134;
 const ICON_SCALE = 2.99;

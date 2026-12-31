@@ -152,7 +152,7 @@ configure() {
     | bash scripts/server-init.sh >/dev/null
 
   # Subscription sign-ins and the native runtimes stay off: an operator who offers
-  # them to other people answers for each provider's terms (docs/inerwork/saas.md).
+  # them to other people answers for each provider's terms (docs/licenses.md).
   # Diagnostics would otherwise report to the upstream project's collector.
   set_env \
     PROJECT_NAME=Inerwork \

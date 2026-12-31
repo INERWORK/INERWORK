@@ -26,7 +26,7 @@ describe("gen-logo", () => {
   });
 
   it("puts the app icon on its ground and the desktop icon on the dock's grid", () => {
-    expect(buildAppIcon()).toContain('<rect width="1024" height="1024" fill="#201A3D"/>');
+    expect(buildAppIcon()).toContain('<rect width="1024" height="1024" fill="#0B2B2E"/>');
     const desktop = buildDesktopIcon();
     expect(desktop).toContain('<rect x="100" y="100" width="824" height="824" rx="185"');
     expect(desktop).not.toContain("<title>");
