@@ -184,8 +184,8 @@
     "retrieved": "Alınma zamanı {time}"
   },
   "sharedAttribution": {
-    "madeWith": "<name>AgenticOS</name> ile oluşturuldu",
-    "cta": "Kendi AgenticOS’unuzu çalıştırın",
+    "madeWith": "<name>Inerwork</name> ile oluşturuldu",
+    "cta": "Kendi Inerwork’ünüzü çalıştırın",
     "description": "Yapay zekâ çalışma alanınız. Açık kaynak.",
     "ctaShort": "GitHub",
     "dismiss": "Kapat"
@@ -591,14 +591,14 @@
     "unreadChats": "{count, plural, =1 {Yeni yanıtı olan 1 sohbet} other {Yeni yanıtı olan # sohbet}}",
     "unreadRooms": "{count, plural, =1 {1 okunmamış mesaj} other {# okunmamış mesaj}}",
     "inboxCount": "{count, plural, =1 {1 bekleyen} other {# bekleyen}}",
-    "blobby": "Blobby",
+    "blobby": "Iner",
     "desktopApp": "Masaüstü uygulaması",
     "shortcuts": "Kısayollar",
     "mobileApp": "Mobil uygulama",
     "consoleVersion": "Konsol sürümü {version}",
     "updateAvailable": "{version} sürümü kullanılabilir",
     "updateTitle": "Güncelleme mevcut",
-    "updateDescription": "{current} kullanıyorsunuz. AgenticOS {latest} sürümü kullanılabilir.",
+    "updateDescription": "{current} kullanıyorsunuz. Inerwork {latest} sürümü kullanılabilir.",
     "viewRelease": "Sürümü görüntüle",
     "whatsNewTitle": "{version} sürümündeki yenilikler",
     "whatsNewDescription": "Kullandığınız sürümdeki son değişiklikler.",
@@ -642,8 +642,8 @@
     },
     "staleRead": "Bu sayfanın bir bölümü güncellenmeyi durdurdu ve güncel olmayabilir. {reason}",
     "install": {
-      "offer": "AgenticOS'u uygulama olarak yükleyin: kendine ait pencere, bildirimler ve ana ekran simgesi.",
-      "iosHint": "AgenticOS'u yüklemek için Paylaş'a ve ardından Ana Ekrana Ekle'ye dokunun.",
+      "offer": "Inerwork'ü uygulama olarak yükleyin: kendine ait pencere, bildirimler ve ana ekran simgesi.",
+      "iosHint": "Inerwork'ü yüklemek için Paylaş'a ve ardından Ana Ekrana Ekle'ye dokunun.",
       "install": "Yükle",
       "dismiss": "Bir daha gösterme"
     },
@@ -651,7 +651,7 @@
     "sessionUnavailableHint": "Sunucuya geçici olarak ulaşılamıyor. Kayıtlı oturumunuz korundu. Bağlantı geri geldiğinde tekrar deneyin.",
     "retrySession": "Tekrar dene",
     "desktopInstall": {
-      "title": "Masaüstünüzde AgenticOS",
+      "title": "Masaüstünüzde Inerwork",
       "description": "Hızlı soru, ses ve yerel araçlarınız tek bir kısayolda.",
       "download": "Masaüstü uygulamasını indir",
       "dismiss": "14 gün sonra hatırlat"
@@ -778,7 +778,7 @@
         "watch_auto_stopped": "{failures, plural, one {# başarısız kontrolden} other {# başarısız kontrolden}} sonra otomatik olarak duraklatıldı. Etkinlik'i inceleyin ve hazır olduğunda sürdürün."
       },
       "capabilityRequested": "{requester}, {agent} için {capability} istedi: {reason}",
-      "suggestionsReady": "AgenticOS'ta sizin için {count, plural, one {yeni bir öneri} other {# yeni öneri}} var.",
+      "suggestionsReady": "Inerwork'te sizin için {count, plural, one {yeni bir öneri} other {# yeni öneri}} var.",
       "briefing": "İzlemeleriniz {count, plural, one {# yeni şey} other {# yeni şey}} buldu.",
       "morning": "Sabah özeti: {parts}.",
       "morningFindings": "watch'ların bulduğu: {count}",
@@ -836,7 +836,7 @@
         "sandbox_connection_created": "Bir sandbox bağlantısı oluşturuldu.",
         "sandbox_connection_deleted": "Bir sandbox bağlantısı silindi.",
         "admin_user_email_confirmation": "Bir yönetici bir kullanıcının e-posta adresinin doğrulanıp doğrulanmadığını değiştirdi.",
-        "secret_dropbox_revocation_failed": "Dropbox, AgenticOS’un artık kullanmadığı bir yetkilendirmeyi iptal etmedi. O Dropbox hesabındaki “Bağlı uygulamalar” bölümünden uygulamanın bağlantısını kesin."
+        "secret_dropbox_revocation_failed": "Dropbox, Inerwork’ün artık kullanmadığı bir yetkilendirmeyi iptal etmedi. O Dropbox hesabındaki “Bağlı uygulamalar” bölümünden uygulamanın bağlantısını kesin."
       },
       "securityEventOther": "Ayrıcalıklı bir işlem kaydedildi: {action}",
       "backgroundTaskPaused": "{kind} türündeki arka plan işleri{scoped, select, yes { {organization} için} other {}} duraklatıldı: {reason}. Neden giderildiğinde bunları Arka plan işleri sayfasından sürdürün.",
@@ -3557,7 +3557,7 @@
     "disconnected": "Uygulamanın bağlantısı kesildi",
     "couldNotLoad": "Bağlı uygulamalar yüklenemedi",
     "emptyTitle": "Bağlı uygulama yok",
-    "emptyWhy": "AgenticOS'u Claude Code'a veya başka bir MCP client'a ekleyip oturum açın; burada görünür.",
+    "emptyWhy": "Inerwork'ü Claude Code'a veya başka bir MCP client'a ekleyip oturum açın; burada görünür.",
     "deploymentAdminTitle": "Tüm kurulumu yönet",
     "deploymentAdminHint": "Seçilen kuruluşun ötesindeki kurulum ayarlarına ve güncellemelere izin verir. deployment:admin kapsamını yalnızca dağıtım yöneticisi verebilir; kuruluş profillerine dahil edilmez.",
     "loadFailed": "Erişim isteği okunamadı."
@@ -3837,7 +3837,7 @@
       "tabRunning": "Çalışanlar",
       "deleteFailed": "Bağlantı silinemedi",
       "strandedTitle": "{count, plural, one {Bir sandbox} other {# sandbox}} provider üzerinde hâlâ duruyor",
-      "strandedBody": "AgenticOS, {name} bağlantısının arkasındaki provider üzerinden {count, plural, one {bir sandbox'ı} other {# sandbox'ı}} kaldıramadı ve provider {count, plural, one {bunun} other {bunların}} ücretini almaya devam ediyor olabilir. Önce {count, plural, one {onu} other {bunları}} provider konsolundan silin; ardından {count, plural, one {onu} other {bunları}} unutmak ve bağlantıyı silmek için burada onaylayın.",
+      "strandedBody": "Inerwork, {name} bağlantısının arkasındaki provider üzerinden {count, plural, one {bir sandbox'ı} other {# sandbox'ı}} kaldıramadı ve provider {count, plural, one {bunun} other {bunların}} ücretini almaya devam ediyor olabilir. Önce {count, plural, one {onu} other {bunları}} provider konsolundan silin; ardından {count, plural, one {onu} other {bunları}} unutmak ve bağlantıyı silmek için burada onaylayın.",
       "strandedConfirm": "Sildim, bağlantıyı sil"
     },
     "root": {
@@ -4620,10 +4620,10 @@
       "stepDisplayHint": "Zaman çizelgesi adımları gerçekleştikçe listeler; plan görünümü adımları sorunun altında gruplar.",
       "stepDisplayTimeline": "Zaman çizelgesi",
       "stepDisplayPlan": "Plan",
-      "slackTransport": "Slack, AgenticOS’a nasıl ulaşır",
+      "slackTransport": "Slack, Inerwork’e nasıl ulaşır",
       "slackCallsUs": "Slack bu dağıtımı çağırır",
       "slackCallsUsHint": "Slack her mesajı bu dağıtımın herkese açık adresine gönderir. İmza gizli anahtarı gerekir.",
-      "weConnectToSlack": "AgenticOS, Slack’e bağlanır",
+      "weConnectToSlack": "Inerwork, Slack’e bağlanır",
       "weConnectToSlackHint": "Bu dağıtım bağlantıyı kendisi açar (Socket Mode); bu nedenle herkese açık adres gerekmez. Güvenlik duvarı arkasındaki dağıtımlar için uygundur. Uygulama düzeyinde token gerekir.",
       "mattermostCommandWhy": "/agent komutuyla soru sormak için Mattermost’ta (Integrations - Slash Commands) bir slash command oluşturun. Tetikleyici sözcük olarak agentı, bu istek URL’sini girin ve Mattermost’un gösterdiği tokenı aşağıya yapıştırın.",
       "mattermostCommandUrlCopy": "URL’yi kopyala",
@@ -4686,13 +4686,13 @@
       "mattermostSetupManualHint": "Mevcut bot belirtecini ve sunucu adresini girin.",
       "mattermostSetupPlugin": "Eklentiyi kullan",
       "mattermostSetupPluginHint": "Botu Mattermost üzerinden oluşturun ve bağlayın.",
-      "mattermostPluginIntro": "AgenticOS eklentisini kendi Mattermost sunucunuza kurun. AgenticOS Bridge hesabı gerekmez.",
+      "mattermostPluginIntro": "Inerwork eklentisini kendi Mattermost sunucunuza kurun. Inerwork Bridge hesabı gerekmez.",
       "mattermostPluginInstall": "Eklenti paketini indirin veya derleyin, Mattermost → Sistem Konsolu → Eklenti Yönetimi üzerinden yükleyin ve etkinleştirin.",
-      "mattermostPluginConfigure": "Eklenti ayarlarına bu AgenticOS örneğinin HTTPS adresini, kuruluş kimliğinizi ve yayımlanmış bir aracının kimliğini girin.",
+      "mattermostPluginConfigure": "Eklenti ayarlarına bu Inerwork örneğinin HTTPS adresini, kuruluş kimliğinizi ve yayımlanmış bir aracının kimliğini girin.",
       "mattermostPluginConnect": "Hedef Mattermost kanalında <command>/agenticos connect</command> komutunu çalıştırın ve özel iletişim kutusunda yetkilendirmeyi tamamlayın.",
       "mattermostPluginOrganization": "Kuruluş kimliği: <code>{id}</code>",
       "mattermostPluginInstructions": "Eklenti ve kurulum talimatları",
-      "mattermostPluginFinishHint": "Mattermost bağlantısından sonra buradaki kanalları yenileyin. Sohbetten önce herkes kendi AgenticOS hesabını bağlamalıdır.",
+      "mattermostPluginFinishHint": "Mattermost bağlantısından sonra buradaki kanalları yenileyin. Sohbetten önce herkes kendi Inerwork hesabını bağlamalıdır.",
       "mattermostPluginRefresh": "Kanalları yenile",
       "botTokenHintZalo": "Bir bot oluşturduğunuzda Zalo Bot Creator'ın size Zalo üzerinden gönderdiği token. Kaydettikten sonra botun ayarlarını açın ve webhook'u kaydedin.",
       "zaloWebhookHint": "Zalo, mesajları bu kurulumun herkese açık adresine iletir. Bot kaydedildikten sonra ve token her değiştiğinde webhook'u kaydedin. Zalo adresi hemen sınar: güvenlik duvarı veya CDN isteklerine izin vermelidir.",
@@ -4839,7 +4839,7 @@
       "categoriesHint": "Destek, finans ve kurum içi gibi üst düzey gruplar. Katalog bu kategorilere göre filtrelenir.",
       "tagsHint": "Daha sonra aramak için kullanacağınız daha özel etiketler.",
       "labelCount": "{used} / {max}",
-      "thisPlatformMcp": "AgenticOS (bu platform)",
+      "thisPlatformMcp": "Inerwork (bu platform)",
       "testPanelOpen": "Test et",
       "testPanelShortcut": "Builder yanında test et (T)",
       "firstPublishNext": "Agent artık sohbette ve API üzerinden kullanılabilir. Sonra kullanıcıların başka nerelerden erişeceğini seçin: web sitesi widgetı, barındırılan sayfa, Slack veya Telegram.",
@@ -5297,7 +5297,7 @@
         "noTimeZone": "Ayarlanmadı"
       },
       "prefSuggestion": "Size yönelik öneriler",
-      "prefSuggestionTrigger": "AgenticOS ayarlamaya değer bir şey fark etti, örneğin tekrar ettiğiniz bir istek için bir rutin. Günde en fazla bir kez, yalnızca size gönderilir.",
+      "prefSuggestionTrigger": "Inerwork ayarlamaya değer bir şey fark etti, örneğin tekrar ettiğiniz bir istek için bir rutin. Günde en fazla bir kez, yalnızca size gönderilir.",
       "prefCapabilityRequested": "Capability talebi",
       "prefCapabilityRequestedTrigger": "Birisi agentlarınızdan birinde eksik olan bir capability istedi. Agentın sahibine kişi ve capability başına bir kez bildirilir.",
       "prefFinding": "İzleme rutinlerinizin bulguları",
@@ -5306,9 +5306,9 @@
       "push": {
         "title": "Bu tarayıcıda push bildirimleri",
         "state": {
-          "unsupported": "Bu tarayıcı push bildirimi alamıyor. iPhone kullanıyorsanız önce AgenticOS’u Ana Ekran’a ekleyin ve oradan açın.",
-          "blocked": "Bu tarayıcı AgenticOS bildirimlerini engelliyor. Site ayarlarından izin verip buraya dönün.",
-          "off": "Agent size ihtiyaç duyduğunda, AgenticOS kapalı olsa bile bu tarayıcıda bildirim alın. Hangi olayların bildirileceği aşağıdan ayarlanır.",
+          "unsupported": "Bu tarayıcı push bildirimi alamıyor. iPhone kullanıyorsanız önce Inerwork’ü Ana Ekran’a ekleyin ve oradan açın.",
+          "blocked": "Bu tarayıcı Inerwork bildirimlerini engelliyor. Site ayarlarından izin verip buraya dönün.",
+          "off": "Agent size ihtiyaç duyduğunda, Inerwork kapalı olsa bile bu tarayıcıda bildirim alın. Hangi olayların bildirileceği aşağıdan ayarlanır.",
           "on": "Bu tarayıcıda açık. Hangi olayların bildirileceği aşağıdaki Push bölümünden ayarlanır."
         },
         "turnOn": "Aç",
@@ -5319,19 +5319,19 @@
         "failed": "Bu tarayıcıda push ayarı değiştirilemedi.",
         "phone": {
           "title": "Uygulama kapalıyken bildirimler",
-          "noDistributor": "AgenticOS bildirimleri Google sunucuları yerine ntfy üzerinden iletir. Play Store veya F-Droid’den ntfy’yi yükleyip bir kez açın, ardından buraya dönün.",
-          "off": "Agent size ihtiyaç duyduğunda, AgenticOS kapalı olsa bile bildirim alın. Bildirimler {distributor} üzerinden gelir.",
+          "noDistributor": "Inerwork bildirimleri Google sunucuları yerine ntfy üzerinden iletir. Play Store veya F-Droid’den ntfy’yi yükleyip bir kez açın, ardından buraya dönün.",
+          "off": "Agent size ihtiyaç duyduğunda, Inerwork kapalı olsa bile bildirim alın. Bildirimler {distributor} üzerinden gelir.",
           "failed": "{distributor} kaydı kabul etmedi. Uygulamayı açın, sunucusuna erişebildiğini kontrol edip yeniden deneyin.",
           "on": "{distributor} üzerinden açık. Hangi olayların bildirileceği aşağıdaki Push bölümünden ayarlanır.",
           "turnOff": "Bu telefonda kapat",
           "notRegistered": "ntfy bir adres sağlamadı. Uygulamayı açıp yeniden deneyin.",
-          "denied": "Android ayarlarında bildirimler kapalı. AgenticOS için izin verip yeniden kontrol edin."
+          "denied": "Android ayarlarında bildirimler kapalı. Inerwork için izin verip yeniden kontrol edin."
         },
         "iphone": {
           "title": "Uygulama kapalıyken bildirimler",
           "notConfigured": "Kuruluşunuz iPhone bildirimlerini henüz ayarlamadı. Yönetici, Admin içindeki Settings bölümüne şirketin APNs anahtarını eklemelidir.",
-          "denied": "Bu iPhone’da AgenticOS bildirimleri kapalı. Settings > Notifications > AgenticOS bölümünden açıp buraya dönün.",
-          "off": "Agent size ihtiyaç duyduğunda, AgenticOS kapalı olsa bile bildirim alın.",
+          "denied": "Bu iPhone’da Inerwork bildirimleri kapalı. Settings > Notifications > Inerwork bölümünden açıp buraya dönün.",
+          "off": "Agent size ihtiyaç duyduğunda, Inerwork kapalı olsa bile bildirim alın.",
           "on": "Bu iPhone’da açık. Hangi olayların bildirileceği aşağıdaki Push bölümünden ayarlanır.",
           "turnOff": "Bu iPhone’da kapat"
         }
@@ -5351,7 +5351,7 @@
       "channelTurnedOff": "{channel, select, in_app {Uygulama içi} email {E-posta} push {Push} other {{platform}}}: {count, plural, =1 {1 olay} other {# olay}} için kapatıldı",
       "channelAlwaysNote": "Güvenlik uyarıları, yapılandırma değişiklikleri ve duraklatılan arka plan görevleri her zaman tüm kanallara ulaşır. Budget, onay ve kullanım e-postaları yukarıdaki kartta ayarlanır.",
       "undo": "Geri al",
-      "mobileAccountHint": "AgenticOS’u aynı hesapla telefonunuzda kullanın.",
+      "mobileAccountHint": "Inerwork’ü aynı hesapla telefonunuzda kullanın.",
       "openMobileApp": "Mobil uygulamayı kur",
       "help": "Yalnızca size ait ayarlar: profiliniz ve oturum açma, abonelikler, bellek, bildirimler, API anahtarları ve konsolun ile uygulamaların sizin için nasıl davrandığı. Kuruluştaki başka kimse bunları görmez.",
       "prefContentReported": "Bildirilen mesajlar",
@@ -5499,9 +5499,9 @@
           "accountOptions": "Hesap seçenekleri",
           "manageIntegrations": "Entegrasyonlar",
           "credentialsSource": "Bağlantı yöntemi",
-          "continueAgenticos": "AgenticOS ile devam et",
+          "continueAgenticos": "Inerwork ile devam et",
           "ownCredentials": "Kendi kimlik bilgilerinizi kullanın",
-          "bridgePrivacy": "AgenticOS OAuth uygulamasını kullanın. Tokenlar köprümüz üzerinden aktarılır ve bu kurulumun Vault alanında saklanır. İş verileri doğrudan sağlayıcıya gider.",
+          "bridgePrivacy": "Inerwork OAuth uygulamasını kullanın. Tokenlar köprümüz üzerinden aktarılır ve bu kurulumun Vault alanında saklanır. İş verileri doğrudan sağlayıcıya gider.",
           "bridgeUnavailable": "Bu kurulumda henüz kullanılamıyor.",
           "bridgeRequestAccess": "Erişim kodu istemek için <contact></contact> adresine e-posta gönderin.",
           "ownCredentialsHelp": "Kuruluşunuzun OAuth uygulamasını kullanın.",
@@ -5578,7 +5578,7 @@
       "latestInstalled": "Daha yeni kararlı sürüm bildirilmedi.",
       "refresh": "Güncelleme durumunu yenile",
       "changelog": "Sürüm notlarını oku",
-      "requirements": "Yerel host updater, Docker Compose, temiz bir production checkout ve yerel dosya depolama gerekir. AgenticOS dışındaki altyapı veya image değişiklikleri dağıtım pipeline’ınız üzerinden yapılmalıdır.",
+      "requirements": "Yerel host updater, Docker Compose, temiz bir production checkout ve yerel dosya depolama gerekir. Inerwork dışındaki altyapı veya image değişiklikleri dağıtım pipeline’ınız üzerinden yapılmalıdır.",
       "downtime": "En az beş dakikalık bakım süresi ayırın; geçişin ne kadar süreceği veritabanına bağlıdır. Hazırlık sırasında mevcut sürüm çalışmaya devam eder.",
       "reconnecting": "API yeniden başlıyor olabilir. Host updater bağımsız çalışmaya devam ediyor; yeniden bağlanılıyor…",
       "statusUnavailable": "Güncelleme durumu okunamıyor. Başka bir işlem başlatmadan önce yeniden deneyin.",
@@ -5618,7 +5618,7 @@
       "connected": "Bağlı",
       "notResponding": "Yanıt vermiyor",
       "notConnected": "Bağlı değil",
-      "setupInstall": "Bu sayfadan güncellemek için sunucu güncelleyicisini AgenticOS dizininden sunucuya bir kez kurun. Kendi yolunuzu, Compose proje adınızı ve proxy'nizi kullanın (backend/.env içindeki PROXY gibi nginx veya traefik):",
+      "setupInstall": "Bu sayfadan güncellemek için sunucu güncelleyicisini Inerwork dizininden sunucuya bir kez kurun. Kendi yolunuzu, Compose proje adınızı ve proxy'nizi kullanın (backend/.env içindeki PROXY gibi nginx veya traefik):",
       "setupConnect": "Ardından bu satırı backend/.env dosyasına ekleyin ve API ile worker'ı yeniden başlatın. make prod veya scripts/deploy.sh ile yapılan dağıtımlar bağlantıyı bundan sonra korur:",
       "scheduledFor": "Başlangıç {time}",
       "refused": "Güncelleyici reddetti: {reason}",
@@ -5633,7 +5633,7 @@
         },
         "desktop": {
           "title": "Masaüstü uygulaması",
-          "hint": "Bu çalışma alanı bu bilgisayarda çalışır ve AgenticOS masaüstü uygulaması tarafından kurulmuştur. Önce masaüstü uygulamasını güncelleyin, sonra menüsünden Update local workspace… seçin. Yeniden başlatmadan önce veritabanını, dosyaları ve anahtarları yedekler."
+          "hint": "Bu çalışma alanı bu bilgisayarda çalışır ve Inerwork masaüstü uygulaması tarafından kurulmuştur. Önce masaüstü uygulamasını güncelleyin, sonra menüsünden Update local workspace… seçin. Yeniden başlatmadan önce veritabanını, dosyaları ve anahtarları yedekler."
         },
         "pipeline": {
           "title": "Dağıtım hattı",
@@ -6955,7 +6955,7 @@
       "network": "Ağ",
       "notKept": "Kaldırılır",
       "perOrganization": "Kuruluş başına sandbox sayısı",
-      "readFromServiceItself": "Seçilen sandbox sunucusundan okunur ve yalnızca o sunucunun operatör yapılandırmasında değiştirilebilir. Sunucu başka bir makinede çalışabilir. AgenticOS bu ayarları yazmak için bilerek bir uç nokta sağlamaz.",
+      "readFromServiceItself": "Seçilen sandbox sunucusundan okunur ve yalnızca o sunucunun operatör yapılandırmasında değiştirilebilir. Sunucu başka bir makinede çalışabilir. Inerwork bu ayarları yazmak için bilerek bir uç nokta sağlamaz.",
       "runtimesHeading": "Agent'ın isteyebileceği runtime'lar",
       "sandboxdIdleTimeout": "SANDBOXD_IDLE_TIMEOUT",
       "sandboxdMaxSessionsPer": "SANDBOXD_MAX_SESSIONS_PER_TENANT",
@@ -7770,14 +7770,14 @@
       },
       "model_id": {
         "title": "Harici model kimliği",
-        "description": "Bu hesap için inspect_acp_agent tarafından verilen isteğe bağlı tam kimlik. Boş değer programın modelini korur. AgenticOS model profili yerine çalışma zamanı modelini seçer."
+        "description": "Bu hesap için inspect_acp_agent tarafından verilen isteğe bağlı tam kimlik. Boş değer programın modelini korur. Inerwork model profili yerine çalışma zamanı modelini seçer."
       },
       "api_provider": {
         "title": "Kasa anahtarlı sağlayıcı",
         "description": "Yerel çalışma ortamı için isteğe bağlı kasa API anahtarı: Pi anahtar şablonuyla Inception, DeepSeek veya OpenRouter ya da Antigravity Gemini API anahtarı şablonuyla Gemini. Eşleşen yerel şablon ve başlatan üyenin ilgili kasa anahtarına bağımsız erişimi gerekir. Kayıtlı CLI kimlik bilgileri içe aktarılmaz."
       },
       "platform_tools": {
-        "title": "AgenticOS araçları",
+        "title": "Inerwork araçları",
         "description": "Bu özel görüşmenin hazırlanmış araçlarını izinler, onaylar ve bütçeler korunarak dış çalışma ortamına iletir. Güncel Desktop uygulaması gerekir."
       }
     },
@@ -9863,7 +9863,7 @@
     "backendComputerLabel": "Bilgisayar",
     "backendComputerDetail": "Kişinin bilgisayarını kullanır; masaüstü uygulamasında agent başına bir kez onaylanır.",
     "backendComputerConsent": "Her kişi masaüstü uygulamasında bu agent'a ilk mesajında bir klasör ya da Tüm bilgisayarı seçer; seçim agent için hatırlanır. Bu ayar erişim vermez ve kişisel yol saklamaz. Barındırılan bir sohbet bu çalışma alanı için masaüstü uygulamasını kullanmalıdır.",
-    "workflowTablesViaMcp": "Workflow'lar ve Tables, AgenticOS MCP server'ında tool olarak sunulur. MCP servers bölümünden ekleyip Agent'ın ihtiyacı olan tool'ları seçin. Mevcut capability bağlantılarının kayıtlı izinleri korunur.",
+    "workflowTablesViaMcp": "Workflow'lar ve Tables, Inerwork MCP server'ında tool olarak sunulur. MCP servers bölümünden ekleyip Agent'ın ihtiyacı olan tool'ları seçin. Mevcut capability bağlantılarının kayıtlı izinleri korunur.",
     "modelApiFromModel": "Modelin belirlediği {api}",
     "modelApiFromModelHint": "Stav.ai çoğu modeli Chat Completions, bazılarını ise yalnızca Responses üzerinden sunar. Kullanılacak API’yi model belirler.",
     "modelApiFromModelPending": "Kaydedildiğinde modele göre seçilir",
@@ -10017,10 +10017,10 @@
       "agentAsk": "İlk agentımı oluşturmama yardım et. Ne yapmasını istediğimi sor.",
       "hints": {
         "profile": "Yanıtların size uyması için rolünüz ve yaptığınız işler.",
-        "chat": "AgenticOS’a işinizle ilgili istediğinizi sorun.",
+        "chat": "Inerwork’e işinizle ilgili istediğinizi sorun.",
         "routine": "Agentın bir görevi zamanlamaya göre yapmasını sağlayın.",
         "connection": "Kendi hesabınızla e-postanızı, takviminizi veya dosyalarınızı bağlayın.",
-        "agent": "AgenticOS sizinle birlikte agent oluşturur.",
+        "agent": "Inerwork sizinle birlikte agent oluşturur.",
         "publish": "Kullanıcılar onu sohbette ve kanallarda kullanabilsin.",
         "knowledge": "Agentın yanıt verirken yararlanacağı belgeler.",
         "channel": "Slack, Teams, Telegram, Mattermost, Discord veya Matrix, WhatsApp."
@@ -10076,7 +10076,7 @@
       "help": "Gününüze tek bakışta: ajanlarınızın yaptıkları, sizi bekleyenler ve kurulması kalanlar. Sekmeler kendi işiniz, kuruluş ve dağıtım arasında geçiş yapar."
     },
     "discover": {
-      "title": "AgenticOS’u keşfedin",
+      "title": "Inerwork’ü keşfedin",
       "subtitle": "Kendi modellerini kullan, araçlarını bağla ve sohbeti faydalı işe dönüştür.",
       "previous": "Önceki ipuçları",
       "next": "Daha fazla ipucu",
@@ -10095,7 +10095,7 @@
         },
         "mcp": {
           "title": "Claude Code veya Cursor’dan kullanın",
-          "body": "AgenticOS aynı zamanda bir MCP sunucusudur: Claude Code, Codex veya Cursor’ı bağlayarak uygulamadan çıkmadan agent oluşturun, çalıştırın ve sonuçları okuyun.",
+          "body": "Inerwork aynı zamanda bir MCP sunucusudur: Claude Code, Codex veya Cursor’ı bağlayarak uygulamadan çıkmadan agent oluşturun, çalıştırın ve sonuçları okuyun.",
           "cta": "Bir uygulama bağla"
         },
         "subagents": {
@@ -10975,7 +10975,7 @@
     },
     "pageStatus": "Durum",
     "morePageActions": "Diğer sayfa işlemleri",
-    "appSession": "{platform} {version} için AgenticOS",
+    "appSession": "{platform} {version} için Inerwork",
     "pushOn": "Push",
     "pushOnHint": "Bu cihaz push bildirimleri alır",
     "finishSetup": {
@@ -11572,7 +11572,7 @@
         "body": "API key’leri ve diğer kimlik bilgileri burada, depolama sırasında şifrelenerek saklanır. Agent’lar ihtiyaç duydukları araçlara erişmek için kullanır; saklanan bir secret değeri yeniden kimseye gösterilmez."
       },
       "welcome": {
-        "title": "AgenticOS’e hoş geldiniz",
+        "title": "Inerwork’e hoş geldiniz",
         "body": "Ekibiniz burada AI agent’larını oluşturur, çalıştırır ve yönetir. Her bölümü gezip dikkat etmeniz gereken noktaları göstereceğiz. Tur yaklaşık bir dakika sürer; istediğiniz zaman kapatabilirsiniz."
       },
       "workspaces-browser": {
@@ -11828,8 +11828,8 @@
         "body": "Bu log belirli bir eşiği aştığında kişilere bildirim gönderen kurallar: eşleşen satır sayısı, süre ve bildirimi alacak kişiler. Workflow’u düzenleyebilen herkes bu kuralları ekleyebilir, değiştirebilir veya silebilir."
       },
       "org-public-attribution": {
-        "title": "Paylaşılan sayfalarda AgenticOS",
-        "body": "Herkese açık uygulama, pano ve raporlarda yüzen bir AgenticOS rozeti ve GitHub bağlantısı; paylaşılan konuşmaların altında aynı rozeti gösterin."
+        "title": "Paylaşılan sayfalarda Inerwork",
+        "body": "Herkese açık uygulama, pano ve raporlarda yüzen bir Inerwork rozeti ve GitHub bağlantısı; paylaşılan konuşmaların altında aynı rozeti gösterin."
       },
       "org-rooms": {
         "title": "Odalar",
@@ -11869,7 +11869,7 @@
       },
       "org-proactivity-model": {
         "title": "Proactivity modelini seçin",
-        "body": "Bir provider, model ve vault key’i seçip model profilini ekleyin. Profil oluşturulunca hemen kaydedilir; Kaydet, bunu gece önerilerine uygular. Öneriler bu modeli AgenticOS başlangıç agent’ından bağımsız olarak kullanır. İzleme seçilen ajanın modelini kullanır."
+        "body": "Bir provider, model ve vault key’i seçip model profilini ekleyin. Profil oluşturulunca hemen kaydedilir; Kaydet, bunu gece önerilerine uygular. Öneriler bu modeli Inerwork başlangıç agent’ından bağımsız olarak kullanır. İzleme seçilen ajanın modelini kullanır."
       },
       "org-proactivity": {
         "title": "Asistan önerileri ve izleme",
@@ -12256,11 +12256,11 @@
         "computerUseLocal": "Yerel bilgisayar",
         "skills": {
           "title": "Skill'lerim ve talimatlarım",
-          "help": "Bu chat'te AgenticOS için yerel skill kaynaklarını seçin. Dosyalar bilgisayarınızda kalır; yüklenen skill ve talimat metni sunucunuz üzerinden Agent'ın yapılandırılmış modeline ulaşır. Yeni chat'lerde kapalıdır. Yerel kodlama Agent'ları kendi yapılandırmalarını kullanır.",
+          "help": "Bu chat'te Inerwork için yerel skill kaynaklarını seçin. Dosyalar bilgisayarınızda kalır; yüklenen skill ve talimat metni sunucunuz üzerinden Agent'ın yapılandırılmış modeline ulaşır. Yeni chat'lerde kapalıdır. Yerel kodlama Agent'ları kendi yapılandırmalarını kullanır.",
           "count": "{count, plural, one {# skill} other {# skill}}",
           "hidden": "{count, plural, one {Aynı adlı daha önceki klasördeki bir skill nedeniyle # skill gizlendi} other {Aynı adlı daha önceki klasörlerdeki skill'ler nedeniyle # skill gizlendi}}.",
           "on": "Bu chat etkin yerel skill'leri yükleyebilir ve genel talimatlarınızı, ardından projenin AGENTS.md ve CLAUDE.md hiyerarşisini izler.",
-          "off": "Kapalı: AgenticOS yerel skill'lerinizi veya talimatlarınızı yüklemez."
+          "off": "Kapalı: Inerwork yerel skill'lerinizi veya talimatlarınızı yüklemez."
         },
         "coding": {
           "title": "Kodlama Agent'ı",
@@ -12291,7 +12291,7 @@
         "primaryRuntime": "Konuşma çalışma ortamı",
         "nativeClaude": "Claude Agent · bu bilgisayar",
         "nativeCodex": "Codex · bu bilgisayar",
-        "primaryRuntimeHelp": "Seçilen ortam kendi CLI oturumu ve model ayarlarıyla yanıt verir. AgenticOS araç izinleri ve onayları geçerlidir. Yalnızca metin; model ayarı geçersiz kılmalarını, Code Mode, inceleyicileri ve platform sıkıştırmasını kapatın. Yerel kullanım fiyatlandırılmaz.",
+        "primaryRuntimeHelp": "Seçilen ortam kendi CLI oturumu ve model ayarlarıyla yanıt verir. Inerwork araç izinleri ve onayları geçerlidir. Yalnızca metin; model ayarı geçersiz kılmalarını, Code Mode, inceleyicileri ve platform sıkıştırmasını kapatın. Yerel kullanım fiyatlandırılmaz.",
         "primaryRuntimeAccess": "Çalışma ortamı araç erişimi",
         "primaryRuntimeEdit": "Ajan ilkelerine uygun değişikliklere izin ver",
         "primaryRuntimeModel": "Yerel model kimliği (isteğe bağlı)",
@@ -13349,7 +13349,7 @@
       "savedUnchanged": "App'te zaten tam olarak bu sürüm var",
       "savedBadge": "Kaydedildi · v{version}",
       "openApp": "Aç",
-      "openInConsole": "AgenticOS'ta gösteriliyor",
+      "openInConsole": "Inerwork'te gösteriliyor",
       "followUpLabel": "Çizimden bir takip mesajı",
       "followUpAsks": "Çizim bunu mesaj olarak göndermek istiyor:",
       "followUpSend": "Gönder",
@@ -13591,7 +13591,7 @@
       "setup": {
         "agentAsk": "Şunu yapan bir Agent oluştur: {request}",
         "take": {
-          "agent": "AgenticOS ile oluştur",
+          "agent": "Inerwork ile oluştur",
           "routine": "Kur",
           "connection": "Bağla"
         }
@@ -13608,7 +13608,7 @@
       "notNow": "Şimdi değil",
       "take": {
         "routine": "Kur",
-        "agent": "AgenticOS ile oluştur",
+        "agent": "Inerwork ile oluştur",
         "profile": "Profilime kaydet",
         "role_pack": "Bu rutinleri ekle",
         "finding": "Tamamlandı",
@@ -13620,7 +13620,7 @@
     },
     "turnLost": "Agent yanıt veremeden durdu - onu çalıştıran server kapandı.",
     "turnLostAskAgain": "Yeniden sor",
-    "waitingForComputer": "Bilgisayarınız bekleniyor. AgenticOS app'ini açın; run kaldığı yerden devam eder…",
+    "waitingForComputer": "Bilgisayarınız bekleniyor. Inerwork app'ini açın; run kaldığı yerden devam eder…",
     "browserShownInPanel": "{host} browser panelinde açık",
     "browserOpenPanel": "Chat'in yanında aç",
     "browserResize": "Yan paneli yeniden boyutlandır",
@@ -14428,7 +14428,7 @@
     "whoseAccountEachParse": "Her ayrıştırmanın ücretinin hangi hesaba yansıyacağı.",
     "checkingEndpointModels": "Bu uç noktada hangi embedding modellerinin sunulduğu sorgulanıyor…",
     "endpointModelsUnconfirmed": "Bu uç noktaya hangi modelleri sunduğu sorulamadığından tüm OpenRouter modelleri listeleniyor. Sunulmayan bir model ilk yüklemede hata verir.",
-    "endpointServesNoModel": "Bu uç nokta AgenticOS’un sunduğu embedding modellerinden hiçbirini sunmuyor. Uç noktayı boş bırakın veya başka provider seçin.",
+    "endpointServesNoModel": "Bu uç nokta Inerwork’ün sunduğu embedding modellerinden hiçbirini sunmuyor. Uç noktayı boş bırakın veya başka provider seçin.",
     "endpointLacksCollectionModel": "Bu uç nokta koleksiyonun vektörlerinin oluşturulduğu {model} modelini sunmuyor. Uç noktayı boş bırakın veya bu modeli sunan birini seçin.",
     "connectionActive": "Etkin",
     "serviceConnectionsHint": "Bir kez kaydedilip koleksiyon başına seçilen uç noktalar: gömme üreten bir Ollama, kasa anahtarlı OpenAI uyumlu bir ağ geçidi, LiteParse için bir OCR yan hizmeti.",
@@ -15243,9 +15243,9 @@
         "catalogUnavailable": "Konuşma modelleri yüklenemedi. Sağlayıcıyı değiştirmeden önce tekrar deneyin."
       }
     },
-    "publicAttribution": "Paylaşılan sayfalarda AgenticOS",
-    "publicAttributionDescription": "Herkese açık uygulama, pano ve raporlarda yüzen bir AgenticOS rozeti ve GitHub bağlantısı; paylaşılan konuşmaların altında aynı rozeti gösterin.",
-    "publicAttributionHint": "Varsayılan olarak açık. Bu kuruluşun herkese açık bağlantılarında AgenticOS markalamasını gizlemek için kapatın.",
+    "publicAttribution": "Paylaşılan sayfalarda Inerwork",
+    "publicAttributionDescription": "Herkese açık uygulama, pano ve raporlarda yüzen bir Inerwork rozeti ve GitHub bağlantısı; paylaşılan konuşmaların altında aynı rozeti gösterin.",
+    "publicAttributionHint": "Varsayılan olarak açık. Bu kuruluşun herkese açık bağlantılarında Inerwork markalamasını gizlemek için kapatın.",
     "publicAttributionSaved": "Paylaşılan sayfa markalaması kaydedildi",
     "publicAttributionFailed": "Paylaşılan sayfa markalaması güncellenemedi",
     "publicLiveData": "Canlı verili herkese açık sayfalar",
@@ -15288,7 +15288,7 @@
           "what": "Tamamlanan bir sohbeti okuyarak kalıcı bilgileri, tercihleri ve kararları sohbetin kapsamına kaydeder. Kapalıyken veya modeli yokken çalışmaz."
         }
       },
-      "starterAgentMissing": "Bu rol şu anda çalışmıyor: kayıt için kullandığı AgenticOS başlangıç temsilcisi eksik, yayınlanmamış veya yeniden adlandırılmış. agenticos adıyla yeniden yayınlayın."
+      "starterAgentMissing": "Bu rol şu anda çalışmıyor: kayıt için kullandığı Inerwork başlangıç temsilcisi eksik, yayınlanmamış veya yeniden adlandırılmış. agenticos adıyla yeniden yayınlayın."
     },
     "proactive": {
       "budgetHint": "Her üye için aylık arka plan çalışma bütçesi.",
@@ -15623,6 +15623,7 @@
     "reverseEngineerServiceCompete": "Bizimle rekabet etmek amacıyla Hizmetin tersine mühendisliğini yapmak;",
     "savePreferences": "Tercihleri kaydet",
     "seeAlso": "Ayrıca bakın",
+    "sourceAndLicences": "Kaynak kodu ve lisanslar",
     "sendTransactionalEmailAccount": "Hesap, faturalandırma ve güvenlik uyarıları gibi işlemsel e-postalar göndermek;",
     "serviceDescription": "{appName}, sohbet agentları, retrieval augmented generation (RAG) ve ilgili geliştirici araçları dahil, AI destekli üretkenlik yazılımları sunar. Özellikler sürekli gelişir; işlev ekleyebilir, değiştirebilir veya kaldırabiliriz.",
     "serviceIsnAposT": "Hizmet 16 yaşından küçük çocuklara yönelik değildir. Onlardan bilerek bilgi toplamayız.",
@@ -15792,7 +15793,7 @@
     },
     "changeFailed": "Desktop app değişikliği uygulayamadı.",
     "blobby": {
-      "label": "Blobby. Taşımak için sürükleyin, el sallaması için tıklayın, console'u açmak için çift tıklayın, menüsü için sağ tıklayın.",
+      "label": "Iner. Taşımak için sürükleyin, el sallaması için tıklayın, console'u açmak için çift tıklayın, menüsü için sağ tıklayın.",
       "newChat": "Yeni chat",
       "signedOut": "Console'da oturum açın; size haber vermeye devam edeyim.",
       "approvals": "{count, plural, =1 {Onayınızı bekleyen bir istek var} other {Onayınızı bekleyen # istek var}}",
@@ -15845,14 +15846,14 @@
       "dropHere": "Buraya bırakın; onunla yeni bir chat başlatayım."
     },
     "settings": {
-      "onlyInApp": "Bu ayarlar AgenticOS desktop app'ine aittir.",
-      "onlyInAppHint": "Blobby'yi, pencereyi ve genel kısayolları yapılandırmak için desktop app'te console'u açın.",
+      "onlyInApp": "Bu ayarlar Inerwork desktop app'ine aittir.",
+      "onlyInAppHint": "Iner'i, pencereyi ve genel kısayolları yapılandırmak için desktop app'te console'u açın.",
       "aboutTheApp": "Desktop app hakkında",
       "unreadable": "Desktop app ayarlarını bildirmedi. Yeniden başlatın veya bu console'dan eskiyse güncelleyin.",
       "blobby": {
         "title": "Masaüstünüzde",
         "description": "İstediğiniz yere sürükleyin. El sallaması için tıklayın, console'u açmak için çift tıklayın, menüsü için sağ tıklayın.",
-        "shown": "Blobby'yi göster",
+        "shown": "Iner'i göster",
         "shownHint": "Her pencerenin ve masaüstünün üstünde kalır.",
         "who": "Kim olsun?",
         "whoHint": "Karakterlerden biri, Agent'larınızdan birinin yüzü veya kendi seçtiğiniz bir yüz.",
@@ -15885,11 +15886,11 @@
         "description": "Console'un stilini ve temasını Profil, Görünüm bölümünden ayarlayın.",
         "launch_at_login": {
           "label": "Oturum açınca aç",
-          "hint": "Bu bilgisayarda oturum açtığınızda AgenticOS'u başlat."
+          "hint": "Bu bilgisayarda oturum açtığınızda Inerwork'ü başlat."
         },
         "keep_running": {
           "label": "Pencere kapalıyken çalışmaya devam et",
-          "hint": "Blobby, Quick Ask ve bildirimler çalışmaya devam eder; app menü çubuğunda veya sistem tepsisinde kalır."
+          "hint": "Iner, Quick Ask ve bildirimler çalışmaya devam eder; app menü çubuğunda veya sistem tepsisinde kalır."
         },
         "badge": {
           "label": "Bekleyenleri say",
@@ -15901,8 +15902,8 @@
         "title": "Genel kısayollar",
         "description": "Bir alana tıklayın, ardından değiştirici tuşları basılı tutup bir tuşa basın. Esc iptal eder; kombinasyonda en az bir değiştirici tuş bulunmalıdır.",
         "open_console": {
-          "label": "AgenticOS'u aç",
-          "hint": "Ana AgenticOS penceresini öne getir."
+          "label": "Inerwork'ü aç",
+          "hint": "Ana Inerwork penceresini öne getir."
         },
         "quick_ask": {
           "label": "Quick Ask",
@@ -15972,8 +15973,8 @@
       },
       "agents": {
         "title": "Bu bilgisayardaki kodlama Agent'ları",
-        "description": "Burada Claude Code ve Codex yüklü. Her Agent kendi oturum açma bilgilerini kullanır: AgenticOS komutunu Terminal'de açar, kimlik bilgilerini hiçbir zaman okumaz veya kopyalamaz.",
-        "installHint": "AgenticOS {name} için kurulumu hazırlayabilir. Geliştirici araçlarına gerek yoktur.",
+        "description": "Burada Claude Code ve Codex yüklü. Her Agent kendi oturum açma bilgilerini kullanır: Inerwork komutunu Terminal'de açar, kimlik bilgilerini hiçbir zaman okumaz veya kopyalamaz.",
+        "installHint": "Inerwork {name} için kurulumu hazırlayabilir. Geliştirici araçlarına gerek yoktur.",
         "notInstalled": "Yüklü değil",
         "signedIn": "Oturum açık",
         "signedOut": "Oturum kapalı",
@@ -15982,7 +15983,7 @@
         "signInNamed": "{name} için oturum aç",
         "signOut": "Oturumu kapat",
         "signOutNamed": "{name} oturumunu kapat",
-        "terminalNote": "Giriş için bir tarayıcı penceresi açılır. AgenticOS, kodlama agent’ınızın kimlik bilgilerini asla okumaz veya saklamaz.",
+        "terminalNote": "Giriş için bir tarayıcı penceresi açılır. Inerwork, kodlama agent’ınızın kimlik bilgilerini asla okumaz veya saklamaz.",
         "prepare": "Kur",
         "prepareNamed": "{name} kurulumunu yap",
         "preparing": "Hazırlanıyor…",
@@ -15990,7 +15991,7 @@
       },
       "externalAgents": {
         "title": "Harici ACP ajanları",
-        "description": "Bu bilgisayarda görevler için kurulu bir ACP programı kaydedin. Kendi oturumunu ve modelini kullanır, dosyaları değiştirebilir ve komut çalıştırabilir; AgenticOS dışında ücret oluşturabilir.",
+        "description": "Bu bilgisayarda görevler için kurulu bir ACP programı kaydedin. Kendi oturumunu ve modelini kullanır, dosyaları değiştirebilir ve komut çalıştırabilir; Inerwork dışında ücret oluşturabilir.",
         "id": "Ajan kimliği",
         "name": "Görünen ad",
         "program": "Çalıştırılabilir dosyanın mutlak yolu",
@@ -16004,11 +16005,11 @@
         "custom": "Özel ACP programı",
         "antigravityHelp": "Mutlak agy yolunu ve acp argümanını kullanın. Kişisel Google oturumu zorunludur; uygulama ortamından gelen Gemini API anahtarları kaldırılır. Önce agy acp --login çalıştırın. Builder içinde bu kimliği Harici ACP ajanında kullanın; inspect_acp_agent hesabın modellerini okur. Bu, görev devretmedir. Gerçek hesap uygunluğu ve plan limitleri henüz doğrulanmalıdır.",
         "antigravityApi": "Antigravity · Gemini API anahtarı",
-        "antigravityKeyHelp": "Mutlak agy yolunu ve acp argümanını kullanın. Bir çalıştırma, kasadan seçilen Gemini anahtarını, yoksa Masaüstü'nün devraldığı GEMINI_API_KEY'i gemini-api-key oturumuyla kullanır; anahtar yoksa başlatma reddedilir ve kayıtlı Google oturumuna asla geçilmez. Google AI aboneliği değil, Gemini API fiyatları ve şartları geçerlidir; kullanım AgenticOS'ta fiyatlandırılmaz.",
-        "antigravityRisk": "Google Ek Şartları (bölüm 6), tüketici oturumunun üçüncü taraf araçlarla kullanılmasını kısıtlar ve Google ihlal saydığı hesapları sınırlayabilir veya askıya alabilir. Bu şablonu AgenticOS ajanlarıyla kullanmanın riski size aittir; Gemini API anahtarı şablonu bu riski taşımaz.",
+        "antigravityKeyHelp": "Mutlak agy yolunu ve acp argümanını kullanın. Bir çalıştırma, kasadan seçilen Gemini anahtarını, yoksa Masaüstü'nün devraldığı GEMINI_API_KEY'i gemini-api-key oturumuyla kullanır; anahtar yoksa başlatma reddedilir ve kayıtlı Google oturumuna asla geçilmez. Google AI aboneliği değil, Gemini API fiyatları ve şartları geçerlidir; kullanım Inerwork'te fiyatlandırılmaz.",
+        "antigravityRisk": "Google Ek Şartları (bölüm 6), tüketici oturumunun üçüncü taraf araçlarla kullanılmasını kısıtlar ve Google ihlal saydığı hesapları sınırlayabilir veya askıya alabilir. Bu şablonu Inerwork ajanlarıyla kullanmanın riski size aittir; Gemini API anahtarı şablonu bu riski taşımaz.",
         "antigravityRiskAccept": "Google hesabımın sınırlanabileceğini veya askıya alınabileceğini anlıyorum ve bu riski kabul ediyorum.",
-        "opencodeHelp": "Kurulu opencode programını acp argümanıyla kaydedin. Sağlayıcıları opencode auth login veya TUI içinde /connect ile bağlayın. inspect_acp_agent gecikmeli güncellemeler dahil mevcut model listesini okur. Özel uç noktaları OpenCode içinde yapılandırın; AgenticOS kasa anahtarlarını kopyalamaz veya program dosyalarını değiştirmez. Modeller ücretsiz erişim, abonelik veya API bakiyesi kullanabilir.",
-        "opencodeGoHelp": "Yalnızca yazılım görevleri. Go anahtarını OpenCode içinde özellikle opencode-go sağlayıcısına bağlayın ve inspect_acp_agent içinden tam opencode-go/model kimliğini seçin. Diğer birincil model ad alanları reddedilir. Go Extra Usage, Console bakiyesi harcayabilir; OpenCode yardımcı modelleri başka ücretler oluşturabilir. Bu ayarları ayrıca kontrol edin. AgenticOS çalışma zamanı kullanımını fiyatlandırmaz.",
+        "opencodeHelp": "Kurulu opencode programını acp argümanıyla kaydedin. Sağlayıcıları opencode auth login veya TUI içinde /connect ile bağlayın. inspect_acp_agent gecikmeli güncellemeler dahil mevcut model listesini okur. Özel uç noktaları OpenCode içinde yapılandırın; Inerwork kasa anahtarlarını kopyalamaz veya program dosyalarını değiştirmez. Modeller ücretsiz erişim, abonelik veya API bakiyesi kullanabilir.",
+        "opencodeGoHelp": "Yalnızca yazılım görevleri. Go anahtarını OpenCode içinde özellikle opencode-go sağlayıcısına bağlayın ve inspect_acp_agent içinden tam opencode-go/model kimliğini seçin. Diğer birincil model ad alanları reddedilir. Go Extra Usage, Console bakiyesi harcayabilir; OpenCode yardımcı modelleri başka ücretler oluşturabilir. Bu ayarları ayrıca kontrol edin. Inerwork çalışma zamanı kullanımını fiyatlandırmaz.",
         "cursorHelp": "Cursor CLI kurun, agent login çalıştırın ve agent status ile kontrol edin. agent programının mutlak yolunu seçin. Bu şablon CLI hesabını kullanır ve devralınan CURSOR_API_KEY ile CURSOR_AUTH_TOKEN değerlerini kaldırır; API anahtarı kaydını desteklemez. Modeller ve ücretler Cursor hesabınıza bağlıdır. İnsan yanıtı veya plan onayı gereken görevler CLI incelemesi için durur. Hesap değiştirdikten sonra yeniden kaydedin.",
         "clineApi": "Cline API anahtarı",
         "clineHelp": "ACP destekleyen Cline CLI kurun ve mutlak yolunu seçin. Hesap şablonu için önce cline auth çalıştırın; devralınan anahtarlar kaldırılır. Anahtar şablonu Desktop süreç ortamında CLINE_API_KEY gerektirir; anahtar yoksa kayıtlı hesaba geçmeden başlatmayı reddeder. İki şablon da Cline provider seçimini sabitler ve doğrudan --acp başlatır. Kredi, ücretsiz modeller ve ücretler hesabınıza bağlıdır. Kimlik bilgileri değişince yeniden kaydedin.",
@@ -16018,7 +16019,7 @@
         "qwenHelp": "Qwen Code kurun ve qwen içindeki /auth ile Qwen Account with Subscription seçin. Mutlak qwen yolunu belirtin. Şablon ACP authenticate çağırmadan veya token aktarmadan qwen-subscription seçer; devralınan OpenAI anahtar, uç nokta ve model ayarlarını kaldırır. External model ID boş kalsın; abonelik modelini Qwen içinde seçin. Eski CLI sürümleri bu modu desteklemeyebilir. Erişim ve kotalar hesaba bağlıdır. Hesap değişince yeniden kaydedin.",
         "qwenSubscription": "Qwen aboneliği",
         "museApi": "Muse API anahtarı",
-        "hermesHelp": "Belgelenen Hermes ortamındaki Python yürütülebilir dosyasını bağımsız değişkensiz seçin. Desktop kendi ön plan ACP sürecini yönetir ve paylaşılan ağ geçidine bağlanmaz. Her özel görüşmenin ayrı bir Hermes dizini vardır. İlk başlatma bu dizine ait yerel kurulum yönergelerini gösterir. Model/sağlayıcı ayarlarını ve Nous Portal oturumunu orada tamamlayın; başka bir dizini veya belirteç dosyalarını kopyalamayın. Araçlar, API/abonelik seçimi ve ücretler Hermes tarafından yönetilir; AgenticOS kullanımı fiyatlandırmaz.",
+        "hermesHelp": "Belgelenen Hermes ortamındaki Python yürütülebilir dosyasını bağımsız değişkensiz seçin. Desktop kendi ön plan ACP sürecini yönetir ve paylaşılan ağ geçidine bağlanmaz. Her özel görüşmenin ayrı bir Hermes dizini vardır. İlk başlatma bu dizine ait yerel kurulum yönergelerini gösterir. Model/sağlayıcı ayarlarını ve Nous Portal oturumunu orada tamamlayın; başka bir dizini veya belirteç dosyalarını kopyalamayın. Araçlar, API/abonelik seçimi ve ücretler Hermes tarafından yönetilir; Inerwork kullanımı fiyatlandırmaz.",
         "museHelp": "Muse, CLI 1.4.23 ve kendi MSP sunucusuyla sabitlenmiş resmi SDK kullanır. Önce muse ile hesabı ayarlayın. Ortam ve kayıtlı API anahtarları tarayıcı girişinden önceliklidir; durum gerçek kaynağı bildirir. Anahtar modu Desktop ortamında META_API_KEY gerektirir. Araçlar ve uzantılar yerel erişimi korur; maliyet bilinmez.",
         "piHelp": "Pi, kendi hesapları, uzantıları ve modeliyle yerel RPC kullanır. Önce pi çalıştırın, giriş yapın ve sağlayıcı/model seçin. External model ID boş kalmalıdır. Araçlar ve uzantılar tam yerel erişime sahiptir. Desteklenen diyaloglar canlı sohbette görünür; platform araçları veya kasa kimlik bilgileri aktarılmaz. Maliyet bilinmez.",
         "devinHelp": "Devin CLI kurun, devin auth login çalıştırın ve devin auth status denetleyin. Mutlak devin yolunu seçin. Şablon yerel ACP ajanını normal izinlerle başlatır ve sunulan devin-browser yöntemini ister. Ücretler ve kurumsal CLI izni hesaba bağlıdır. --cloud veya bulut görev API çağrısı başlatmaz. External model ID boş kalsın, modeli Devin içinde seçin. Hesap değişince yeniden kaydedin.",
@@ -16074,7 +16075,7 @@
         "selection": "{app} içinden seçim",
         "files": "Finder'dan {count, plural, one {# dosya} other {# dosya}}",
         "clipboard": "Pano",
-        "allow": "AgenticOS'un seçtiklerinizi okumasına izin ver",
+        "allow": "Inerwork'ün seçtiklerinizi okumasına izin ver",
         "attaching": "Seçilen dosyalar ekleniyor",
         "attachFailed": "Seçilen dosyalar eklenemedi; bu nedenle istek gönderilmedi. Dosyaları kaldırıp onlarsız sorabilirsiniz."
       },
@@ -16110,21 +16111,21 @@
       "anAgent": "Bir Agent",
       "approve": "Onayla",
       "reject": "Reddet",
-      "inboxTitle": "AgenticOS",
+      "inboxTitle": "Inerwork",
       "questionBody": "Agent'a yanıt vermek için konuşmayı açın."
     },
     "welcome": {
       "skip": "Şimdilik atla",
       "next": "Devam et",
-      "open": "AgenticOS'u aç",
+      "open": "Inerwork'ü aç",
       "blobby": {
-        "title": "Blobby ile tanışın",
+        "title": "Iner ile tanışın",
         "body": "Masaüstünüzde durur ve Agent'ın size ihtiyacı olduğunda haber verir. Kim olacağını seçin; daha sonra onu Agent'larınızdan biri yapabilirsiniz."
       },
       "shortcuts": {
         "title": "Her yerde çalışan kısayollar",
         "body": "Öndeki uygulama hangisi olursa olsun çalışırlar.",
-        "open_console": "AgenticOS'u aç",
+        "open_console": "Inerwork'ü aç",
         "quick_ask": "İstediğiniz Agent'a sorun",
         "screenshot_chat": "Ekran görüntüsünü yeni chat'e ekle",
         "off": "Kapalı",
@@ -16135,13 +16136,13 @@
       "loop": {
         "title": "Gelişmelerden haberdar olun",
         "body": "Onay istekleri bildirim olarak gelir. Çoğunu oradan yanıtlamak için Ayarlar → Masaüstü uygulaması bölümünde önizlemeleri açın.",
-        "login": "Oturum açıldığında AgenticOS'u aç",
+        "login": "Oturum açıldığında Inerwork'ü aç",
         "keepRunning": "Pencere kapalıyken çalışmaya devam et",
         "test": "Bildirimler",
-        "testHint": "AgenticOS'un size bildirim göndermesine bilgisayarınız bir kez izin ister.",
+        "testHint": "Inerwork'ün size bildirim göndermesine bilgisayarınız bir kez izin ister.",
         "send": "Test bildirimi gönder",
         "sent": "Gönderildi",
-        "testTitle": "AgenticOS",
+        "testTitle": "Inerwork",
         "testBody": "Agent'larınız size buradan ulaşacak."
       },
       "done": {
@@ -16157,7 +16158,7 @@
       "askAdmin": "Bir kuruluş yöneticisinden bu kuruluş için model ayarlamasını isteyin.",
       "askAgentAdmin": "Bir kuruluş yöneticisinden kullanabileceğiniz bir ajanı yayımlamasını veya sizinle paylaşmasını isteyin.",
       "permissionNote": "Bu denetimler ekran, ses veya panoyu kaydetmez. İzinler isteğe bağlıdır ve yalnızca tıkladığınızda istenir.",
-      "screenCaptureDenied": "macOS, çalışmakta olan bu app'e ekran erişimi vermedi. AgenticOS Sistem Ayarları'nda zaten etkinse bu app kopyasından çıkıp yeniden açın ve yenileyin. Yüklü başka bir kopyanın izinleri farklı olabilir.",
+      "screenCaptureDenied": "macOS, çalışmakta olan bu app'e ekran erişimi vermedi. Inerwork Sistem Ayarları'nda zaten etkinse bu app kopyasından çıkıp yeniden açın ve yenileyin. Yüklü başka bir kopyanın izinleri farklı olabilir.",
       "retryScreenshot": "Ekran görüntüsünü yeniden dene",
       "welcome": "Bu desktop'ın bağlantısını tamamlayın",
       "welcomeHint": "Kullanmak istediğiniz desktop özelliklerini etkinleştirin. İsteğe bağlı adımları daha sonra tamamlayabilirsiniz.",
@@ -16209,7 +16210,7 @@
       "unmuteAll": "{count, plural, one {# konuşmanın sesini aç} other {# konuşmanın sesini aç}}",
       "mute": "Bu konuşmanın bildirimlerini sessize al",
       "unmute": "Bu konuşmanın bildirimlerinin sesini aç",
-      "privateTitle": "AgenticOS etkinliği",
+      "privateTitle": "Inerwork etkinliği",
       "privateApproval": "Bir Agent onayınızı bekliyor. İncelemek için app'i açın.",
       "privateQuestion": "Bir Agent yanıtınızı bekliyor.",
       "privateFailed": "Bir görev başarısız oldu. Ayrıntılar için app'i açın.",
@@ -16222,7 +16223,7 @@
       "agent": "Agent"
     },
     "onlyInApp": {
-      "title": "Bu, AgenticOS masaüstü uygulamasında açılır.",
+      "title": "Bu, Inerwork masaüstü uygulamasında açılır.",
       "hint": "Kullanmak için bilgisayarınızdaki masaüstü uygulamasını açın; tarayıcıda burada gösterilecek bir şey yok."
     }
   },
@@ -16610,13 +16611,13 @@
     "dropboxRedirectUri": "Yönlendirme URI’si",
     "dropboxRedirectUriCopy": "Yönlendirme URI’sini kopyala",
     "dropboxRedirectUriHelp": "Bu adresi Dropbox App Console’da OAuth 2, Redirect URIs altına tam olarak gösterildiği gibi ekleyin. Dropbox yalnızca orada kayıtlı bir adrese yönlendirir.",
-    "dropboxRedirectUriHttp": "Dropbox bir http adresini yalnızca localhost için kabul eder. AgenticOS’u https üzerinden sunun veya bunun yerine bir refresh token yapıştırın.",
+    "dropboxRedirectUriHttp": "Dropbox bir http adresini yalnızca localhost için kabul eder. Inerwork’ü https üzerinden sunun veya bunun yerine bir refresh token yapıştırın.",
     "dropboxRefused": "Dropbox app key, app secret veya yetkilendirmeyi reddetti. Bunları Dropbox App Console’daki uygulamanın Settings sekmesinde kontrol edin.",
     "dropboxRefusedRetype": "Dropbox app key, app secret veya yetkilendirmeyi reddetti. App key’i kontrol edin ve app secret’ı yeniden yazın.",
     "dropboxUnreachable": "Yetkilendirmeyi tamamlamak için Dropbox’a ulaşılamadı. Baştan başlayın.",
     "dropboxPreviousKept": "Önceki Dropbox yetkilendirmesi geçerli bırakıldı, çünkü buradaki başka bir kimlik bilgisi onu kullanıyor.",
-    "dropboxPreviousRevoking": "AgenticOS, Dropbox’tan önceki yetkilendirmeyi iptal etmesini istiyor. Dropbox bunu onaylamazsa bu kuruluşun yöneticilerine, yetkilendirmeyi Dropbox’ta sonlandırmaları bildirilir.",
-    "secretDeletedDropbox": "Secret silindi. Onu kullanan her agent bir sonraki run’ında başarısız olur. AgenticOS, buradaki başka bir kimlik bilgisi kullanmıyorsa Dropbox’tan bu yetkilendirmeyi iptal etmesini ister."
+    "dropboxPreviousRevoking": "Inerwork, Dropbox’tan önceki yetkilendirmeyi iptal etmesini istiyor. Dropbox bunu onaylamazsa bu kuruluşun yöneticilerine, yetkilendirmeyi Dropbox’ta sonlandırmaları bildirilir.",
+    "secretDeletedDropbox": "Secret silindi. Onu kullanan her agent bir sonraki run’ında başarısız olur. Inerwork, buradaki başka bir kimlik bilgisi kullanmıyorsa Dropbox’tan bu yetkilendirmeyi iptal etmesini ister."
   },
   "portals": {
     "backToServices": "Hizmetlere dön",
@@ -16869,8 +16870,8 @@
     "settings": {},
     "addPhone": {
       "title": "Telefon ekle",
-      "description": "Bir kodu tarayarak AgenticOS app'inde kendi hesabınızla oturum açın. Kod bir dakika boyunca geçerlidir ve bir kez kullanılabilir.",
-      "step1": "Telefonunuza AgenticOS'u yükleyip açın.",
+      "description": "Bir kodu tarayarak Inerwork app'inde kendi hesabınızla oturum açın. Kod bir dakika boyunca geçerlidir ve bir kez kullanılabilir.",
+      "step1": "Telefonunuza Inerwork'ü yükleyip açın.",
       "step2": "Kod Tara'yı seçin veya telefonun kamerasını buraya tutun.",
       "step3": "Kodu tarayıp telefonda hesabınızı onaylayın.",
       "show": "Kod göster",
@@ -16878,7 +16879,7 @@
       "expiresIn": "{seconds, plural, =1 {1 saniye daha geçerli} other {# saniye daha geçerli}}",
       "expired": "Bu kodun süresi doldu.",
       "failed": "Kod oluşturulamadı. Yeniden deneyin.",
-      "qrLabel": "AgenticOS app'inde sizin adınıza oturum açan kod"
+      "qrLabel": "Inerwork app'inde sizin adınıza oturum açan kod"
     },
     "pair": {
       "failed": "Bu kod artık çalışmıyor",
@@ -16895,9 +16896,9 @@
       "approve": "Onayla",
       "reject": "Reddet",
       "runTitle": "{agent} çalışıyor",
-      "runBody": "AgenticOS'ta izlemek için dokunun.",
+      "runBody": "Inerwork'te izlemek için dokunun.",
       "questionTitle": "{agent} size bir soru soruyor",
-      "questionBody": "AgenticOS'ta yanıtlamak için dokunun.",
+      "questionBody": "Inerwork'te yanıtlamak için dokunun.",
       "callTitle": "{agent} ile çağrıdasınız",
       "callBody": "Çağrıya dönmek için dokunun.",
       "callAsking": "Size bir şey soruyor - yanıtlamak için dokunun.",
@@ -16910,7 +16911,7 @@
     },
     "setup": {
       "title": "Bu telefonun kurulumunu tamamlayın",
-      "welcome": "AgenticOS'u başka yerde zaten kullanıyor olsanız bile bu bağlantıyı inceleyin. İsteğe bağlı ayarları daha sonra tamamlayabilirsiniz.",
+      "welcome": "Inerwork'ü başka yerde zaten kullanıyor olsanız bile bu bağlantıyı inceleyin. İsteğe bağlı ayarları daha sonra tamamlayabilirsiniz.",
       "hint": "Bu server'daki hesabınız ve bu telefonun ayarları.",
       "account": "Oturum açılmış hesap",
       "agent": "Kullanabileceğiniz bir Agent",
@@ -17074,7 +17075,7 @@
     "openBuilder": "Agent Builder’da aç",
     "suggestions": {
       "title": "Otomatik öneriler",
-      "description": "AgenticOS’un senin için otomatik öneriler hazırlayıp hazırlamayacağını seç. Önerileri Gelen Kutusunda incele ve kapattıklarını geri getir.",
+      "description": "Inerwork’ün senin için otomatik öneriler hazırlayıp hazırlamayacağını seç. Önerileri Gelen Kutusunda incele ve kapattıklarını geri getir.",
       "forMe": "Bana yönelik gece önerileri",
       "orgOff": "Kuruluşunuzda gece önerileri kapalı olduğundan henüz öneri oluşturulmadı.",
       "turnedOn": "Gece önerileri sizin için açıldı",
@@ -17435,14 +17436,14 @@
     "toDock": "Dock’a sabitle",
     "toTray": "System tray’e sabitle",
     "unpin": "Sabitlemeyi kaldır",
-    "dockHint": "Bu agent’la yeni sohbet başlatmak için Dock’taki AgenticOS simgesine sağ tıklayın.",
-    "trayHint": "AgenticOS tray menüsünden bu agent’la yeni sohbet başlatın.",
+    "dockHint": "Bu agent’la yeni sohbet başlatmak için Dock’taki Inerwork simgesine sağ tıklayın.",
+    "trayHint": "Inerwork tray menüsünden bu agent’la yeni sohbet başlatın.",
     "toHomeScreen": "Ana ekrana ekle",
     "onHomeScreen": "Ana ekranda. Yeni sohbet başlatmak için dokunun.",
-    "inLongPress": "Başlatıcınız sabitlemeyi desteklemiyor; bu nedenle AgenticOS simgesine uzun basınca açılan listede bulunuyor.",
+    "inLongPress": "Başlatıcınız sabitlemeyi desteklemiyor; bu nedenle Inerwork simgesine uzun basınca açılan listede bulunuyor.",
     "failed": "Agent ana ekrana eklenemedi.",
     "toWidget": "Widget’a sabitle",
-    "inWidget": "Sabitlendi. Ana ekranınıza Pinned agents widget’ını ekleyin. Agent ayrıca AgenticOS simgesinin menüsünde ve Shortcuts’ta bulunur."
+    "inWidget": "Sabitlendi. Ana ekranınıza Pinned agents widget’ını ekleyin. Agent ayrıca Inerwork simgesinin menüsünde ve Shortcuts’ta bulunur."
   },
   "capabilityChoices": {
     "computer_use": {
@@ -17560,7 +17561,7 @@
   },
   "mcpConnect": {
     "title": "MCP client bağla",
-    "why": "AgenticOS’u Claude Code, Codex, Cursor veya herhangi bir MCP istemcisinden kullanın.",
+    "why": "Inerwork’ü Claude Code, Codex, Cursor veya herhangi bir MCP istemcisinden kullanın.",
     "docs": "MCP server'ın yapabilecekleri",
     "serverUrl": "Server URL'si",
     "client": "MCP client",
@@ -17570,7 +17571,7 @@
     "keyHint": "Browser açamayan client'lar için. Yukarıdan bir key oluşturup client ortamında AGENTICOS_API_KEY olarak ayarlayın.",
     "note": {
       "claude-code": {
-        "browser": "Bu komutu çalıştırın, ardından Claude Code'da /mcp yazıp oturum açmak için agenticos'u seçin.",
+        "browser": "Bu komutu çalıştırın, ardından Claude Code'da /mcp yazıp oturum açmak için inerwork'ü seçin.",
         "key": "Shell'de AGENTICOS_API_KEY ayarlanmış olarak bu komutu çalıştırın."
       },
       "codex": {
@@ -17578,7 +17579,7 @@
         "key": "Codex key'i ortamındaki AGENTICOS_API_KEY değişkeninden okur."
       },
       "claude-desktop": {
-        "browser": "Claude'da (desktop veya claude.ai) Ayarlar → Bağlayıcılar → Özel bağlayıcı ekle'yi açın, AgenticOS adını verip server URL'sini yapıştırın. Claude bu console üzerinden oturum açar. URL'ye HTTPS üzerinden internetten erişilebilmelidir.",
+        "browser": "Claude'da (desktop veya claude.ai) Ayarlar → Bağlayıcılar → Özel bağlayıcı ekle'yi açın, Inerwork adını verip server URL'sini yapıştırın. Claude bu console üzerinden oturum açar. URL'ye HTTPS üzerinden internetten erişilebilmelidir.",
         "key": "Claude bağlayıcıları her zaman browser üzerinden oturum açar; bu nedenle burada API key kullanılmaz. “Browser üzerinden” seçeneğine geçin."
       },
       "cursor": {
@@ -17800,7 +17801,7 @@
     "loadFailed": "Kodlama hesapların yüklenemedi",
     "retry": "Tekrar dene",
     "localHelp": "Profilini kullanmak için Coding agent aracında Hesabımla özel bulut görevi seçeneğini seç. Bu bilgisayarda seçeneği yerel CLI oturumunu ve onayladığın klasörü kullanır; yerel kimlik bilgileri bilgisayarında kalır.",
-    "disconnectHelp": "Bağlantıyı kesmek AgenticOS kopyasını kaldırır ve görevlerini durdurur. ChatGPT yetkisini OpenAI ChatGPT Ayarlarından iptal et. Zamanlanmış ve kanal görevleri bu hesapları kullanmaz.",
+    "disconnectHelp": "Bağlantıyı kesmek Inerwork kopyasını kaldırır ve görevlerini durdurur. ChatGPT yetkisini OpenAI ChatGPT Ayarlarından iptal et. Zamanlanmış ve kanal görevleri bu hesapları kullanmaz.",
     "personalAccount": "Kişisel hesap: {label}",
     "continuedSession": "Oturum: {name} · devam ediyor",
     "newSession": "Oturum: {name} · yeni",
@@ -18006,7 +18007,7 @@
     "back": "İlk adımlara dönün",
     "connectTitle": "Yapay zekâyı bağlayıp ilk görevi hazırlayın",
     "connectHint": "Paylaşılan bir sohbet modeli seçin veya bir sağlayıcı ekleyin. Bireysel uygulama aboneliği API kullanımını otomatik olarak kapsamaz. Fiyatı sağlayıcı belirler.",
-    "localPrivacy": "Yerel AgenticOS organizasyonun verilerini bu bilgisayarda tutar. Uzak yapay zekâ modeli gönderilen içeriği yine alır. Yerel modeller ayrıca çalışan uyumlu bir model sunucusu gerektirir.",
+    "localPrivacy": "Yerel Inerwork organizasyonun verilerini bu bilgisayarda tutar. Uzak yapay zekâ modeli gönderilen içeriği yine alır. Yerel modeller ayrıca çalışan uyumlu bir model sunucusu gerektirir.",
     "prepare": "Metin asistanını hazırlayın",
     "preparing": "Hazırlanıyor…",
     "prepareHint": "Organizasyon bütçesi içinde aylık 5 USD sınırı olan paylaşılan bir metin asistanı oluşturur. Hazırlık model çağrısı, sandbox, bilgisayar izni veya harici hesap gerektirmez. İlk görev yanıtı doğrular.",
@@ -18099,7 +18100,7 @@
       "announcementTitle": "Ekibin için bir karşılama mesajı?",
       "announcementGuide": "İsteğe bağlı. Kısa bir karşılama veya yararlı bir bağlantı uygulamanın üstünde görünür. Kaydetmeden önce önizlemeyi görebilirsin.",
       "welcomeMessage": "Ekip duyurusu",
-      "announcementPlaceholder": "Hoş geldin! AgenticOS ile görüşme başlat veya ekibinden yardım iste.",
+      "announcementPlaceholder": "Hoş geldin! Inerwork ile görüşme başlat veya ekibinden yardım iste.",
       "livePreview": "Canlı önizleme",
       "announcementEmpty": "Duyuru gösterilmeyecek.",
       "info": "Bilgi",
@@ -18143,7 +18144,7 @@
         "context": "Bağlamın",
         "task": "İlk görev"
       },
-      "guideName": "AgenticOS",
+      "guideName": "Inerwork",
       "advancedAccess": "E-posta alan adları, başlangıç rolleri ve hesap sınırları ↗",
       "announcementTone": "Duyuru türü",
       "advancedSafetyHint": "Ne zaman onay gerektiğini ve herkese açık bağlantıların canlı verileri nasıl kullandığını belirleyin.",
@@ -28073,7 +28074,7 @@
       "title": "Copilot hesabınızı bağlayın",
       "destination": "GitHub.com Copilot üzerinde {model} için kendi hesabınızı kullanın.",
       "privacy": "Bağlantıyı yalnızca oturum açtığınız web sohbetleri kullanır. Kişisel model bağlantılarından kaldırın; OAuth iznini ayrıca GitHub ayarlarından iptal edin.",
-      "approveOwnCode": "Yalnızca bu AgenticOS penceresindeki kodu onaylayın.",
+      "approveOwnCode": "Yalnızca bu Inerwork penceresindeki kodu onaylayın.",
       "code": "GitHub cihaz kodu",
       "openGitHub": "GitHub cihaz yetkilendirmesini aç",
       "pending": "Henüz onaylanmadı. Yeniden denetlemeden önce {seconds} saniye bekleyin.",
@@ -28447,7 +28448,7 @@
       "hideModels": "Modeller adımını gizle",
       "hideFirstTask": "İlk görev adımını gizle",
       "defaultModel": "Varsayılan sohbet modeli",
-      "defaultModelHint": "Yayımlanmış bir modeli yoksa AgenticOS başlangıç aracısı kullanır.",
+      "defaultModelHint": "Yayımlanmış bir modeli yoksa Inerwork başlangıç aracısı kullanır.",
       "useAgentModel": "Başlangıç aracısının modelini kullan",
       "startAgent": "Şununla sohbet aç",
       "startAgentHint": "Üyeler, erişimleri varsa bu aracıyı açar.",
@@ -29637,7 +29638,7 @@
     "importCompleteHint": "Özel taslaklarınız incelenmeye hazır. Hiçbir şey yayımlanmadı veya çalıştırılmadı.",
     "importTitle": "Ajan içe aktar",
     "mappingHint": "Nelerin oluşturulacağını, yeniden kullanılacağını veya atlanacağını seçin. Mevcut kaynakların üzerine yazılmaz.",
-    "importDescription": "Bir AgenticOS ZIP paketi, YAML veya JSON yapılandırması yükleyin ya da aşağıya bir yapılandırma yapıştırın.",
+    "importDescription": "Bir Inerwork ZIP paketi, YAML veya JSON yapılandırması yükleyin ya da aşağıya bir yapılandırma yapıştırın.",
     "fileTooLarge": "Yapılandırma dosyaları 4 MiB boyutunu aşmamalıdır.",
     "readError": "Dosya okunamadı. Yeniden seçin.",
     "importCounts": "Oluşturulan: {created} · yeniden kullanılan: {reused} · atlanan: {skipped}",

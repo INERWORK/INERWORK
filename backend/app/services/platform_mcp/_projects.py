@@ -281,7 +281,7 @@ def project_mcp_toolset(
     ]
     if not selected:
         return None
-    server = FastMCP("AgenticOS project workspace", mask_error_details=True)
+    server = FastMCP("Inerwork project workspace", mask_error_details=True)
     for tool in selected:
         server.tool(
             tool.function,

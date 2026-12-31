@@ -1,10 +1,10 @@
 ---
-source_sha: "7f549b47ade7"
+source_sha: "427135e20c81"
 ---
 
 # Funciones { #features }
 
-AgenticOS te da lo siguiente.
+Inerwork te da lo siguiente.
 
 ## El código define, la configuración compone { #code-defines-configuration-composes }
 
@@ -75,7 +75,7 @@ agent en marzo* es una pregunta con respuesta.
 
 El spec se exporta como YAML. Haz commit de él, revísalo en un pull request,
 compara dos versiones, restaura una. Es tu archivo, en tu historial de git, en un
-formato que no necesita AgenticOS para leerse.
+formato que no necesita Inerwork para leerse.
 
 La importación va en sentido contrario, así que un spec escrito a mano es un
 agent de pleno derecho.
@@ -141,7 +141,7 @@ encontró caída, rota o duplicada no aparece.
 ## Conocimiento que se queda en tu hardware { #knowledge-that-stays-on-your-hardware }
 
 Sube documentos, o sincroniza una carpeta de Google Drive o un bucket de S3.
-AgenticOS los parsea, los trocea en chunks, los embebe en pgvector y los guarda
+Inerwork los parsea, los trocea en chunks, los embebe en pgvector y los guarda
 en *tu* Postgres.
 
 **Cómo los lee lo decides tú**, por colección y con posibilidad de anularlo en
@@ -278,15 +278,15 @@ algo que nombre un destino: un perfil de modelo, un provider de embeddings o de
 parseo para una colección, un servidor MCP o un canal. Los precios de los modelos
 vienen de una instantánea incluida con la release.
 
-Un informe está activado por defecto: el [diagnóstico del
-deployment](configuration.md#diagnostics). Una vez por hora el worker envía la
+Existe un informe, desactivado por defecto: el [diagnóstico del
+deployment](configuration.md#diagnostics). Al activarlo, cada hora el worker envía la
 versión, el estado de la base de datos y del worker, recuentos de uso aproximados
 y recuentos de runs, jobs e ingestas fallidos por categoría cerrada. Los
 navegadores con sesión iniciada y las apps de escritorio y móvil envían una señal
 de actividad seudónima directamente al colector. No se envía ningún prompt,
 conversación, nombre de archivo, nombre de cuenta, correo electrónico, clave de
-provider ni mensaje de excepción. Establece `DIAGNOSTICS_ENABLED=false` para
-desactivarlo, o apunta `DIAGNOSTICS_COLLECTOR_URL` a un colector que ejecutes tú.
+provider ni mensaje de excepción. Establece `DIAGNOSTICS_ENABLED=true` y la
+dirección de un colector que ejecutes tú para activarlo.
 
 ## Código abierto { #open-source }
 

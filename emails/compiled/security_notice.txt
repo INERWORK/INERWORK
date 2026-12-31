@@ -13,4 +13,4 @@ If this was you, there is nothing to do.
 
 --
 You received this because the security of your [[app_name]] account changed.
-AgenticOS is open source: https://github.com/vstorm-co/agenticos
+Inerwork is open source: https://github.com/Forks-inc/agenticos

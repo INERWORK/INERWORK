@@ -462,7 +462,7 @@ A negative saving means packing would have cost more than it saved. Output, and 
 
 ```bash
 # Docker, one downloaded compose file, four questions, and a running agent.
-curl -fsSL https://raw.githubusercontent.com/vstorm-co/agenticos/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash
 # Only report what this machine is missing.
 ./scripts/quickstart.sh --check
 # Print every command it would run, run none of them.
@@ -734,7 +734,7 @@ For more details, see `docs/adding_features.md`.
 
 ## Refreshing the Architect
 
-After upgrading, inspect installed Architect instructions and its AgenticOS guide, then refresh copies nobody edited:
+After upgrading, inspect installed Architect instructions and its Inerwork guide, then refresh copies nobody edited:
 
 ```bash
 uv run agenticos cmd refresh-assistant --dry-run
@@ -746,7 +746,7 @@ Omit `--org` to process every organization. The report distinguishes `current`, 
 
 Instruction changes create and publish a new agent version, preserving published history, model, budget, capabilities, skills and assistant settings. If other draft fields differ from the published version, the entire refresh is blocked until those changes are published or discarded; the replacement flag does not bypass this check. An assistant that has never been published receives updated draft instructions and still needs a model and publication in the Builder. Missing and archived assistants are skipped. A missing or detached guide is reported without changing skill bindings.
 
-The guide is an ordinary shared skill: refreshing its content and resources increments its version and affects every agent using that copy. Edited guides receive the same protection as edited instructions. Existing copies with unknown provenance remain untracked; the upgrade recognizes only exact instructions previously shipped by AgenticOS. A deployment upgrade does not automatically overwrite an installed Architect: run this command to adopt the new template.
+The guide is an ordinary shared skill: refreshing its content and resources increments its version and affects every agent using that copy. Edited guides receive the same protection as edited instructions. Existing copies with unknown provenance remain untracked; the upgrade recognizes only exact instructions previously shipped by Inerwork. A deployment upgrade does not automatically overwrite an installed Architect: run this command to adopt the new template.
 
 Bulk runs report organizations without an owner as skipped and continue with the remaining organizations. A targeted `--org` run fails explicitly if that organization has no owner.
 

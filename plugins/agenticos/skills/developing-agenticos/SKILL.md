@@ -1,6 +1,6 @@
 ---
 name: developing-agenticos
-description: Prepares an AgenticOS fork for platform changes, its own published images and upstream updates. Use when the user wants to fork AgenticOS, customize the platform or deploy their own modified distribution.
+description: Prepares an Inerwork fork for platform changes, its own published images and upstream updates. Use when the user wants to fork Inerwork, customize the platform or deploy their own modified distribution.
 ---
 
 # Develop and deploy the intended repository
@@ -12,7 +12,7 @@ from configuring an agent: the latter belongs in a versioned agent spec.
 
 1. Inspect git remotes and the branch. Use GitHub tools or `gh` to inspect an
    existing fork; create one only within the user's requested scope.
-2. Keep `origin` as the user's fork and `upstream` as `vstorm-co/agenticos`.
+2. Keep `origin` as the user's fork and `upstream` as `Forks-inc/agenticos`.
 3. Fetch upstream and branch new work from fresh `upstream/main`. Preserve local
    edits and commits; do not reset the fork or force-push to synchronize it.
 4. Follow the repository's scoped tests and lint checks. Submit platform changes

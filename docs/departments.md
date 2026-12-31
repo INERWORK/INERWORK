@@ -1,7 +1,7 @@
 # Departments and groups
 
 Companies are organized in departments: sales, finance, HR, support. In
-AgenticOS a department is a [group](directory.md#groups), and a group decides
+Inerwork a department is a [group](directory.md#groups), and a group decides
 who can use what. Finance can have its own agents, skills, context files,
 knowledge bases and MCP servers that sales never sees, while the things everyone
 needs stay open to the whole organization.

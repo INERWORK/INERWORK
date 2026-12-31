@@ -16,9 +16,9 @@ from tests.deploy_image_engine import Container, Engine, Image
 ROOT = Path(__file__).resolve().parents[2]
 DEPLOY = ROOT / "scripts/deploy.sh"
 BASH = shutil.which("bash") or "/bin/bash"
-BACKEND = "ghcr.io/vstorm-co/agenticos-backend"
-FRONTEND = "ghcr.io/vstorm-co/agenticos-frontend"
-BROWSER = "ghcr.io/vstorm-co/agenticos-browser"
+BACKEND = "ghcr.io/forks-inc/agenticos-backend"
+FRONTEND = "ghcr.io/forks-inc/agenticos-frontend"
+BROWSER = "ghcr.io/forks-inc/agenticos-browser"
 TARGET = "a" * 40
 FUNCTIONS = (
     "release_repository",
@@ -408,7 +408,7 @@ def test_desktop_refuses_insufficient_vm_or_host_capacity(host: Host, vm_low: bo
 def test_desktop_does_not_download_a_probe_image_on_first_installation(host: Host) -> None:
     result, after = host.run(Engine(operating_system="Docker Desktop"), "check_image_space")
     assert result.returncode != 0
-    assert "cached AgenticOS backend image" in result.stderr
+    assert "cached Inerwork backend image" in result.stderr
     assert not any("pull" in call or "run" in call for call in after.calls)
 
 

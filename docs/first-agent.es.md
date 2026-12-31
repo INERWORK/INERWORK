@@ -1,5 +1,5 @@
 ---
-source_sha: "129fde0fdc5b"
+source_sha: "c4f329e6192a"
 ---
 
 # Tu primer agent { #your-first-agent }
@@ -62,7 +62,7 @@ los agents a un modelo nuevo, sin tocar ni un solo agent.
 !!! tip "O parte de una plantilla"
 
     **Agents → Agent templates** trae veintinueve agents listos: veintiocho
-    agrupados por sector y **AgenticOS** en *Uso general*, un agent para
+    agrupados por sector e **Inerwork** en *Uso general*, un agent para
     cualquier tarea que trabaja en un workspace, planifica, delega en
     especialistas e investiga en la web. Cada uno llega con sus instrucciones
     escritas, sus capabilities activadas y los skills que necesita instalados a
@@ -321,7 +321,7 @@ Cuatro cosas que la gente busca y no encuentra sola:
   una persona o un grupo y decide quién más lo encuentra. Consulta
   [Permisos](permissions.md).
 
-**AgenticOS**, en **Chat**, responde a las mismas preguntas y enlaza con el
+**Inerwork**, en **Chat**, responde a las mismas preguntas y enlaza con el
 control adecuado.
 
 ## Siguiente { #next }

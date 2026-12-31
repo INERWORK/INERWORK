@@ -201,7 +201,7 @@ def _without_table_capability(data: Any, *, keep_grants: bool) -> Any:
             if item.get("enabled", True)
             for grant in _WithdrawnTablesConfig.model_validate(item.get("config", {})).tables
         ]
-    logger.warning("Removing withdrawn Tables capability; use AgenticOS MCP for table operations")
+    logger.warning("Removing withdrawn Tables capability; use Inerwork MCP for table operations")
     return migrated
 
 
@@ -2179,7 +2179,7 @@ class AgentSpec(BaseModel):
         if legacy is None:
             return self
         logger.warning(
-            "Removing withdrawn Projects capability. Use AgenticOS MCP for project operations."
+            "Removing withdrawn Projects capability. Use Inerwork MCP for project operations."
         )
         self.capabilities = [item for item in self.capabilities if item.id != "projects"]
         self.mcp_servers = [

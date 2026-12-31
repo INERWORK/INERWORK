@@ -3372,7 +3372,7 @@ def _in_project(spec: AgentSpec, project: Project) -> AgentSpec:
         "Keep personal reminders private. If project access fails, report the blocker "
         "instead of creating a private substitute.\n\n"
         "This conversation belongs to a project. Its shared files are a separate namespace; "
-        "use the AgenticOS MCP project tools when available. No private files are copied. "
+        "use the Inerwork MCP project tools when available. No private files are copied. "
         "Generic file tools and shell commands use your own workspace by default. "
         "The explicit project file tools always use the shared project. "
         "Files-only projects have no executor. Your own configured coding tools remain available "
@@ -3974,7 +3974,7 @@ def _service_access_status(gap: PersonalServiceGap, surface: RunSurface) -> Serv
         steps = (
             (
                 "Open a direct message with this bot and send plain `link` without a slash.",
-                "Sign in to AgenticOS and confirm the private identity link. Never post that link in a room.",
+                "Sign in to Inerwork and confirm the private identity link. Never post that link in a room.",
                 f"Connect or authorize your own {gap.name} account on the MCP servers page under You.",
                 "Return to the original thread and ask again.",
             )
@@ -5646,7 +5646,7 @@ class AgentRunnerService:
         device = await device_hub.wait_for(ctx.user_id, local.device_id, timeout=0)
         if device is None:
             raise BadRequestError(
-                message="Your computer is not connected: open the AgenticOS app on it"
+                message="Your computer is not connected: open the Inerwork app on it"
             )
         return device.session_id
 

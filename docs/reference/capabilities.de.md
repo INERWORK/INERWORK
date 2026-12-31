@@ -1,5 +1,5 @@
 ---
-source_sha: "de4dfe04fef7"
+source_sha: "9a05cbef6451"
 ---
 
 # Der Capability-Katalog { #the-capability-catalog }
@@ -25,13 +25,13 @@ Capabilities decken außerdem Dinge ab, die gar keine Tools sind — deshalb ste
 
 Der Builder erklärt Capabilities in der Sprache der Konsole und gruppiert sie nach Aufgaben: tägliche Arbeit, Wissen und Gedächtnis, Webrecherche, Ergebnisse, Delegation, Automatisierung und Kanäle. Innerhalb jeder Gruppe stehen aktivierte Capabilities zuerst, danach empfohlene. Erweiterte Run-Einstellungen stehen eingeklappt am Ende und öffnen sich bei einer Suche. Diese UI-Gruppen ändern weder die Kategorien des Registers noch gespeicherte Capability-IDs.
 
-**An Agenten delegieren** enthält Subagenten, **Claude Code und Codex** (`coding_agent`) und **Weitere installierte Agenten** (`external_acp`). Sie delegieren Aufgaben an einen anderen Harness; ein Abonnementmodell verwendet dagegen weiterhin Pydantic AI und die Werkzeuge von AgenticOS. Coding Agent bleibt in der Standardvorlage von AgenticOS aktiviert.
+**An Agenten delegieren** enthält Subagenten, **Claude Code und Codex** (`coding_agent`) und **Weitere installierte Agenten** (`external_acp`). Sie delegieren Aufgaben an einen anderen Harness; ein Abonnementmodell verwendet dagegen weiterhin Pydantic AI und die Werkzeuge von Inerwork. Coding Agent bleibt in der Standardvorlage von Inerwork aktiviert.
 
 In den Einstellungen einer Capability liegen Grenzwerte, Cache-Lebensdauern,
 Prompts und andere Feinabstimmung eingeklappt unter **Erweiterte Einstellungen**,
 die sich von selbst öffnen, wo eines davon gesetzt wurde.
 
-Die Capabilities, die der Starter-Agent bindet - die Vorlage **AgenticOS**, die
+Die Capabilities, die der Starter-Agent bindet - die Vorlage **Inerwork**, die
 eine neue Organisation beim ersten Start bekommt - tragen das Abzeichen
 **Empfohlen**, und ein mit **Neuer Agent** (New agent) angelegter Agent startet mit genau diesen
 eingeschaltet, so konfiguriert wie in der Vorlage, dazu mit ihren Instruktionen,
@@ -921,7 +921,7 @@ Ausdrückliche Arbeit in einem neuen Thema über die ursprüngliche Antwort hina
 
 `search_conversations`, `read_conversation`
 
-Der Standardagent von AgenticOS nutzt `recall` für gespeicherte Fakten und die
+Der Standardagent von Inerwork nutzt `recall` für gespeicherte Fakten und die
 Gesprächssuche für den ursprünglichen Wortlaut, Begründungen, fehlende Details
 oder strittige Aussagen. In einem privaten interaktiven Chat kann `recall`
 zur konkreten Quellnachricht verlinken, sofern die Person sie weiterhin lesen
@@ -2656,7 +2656,7 @@ Berechtigungsmodell es alle sehen können.
 
 `allow_any_agent` löst optional zu Beginn jedes Laufs weitere veröffentlichte Agenten dieser Organisation auf, die die Person ausführen darf, unter `agent-<slug>`. Explizite Pins bleiben erhalten, Vorfahren werden ausgeschlossen, use-Freigaben und API-Key-Grenzen gelten weiter. Routinen und Beobachtungen verwenden die Delegierten aus ihrer Zugriffsprüfung. Anonyme Läufe und Läufe im Namen des Herausgebers erhalten keinen Katalog. Standardmäßig ausgeschaltet; große Kataloge erhöhen Vorbereitung und Kontext.
 
-`delegate_without_asking` lässt den Agenten Routinearbeit an einen passenden Delegierten übergeben, ohne die Person vorher zu fragen; seine Antwort sagt, wer was getan hat. Entscheidungen, die der Person zustehen, gehen weiterhin an sie zurück, und eine Aktion, die eine Freigabe braucht, wartet weiterhin darauf. Der eingebaute AgenticOS-Agent wird damit eingeschaltet ausgeliefert, was ihn zum Stabschef macht; schalte es auf seiner Delegationskarte aus, damit er vor jeder Übergabe fragt.
+`delegate_without_asking` lässt den Agenten Routinearbeit an einen passenden Delegierten übergeben, ohne die Person vorher zu fragen; seine Antwort sagt, wer was getan hat. Entscheidungen, die der Person zustehen, gehen weiterhin an sie zurück, und eine Aktion, die eine Freigabe braucht, wartet weiterhin darauf. Der eingebaute Inerwork-Agent wird damit eingeschaltet ausgeliefert, was ihn zum Stabschef macht; schalte es auf seiner Delegationskarte aus, damit er vor jeder Übergabe fragt.
 
 **Der Modus ist die Entscheidung des Autors, nicht die des Modells.**
 
@@ -3222,7 +3222,7 @@ Run nie.
 
 ## Tabellen { #tables }
 
-Tabellenoperationen sind Werkzeuge von **AgenticOS MCP**, keine separate Capability. Verbinden Sie das Plattform-MCP unter den Diensten des Agenten und suchen Sie dessen Tabellenwerkzeuge. Lesezugriffe verwenden die aktuellen Rechte des Mitglieds; Schreibzugriffe folgen der MCP-Genehmigungsrichtlinie.
+Tabellenoperationen sind Werkzeuge von **Inerwork MCP**, keine separate Capability. Verbinden Sie das Plattform-MCP unter den Diensten des Agenten und suchen Sie dessen Tabellenwerkzeuge. Lesezugriffe verwenden die aktuellen Rechte des Mitglieds; Schreibzugriffe folgen der MCP-Genehmigungsrichtlinie.
 
 Spezifikationsversion 14 entfernt gespeicherte `virtual_tables`-Bindungen beim Laden. Bestehende Freigaben für veröffentlichte Apps wechseln zu `table_bindings`; dieses Feld stellt keine Werkzeuge bereit. Deaktivierte Freigaben bleiben deaktiviert. MCP-Verbindungen, erlaubte Werkzeuge und Genehmigungen werden nicht automatisch erweitert. Bei alten Agenten ohne Plattform-MCP muss es ausdrücklich verbunden werden, bevor sie Tabellen bearbeiten können.
 
@@ -3967,7 +3967,7 @@ Mechanismus ist das, was eine einzige Tür vermeidet.
 `read_channel_history` — _Liest die jüngsten Nachrichten in diesem Kanal, die neuesten zuletzt._
 `send_channel_file` — _Angeforderte Workspace-Datei senden._
 
-Verbinden Sie das Konto mit einer direkten Nachricht an den Bot: nur `link` ohne Schrägstrich. Öffnen Sie den privaten Verbindungslink nach der Anmeldung bei AgenticOS und kehren Sie zum Channel zurück. Benötigen frühere Thread-Dateien eine Kontoverbindung, erklärt der Bot dies ohne Download und versucht es nach der Verbindung erneut. Channel-Bilder verwenden die doppelte CSS-Auflösung; sehr breite horizontale Mermaid-Flussdiagramme erhalten nur für das PNG eine vertikale Anordnung.
+Verbinden Sie das Konto mit einer direkten Nachricht an den Bot: nur `link` ohne Schrägstrich. Öffnen Sie den privaten Verbindungslink nach der Anmeldung bei Inerwork und kehren Sie zum Channel zurück. Benötigen frühere Thread-Dateien eine Kontoverbindung, erklärt der Bot dies ohne Download und versucht es nach der Verbindung erneut. Channel-Bilder verwenden die doppelte CSS-Auflösung; sehr breite horizontale Mermaid-Flussdiagramme erhalten nur für das PNG eine vertikale Anordnung.
 
 Die eine Capability, die der Spec eines Agents nicht binden darf. Sie wird **pro
 Bindung** gewährt, im Builder unter _Where this agent is available_, denn eine
@@ -4176,7 +4176,7 @@ ist eine Frage an den Architect.
 Eine Verbindung, die ihren Server mit dem Katalogschlüssel nennt, ist die Karte dieses Dienstes - mit seinem Logo und
 seinem Verbinden, das direkt zur Anmeldung beim Anbieter und zurück ins Gespräch
 führt -, und eine ohne Schlüssel öffnet die Seite der MCP-Server an ihrem
-Hinzufügen-Button. Der AgenticOS-Agent beendet sein Kennenlerngespräch damit und
+Hinzufügen-Button. Der Inerwork-Agent beendet sein Kennenlerngespräch damit und
 bietet eine Verbindungskarte an, wann immer eine Anfrage einen Dienst braucht,
 den die Person noch nicht verbunden hat. Die Karten gibt es nur in der Konsole; eine Chat-App zeichnet sie nicht.
 
@@ -4249,7 +4249,7 @@ geprüft wird, wenn der Agent zusammengebaut wird:
 !!! note "Alle zwölf werden heute standardmäßig gewährt"
 
     `DEFAULT_GRANTED_SCOPES` in `app/services/agent_registry.py`. Die Verwaltung
-    von Scopes pro Organisation ist [Roadmap](https://github.com/vstorm-co/agenticos/blob/main/docs/ROADMAP.md)-Arbeit;
+    von Scopes pro Organisation ist [Roadmap](https://github.com/Forks-inc/agenticos/blob/main/docs/ROADMAP.md)-Arbeit;
     die Prüfung ist in der Zwischenzeit aktiv und ehrlich statt abgeschaltet und
     vergessen.
 
@@ -4426,4 +4426,4 @@ Cline hat getrennte Vorlagen für Konto und geerbten API-Schlüssel, beide auf d
 
 Mistral Vibe nutzt eigene Browser- und Schlüsseleinrichtung; Katalog und Aufgabenbericht nennen bereinigte Quellenangaben. [Vibe einrichten](../desktop.md#mistral-vibe-acp) beschreibt Kosten und Kontoprüfung.
 
-Mistral Vibe meldet `configuration_policy=cli`: Lassen Sie Externe Modell-ID leer und wählen Sie das Modell in Vibe selbst. AgenticOS lehnt Änderungen vor dem Protokollaufbau ab, da die Laufzeit sie als Benutzervorgabe speichern kann.
+Mistral Vibe meldet `configuration_policy=cli`: Lassen Sie Externe Modell-ID leer und wählen Sie das Modell in Vibe selbst. Inerwork lehnt Änderungen vor dem Protokollaufbau ab, da die Laufzeit sie als Benutzervorgabe speichern kann.

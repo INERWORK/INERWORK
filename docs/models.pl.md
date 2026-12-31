@@ -1,5 +1,5 @@
 ---
-source_sha: "0d57f6b1f539"
+source_sha: "f981757990d6"
 ---
 
 # Modele i providery { #models-and-providers }
@@ -357,7 +357,7 @@ wybierze `interactions` w **Agents → add a model → API**. Wtedy powstaje
 `GoogleInteractionsModel` z Pydantic AI na tym samym kluczu. To wybór opcjonalny:
 istniejący profil i nowy, który niczego nie wybiera, zostają na `chat`.
 
-W każdym żądaniu do Interactions API AgenticOS wysyła całą rozmowę wraz
+W każdym żądaniu do Interactions API Inerwork wysyła całą rozmowę wraz
 z podpisanymi fragmentami rozumowania modelu i ustawia `store: false`.
 Po zmianie API odtwarza historię bez użycia identyfikatora poprzedniej
 interakcji. Parametr opisuje sposób wysyłania żądania. Zasady przechowywania
@@ -409,9 +409,9 @@ Podpowiedzi modeli pochodzą z uwierzytelnionego endpointu `/models` tej bramki 
 
 Integracja używa wbudowanego w Pydantic AI `OtariProvider` z jego modelem Chat Completions. Selektor `provider:model`, np. `anthropic:claude-sonnet-4-6`, dostaje profil rodziny modelu tego dostawcy. Alias routingu lub selektor, który wskazuje hosta obsługującego wielu dostawców bez określenia rodziny modelu, używa domyślnych ustawień Chat Completions. Brama nadal otrzymuje ten sam identyfikator modelu. Po aktualizacji takiego profilu sprawdź opcje zaawansowane, np. intensywność rozumowania.
 
-Żądania zawsze używają Chat Completions; formularz nie oferuje Responses ani kontroli regionu Stav. Klucz i endpoint pochodzą jawnie z profilu, bez pobierania zastępczych wartości ze zmiennych `OTARI_*` lub `OPENAI_API_KEY`. Budżety i routing bramki Otari są dodatkową warstwą; AgenticOS nadal stosuje własne budżety i zatwierdzenia.
+Żądania zawsze używają Chat Completions; formularz nie oferuje Responses ani kontroli regionu Stav. Klucz i endpoint pochodzą jawnie z profilu, bez pobierania zastępczych wartości ze zmiennych `OTARI_*` lub `OPENAI_API_KEY`. Budżety i routing bramki Otari są dodatkową warstwą; Inerwork nadal stosuje własne budżety i zatwierdzenia.
 
-Bezpośrednie selektory `provider:model` korzystają w budżetach AgenticOS z katalogowej ceny modelu dostawcy; aliasy routingu bez prefiksu i nieznane modele pozostają jawnie częściowo wycenione. Są to szacunki według cen dostawcy: opłaty bramki sprawdzaj w widoku użycia Otari.
+Bezpośrednie selektory `provider:model` korzystają w budżetach Inerwork z katalogowej ceny modelu dostawcy; aliasy routingu bez prefiksu i nieznane modele pozostają jawnie częściowo wycenione. Są to szacunki według cen dostawcy: opłaty bramki sprawdzaj w widoku użycia Otari.
 
 ## Providery { #providers }
 
@@ -508,13 +508,13 @@ Dla **Z.AI GLM Coding Plan** wybierz **Z.AI** i ustaw **Endpoint** na `https://a
 | OpenCode Go | `https://opencode.ai/inference/go/openai/v1` | Modele nieobsługiwane w tym protokole endpoint odrzuca |
 | Ollama Cloud | `https://ollama.com/v1` | Modele chmurowe Twojego konta Ollama |
 
-Klucz planu nie jest zamienny z kluczem zwykłego API rozliczanego według użycia. Niektórzy dostawcy ograniczają klucze planów do narzędzi programistycznych; użycie ich z platformy agentów to Twoja decyzja i może skutkować ograniczeniem lub zawieszeniem planu. Budżety AgenticOS traktują to zużycie jako niewycenione użycie subskrypcji.
+Klucz planu nie jest zamienny z kluczem zwykłego API rozliczanego według użycia. Niektórzy dostawcy ograniczają klucze planów do narzędzi programistycznych; użycie ich z platformy agentów to Twoja decyzja i może skutkować ograniczeniem lub zawieszeniem planu. Budżety Inerwork traktują to zużycie jako niewycenione użycie subskrypcji.
 
-**Sesje OpenCode Go.** AgenticOS wysyła `x-opencode-session` i własny user agent `agenticos/<version>` w żądaniach modeli Go. Opublikowany agent używa trwałego ID w obrębie rozmowy, więc zmiana nazwy nie zmienia sesji. Specjaliści inline i dynamiczni mają osobne zakresy rodzica i nazwy; reviewerzy mają własny zakres. Bez rozmowy używamy ID uruchomienia; modele budowane poza uruchomieniem zachowują jedną wygenerowaną sesję w całym łańcuchu fallbacków. Jawne `extra_headers` nadal nadpisują oba nagłówki.
+**Sesje OpenCode Go.** Inerwork wysyła `x-opencode-session` i własny user agent `agenticos/<version>` w żądaniach modeli Go. Opublikowany agent używa trwałego ID w obrębie rozmowy, więc zmiana nazwy nie zmienia sesji. Specjaliści inline i dynamiczni mają osobne zakresy rodzica i nazwy; reviewerzy mają własny zakres. Bez rozmowy używamy ID uruchomienia; modele budowane poza uruchomieniem zachowują jedną wygenerowaną sesję w całym łańcuchu fallbacków. Jawne `extra_headers` nadal nadpisują oba nagłówki.
 
 OpenCode Go jest przeznaczone do typowego ruchu agentów programistycznych. Nagłówki routingu nie zmieniają dozwolonego użycia subskrypcji; konfiguracja profilu Go nie daje nieograniczonego API ogólnego przeznaczenia.
 
-**Kolejne konta zgodne z OpenAI.** Nous Portal, Inception, Cline, MartLLM, Requesty, Atlara, Straitly, bf16.ai, Cheaper Inference, Hopscotch, Voight, Nodecode, TrustedRouter, Xindu, AI API (aiapi.network), Chutes i Synthetic przyjmują klucz z konsoli danej usługi. Puste pole Endpoint używa domyślnego adresu poniżej. Subskrypcje Nous Portal, Chutes i Synthetic są niewyceniane. AgenticOS wycenia kredyty Cline i użycie Inception tam, gdzie zna cenę modelu.
+**Kolejne konta zgodne z OpenAI.** Nous Portal, Inception, Cline, MartLLM, Requesty, Atlara, Straitly, bf16.ai, Cheaper Inference, Hopscotch, Voight, Nodecode, TrustedRouter, Xindu, AI API (aiapi.network), Chutes i Synthetic przyjmują klucz z konsoli danej usługi. Puste pole Endpoint używa domyślnego adresu poniżej. Subskrypcje Nous Portal, Chutes i Synthetic są niewyceniane. Inerwork wycenia kredyty Cline i użycie Inception tam, gdzie zna cenę modelu.
 
 | Provider | Domyślny endpoint |
 |---|---|
@@ -564,19 +564,19 @@ bez nich uruchomienia bez limitu pozostają dostępne, a koszty pozostają niewy
 wyłącznie Cyber v1, bez klasyfikatora i modelu obrazów. Przed uruchomieniem
 z budżetem w dolarach ustaw własne ceny tokenów w profilu.
 
-**TrustedRouter.** [TrustedRouter](https://trustedrouter.com) kieruje żądania do modeli wielu dostawców. Zapisz klucz z jego [konsoli](https://trustedrouter.com/console/api-keys). Picker czyta publiczną listę modeli, więc wypełnia się, zanim zapiszesz klucz, a własny Endpoint jest pytany o tę listę bez klucza. Żądania niosą nagłówek `X-Title: AgenticOS`, dzięki któremu TrustedRouter widzi, skąd pochodzi użycie; `X-Title` w `extra_headers` profilu go zastępuje. Stawki zależą od modelu i trasy. Ustaw własne ceny tokenów w profilu, by korzystać z limitu kosztu. Bez tych cen można uruchamiać modele bez limitu kosztu, a ich użycie w TrustedRouter pozostaje niewycenione. Zobacz [dokumentację TrustedRouter](https://trustedrouter.com/docs).
+**TrustedRouter.** [TrustedRouter](https://trustedrouter.com) kieruje żądania do modeli wielu dostawców. Zapisz klucz z jego [konsoli](https://trustedrouter.com/console/api-keys). Picker czyta publiczną listę modeli, więc wypełnia się, zanim zapiszesz klucz, a własny Endpoint jest pytany o tę listę bez klucza. Żądania niosą nagłówek `X-Title: Inerwork`, dzięki któremu TrustedRouter widzi, skąd pochodzi użycie; `X-Title` w `extra_headers` profilu go zastępuje. Stawki zależą od modelu i trasy. Ustaw własne ceny tokenów w profilu, by korzystać z limitu kosztu. Bez tych cen można uruchamiać modele bez limitu kosztu, a ich użycie w TrustedRouter pozostaje niewycenione. Zobacz [dokumentację TrustedRouter](https://trustedrouter.com/docs).
 
 **Xindu.** [Pobierz klucz API](https://xindu.xyz). Zapisz go w vault pod nazwą **Xindu** i wybierz, aby zobaczyć dostępne modele. Zostaw pole **Endpoint** puste, aby używać Responses, lub wybierz Chat Completions w polu **API**. Aby ustawić limit w dolarach, podaj w profilu ceny tokenów. Bez cen nadal możesz uruchamiać runy bez limitu, ale ich koszt pozostaje niewyceniony.
 
 **AI API (aiapi.network).** Utwórz klucz na stronie [aiapi.network/keys](https://aiapi.network/keys) i zapisz go w vault pod nazwą **AI API (aiapi.network)**. Na liście znajdziesz modele tekstowe dostępne dla tego klucza; modeli obrazu, wideo, dźwięku i embeddingów na niej nie ma. Ten sam filtr dotyczy własnego Endpointu: każdy model na jego liście musi mieć `"type": "text"`, więc proxy zwracające identyfikatory modeli bez tego pola pokaże pustą listę, nawet jeśli zapytania czatu działają. AI API nalicza własne stawki za tokeny, które mogą różnić się od stawek dostawcy modelu. Ustaw własne ceny tokenów w profilu, by korzystać z limitu kosztu. Bez tych cen można uruchamiać modele bez limitu kosztu, a ich użycie w AI API pozostaje niewycenione. Zobacz [dokumentację AI API](https://docs.aiapi.network).
 
-**Ceny MartLLM.** Stawki marketplace’u zależą od trasy. AgenticOS nie wylicza rachunku z cennika producenta modelu ani ze średniej w katalogu. Dla uruchomień z limitem kosztu ustaw własne ceny tokenów w profilu; bez nich dostępne są uruchomienia bez limitu, a koszt pozostaje niewyceniony. Własne stawki są Twoją polityką rozliczeń, a nie potwierdzonym rachunkiem marketplace’u. Zobacz [rozliczenia i limity cen MartLLM](https://martllm.com/docs/pricing).
+**Ceny MartLLM.** Stawki marketplace’u zależą od trasy. Inerwork nie wylicza rachunku z cennika producenta modelu ani ze średniej w katalogu. Dla uruchomień z limitem kosztu ustaw własne ceny tokenów w profilu; bez nich dostępne są uruchomienia bez limitu, a koszt pozostaje niewyceniony. Własne stawki są Twoją polityką rozliczeń, a nie potwierdzonym rachunkiem marketplace’u. Zobacz [rozliczenia i limity cen MartLLM](https://martllm.com/docs/pricing).
 
 **Własna brama CLIProxyAPI.** Konta, do których dostawcy nie wydają klucza planu (Antigravity, Grok Build, Devin, Muse Code, logowanie Kimi Code i inne), można używać przez bramę [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) uruchomioną przez Ciebie lub operatora poza stosem. [Konta subskrypcyjne](#subscription-accounts) to ten sam pomysł wbudowany w platformę, z kontami każdej osoby trzymanymi osobno. Zaloguj konta w bramie jej własnymi poleceniami logowania, dodaj klucz klienta w `access.api-keys`, a potem utwórz profil **CLIProxyAPI (subscription gateway)** z jej Endpointem (na przykład `http://cliproxyapi:8317/v1` dla kontenera bramy w sieci wdrożenia) i tym kluczem klienta. Każde konto trzymane przez bramę jest dostępne dla każdego, kto może użyć profilu, więc dla konta osobistego uruchom osobistą bramę. Dodaj host bramy do `OUTBOUND_PRIVATE_ALLOWLIST`; adresy pętli zwrotnej nigdy nie są osiągalne z serwera. Dostawcy mogą ograniczyć lub zawiesić konta używane w ten sposób; to ryzyko ponosi właściciel konta.
 
 Scope obejmuje także identyfikator członkostwa: ponowne dołączenie tworzy nowy scope, więc stare zadanie sprzątania nie usunie nowo połączonych kont. Usunięcie danych logowania trafia do kolejki również przy wyłączonym gatewayu. Wyłączony lub niesprawny gateway pozostawia widoczne nieudane zadanie zamiast potwierdzenia usunięcia; po przywróceniu gatewaya ponów zadanie. Błąd odczytu statusu logowania pokazuje komunikat i przycisk ponowienia.
 
-Przed wczytaniem modeli wybierz klucz z sejfu i potwierdź adres docelowy. Własny katalog korzysta tylko z tego klucza i endpointu; brak listy pozwala wpisać model ręcznie, bez zastępowania jej katalogiem zwykłego API. Szacunki budżetu AgenticOS nie określają pozostałego limitu subskrypcji.
+Przed wczytaniem modeli wybierz klucz z sejfu i potwierdź adres docelowy. Własny katalog korzysta tylko z tego klucza i endpointu; brak listy pozwala wpisać model ręcznie, bez zastępowania jej katalogiem zwykłego API. Szacunki budżetu Inerwork nie określają pozostałego limitu subskrypcji.
 
 ### Konta subskrypcyjne { #subscription-accounts }
 
@@ -588,7 +588,7 @@ Katalog czatu pokazuje wszystkie pozycje obsługujące czat, zamiast bez informa
 
 W rozmowie konfiguracyjnej administrator aplikacji może odpowiedzieć na pytanie o AI opcją **Moja subskrypcja** (My subscription) i zalogować się do planu Claude lub ChatGPT, za który już płaci. Ten krok jest opcjonalny, znika, gdy wdrożenie nie ma bramy subskrypcji, a konto pozostaje prywatne: nie konfiguruje wspólnego modelu startowego organizacji. Start członka nie ma kroku subskrypcji; członkowie podłączają własne konta w **Ustawienia → Subskrypcje**.
 
-Z uprawnieniem `models:manage` możesz w nowej organizacji korzystać z wbudowanego AgenticOS po wybraniu własnego modelu w czacie. Agent używa dostarczonych ustawień; wspólny model i nieopublikowane zmiany w Builderze pozostają bez zmian. Bez tego uprawnienia selektor pokazuje używany model i informuje, że zmienić go może osoba zarządzająca modelami organizacji. Bez modelu wybranego w czacie lub skonfigurowanego dla organizacji nadal wyświetla się karta konfiguracji, która osobie bez prawa do podłączenia modelu mówi, że administrator podłącza go dla zespołu. Pozostałe agenty wymagają publikacji przed zwykłą rozmową.
+Z uprawnieniem `models:manage` możesz w nowej organizacji korzystać z wbudowanego Inerwork po wybraniu własnego modelu w czacie. Agent używa dostarczonych ustawień; wspólny model i nieopublikowane zmiany w Builderze pozostają bez zmian. Bez tego uprawnienia selektor pokazuje używany model i informuje, że zmienić go może osoba zarządzająca modelami organizacji. Bez modelu wybranego w czacie lub skonfigurowanego dla organizacji nadal wyświetla się karta konfiguracji, która osobie bez prawa do podłączenia modelu mówi, że administrator podłącza go dla zespołu. Pozostałe agenty wymagają publikacji przed zwykłą rozmową.
 
 Przy kilku podłączonych kontach osobistych otwórz zakładkę **Konto** i wybierz konto, tak jak zapisany klucz API. Modele subskrypcyjne korzystają z tej samej przeszukiwalnej listy co dostawcy API; kliknięcie modelu od razu go wybiera. Zatwierdzenie modelu przypisuje go do tego konta przez niejawny identyfikator trasy; nie przełącza automatycznie na inne konto. Profil przypisany do konta wymaga, aby osoba uruchamiająca miała to konto podłączone. Selektor po ponownym otwarciu odtwarza konto i model, a identyfikatorów tras nie pokazuje w nazwach modeli.
 
@@ -600,7 +600,7 @@ Dane odświeżają się co minutę w otwartym widoku, a dla Claude’a co pięć
 
 Wszystkie grupy połączeń są od razu widoczne. Podłączone subskrypcje pokazują plakietkę stanu i dane konta; dodanie kolejnego konta jest akcją drugorzędną. Ponowne otwarcie selektora odtwarza źródło subskrypcji i model z zapisanego profilu subskrypcji.
 
-Modele subskrypcji korzystają z instrukcji i narzędzi AgenticOS w runtime Pydantic AI. Nie uruchamiają Claude Code ani innego harnessu programistycznego. W Capabilities grupa **Delegowanie do agentów** łączy subagentów, **Claude Code i Codex** oraz **Inne zainstalowane agenty**. Coding Agent pozostaje włączony w domyślnym szablonie AgenticOS. Kolejność grup to codzienna praca, wiedza, research, wyniki, delegowanie, automatyzacja i kanały, a zaawansowane ustawienia są zwinięte na końcu. W każdej grupie najpierw są włączone capability, potem zalecane.
+Modele subskrypcji korzystają z instrukcji i narzędzi Inerwork w runtime Pydantic AI. Nie uruchamiają Claude Code ani innego harnessu programistycznego. W Capabilities grupa **Delegowanie do agentów** łączy subagentów, **Claude Code i Codex** oraz **Inne zainstalowane agenty**. Coding Agent pozostaje włączony w domyślnym szablonie Inerwork. Kolejność grup to codzienna praca, wiedza, research, wyniki, delegowanie, automatyzacja i kanały, a zaawansowane ustawienia są zwinięte na końcu. W każdej grupie najpierw są włączone capability, potem zalecane.
 
 Osoby logują się do własnych subskrypcji z konsoli, a modele dostawcy
 **Konta subskrypcyjne** (Subscription accounts) działają na nich. W **Ustawienia → Subskrypcje** każda osoba łączy konta Claude (Pro, Max), ChatGPT (Codex),
@@ -629,7 +629,7 @@ tego samego konta w dwóch organizacjach oznacza dwa logowania.
 Dostawcy mogą ograniczać używanie subskrypcji poza własnymi aplikacjami i
 zawiesić za to konto. Konsola mówi o tym ryzyku, a przyjmuje je właściciel
 konta. Cursor i Qwen Code nie mają logowania obsługiwanego przez bramę, więc nie
-są oferowane. Budżety AgenticOS zapisują te uruchomienia bez ceny, bo pozostały
+są oferowane. Budżety Inerwork zapisują te uruchomienia bez ceny, bo pozostały
 limit subskrypcji nie jest mierzony w tokenach. Uruchamianie bramy opisuje
 [konfiguracja](configuration.md#subscription-accounts).
 
@@ -1355,13 +1355,13 @@ SDK nie raportuje opłat za tokeny. Połączenia z ustawionym budżetem wydatkó
 
 ## Konta GitHub Copilot { #github-copilot-accounts }
 
-**GitHub Copilot** (`github_copilot`) używa dialektu modeli Copilot z Pydantic AI, odrębnego od GitHub Models (`github`). Wysyła jawnie wybrane poświadczenia vaultu do stałej bramy `https://api.githubcopilot.com`, z tożsamością integracji AgenticOS i bez nagłówków edytora VS Code. Ustawienia żądania nie mogą zastąpić konta ani tożsamości integracji. Własne bramy i bramy Enterprise nie są tu obsługiwane.
+**GitHub Copilot** (`github_copilot`) używa dialektu modeli Copilot z Pydantic AI, odrębnego od GitHub Models (`github`). Wysyła jawnie wybrane poświadczenia vaultu do stałej bramy `https://api.githubcopilot.com`, z tożsamością integracji Inerwork i bez nagłówków edytora VS Code. Ustawienia żądania nie mogą zastąpić konta ani tożsamości integracji. Własne bramy i bramy Enterprise nie są tu obsługiwane.
 
-Administrator modeli może skonfigurować zatwierdzony profil z tokenem bearer Copilot w vaulcie. Ogólny token API GitHub nie potwierdza dostępu do Copilot. Wybierz osobiste poświadczenia modelu we współdzielonym agencie, aby każdy członek mógł połączyć własne konto w ustawieniach czatu. Administrator wdrożenia musi ustawić `GITHUB_COPILOT_OAUTH_CLIENT_ID` na identyfikator własnej aplikacji OAuth AgenticOS z włączonym device flow. Członek otwiera stronę GitHub, zatwierdza kod widoczny w AgenticOS i sprawdza autoryzację. Kod urządzenia i token nie trafiają do URL. Ponowne połączenie powtarza ten proces; odłączenie usuwa prywatny zapisany token, a zgodę OAuth cofa się osobno w GitHub.
+Administrator modeli może skonfigurować zatwierdzony profil z tokenem bearer Copilot w vaulcie. Ogólny token API GitHub nie potwierdza dostępu do Copilot. Wybierz osobiste poświadczenia modelu we współdzielonym agencie, aby każdy członek mógł połączyć własne konto w ustawieniach czatu. Administrator wdrożenia musi ustawić `GITHUB_COPILOT_OAUTH_CLIENT_ID` na identyfikator własnej aplikacji OAuth Inerwork z włączonym device flow. Członek otwiera stronę GitHub, zatwierdza kod widoczny w Inerwork i sprawdza autoryzację. Kod urządzenia i token nie trafiają do URL. Ponowne połączenie powtarza ten proces; odłączenie usuwa prywatny zapisany token, a zgodę OAuth cofa się osobno w GitHub.
 
-Samo logowanie GitHub nie wystarcza: przed zapisem tokenu AgenticOS sprawdza, czy konto i aplikacja oferują wybrany model przez `/chat/completions`. Katalog zależy od konta, filtruje obsługiwane endpointy i nie korzysta ze wspólnego katalogu zastępczego. Interfejsy Responses, Messages, embeddings i realtime Copilot nie są oferowane. Osobiste połączenia zachowują ograniczenie do zalogowanych czatów WWW, bez przełączania na klucz organizacji lub innego dostawcę.
+Samo logowanie GitHub nie wystarcza: przed zapisem tokenu Inerwork sprawdza, czy konto i aplikacja oferują wybrany model przez `/chat/completions`. Katalog zależy od konta, filtruje obsługiwane endpointy i nie korzysta ze wspólnego katalogu zastępczego. Interfejsy Responses, Messages, embeddings i realtime Copilot nie są oferowane. Osobiste połączenia zachowują ograniczenie do zalogowanych czatów WWW, bez przełączania na klucz organizacji lub innego dostawcę.
 
-Device flow przyjmuje niewygasające zgody OAuth App. Wygasające zgody GitHub App lub zgody z refresh tokenem są jawnie odrzucane; ich odnawianie nie jest zaimplementowane i refresh tokeny nie są po cichu pomijane. Brak uprawnień, zasady konta, cofnięcie zgody i limity wymagają ponownego połączenia lub działania na koncie. Nazwa modelu nie ustala opłaty subskrypcji: użycie planu Copilot pozostaje bez wyceny do weryfikacji rozliczania w USD; wartości limitów nie są interpretowane jako dolary. Odbiór na prawdziwym koncie z własną aplikacją i tożsamością AgenticOS pozostaje otwarty. Zobacz [Pydantic AI Copilot](https://pydantic.dev/docs/ai/models/github-copilot/) i [konfigurację OAuth GitHub](https://docs.github.com/en/copilot/how-tos/copilot-sdk/setup/github-oauth).
+Device flow przyjmuje niewygasające zgody OAuth App. Wygasające zgody GitHub App lub zgody z refresh tokenem są jawnie odrzucane; ich odnawianie nie jest zaimplementowane i refresh tokeny nie są po cichu pomijane. Brak uprawnień, zasady konta, cofnięcie zgody i limity wymagają ponownego połączenia lub działania na koncie. Nazwa modelu nie ustala opłaty subskrypcji: użycie planu Copilot pozostaje bez wyceny do weryfikacji rozliczania w USD; wartości limitów nie są interpretowane jako dolary. Odbiór na prawdziwym koncie z własną aplikacją i tożsamością Inerwork pozostaje otwarty. Zobacz [Pydantic AI Copilot](https://pydantic.dev/docs/ai/models/github-copilot/) i [konfigurację OAuth GitHub](https://docs.github.com/en/copilot/how-tos/copilot-sdk/setup/github-oauth).
 
 ## Oficjalne użycie planu ChatGPT { #official-chatgpt-plan-usage }
 
@@ -1373,4 +1373,4 @@ Wybierz oficjalnego dostawcę w skarbcu lub wyborze modelu, zaloguj się i wklej
 
 Wybierz model z bieżącego katalogu wybranego konta. Lista nie jest zastępowana globalnym katalogiem kluczy API. Rotacja tokenów używa zapisu warunkowego w skarbcu. Każde wywołanie sprawdza cofnięcie grantu i aktualne członkostwo właściciela. Usuń grant ze skarbca, by rozłączyć lokalnie; dostęp w OpenAI cofniesz w ustawieniach ChatGPT. Metadane rejestracji pozostają na kolejne połączenie.
 
-Pydantic AI wymusza strumieniowanie, `store=false`, lokalną historię i obsługiwany protokół preview. Odtwarzanie zawieszonej odpowiedzi, Batch API i nieobsługiwane narzędzia hostowane są niedostępne. Oficjalny plan nie bierze udziału w automatycznych fallbackach modeli. Koszt w AgenticOS pozostaje nieznany: cena API nie dowodzi opłaty planu. Uprawnienia konta, limity i rozliczenie wymagają testu na uprawnionym koncie. Zobacz [przepływ OpenAI](https://developers.openai.com/siwc/token-sharing-open-source) i [adapter Pydantic AI](https://pydantic.dev/docs/ai/models/openai-chatgpt/).
+Pydantic AI wymusza strumieniowanie, `store=false`, lokalną historię i obsługiwany protokół preview. Odtwarzanie zawieszonej odpowiedzi, Batch API i nieobsługiwane narzędzia hostowane są niedostępne. Oficjalny plan nie bierze udziału w automatycznych fallbackach modeli. Koszt w Inerwork pozostaje nieznany: cena API nie dowodzi opłaty planu. Uprawnienia konta, limity i rozliczenie wymagają testu na uprawnionym koncie. Zobacz [przepływ OpenAI](https://developers.openai.com/siwc/token-sharing-open-source) i [adapter Pydantic AI](https://pydantic.dev/docs/ai/models/openai-chatgpt/).

@@ -1,6 +1,6 @@
 ---
 name: platform-agents
-description: "Build or repair an AgenticOS agent: choose capabilities and MCP tools, write its prompt, bind skills and knowledge, test failure cases and publish a verified version. Use for agent setup and configuration, not a one-off specialist."
+description: "Build or repair an Inerwork agent: choose capabilities and MCP tools, write its prompt, bind skills and knowledge, test failure cases and publish a verified version. Use for agent setup and configuration, not a one-off specialist."
 category: engineering
 ---
 

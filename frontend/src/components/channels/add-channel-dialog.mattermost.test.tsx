@@ -64,7 +64,7 @@ describe("Mattermost setup methods", () => {
     expect(screen.getByText("11111111-1111-4111-8111-111111111111")).toBeVisible();
     expect(
       screen.getByRole("link", { name: "Plugin and installation instructions" }),
-    ).toHaveAttribute("href", "https://github.com/vstorm-co/agenticos-mattermost");
+    ).toHaveAttribute("href", "https://inerwork-docs.vercel.app/channels/#mattermost");
     await userEvent.click(screen.getByRole("button", { name: "Refresh channels" }));
     expect(refresh).toHaveBeenCalledOnce();
     expect(change).toHaveBeenCalledWith(false);

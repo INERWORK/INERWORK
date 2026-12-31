@@ -86,7 +86,7 @@ def setup_briefing(spec: AgentSpec, *, agent_id: UUID | None) -> str:
     if spec.mcp_servers:
         switched_on.append(
             "- **Connected services**: the MCP tools you were given, named after the service. "
-            "For platform operations, discover the connected AgenticOS MCP tools first; "
+            "For platform operations, discover the connected Inerwork MCP tools first; "
             "a separate capability is not needed when those tools already provide the operation."
         )
     lines = [

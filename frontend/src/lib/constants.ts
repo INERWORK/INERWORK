@@ -1,4 +1,6 @@
-export const APP_NAME = "AgenticOS";
+import { DOCS_URL } from "@/lib/brand";
+
+export { APP_NAME, DOCS_URL } from "@/lib/brand";
 
 export const ROUTES = {
   HOME: "/",
@@ -93,11 +95,6 @@ export const ROUTES = {
   LEGAL_COOKIES: "/legal/cookies",
 } as const;
 
-// The published documentation. A self-hosted deployment can serve its own copy
-// with `make docs`, but a panel cannot know whether one is running - so the
-// links point at the canonical site.
-export const DOCS_URL = "https://vstorm-co.github.io/agenticos";
-
 /**
  * Documentation a control links to, anchored on the section that answers it.
  *
@@ -109,5 +106,5 @@ export const DOCS = {
   RAW_WEBSOCKET: `${DOCS_URL}/channels/#the-raw-websocket`,
   PUBLIC_API: `${DOCS_URL}/channels/#the-public-api`,
   API_KEYS: `${DOCS_URL}/api/#organization-api-keys`,
-  MCP_SERVER: `${DOCS_URL}/mcp/#agenticos-as-an-mcp-server`,
+  MCP_SERVER: `${DOCS_URL}/mcp/#inerwork-as-an-mcp-server`,
 } as const;

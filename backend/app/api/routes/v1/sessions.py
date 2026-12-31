@@ -36,7 +36,7 @@ async def record_session_app(
     current_session_id: CurrentSessionId,
     session_service: SessionSvc,
 ) -> None:
-    """Say which AgenticOS app - desktop or phone - this session runs in.
+    """Say which Inerwork app - desktop or phone - this session runs in.
 
     The console sends it when it loads inside one, so the sessions list can
     name the app and its version rather than the webview's browser engine. 404

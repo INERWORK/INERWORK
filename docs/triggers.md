@@ -239,7 +239,7 @@ These modes do not authenticate a timestamp, so captured requests can be replaye
 
 Shopify and Hookdeck do not normally send `X-Delivery-ID`, so retries can fire again. Their provider delivery IDs are not checked by this trigger. Body signatures do not bind the destination URL or provider headers: use a separate secret for each trust boundary, and do not rely on unsigned shop or topic headers to authorize a delivery. Shopify's app secret may be shared across shops, so do not use this mode when a signature must prove which shop or subscription sent the event.
 
-Rotate generates a new AgenticOS secret; it cannot install a replacement issued by a provider. For a provider-controlled secret, create a new trigger and update the provider's URL after changing the secret. Hookdeck's second signature during delayed rotation is not checked.
+Rotate generates a new Inerwork secret; it cannot install a replacement issued by a provider. For a provider-controlled secret, create a new trigger and update the provider's URL after changing the secret. Hookdeck's second signature during delayed rotation is not checked.
 
 !!! danger "The signature is not decoration"
 
@@ -488,20 +488,20 @@ address. DMARC does not authenticate a person's display name.
 
 ## Linear
 
-1. Generate a strong signing secret and keep it private. In AgenticOS, create an
+1. Generate a strong signing secret and keep it private. In Inerwork, create an
    event trigger with source **Linear** and enter that secret. Copy its webhook URL.
 2. Use Linear's GraphQL API `webhookCreate` mutation with that URL and the same
    `secret`. Supply at least one `resourceTypes` entry and either a `teamId` or
    `allPublicTeams: true`. See [Linear's webhook schema](https://github.com/linear/linear/blob/master/packages/sdk/src/schema.graphql) for the fields.
 
 Alternatively, create a disabled Linear webhook with a temporary public HTTPS URL,
-copy its generated secret into a new AgenticOS Linear trigger, then use Linear's
+copy its generated secret into a new Inerwork Linear trigger, then use Linear's
 `webhookUpdate` to set the trigger URL and enable delivery. Do not use a temporary
 endpoint you do not control. These setup paths have not been tested with live Linear deliveries.
 
 The API also accepts optional `event_types` and `actions` filters in `event_config`.
 
-AgenticOS verifies `Linear-Signature` against the exact body and checks the
+Inerwork verifies `Linear-Signature` against the exact body and checks the
 body's signed `webhookTimestamp` is within 60 seconds. It returns `200` when a
 delivery is accepted or has nothing to do; this does not mean the agent has
 finished. Repeated identical bodies are deduplicated for 15 minutes while Redis
@@ -652,10 +652,10 @@ platform when the trigger was created.
 
 ```bash
 uv run agenticos cmd github-app-setup --base-url https://agents.example.com \
-  --org ORGANIZATION_UUID --name "AgenticOS triggers" --github-org YOUR_GITHUB_ORG
+  --org ORGANIZATION_UUID --name "Inerwork triggers" --github-org YOUR_GITHUB_ORG
 ```
 
-The command asks for a short-lived AgenticOS access token with `secrets:view` and `secrets:edit`
+The command asks for a short-lived Inerwork access token with `secrets:view` and `secrets:edit`
 (hidden input, or `--access-token-file`), then creates a temporary registration
 form. Open that file in the browser and approve the private app on GitHub.
 The state-bound callback listens only on localhost; generated PEM/webhook
@@ -936,7 +936,7 @@ Two ways through it:
   the secret is a credential. Linear secret replacement requires a new trigger.
 - The signature is an `HMAC-SHA256` over the **exact raw bytes**, in each provider's
   scheme, and it is what makes a delivery authentic rather than merely addressed
-  correctly. Use the same signing secret in the provider and AgenticOS.
+  correctly. Use the same signing secret in the provider and Inerwork.
 - A success response (`202`, or `200` for Linear) means **accepted**, not finished. Read the run in Activity.
 - **The mailboxes, files and calendars are polled**, so they have no URL and no
   secret at all - connect the account and that is the setup.

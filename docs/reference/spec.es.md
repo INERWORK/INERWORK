@@ -1,5 +1,5 @@
 ---
-source_sha: "f84c7a02189c"
+source_sha: "9d04f61018ac"
 ---
 
 # El spec del agent { #the-agent-spec }
@@ -22,15 +22,15 @@ sistema que la plataforma conoce (la fecha y la hora, quién ha iniciado sesión
 `time_zone` decide qué reloj lee `{{current_time}}`. Publicar rechaza un nombre que
 no sea ninguna de las dos cosas.
 
-`{{platform_name}}` es el nombre fijado en Admin → Settings → Identity, o `AgenticOS`
-si no se ha fijado ninguno, y `{{channel}}` nombra con él la consola web («the AgenticOS
+`{{platform_name}}` es el nombre fijado en Admin → Settings → Identity, o `Inerwork`
+si no se ha fijado ninguno, y `{{channel}}` nombra con él la consola web («the Inerwork
 console»). Consulta [adónde llega el nombre del despliegue](../deployment.md#identity). Un agente que
 define su propia variable `platform_name` conserva su valor: el nombre pasó a ser una
 variable del sistema después de que los agentes pudieran definirlo.
 
 `{{language}}` es el idioma guardado en la cuenta de la persona para la que se ejecuta el run, expresado como nombre de idioma (English, Polish, German, Turkish, French, Dutch, Brazilian Portuguese, Ukrainian o Bulgarian). Si el run no tiene una persona o una preferencia admitida, usa English; los runs desatendidos no toman el idioma de quien los publicó.
 
-El contexto de la persona trata este valor como alternativa: los requisitos explícitos del agente y las peticiones del usuario conservan su prioridad de instrucciones. En los demás casos la respuesta sigue el mensaje actual, después el idioma establecido si el mensaje es ambiguo y, solo entonces, la preferencia de la cuenta. Las fuentes citadas y las salidas de herramientas no fijan el idioma. Las instrucciones publicadas no se reescriben: revisa y publica de nuevo una copia antigua de AgenticOS que imponga expresamente el idioma de la cuenta si quieres este criterio basado en la conversación. Mantén los requisitos deliberados de idioma fijo de otros agentes.
+El contexto de la persona trata este valor como alternativa: los requisitos explícitos del agente y las peticiones del usuario conservan su prioridad de instrucciones. En los demás casos la respuesta sigue el mensaje actual, después el idioma establecido si el mensaje es ambiguo y, solo entonces, la preferencia de la cuenta. Las fuentes citadas y las salidas de herramientas no fijan el idioma. Las instrucciones publicadas no se reescriben: revisa y publica de nuevo una copia antigua de Inerwork que imponga expresamente el idioma de la cuenta si quieres este criterio basado en la conversación. Mantén los requisitos deliberados de idioma fijo de otros agentes.
 
 Cuatro variables del sistema leen el estado de la plataforma en lugar de la petición, y
 una ejecución lee cada una solo cuando la nombran las instrucciones de su propio agent:

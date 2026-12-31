@@ -1,5 +1,5 @@
 ---
-source_sha: "9cb048af2233"
+source_sha: "eefd5916d8f9"
 ---
 
 # Uprawnienia { #permissions }
@@ -109,7 +109,7 @@ dodawania nowych. Każda wbudowana rola ma `<resource>:create` dokładnie tam, g
 ma `<resource>:edit` w jakimkolwiek zakresie, więc Operator ma tylko
 `projects:create`. Wyjątkiem są połączenia MCP: dodanie ich obejmuje `mcp:manage`.
 
-Przygotowanie zainstalowanego agenta startowego AgenticOS wymaga uprawnień do jego edycji i publikacji. Jeśli organizacja nie ma jeszcze tego agenta, instalacja wymaga dodatkowo `agents:create`.
+Przygotowanie zainstalowanego agenta startowego Inerwork wymaga uprawnień do jego edycji i publikacji. Jeśli organizacja nie ma jeszcze tego agenta, instalacja wymaga dodatkowo `agents:create`.
 
 Podczas tworzenia zasobu możesz wybrać, kto będzie miał do niego dostęp, w tym wskazać konkretne osoby i grupy. Późniejsza zmiana odbiorców wymaga uprawnienia do edycji tego zasobu.
 

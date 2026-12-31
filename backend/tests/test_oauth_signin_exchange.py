@@ -271,7 +271,7 @@ async def test_a_desktop_sign_in_returns_through_the_deep_link(
 
     assert redirect.status_code == 307
     location = redirect.headers["location"]
-    assert location.startswith("agenticos://auth/callback?code=")
+    assert location.startswith("inerwork://auth/callback?code=")
     # And the shell's own nonce rides back, so it can refuse a deep link it did
     # not ask for - any local process can invoke a custom scheme.
     assert "desktop_nonce=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM" in location
@@ -317,7 +317,7 @@ async def test_a_second_sign_in_does_not_steal_the_first_ones_destination(
     assert browser.headers["location"].startswith(settings.FRONTEND_URL.rstrip("/"))
 
     desktop = await client.get(f"{_CALLBACK}?state={desktop_state}")
-    assert desktop.headers["location"].startswith("agenticos://auth/callback?code=")
+    assert desktop.headers["location"].startswith("inerwork://auth/callback?code=")
 
 
 async def test_a_callback_with_no_state_goes_to_the_console(

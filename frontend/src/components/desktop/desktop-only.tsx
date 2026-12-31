@@ -7,10 +7,11 @@ import type { ReactNode } from "react";
 import { useDesktopState } from "@/hooks/use-desktop";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { useShell } from "@/hooks/use-shell";
+import { DOCS_URL } from "@/lib/brand";
 import type { DesktopState } from "@/lib/desktop/commands";
 import { isDesktopShell } from "@/lib/desktop/shell";
 
-const DESKTOP_DOCS = "https://vstorm-co.github.io/agenticos/desktop/";
+const DESKTOP_DOCS = `${DOCS_URL}/desktop/`;
 
 /**
  * A desktop tab's body: the settings, once the desktop app has said what they

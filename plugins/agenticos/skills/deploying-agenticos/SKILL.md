@@ -1,9 +1,9 @@
 ---
 name: deploying-agenticos
-description: Installs, verifies and updates a local or single-server AgenticOS deployment using the repository's existing scripts. Use for Docker setup, bootstrap, deployment checks, upgrades, backups or recovery; this work needs a terminal or authorized host access, not only platform MCP.
+description: Installs, verifies and updates a local or single-server Inerwork deployment using the repository's existing scripts. Use for Docker setup, bootstrap, deployment checks, upgrades, backups or recovery; this work needs a terminal or authorized host access, not only platform MCP.
 ---
 
-# Install and verify AgenticOS
+# Install and verify Inerwork
 
 Determine the target before executing: a local isolated installation, a named
 server or an existing deployment. An organization MCP connection is not host

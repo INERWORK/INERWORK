@@ -115,7 +115,7 @@ class ChatGPTPlanService:
                 message="The ChatGPT installation identity changed. Restore its original host ID before reconnecting."
             )
         flow = OpenAIChatGPTOAuthFlow(
-            app_name="AgenticOS", host_id=row.host_id.urn, client_id=row.client_id
+            app_name="Inerwork", host_id=row.host_id.urn, client_id=row.client_id
         )
         pending = _Pending(
             owner=owner,
@@ -173,7 +173,7 @@ class ChatGPTPlanService:
                 message="ChatGPT sign-in was refused. Start again to request plan sharing."
             )
         flow = OpenAIChatGPTOAuthFlow(
-            app_name="AgenticOS",
+            app_name="Inerwork",
             host_id=pending.host_id.urn,
             client_id=pending.client_id,
             state=state,

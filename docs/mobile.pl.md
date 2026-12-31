@@ -1,5 +1,5 @@
 ---
-source_sha: "a7bfcbb34a3d"
+source_sha: "507e4d3549ac"
 ---
 
 # Aplikacja na telefon { #the-phone-app }
@@ -9,7 +9,7 @@ Natywne osłony prywatności ukrywają dane konta, zanim iOS i Android wykonają
 Natywne logowanie OAuth korzysta z PKCE S256. Aplikacja zachowuje prywatny weryfikator, a callback przenosi tylko jego publiczny skrót. Weryfikator jest wysyłany w treści żądania wymiany, nigdy w adresie URL. Wylogowanie usuwa natywne podglądy powiadomień telefonu.
 
 Konsola działa w przeglądarce telefonu i można ją dodać do ekranu głównego jako
-aplikację. Aplikacja AgenticOS na iOS i Androida dodaje to, co potrafi tylko
+aplikację. Aplikacja Inerwork na iOS i Androida dodaje to, co potrafi tylko
 aplikacja: ekran blokady, Dynamic Island, widżety, arkusz Udostępnij, push przy
 zamkniętej aplikacji i własną blokadę. Tak jak [aplikacja desktopowa](desktop.md)
 jest powłoką wokół konsoli samego wdrożenia, więc logowanie, uprawnienia i
@@ -22,11 +22,11 @@ dla iOS, Kotlin dla Androida - w `mobile/src-tauri/`.
 
 ## Dostępność i samodzielna instalacja { #availability-and-self-installation }
 
-!!! info "iPhone w App Store, Android do rozwoju"
+!!! info "Jeszcze nie w sklepach"
 
-    Aplikacja na iPhone jest w [App Store](https://apps.apple.com/app/agenticos-by-vstorm/id6841941462). Łączy się z wdrożeniem
-    AgenticOS prowadzonym przez Ciebie lub Twoją organizację; nie zapewniamy
-    hostowanego serwera AgenticOS. Androida nie ma w Google Play ani we wspieranym
+    Aplikacji nie ma jeszcze w App Store. Łączy się z wdrożeniem
+    Inerwork prowadzonym przez Ciebie lub Twoją organizację; nie zapewniamy
+    hostowanego serwera Inerwork. Androida nie ma w Google Play ani we wspieranym
     wydaniu do pobrania: zbuduj i zainstaluj go samodzielnie, jak opisano niżej.
 
 Workflow **Apps** buduje debugowy APK Androida i niepodpisaną aplikację symulatora
@@ -51,10 +51,10 @@ korzystać z [wersji przeglądarkowej dodanej do ekranu głównego](#installing-
 bez budowania natywnej aplikacji.
 
 Ekran powitalny oferuje **Scan a code** i **Enter the address**, a pod nimi
-**I don't have a server**. Ten ekran wyjaśnia, że AgenticOS działa na serwerze,
+**I don't have a server**. Ten ekran wyjaśnia, że Inerwork działa na serwerze,
 z którym łączy się telefon, że firma może już mieć taki serwer i że aplikacja
-desktopowa uruchamia AgenticOS na komputerze. **Get the desktop app** otwiera
-[wydanie na GitHubie](https://github.com/vstorm-co/agenticos/releases/latest) w
+desktopowa uruchamia Inerwork na komputerze. **Get the desktop app** otwiera
+[wydanie na GitHubie](https://github.com/Forks-inc/agenticos/releases/latest) w
 przeglądarce systemowej. Lokalny workspace aplikacji desktopowej odpowiada tylko
 na loopbacku tego komputera, więc ekran mówi wprost, że telefon potrzebuje
 serwera, do którego może dotrzeć; z lokalnym workspace'em telefon się nie połączy.
@@ -79,7 +79,7 @@ blokuje się za Face ID, Touch ID albo odciskiem palca po pięciu minutach
 nieobecności.
 
 **Aktywne sesje** w Ustawienia → Konto i bezpieczeństwo wymieniają każde zalogowane urządzenie:
-„AgenticOS for iOS 0.2.0” dla aplikacji, w innym razie przeglądarkę, oraz które z
+„Inerwork for iOS 0.2.0” dla aplikacji, w innym razie przeglądarkę, oraz które z
 nich dostają push. Unieważnienie jednej z nich od razu wylogowuje tę aplikację.
 
 Aby usunąć zwykłe konto, otwórz **Ustawienia → Konto i bezpieczeństwo → Usuń konto**. Jeśli od zalogowania minęło trochę czasu, potwierdź swoją tożsamość.
@@ -204,7 +204,7 @@ Otwórz aplikację, żeby ją odświeżyć.
 Centrum sterowania na iOS oraz kafelek Szybkich ustawień na Androidzie zaczynają
 rozmowę głosową, dyktowanie, nowy czat albo akceptacje.
 
-**Udostępnij do AgenticOS.** Arkusz Udostępnij każdej aplikacji oferuje AgenticOS:
+**Udostępnij do Inerwork.** Arkusz Udostępnij każdej aplikacji oferuje Inerwork:
 tekst, linki, zdjęcia i pliki (do 20 MB każdy) trafiają do nowej wiadomości. Nic
 nie jest dołączane, gdy aplikacja jest zablokowana.
 

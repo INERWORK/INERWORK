@@ -4,7 +4,7 @@
 #     "pyobjc-framework-Quartz>=10; sys_platform == 'darwin'",
 # ]
 # ///
-"""computerd - one desktop, served to AgenticOS's `computer_use` capability.
+"""computerd - one desktop, served to Inerwork's `computer_use` capability.
 
 Three endpoints behind a bearer token:
 
@@ -128,7 +128,7 @@ class Driver(ABC):
         """The main screen as PNG, and the width and height pointer coordinates are in.
 
         The image may be larger than that space - a Retina Mac's is twice its
-        points - and AgenticOS scales between the two.
+        points - and Inerwork scales between the two.
         """
 
     @abstractmethod

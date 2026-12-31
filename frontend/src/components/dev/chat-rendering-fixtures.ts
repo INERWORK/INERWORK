@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/brand";
 import type { Agent } from "@/types/agents";
 import type { ChartSpec, ChatMessage, MessagePart, ToolCall } from "@/types/chat";
 
@@ -5,7 +6,7 @@ const date = new Date("2026-10-19T10:15:00Z");
 export const auditAgent: Agent = {
   id: "11111111-1111-4111-8111-111111111111",
   slug: "agenticos",
-  name: "AgenticOS",
+  name: APP_NAME,
   status: "published",
   visibility: "private",
   description: null,

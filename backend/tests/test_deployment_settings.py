@@ -686,19 +686,17 @@ class TestTheNameTheBackendUsesItself:
     async def test_a_place_with_its_own_built_in_keeps_it_until_a_name_is_set(
         self, mock_db_session, repo
     ):
-        """The starter agent and the MCP server say "AgenticOS", not the lowercase default."""
+        """The starter agent and the MCP server say "Inerwork", not the lowercase default."""
         repo.get.return_value = a_row(app_name=None)
 
         assert (
-            await DeploymentSettingsService(mock_db_session).app_name_or("AgenticOS") == "AgenticOS"
+            await DeploymentSettingsService(mock_db_session).app_name_or("Inerwork") == "Inerwork"
         )
 
     async def test_a_place_with_its_own_built_in_takes_the_set_name(self, mock_db_session, repo):
         repo.get.return_value = a_row(app_name="Acme AI")
 
-        assert (
-            await DeploymentSettingsService(mock_db_session).app_name_or("AgenticOS") == "Acme AI"
-        )
+        assert await DeploymentSettingsService(mock_db_session).app_name_or("Inerwork") == "Acme AI"
 
 
 class TestTheTwoBuiltInsAgree:
@@ -712,12 +710,10 @@ class TestTheTwoBuiltInsAgree:
         latter is env-overridable, and a deployment that renamed itself through the
         environment would make this pass or fail on its own configuration.
         """
-        constants = (
-            Path(__file__).resolve().parents[2] / "frontend/src/lib/constants.ts"
-        ).read_text()
-        match = re.search(r'export const APP_NAME = "([^"]+)"', constants)
+        brand = (Path(__file__).resolve().parents[2] / "frontend/src/lib/brand.ts").read_text()
+        match = re.search(r'export const APP_NAME = "([^"]+)"', brand)
 
-        assert match is not None, "APP_NAME is no longer a literal in frontend constants.ts"
+        assert match is not None, "APP_NAME is no longer a literal in frontend brand.ts"
         assert match.group(1) == Settings.model_fields["PROJECT_NAME"].default
 
 

@@ -126,7 +126,7 @@ class TestOrganizationService:
 
     @pytest.fixture(autouse=True)
     def seed_shipped_agents(self):
-        """The Architect and AgenticOS install through the registry too; the
+        """The Architect and Inerwork install through the registry too; the
         install itself is `AssistantService`'s, tested in `test_assistant.py`."""
         with patch("app.services.assistant.AssistantService.seed", new=AsyncMock()) as seed:
             yield seed

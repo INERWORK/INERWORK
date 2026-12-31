@@ -7,19 +7,19 @@ const URL = "https://os.example.com/mcp";
 describe("mcpSnippet", () => {
   it("adds Claude Code over HTTP, with the key as a header only when asked", () => {
     expect(mcpSnippet("claude-code", "browser", URL)).toBe(
-      "claude mcp add --transport http agenticos https://os.example.com/mcp",
+      "claude mcp add --transport http inerwork https://os.example.com/mcp",
     );
     expect(mcpSnippet("claude-code", "key", URL)).toBe(
-      'claude mcp add --transport http agenticos https://os.example.com/mcp \\\n  --header "Authorization: Bearer $AGENTICOS_API_KEY"',
+      'claude mcp add --transport http inerwork https://os.example.com/mcp \\\n  --header "Authorization: Bearer $AGENTICOS_API_KEY"',
     );
   });
 
   it("adds Codex and signs it in, or hands it the key's variable", () => {
     expect(mcpSnippet("codex", "browser", URL)).toBe(
-      "codex mcp add agenticos --url https://os.example.com/mcp\ncodex mcp login agenticos",
+      "codex mcp add inerwork --url https://os.example.com/mcp\ncodex mcp login inerwork",
     );
     expect(mcpSnippet("codex", "key", URL)).toBe(
-      "codex mcp add agenticos --url https://os.example.com/mcp --bearer-token-env-var AGENTICOS_API_KEY",
+      "codex mcp add inerwork --url https://os.example.com/mcp --bearer-token-env-var AGENTICOS_API_KEY",
     );
   });
 
@@ -30,16 +30,16 @@ describe("mcpSnippet", () => {
 
   it("writes Cursor's and VS Code's config files", () => {
     expect(JSON.parse(mcpSnippet("cursor", "browser", URL)!)).toEqual({
-      mcpServers: { agenticos: { url: URL } },
+      mcpServers: { inerwork: { url: URL } },
     });
-    expect(JSON.parse(mcpSnippet("cursor", "key", URL)!).mcpServers.agenticos.headers).toEqual({
+    expect(JSON.parse(mcpSnippet("cursor", "key", URL)!).mcpServers.inerwork.headers).toEqual({
       Authorization: "Bearer aos_…",
     });
     expect(JSON.parse(mcpSnippet("vscode", "browser", URL)!)).toEqual({
-      servers: { agenticos: { type: "http", url: URL } },
+      servers: { inerwork: { type: "http", url: URL } },
     });
     const withKey = JSON.parse(mcpSnippet("vscode", "key", URL)!);
-    expect(withKey.inputs[0]).toMatchObject({ id: "agenticos-key", password: true });
-    expect(withKey.servers.agenticos.headers.Authorization).toBe("Bearer ${input:agenticos-key}");
+    expect(withKey.inputs[0]).toMatchObject({ id: "inerwork-key", password: true });
+    expect(withKey.servers.inerwork.headers.Authorization).toBe("Bearer ${input:inerwork-key}");
   });
 });

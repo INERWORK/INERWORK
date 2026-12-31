@@ -184,8 +184,8 @@
     "retrieved": "Preluat {time}"
   },
   "sharedAttribution": {
-    "madeWith": "Creat cu <name>AgenticOS</name>",
-    "cta": "Rulează propriul tău AgenticOS",
+    "madeWith": "Creat cu <name>Inerwork</name>",
+    "cta": "Rulează propriul tău Inerwork",
     "description": "Workspace-ul tău AI. Open source.",
     "ctaShort": "GitHub",
     "dismiss": "Închide"
@@ -1295,7 +1295,7 @@
     "backendComputerLabel": "Computer",
     "backendComputerDetail": "Folosește computerul persoanei, aprobat o singură dată per agent în aplicația desktop.",
     "backendComputerConsent": "Fiecare persoană alege un dosar sau «Întregul computer» prima dată când îi trimite un mesaj acestui agent în aplicația desktop; alegerea este reținută pentru agent. Această setare nu acordă acces și nu stochează nicio cale personală. Un chat găzduit trebuie să folosească aplicația desktop pentru acest workspace.",
-    "workflowTablesViaMcp": "Workflow-urile și Tabelele sunt instrumente din serverul MCP AgenticOS. Adaugă-l la servere MCP și selectează instrumentele de care are nevoie acest agent. Asocierile de capability existente își păstrează permisiunile salvate.",
+    "workflowTablesViaMcp": "Workflow-urile și Tabelele sunt instrumente din serverul MCP Inerwork. Adaugă-l la servere MCP și selectează instrumentele de care are nevoie acest agent. Asocierile de capability existente își păstrează permisiunile salvate.",
     "newKindLabel": "Ce creezi",
     "systemKindLabel": "Tip de agent de sistem",
     "systemKind": {
@@ -1806,11 +1806,11 @@
         "computerUseLocal": "Computer local",
         "skills": {
           "title": "Skill-urile și instrucțiunile mele",
-          "help": "Alege surse locale de skill-uri pentru AgenticOS în această conversație. Fișierele rămân pe computerul tău; textul skill-urilor și instrucțiunilor încărcate ajunge la modelul configurat al agentului prin serverul tău. Dezactivat pentru conversații noi. Agenții locali de programare își păstrează propria configurare.",
+          "help": "Alege surse locale de skill-uri pentru Inerwork în această conversație. Fișierele rămân pe computerul tău; textul skill-urilor și instrucțiunilor încărcate ajunge la modelul configurat al agentului prin serverul tău. Dezactivat pentru conversații noi. Agenții locali de programare își păstrează propria configurare.",
           "count": "{count, plural, one {# skill} few {# skill-uri} other {# de skill-uri}}",
           "hidden": "{count, plural, one {# skill este ascuns de un altul cu același nume dintr-un dosar anterior} few {# skill-uri sunt ascunse de altele cu același nume dintr-un dosar anterior} other {# de skill-uri sunt ascunse de altele cu același nume dintr-un dosar anterior}}.",
           "on": "Această conversație poate încărca skill-urile locale activate și urmează instrucțiunile tale globale, apoi ierarhia AGENTS.md și CLAUDE.md a proiectului.",
-          "off": "Dezactivat: AgenticOS nu încarcă skill-urile sau instrucțiunile tale locale."
+          "off": "Dezactivat: Inerwork nu încarcă skill-urile sau instrucțiunile tale locale."
         },
         "coding": {
           "title": "Agent de programare",
@@ -1841,7 +1841,7 @@
         "primaryRuntime": "Runtime-ul conversației",
         "nativeClaude": "Claude Agent · acest computer",
         "nativeCodex": "Codex · acest computer",
-        "primaryRuntimeHelp": "Runtime-ul selectat răspunde folosind propria autentificare CLI și setările de model. Se aplică permisiunile și aprobările de instrumente AgenticOS. Doar text; dezactivează suprascrierile setărilor de model, Modul Cod, evaluatorii și compactarea platformei. Utilizarea nativă rămâne neevaluată ca preț.",
+        "primaryRuntimeHelp": "Runtime-ul selectat răspunde folosind propria autentificare CLI și setările de model. Se aplică permisiunile și aprobările de instrumente Inerwork. Doar text; dezactivează suprascrierile setărilor de model, Modul Cod, evaluatorii și compactarea platformei. Utilizarea nativă rămâne neevaluată ca preț.",
         "primaryRuntimeAccess": "Acces la instrumentele runtime-ului",
         "primaryRuntimeEdit": "Permite modificări conform politicilor agentului",
         "primaryRuntimeModel": "ID model nativ (opțional)",
@@ -2933,7 +2933,7 @@
       "savedUnchanged": "Aplicația are deja exact această versiune",
       "savedBadge": "Salvat · v{version}",
       "openApp": "Deschide",
-      "openInConsole": "Afișat în AgenticOS",
+      "openInConsole": "Afișat în Inerwork",
       "followUpLabel": "O continuare din desen",
       "followUpAsks": "Desenul cere să trimiți asta ca mesaj al tău:",
       "followUpSend": "Trimite",
@@ -3175,7 +3175,7 @@
       "setup": {
         "agentAsk": "Construiește-mi un agent care face asta: {request}",
         "take": {
-          "agent": "Construiește-l cu AgenticOS",
+          "agent": "Construiește-l cu Inerwork",
           "routine": "Configurează",
           "connection": "Conectează",
           "watch": "Configurează monitorizarea"
@@ -3193,7 +3193,7 @@
       "notNow": "Nu acum",
       "take": {
         "routine": "Configurează",
-        "agent": "Construiește-l cu AgenticOS",
+        "agent": "Construiește-l cu Inerwork",
         "profile": "Salvează în profilul meu",
         "role_pack": "Adaugă aceste rutine",
         "finding": "Gata",
@@ -3206,7 +3206,7 @@
     },
     "turnLost": "Agentul s-a oprit înainte să răspundă — serverul pe care rula a dispărut.",
     "turnLostAskAgain": "Întreabă din nou",
-    "waitingForComputer": "Se așteaptă computerul tău. Deschide aplicația AgenticOS pe el și run-ul continuă…",
+    "waitingForComputer": "Se așteaptă computerul tău. Deschide aplicația Inerwork pe el și run-ul continuă…",
     "browserShownInPanel": "{host} este deschis în panoul de browser",
     "browserOpenPanel": "Deschide lângă chat",
     "browserResize": "Redimensionează panoul lateral",
@@ -4696,10 +4696,10 @@
       "agentAsk": "Ajută-mă să-mi construiesc primul agent. Întreabă-mă ce vreau să facă.",
       "hints": {
         "profile": "Rolul și munca ta, ca răspunsurile să ți se potrivească.",
-        "chat": "Întreabă AgenticOS orice despre munca ta.",
+        "chat": "Întreabă Inerwork orice despre munca ta.",
         "routine": "Lasă un agent să execute o sarcină după o programare.",
         "connection": "E-mailul, calendarul sau fișierele tale, cu propriul tău cont.",
-        "agent": "AgenticOS construiește unul împreună cu tine.",
+        "agent": "Inerwork construiește unul împreună cu tine.",
         "publish": "Ca oamenii să îl poată folosi în chat și în canale.",
         "knowledge": "Documentele pe baza cărora răspunde.",
         "channel": "Slack, Teams, Telegram, Mattermost, Discord, Matrix sau WhatsApp."
@@ -4755,7 +4755,7 @@
       "help": "Ziua ta dintr-o privire: ce au făcut agenții tăi, ce așteaptă după tine și ce a mai rămas de configurat. Filele comută între activitatea ta, organizație și implementare."
     },
     "discover": {
-      "title": "Descoperă AgenticOS",
+      "title": "Descoperă Inerwork",
       "subtitle": "Folosește-ți propriile modele, adu-ți instrumentele și transformă un chat în muncă utilă.",
       "previous": "Sfaturi anterioare",
       "next": "Mai multe sfaturi",
@@ -4774,7 +4774,7 @@
         },
         "mcp": {
           "title": "Folosește-l din Claude Code sau Cursor",
-          "body": "AgenticOS este și un server MCP: conectează Claude Code, Codex sau Cursor și construiește agenți, rulează-i și citește rezultatele fără să ieși din ele.",
+          "body": "Inerwork este și un server MCP: conectează Claude Code, Codex sau Cursor și construiește agenți, rulează-i și citește rezultatele fără să ieși din ele.",
           "cta": "Conectează o aplicație"
         },
         "subagents": {
@@ -4851,7 +4851,7 @@
       "openGroup": "Deschide grupul",
       "widen": "Arată ultimele 90 de zile"
     },
-    "appSession": "AgenticOS pentru {platform} {version}",
+    "appSession": "Inerwork pentru {platform} {version}",
     "pushOn": "Push",
     "pushOnHint": "Acest dispozitiv primește notificări push",
     "finishSetup": {
@@ -5272,7 +5272,7 @@
     "whoseAccountEachParse": "În contul cui este facturată fiecare parsare.",
     "checkingEndpointModels": "Se verifică ce modele de embedding servește acest endpoint…",
     "endpointModelsUnconfirmed": "Acest endpoint nu a putut fi întrebat ce modele servește, așa că este listat fiecare model OpenRouter. Un model pe care nu îl servește va eșua la prima încărcare.",
-    "endpointServesNoModel": "Acest endpoint nu servește niciunul dintre modelele de embedding oferite de AgenticOS. Lasă endpoint-ul gol sau alege alt provider.",
+    "endpointServesNoModel": "Acest endpoint nu servește niciunul dintre modelele de embedding oferite de Inerwork. Lasă endpoint-ul gol sau alege alt provider.",
     "endpointLacksCollectionModel": "Acest endpoint nu servește {model}, modelul cu care au fost creați vectorii acestei colecții. Lasă endpoint-ul gol sau alege unul care îl servește.",
     "connectionActive": "Activă",
     "serviceConnectionsHint": "Endpoint-uri înregistrate o singură dată și alese per colecție: un Ollama care face embedding, un gateway compatibil OpenAI cu cheia sa din Vault, un sidecar OCR pentru LiteParse.",
@@ -5566,8 +5566,8 @@
     },
     "staleRead": "O parte din această pagină nu se mai actualizează și poate fi depășită. {reason}",
     "install": {
-      "offer": "Instalează AgenticOS ca aplicație: fereastră proprie, notificări și pictogramă pe ecranul principal.",
-      "iosHint": "Pentru a instala AgenticOS, atinge Partajare, apoi Adaugă pe ecranul principal.",
+      "offer": "Instalează Inerwork ca aplicație: fereastră proprie, notificări și pictogramă pe ecranul principal.",
+      "iosHint": "Pentru a instala Inerwork, atinge Partajare, apoi Adaugă pe ecranul principal.",
       "install": "Instalează",
       "dismiss": "Nu mai arăta"
     },
@@ -5575,7 +5575,7 @@
     "sessionUnavailableHint": "Serverul este temporar indisponibil. Sesiunea salvată a fost păstrată. Încearcă din nou când revine conexiunea.",
     "retrySession": "Reîncearcă",
     "desktopInstall": {
-      "title": "AgenticOS pe desktop",
+      "title": "Inerwork pe desktop",
       "description": "Quick Ask, voce și instrumentele tale locale, la o scurtătură distanță.",
       "download": "Descarcă aplicația desktop",
       "dismiss": "Amintește-mi peste 14 zile"
@@ -5607,6 +5607,7 @@
     "requiredKeepYouSigned": "Necesare pentru a te menține conectat. Nu pot fi dezactivate.",
     "savePreferences": "Salvează preferințele",
     "seeAlso": "Vezi și",
+    "sourceAndLicences": "Cod sursă și licențe",
     "terms": {
       "summary": "Acordul legal dintre tine și {appName}. Limbaj clar acolo unde putem; precis acolo unde trebuie.",
       "title": "Termeni și condiții"
@@ -5948,14 +5949,14 @@
     "unreadChats": "{count, plural, =1 {1 chat cu un răspuns nou} few {# chat-uri cu răspunsuri noi} other {# de chat-uri cu răspunsuri noi}}",
     "unreadRooms": "{count, plural, =1 {1 mesaj necitit} few {# mesaje necitite} other {# de mesaje necitite}}",
     "inboxCount": "{count, plural, =1 {1 în așteptare} other {# în așteptare}}",
-    "blobby": "Blobby",
+    "blobby": "Iner",
     "desktopApp": "Aplicație desktop",
     "shortcuts": "Scurtături",
     "mobileApp": "Aplicație mobilă",
     "consoleVersion": "Versiunea consolei {version}",
     "updateAvailable": "Este disponibilă versiunea {version}",
     "updateTitle": "Actualizare disponibilă",
-    "updateDescription": "Folosești {current}. AgenticOS {latest} este disponibil.",
+    "updateDescription": "Folosești {current}. Inerwork {latest} este disponibil.",
     "viewRelease": "Vezi versiunea",
     "whatsNewTitle": "Ce este nou în {version}",
     "whatsNewDescription": "Modificări recente din versiunea pe care o folosești.",
@@ -6571,7 +6572,7 @@
         "body": "Cheile API și alte acreditări sunt păstrate aici, criptate în repaus. Agenții le folosesc pentru a ajunge la instrumentele de care au nevoie, iar nimeni nu mai vede vreodată un secret stocat."
       },
       "welcome": {
-        "title": "Bun venit în AgenticOS",
+        "title": "Bun venit în Inerwork",
         "body": "Aici echipa ta construiește, rulează și guvernează agenții săi AI. Vom parcurge fiecare secțiune și vom evidenția ce merită observat — durează aproximativ un minut și poți închide oricând dorești."
       },
       "workspaces-browser": {
@@ -6960,8 +6961,8 @@
         "body": "Reguli care anunță persoanele atunci când acest jurnal depășește un prag: câte linii potrivite, în cât timp și cine primește notificarea. Oricine poate edita workflow-ul le poate adăuga, modifica sau șterge."
       },
       "org-public-attribution": {
-        "title": "AgenticOS pe paginile partajate",
-        "body": "Afișează o mică insignă plutitoare AgenticOS cu un link către GitHub pe aplicațiile, tablourile de bord și rapoartele publice, precum și sub conversațiile partajate."
+        "title": "Inerwork pe paginile partajate",
+        "body": "Afișează o mică insignă plutitoare Inerwork cu un link către GitHub pe aplicațiile, tablourile de bord și rapoartele publice, precum și sub conversațiile partajate."
       },
       "org-rooms": {
         "title": "Canale",
@@ -7097,7 +7098,7 @@
       },
       "org-proactivity-model": {
         "title": "Alege modelul de proactivitate",
-        "body": "Alege un provider, un model și o cheie din vault, apoi adaugă profilul de model. Crearea unui profil îl salvează imediat; Salvează îl aplică sugestiilor de peste noapte. Acestea folosesc modelul independent de agentul de pornire AgenticOS. Monitorizarea folosește modelul fiecărui agent selectat."
+        "body": "Alege un provider, un model și o cheie din vault, apoi adaugă profilul de model. Crearea unui profil îl salvează imediat; Salvează îl aplică sugestiilor de peste noapte. Acestea folosesc modelul independent de agentul de pornire Inerwork. Monitorizarea folosește modelul fiecărui agent selectat."
       },
       "org-proactivity": {
         "title": "Sugestii ale asistentului și monitorizare",
@@ -7425,7 +7426,7 @@
       },
       "agent-model-credentials": {
         "title": "Cine furnizează cheia modelului",
-        "body": "Alege-ți abonamentul și conectează-l aici sau folosește o cheie API a organizației. Gateway-urile și endpoint-urile personalizate sunt la conexiuni avansate. Modelele prin abonament păstrează instrucțiunile și instrumentele AgenticOS; agenții instalați sunt configurați separat la delegare."
+        "body": "Alege-ți abonamentul și conectează-l aici sau folosește o cheie API a organizației. Gateway-urile și endpoint-urile personalizate sunt la conexiuni avansate. Modelele prin abonament păstrează instrucțiunile și instrumentele Inerwork; agenții instalați sunt configurați separat la delegare."
       },
       "start-subscriptions": {
         "title": "Conectează-ți abonamentele",
@@ -8838,7 +8839,7 @@
       "tagsHint": "Orice criteriu mai restrâns după care vrei să cauți ulterior.",
       "labelCount": "{used} din {max}",
       "evals": "Evaluări",
-      "thisPlatformMcp": "AgenticOS (această platformă)",
+      "thisPlatformMcp": "Inerwork (această platformă)",
       "testPanelOpen": "Testează",
       "testPanelShortcut": "Testează lângă Builder (T)",
       "firstPublishNext": "Stabilește o referință: testează această versiune pe câteva întrebări și verifică modificările viitoare față de ea.",
@@ -9020,10 +9021,10 @@
       "stepDisplayHint": "O cronologie listează fiecare pas pe măsură ce are loc; un plan îi grupează sub întrebare.",
       "stepDisplayTimeline": "Cronologie",
       "stepDisplayPlan": "Plan",
-      "slackTransport": "Cum ajunge Slack la AgenticOS",
+      "slackTransport": "Cum ajunge Slack la Inerwork",
       "slackCallsUs": "Slack apelează această implementare",
       "slackCallsUsHint": "Slack trimite fiecare mesaj la adresa publică a acestei implementări. Necesită secretul de semnare.",
-      "weConnectToSlack": "AgenticOS se conectează la Slack",
+      "weConnectToSlack": "Inerwork se conectează la Slack",
       "weConnectToSlackHint": "Această implementare deschide singură conexiunea (Socket Mode), deci nu are nevoie de adresă publică — util pentru o implementare în spatele unui firewall. Necesită tokenul la nivel de aplicație.",
       "mattermostCommandWhy": "Pentru a întreba cu /agent, creează o comandă slash în Mattermost (Integrations - Slash Commands) cu cuvântul declanșator agent și acest URL de cerere, apoi lipește mai jos tokenul afișat de Mattermost.",
       "mattermostCommandUrlCopy": "Copiază URL-ul",
@@ -9053,7 +9054,7 @@
       "imessageServerUrlHint": "Endpoint-ul HTTP BlueBubbles al Mac-ului companiei. Conectează-te la Messages pe acel Mac și activează API-ul REST. Folosește parola serverului ca token de bot; după salvare, înregistrează webhook-ul. Private API este opțional pentru reacții.",
       "botTokenHintImessage": "Parola serverului BlueBubbles. Este stocată în vault; nu o introduce în URL-ul serverului.",
       "imessageRegisterWebhook": "Înregistrează webhook iMessage",
-      "imessageWebhookHint": "Salvează mai întâi orice modificare a endpoint-ului sau a parolei. Aceasta înregistrează un callback autentificat pe serverul BlueBubbles salvat. Pentru o adresă AgenticOS dintr-o rețea privată, administratorul BlueBubbles trebuie să permită webhook-urilor API să acceseze adrese locale.",
+      "imessageWebhookHint": "Salvează mai întâi orice modificare a endpoint-ului sau a parolei. Aceasta înregistrează un callback autentificat pe serverul BlueBubbles salvat. Pentru o adresă Inerwork dintr-o rețea privată, administratorul BlueBubbles trebuie să permită webhook-urilor API să acceseze adrese locale.",
       "imessageReactionHint": "Opțional. Reacțiile tapback în iMessage necesită BlueBubbles Private API; lasă dezactivat când folosești doar AppleScript.",
       "botTokenHintDiscord": "Tokenul de sub Bot din Discord Developer Portal. Activează Message Content Intent și dezactivează Public Bot acolo, apoi invită botul cu permisiunile bot și applications.commands.",
       "botTokenHintMatrix": "Tokenul de acces al contului Matrix al botului: un token de compatibilitate obținut prin `mas-cli manage issue-compatibility-token` pe un homeserver cu MAS, sau tokenul unei autentificări cu parolă fără acesta. Apoi invită botul în fiecare canal Matrix în care trebuie să răspundă.",
@@ -9223,13 +9224,13 @@
       "mattermostSetupManualHint": "Introdu un token de bot existent și URL-ul serverului.",
       "mattermostSetupPlugin": "Folosește plugin",
       "mattermostSetupPluginHint": "Creează și conectează botul din Mattermost.",
-      "mattermostPluginIntro": "Instalează pluginul AgenticOS pe propriul server Mattermost. Nu este necesar niciun cont AgenticOS Bridge.",
+      "mattermostPluginIntro": "Instalează pluginul Inerwork pe propriul server Mattermost. Nu este necesar niciun cont Inerwork Bridge.",
       "mattermostPluginInstall": "Descarcă sau compilează pachetul pluginului, încarcă-l în Mattermost → System Console → Plugin Management și activează-l.",
-      "mattermostPluginConfigure": "Setează URL-ul HTTPS al acestei instanțe AgenticOS, ID-ul organizației tale și ID-ul unui agent publicat în setările pluginului.",
+      "mattermostPluginConfigure": "Setează URL-ul HTTPS al acestei instanțe Inerwork, ID-ul organizației tale și ID-ul unui agent publicat în setările pluginului.",
       "mattermostPluginConnect": "Rulează <command>/agenticos connect</command> în canalul Mattermost țintă și finalizează dialogul privat de autorizare.",
       "mattermostPluginOrganization": "ID organizație: <code>{id}</code>",
       "mattermostPluginInstructions": "Plugin și instrucțiuni de instalare",
-      "mattermostPluginFinishHint": "După conectarea în Mattermost, reîmprospătează canalele aici. Fiecare persoană trebuie să își asocieze propriul cont AgenticOS înainte de a conversa.",
+      "mattermostPluginFinishHint": "După conectarea în Mattermost, reîmprospătează canalele aici. Fiecare persoană trebuie să își asocieze propriul cont Inerwork înainte de a conversa.",
       "mattermostPluginRefresh": "Reîmprospătează canalele",
       "botTokenHintZalo": "Tokenul pe care Zalo Bot Creator ți-l trimite în Zalo când creezi un bot. După salvare, deschide setările botului și înregistrează webhook-ul.",
       "zaloWebhookHint": "Zalo livrează mesajele la adresa publică a acestei implementări. Înregistrează webhook-ul după ce botul este salvat și din nou după ce îi schimbi tokenul. Zalo testează adresa imediat: firewall-ul sau CDN-ul trebuie să îi lase cererile să treacă.",
@@ -10028,7 +10029,7 @@
       "tabRunning": "În execuție",
       "deleteFailed": "Nu s-a putut șterge conexiunea",
       "strandedTitle": "{count, plural, one {Un sandbox este} few {# sandbox-uri sunt} other {# de sandbox-uri sunt}} încă pe provider",
-      "strandedBody": "AgenticOS nu a putut elimina {count, plural, one {un sandbox} few {# sandbox-uri} other {# de sandbox-uri}} de pe providerul din spatele {name}, iar providerul ar putea să {count, plural, one {îl} few {le} other {le}} factureze în continuare. {count, plural, one {Șterge-l} few {Șterge-le} other {Șterge-le}} mai întâi în consola providerului, apoi confirmă aici pentru {count, plural, one {a-l uita} few {a le uita} other {a le uita}} și a șterge conexiunea.",
+      "strandedBody": "Inerwork nu a putut elimina {count, plural, one {un sandbox} few {# sandbox-uri} other {# de sandbox-uri}} de pe providerul din spatele {name}, iar providerul ar putea să {count, plural, one {îl} few {le} other {le}} factureze în continuare. {count, plural, one {Șterge-l} few {Șterge-le} other {Șterge-le}} mai întâi în consola providerului, apoi confirmă aici pentru {count, plural, one {a-l uita} few {a le uita} other {a le uita}} și a șterge conexiunea.",
       "strandedConfirm": "Le-am șters, șterge conexiunea"
     },
     "settings": {
@@ -10171,7 +10172,7 @@
         "noTimeZone": "Nesetat"
       },
       "prefSuggestion": "Sugestii pentru tine",
-      "prefSuggestionTrigger": "AgenticOS a observat ceva ce merită configurat, de exemplu o rutină pentru o cerere pe care o tot repeți. Cel mult o dată pe zi, către tine.",
+      "prefSuggestionTrigger": "Inerwork a observat ceva ce merită configurat, de exemplu o rutină pentru o cerere pe care o tot repeți. Cel mult o dată pe zi, către tine.",
       "prefCapabilityRequested": "O capability solicitată",
       "prefCapabilityRequestedTrigger": "Cineva a solicitat o capability care îi lipsește unuia dintre agenții tăi. Trimis proprietarului agentului, o dată per persoană și capability.",
       "prefFinding": "Constatări din monitorizările tale",
@@ -10180,9 +10181,9 @@
       "push": {
         "title": "Notificări push în acest browser",
         "state": {
-          "unsupported": "Acest browser nu poate primi notificări push. Pe un iPhone, adaugă mai întâi AgenticOS pe ecranul principal și deschide-l de acolo.",
-          "blocked": "Acest browser blochează notificările de la AgenticOS. Permite-le în setările site-ului, apoi revino aici.",
-          "off": "Primește notificări aici când un agent are nevoie de tine, chiar și cu AgenticOS închis. Evenimentele care ajung la tine sunt configurate mai jos.",
+          "unsupported": "Acest browser nu poate primi notificări push. Pe un iPhone, adaugă mai întâi Inerwork pe ecranul principal și deschide-l de acolo.",
+          "blocked": "Acest browser blochează notificările de la Inerwork. Permite-le în setările site-ului, apoi revino aici.",
+          "off": "Primește notificări aici când un agent are nevoie de tine, chiar și cu Inerwork închis. Evenimentele care ajung la tine sunt configurate mai jos.",
           "on": "Activat în acest browser. Evenimentele care ajung la tine sunt configurate mai jos, la Push."
         },
         "turnOn": "Activează",
@@ -10193,19 +10194,19 @@
         "failed": "Notificările push nu au putut fi modificate în acest browser.",
         "phone": {
           "title": "Notificări când aplicația este închisă",
-          "noDistributor": "AgenticOS livrează aceste notificări prin ntfy, fără serverele Google. Instalează ntfy din Play Store sau F-Droid, deschide-l o dată, apoi revino aici.",
-          "off": "Primește notificări când un agent are nevoie de tine, chiar și cu AgenticOS închis. Acestea vin prin {distributor}.",
+          "noDistributor": "Inerwork livrează aceste notificări prin ntfy, fără serverele Google. Instalează ntfy din Play Store sau F-Droid, deschide-l o dată, apoi revino aici.",
+          "off": "Primește notificări când un agent are nevoie de tine, chiar și cu Inerwork închis. Acestea vin prin {distributor}.",
           "failed": "{distributor} nu a preluat înregistrarea. Deschide-l, verifică dacă poate ajunge la serverul său și încearcă din nou.",
           "on": "Activat, prin {distributor}. Evenimentele care ajung la tine sunt configurate mai jos, la Push.",
           "turnOff": "Dezactivează pe acest telefon",
           "notRegistered": "ntfy nu a furnizat o adresă. Deschide-l și încearcă din nou.",
-          "denied": "Notificările sunt dezactivate în setările Android. Permite-le pentru AgenticOS, apoi verifică din nou."
+          "denied": "Notificările sunt dezactivate în setările Android. Permite-le pentru Inerwork, apoi verifică din nou."
         },
         "iphone": {
           "title": "Notificări când aplicația este închisă",
           "notConfigured": "Organizația ta nu a configurat încă notificările pentru iPhone. Un administrator adaugă cheia APNs a companiei în Admin, Setări.",
-          "denied": "Notificările sunt dezactivate pentru AgenticOS pe acest iPhone. Activează-le în Configurări, Notificări, AgenticOS, apoi revino aici.",
-          "off": "Primește notificări când un agent are nevoie de tine, chiar și cu AgenticOS închis.",
+          "denied": "Notificările sunt dezactivate pentru Inerwork pe acest iPhone. Activează-le în Configurări, Notificări, Inerwork, apoi revino aici.",
+          "off": "Primește notificări când un agent are nevoie de tine, chiar și cu Inerwork închis.",
           "on": "Activat pentru acest iPhone. Evenimentele care ajung la tine sunt configurate mai jos, la Push.",
           "turnOff": "Dezactivează pe acest iPhone"
         }
@@ -10247,7 +10248,7 @@
       "channelTurnedOff": "{channel, select, in_app {În aplicație} email {E-mail} push {Push} other {{platform}}} dezactivat pentru {count, plural, =1 {1 eveniment} few {# evenimente} other {# de evenimente}}",
       "channelAlwaysNote": "Alertele de securitate, modificările de configurare și sarcinile de fundal puse în pauză sosesc întotdeauna pe fiecare canal. E-mailurile pentru budget, aprobări și utilizare se setează în cardul de mai sus.",
       "undo": "Anulează",
-      "mobileAccountHint": "Folosește AgenticOS pe telefon cu același cont.",
+      "mobileAccountHint": "Folosește Inerwork pe telefon cu același cont.",
       "openMobileApp": "Configurează aplicația mobilă",
       "help": "Setări care îți aparțin doar ție: profilul și conectarea, abonamentele, memoria, notificările, cheile API și modul în care consola și aplicațiile se comportă pentru tine. Nimeni altcineva din organizație nu le vede.",
       "prefChannelBindingRequested": "Cereri de asociere",
@@ -10388,9 +10389,9 @@
           "accountOptions": "Opțiuni cont",
           "manageIntegrations": "Integrări",
           "credentialsSource": "Metodă de conectare",
-          "continueAgenticos": "Continuă cu AgenticOS",
+          "continueAgenticos": "Continuă cu Inerwork",
           "ownCredentials": "Folosește propriile acreditări",
-          "bridgePrivacy": "Folosește aplicația OAuth AgenticOS. Tokenurile sunt schimbate prin puntea noastră și stocate în Vault-ul acestei implementări. Datele tale de lucru merg direct către provider.",
+          "bridgePrivacy": "Folosește aplicația OAuth Inerwork. Tokenurile sunt schimbate prin puntea noastră și stocate în Vault-ul acestei implementări. Datele tale de lucru merg direct către provider.",
           "bridgeUnavailable": "Indisponibil momentan pe această implementare.",
           "bridgeRequestAccess": "Pentru a solicita un cod de acces, scrie la <contact></contact>.",
           "ownCredentialsHelp": "Folosește aplicația OAuth a organizației tale.",
@@ -10936,7 +10937,7 @@
       "latestInstalled": "Nu există nicio versiune stabilă mai nouă.",
       "refresh": "Reîmprospătează starea actualizărilor",
       "changelog": "Citește notele de lansare",
-      "requirements": "Necesită actualizatorul local al gazdei, Docker Compose, un checkout de producție curat și stocare locală de fișiere. Modificările de infrastructură/imagini din afara AgenticOS necesită pipeline-ul tău de implementare.",
+      "requirements": "Necesită actualizatorul local al gazdei, Docker Compose, un checkout de producție curat și stocare locală de fișiere. Modificările de infrastructură/imagini din afara Inerwork necesită pipeline-ul tău de implementare.",
       "downtime": "Alocă cel puțin cinci minute pentru mentenanță; durata migrării depinde de baza de date. Pregătirea lasă versiunea curentă în funcțiune.",
       "reconnecting": "Este posibil ca API-ul să repornească. Actualizatorul gazdei continuă independent; se reconectează…",
       "statusUnavailable": "Nu se poate citi starea actualizării. Reîncearcă înainte de a începe o altă operațiune.",
@@ -10976,7 +10977,7 @@
       "connected": "Conectat",
       "notResponding": "Nu răspunde",
       "notConnected": "Neconectat",
-      "setupInstall": "Pentru a actualiza din această pagină, instalează actualizatorul gazdei o singură dată pe server, din checkout-ul AgenticOS. Folosește propria cale, numele proiectului Compose și proxy-ul tău (nginx sau traefik, ca PROXY în backend/.env):",
+      "setupInstall": "Pentru a actualiza din această pagină, instalează actualizatorul gazdei o singură dată pe server, din checkout-ul Inerwork. Folosește propria cale, numele proiectului Compose și proxy-ul tău (nginx sau traefik, ca PROXY în backend/.env):",
       "setupConnect": "Apoi adaugă această linie în backend/.env și repornește API-ul și worker-ul. Implementările cu make prod sau scripts/deploy.sh păstrează conexiunea de atunci înainte:",
       "scheduledFor": "Începe {time}",
       "refused": "Actualizatorul a refuzat: {reason}",
@@ -10991,7 +10992,7 @@
         },
         "desktop": {
           "title": "Aplicația desktop",
-          "hint": "Acest workspace rulează pe acest computer, configurat de aplicația desktop AgenticOS. Actualizează mai întâi aplicația desktop, apoi alege Actualizează workspace-ul local… din meniul ei. Aceasta face o copie de rezervă a bazei de date, fișierelor și cheilor înainte de repornire."
+          "hint": "Acest workspace rulează pe acest computer, configurat de aplicația desktop Inerwork. Actualizează mai întâi aplicația desktop, apoi alege Actualizează workspace-ul local… din meniul ei. Aceasta face o copie de rezervă a bazei de date, fișierelor și cheilor înainte de repornire."
         },
         "pipeline": {
           "title": "Pipeline de implementare",
@@ -11241,7 +11242,7 @@
       "network": "Rețea",
       "notKept": "Eliminat",
       "perOrganization": "Sandbox-uri per organizație",
-      "readFromServiceItself": "Citite de pe gazda sandbox selectată și modificabile doar acolo, în configurația operatorului său. Acesta poate fi un alt server. În mod intenționat nu există niciun endpoint pentru a scrie aceste setări din AgenticOS.",
+      "readFromServiceItself": "Citite de pe gazda sandbox selectată și modificabile doar acolo, în configurația operatorului său. Acesta poate fi un alt server. În mod intenționat nu există niciun endpoint pentru a scrie aceste setări din Inerwork.",
       "runtimesHeading": "Runtime-uri pe care le poate solicita un agent",
       "sandboxdIdleTimeout": "SANDBOXD_IDLE_TIMEOUT",
       "sandboxdMaxSessionsPer": "SANDBOXD_MAX_SESSIONS_PER_TENANT",
@@ -12170,9 +12171,9 @@
         "catalogUnavailable": "Modelele de vorbire nu au putut fi încărcate. Încearcă din nou înainte de a schimba acest provider."
       }
     },
-    "publicAttribution": "AgenticOS pe paginile partajate",
-    "publicAttributionDescription": "Arată un mic ecuson plutitor AgenticOS cu un link către GitHub pe aplicațiile, tablourile de bord și rapoartele publice, precum și sub conversațiile partajate.",
-    "publicAttributionHint": "Activat implicit. Dezactivează-l pentru a ascunde brandingul AgenticOS pe linkurile publice ale acestei organizații.",
+    "publicAttribution": "Inerwork pe paginile partajate",
+    "publicAttributionDescription": "Arată un mic ecuson plutitor Inerwork cu un link către GitHub pe aplicațiile, tablourile de bord și rapoartele publice, precum și sub conversațiile partajate.",
+    "publicAttributionHint": "Activat implicit. Dezactivează-l pentru a ascunde brandingul Inerwork pe linkurile publice ale acestei organizații.",
     "publicAttributionSaved": "Brandingul pentru paginile partajate a fost salvat",
     "publicAttributionFailed": "Nu s-a putut actualiza brandingul paginilor partajate",
     "publicLiveData": "Pagini publice cu date live",
@@ -12254,7 +12255,7 @@
           "what": "Citește o dată un chat încheiat și înregistrează faptele durabile, preferințele și deciziile din acesta, în contextul propriu al conversației. Nu rulează nimic cât timp este dezactivat sau nu are model."
         }
       },
-      "starterAgentMissing": "Acest rol nu face nimic momentan: agentul de pornire AgenticOS sub care este înregistrat lipsește, nu este publicat sau a fost redenumit. Publică-l din nou sub identificatorul agenticos."
+      "starterAgentMissing": "Acest rol nu face nimic momentan: agentul de pornire Inerwork sub care este înregistrat lipsește, nu este publicat sau a fost redenumit. Publică-l din nou sub identificatorul agenticos."
     },
     "agentsPerChat": "Agenți într-un singur chat",
     "agentsPerChatDescription": "Câți agenți pot aduce utilizatorii într-un chat cu @, incluzându-l pe cel cu care a început. Fiecare răspunde în numele propriu și citește ce au spus ceilalți.",
@@ -12506,13 +12507,13 @@
     "dropboxRedirectUri": "URI de redirecționare",
     "dropboxRedirectUriCopy": "Copiază URI-ul de redirecționare",
     "dropboxRedirectUriHelp": "Adaugă această adresă la OAuth 2, Redirect URIs în Dropbox App Console, exact așa cum este afișată. Dropbox redirecționează doar către o adresă înregistrată acolo.",
-    "dropboxRedirectUriHttp": "Dropbox acceptă o adresă http doar pentru localhost. Servește AgenticOS prin https sau lipește un token de reîmprospătare în schimb.",
+    "dropboxRedirectUriHttp": "Dropbox acceptă o adresă http doar pentru localhost. Servește Inerwork prin https sau lipește un token de reîmprospătare în schimb.",
     "dropboxRefused": "Dropbox a refuzat cheia aplicației, secretul aplicației sau autorizarea. Verifică-le în fila Settings a aplicației din Dropbox App Console.",
     "dropboxRefusedRetype": "Dropbox a refuzat cheia aplicației, secretul aplicației sau autorizarea. Verifică cheia aplicației și introdu din nou secretul aplicației.",
     "dropboxUnreachable": "Dropbox nu a putut fi contactat pentru a finaliza autorizarea. Începe din nou.",
     "dropboxPreviousKept": "Autorizarea Dropbox anterioară a fost păstrată validă deoarece o altă acreditare de aici o folosește.",
-    "dropboxPreviousRevoking": "AgenticOS solicită Dropbox să revoce autorizarea anterioară. Dacă Dropbox nu confirmă, administratorii acestei organizații sunt anunțați să o încheie în Dropbox.",
-    "secretDeletedDropbox": "Secret șters. Orice agent care îl folosește va eșua la următorul run. AgenticOS solicită Dropbox să revoce această autorizare, cu excepția cazului în care o altă acreditare de aici o folosește."
+    "dropboxPreviousRevoking": "Inerwork solicită Dropbox să revoce autorizarea anterioară. Dacă Dropbox nu confirmă, administratorii acestei organizații sunt anunțați să o încheie în Dropbox.",
+    "secretDeletedDropbox": "Secret șters. Orice agent care îl folosește va eșua la următorul run. Inerwork solicită Dropbox să revoce această autorizare, cu excepția cazului în care o altă acreditare de aici o folosește."
   },
   "context": {
     "created": "Creat {name}",
@@ -13167,7 +13168,7 @@
     },
     "changeFailed": "Aplicația desktop nu a preluat modificarea.",
     "blobby": {
-      "label": "Blobby. Trage pentru a muta, clic pentru a saluta, dublu-clic pentru a deschide consola, clic dreapta pentru meniu.",
+      "label": "Iner. Trage pentru a muta, clic pentru a saluta, dublu-clic pentru a deschide consola, clic dreapta pentru meniu.",
       "newChat": "Chat nou",
       "signedOut": "Conectează-te în consolă și te țin la curent.",
       "approvals": "{count, plural, =1 {O aprobare te așteaptă} few {# aprobări te așteaptă} other {# de aprobări te așteaptă}}",
@@ -13220,14 +13221,14 @@
       "dropHere": "Lasă aici și încep un chat cu el."
     },
     "settings": {
-      "onlyInApp": "Aceste setări aparțin aplicației desktop AgenticOS.",
-      "onlyInAppHint": "Deschide consola în aplicația desktop pentru a configura blobby, fereastra și scurtăturile globale.",
+      "onlyInApp": "Aceste setări aparțin aplicației desktop Inerwork.",
+      "onlyInAppHint": "Deschide consola în aplicația desktop pentru a configura Iner, fereastra și scurtăturile globale.",
       "aboutTheApp": "Despre aplicația desktop",
       "unreadable": "Aplicația desktop nu și-a raportat setările. Repornește-o sau actualizeaz-o dacă este mai veche decât această consolă.",
       "blobby": {
         "title": "Pe desktopul tău",
         "description": "Trage-l oriunde. Clic pentru a saluta, dublu-clic pentru a deschide consola, clic dreapta pentru meniu.",
-        "shown": "Afișează blobby",
+        "shown": "Afișează Iner",
         "shownHint": "Rămâne deasupra fiecărei ferestre și pe fiecare desktop.",
         "who": "Cine este",
         "whoHint": "Unul dintre personaje, chipul unuia dintre agenții tăi sau un chip propriu.",
@@ -13260,11 +13261,11 @@
         "description": "Stilul și tema consolei se află în Profil, Aspect.",
         "launch_at_login": {
           "label": "Deschide la conectare",
-          "hint": "Pornește AgenticOS când te conectezi la acest computer."
+          "hint": "Pornește Inerwork când te conectezi la acest computer."
         },
         "keep_running": {
           "label": "Continuă să ruleze când fereastra este închisă",
-          "hint": "Blobby, Întrebare rapidă și notificările continuă să funcționeze; aplicația rămâne în bara de meniu sau în zona de notificare."
+          "hint": "Iner, Întrebare rapidă și notificările continuă să funcționeze; aplicația rămâne în bara de meniu sau în zona de notificare."
         },
         "badge": {
           "label": "Numără ce așteaptă",
@@ -13276,8 +13277,8 @@
         "title": "Scurtături globale",
         "description": "Fă clic pe un câmp, apoi ține apăsate tastele modificatoare și apasă o tastă. Escape anulează; o combinație are nevoie de cel puțin un modificator.",
         "open_console": {
-          "label": "Deschide AgenticOS",
-          "hint": "Adu fereastra principală AgenticOS în prim-plan."
+          "label": "Deschide Inerwork",
+          "hint": "Adu fereastra principală Inerwork în prim-plan."
         },
         "quick_ask": {
           "label": "Întrebare rapidă",
@@ -13347,8 +13348,8 @@
       },
       "agents": {
         "title": "Agenți de programare pe acest computer",
-        "description": "Claude Code și Codex instalați aici. Conectarea aparține fiecărui agent: AgenticOS îi deschide propria comandă în Terminal și nu îi citește și nu îi copiază niciodată acreditările.",
-        "installHint": "AgenticOS poate pregăti {name} pentru tine. Nu sunt necesare instrumente de dezvoltare.",
+        "description": "Claude Code și Codex instalați aici. Conectarea aparține fiecărui agent: Inerwork îi deschide propria comandă în Terminal și nu îi citește și nu îi copiază niciodată acreditările.",
+        "installHint": "Inerwork poate pregăti {name} pentru tine. Nu sunt necesare instrumente de dezvoltare.",
         "notInstalled": "Neinstalat",
         "signedIn": "Conectat",
         "signedOut": "Deconectat",
@@ -13357,7 +13358,7 @@
         "signInNamed": "Conectează-te la {name}",
         "signOut": "Deconectează-te",
         "signOutNamed": "Deconectează-te de la {name}",
-        "terminalNote": "Se deschide o fereastră de browser pentru conectare. AgenticOS nu citește și nu stochează niciodată acreditările agentului tău de programare.",
+        "terminalNote": "Se deschide o fereastră de browser pentru conectare. Inerwork nu citește și nu stochează niciodată acreditările agentului tău de programare.",
         "prepare": "Configurează",
         "prepareNamed": "Configurează {name}",
         "preparing": "Se pregătește…",
@@ -13365,7 +13366,7 @@
       },
       "externalAgents": {
         "title": "Agenți ACP externi",
-        "description": "Înregistrează un program ACP instalat pentru sarcini pe acest computer. Folosește propria autentificare și propriul model, poate modifica fișiere și rula comenzi și poate genera costuri în afara AgenticOS.",
+        "description": "Înregistrează un program ACP instalat pentru sarcini pe acest computer. Folosește propria autentificare și propriul model, poate modifica fișiere și rula comenzi și poate genera costuri în afara Inerwork.",
         "id": "ID agent",
         "name": "Nume afișat",
         "program": "Cale absolută către executabil",
@@ -13379,11 +13380,11 @@
         "custom": "Program ACP personalizat",
         "antigravityHelp": "Folosește calea absolută agy și argumentul acp. Conectarea personală Google este impusă; cheile Gemini API moștenite din mediul aplicației sunt eliminate. Rulează mai întâi agy acp --login. În Builder, folosește acest ID în External ACP agent; inspect_acp_agent citește opțiunile de model ale acestui cont. Aceasta este execuție delegată. Eligibilitatea contului real și limitele planului trebuie încă verificate.",
         "antigravityApi": "Antigravity · cheie Gemini API",
-        "antigravityKeyHelp": "Folosește calea absolută agy și argumentul acp. Un run folosește cheia Gemini aleasă din vault, altfel GEMINI_API_KEY moștenită de Desktop, cu autentificarea gemini-api-key; o cheie lipsă refuză lansarea și nu revine niciodată la conectarea Google salvată. Se aplică tarifele și termenii Gemini API, nu un abonament Google AI; utilizarea rămâne neevaluată ca preț în AgenticOS.",
-        "antigravityRisk": "Termenii suplimentari ai Google (secțiunea 6) restricționează folosirea conectării pentru consumatori prin instrumente terțe, iar Google poate limita sau suspenda conturile pe care le consideră în încălcare. Folosirea acestui șablon cu agenții AgenticOS este pe propriul tău risc; șablonul cu cheie Gemini API evită acest lucru.",
+        "antigravityKeyHelp": "Folosește calea absolută agy și argumentul acp. Un run folosește cheia Gemini aleasă din vault, altfel GEMINI_API_KEY moștenită de Desktop, cu autentificarea gemini-api-key; o cheie lipsă refuză lansarea și nu revine niciodată la conectarea Google salvată. Se aplică tarifele și termenii Gemini API, nu un abonament Google AI; utilizarea rămâne neevaluată ca preț în Inerwork.",
+        "antigravityRisk": "Termenii suplimentari ai Google (secțiunea 6) restricționează folosirea conectării pentru consumatori prin instrumente terțe, iar Google poate limita sau suspenda conturile pe care le consideră în încălcare. Folosirea acestui șablon cu agenții Inerwork este pe propriul tău risc; șablonul cu cheie Gemini API evită acest lucru.",
         "antigravityRiskAccept": "Înțeleg că contul meu Google poate fi limitat sau suspendat și îmi asum acest risc.",
-        "opencodeHelp": "Înregistrează executabilul opencode instalat cu acp. Conectează providerii folosind opencode auth login sau /connect în TUI-ul său. inspect_acp_agent citește instantaneul curent al modelelor, inclusiv actualizările întârziate. Configurează endpointurile personalizate chiar în OpenCode; AgenticOS nu copiază chei din vault și nu îi suprascrie fișierele. Modelele pot folosi acces gratuit, un abonament sau un sold API.",
-        "opencodeGoHelp": "Doar sarcini de programare. Conectează cheia Go explicit ca opencode-go în OpenCode, apoi selectează un ID exact opencode-go/model din inspect_acp_agent. Alte spații de nume pentru modelul principal sunt refuzate. Go Extra Usage poate cheltui credite de consolă, iar setările de model auxiliar OpenCode pot genera alte costuri. Verifică acele setări separat; utilizarea la rulare rămâne neevaluată ca preț în AgenticOS.",
+        "opencodeHelp": "Înregistrează executabilul opencode instalat cu acp. Conectează providerii folosind opencode auth login sau /connect în TUI-ul său. inspect_acp_agent citește instantaneul curent al modelelor, inclusiv actualizările întârziate. Configurează endpointurile personalizate chiar în OpenCode; Inerwork nu copiază chei din vault și nu îi suprascrie fișierele. Modelele pot folosi acces gratuit, un abonament sau un sold API.",
+        "opencodeGoHelp": "Doar sarcini de programare. Conectează cheia Go explicit ca opencode-go în OpenCode, apoi selectează un ID exact opencode-go/model din inspect_acp_agent. Alte spații de nume pentru modelul principal sunt refuzate. Go Extra Usage poate cheltui credite de consolă, iar setările de model auxiliar OpenCode pot genera alte costuri. Verifică acele setări separat; utilizarea la rulare rămâne neevaluată ca preț în Inerwork.",
         "cursorHelp": "Instalează Cursor CLI, rulează agent login și verifică mai întâi agent status. Alege calea absolută către executabilul agent. Acest șablon folosește contul CLI și elimină suprascrierile moștenite CURSOR_API_KEY și CURSOR_AUTH_TOKEN; nu acceptă înregistrarea cu cheie API. Modelele și costurile depind de contul tău Cursor. Întrebările pentru om și aprobările de plan opresc sarcina pentru revizuire în CLI. Înregistrează din nou după schimbarea conturilor.",
         "clineApi": "Cheie Cline API",
         "clineHelp": "Instalează un Cline CLI compatibil ACP și alege calea sa absolută. Pentru șablonul de cont, finalizează mai întâi cline auth; cheile moștenite sunt eliminate. Șablonul cu cheie API necesită CLINE_API_KEY în mediul procesului Desktop și refuză o cheie lipsă fără a folosi autentificarea salvată. Ambele fixează providerul la Cline și lansează --acp direct. Creditele, modelele gratuite și costurile depind de contul tău. Înregistrează din nou după schimbarea acreditărilor.",
@@ -13393,7 +13394,7 @@
         "qwenHelp": "Instalează Qwen Code și folosește /auth în qwen pentru a alege Qwen Account with Subscription. Selectează calea absolută qwen. Acest șablon selectează explicit qwen-subscription fără a apela ACP authenticate sau a importa tokenuri și elimină suprascrierile moștenite pentru cheia, endpointul și modelul OpenAI. Lasă External model ID gol; alege un model de abonament în Qwen. Versiunile mai vechi de CLI pot să nu accepte acest mod. Accesul și cotele depind de contul tău. Înregistrează din nou după schimbarea conturilor.",
         "qwenSubscription": "Abonament Qwen",
         "museApi": "Cheie Muse API",
-        "hermesHelp": "Selectează executabilul Python din mediul Hermes documentat, fără argumente. Desktop deține gazda ACP din prim-plan; nu atașează niciodată gateway-ul tău partajat. Fiecare conversație privată are un director home Hermes separat. Prima lansare afișează instrucțiunile native de configurare pentru acel director home. Finalizează acolo configurarea modelului/providerului și conectarea la Nous Portal; nu copia un alt director home sau fișiere de tokenuri. Instrumentele native, alegerea API/abonament și costurile rămân în sarcina Hermes și neevaluate ca preț în AgenticOS.",
+        "hermesHelp": "Selectează executabilul Python din mediul Hermes documentat, fără argumente. Desktop deține gazda ACP din prim-plan; nu atașează niciodată gateway-ul tău partajat. Fiecare conversație privată are un director home Hermes separat. Prima lansare afișează instrucțiunile native de configurare pentru acel director home. Finalizează acolo configurarea modelului/providerului și conectarea la Nous Portal; nu copia un alt director home sau fișiere de tokenuri. Instrumentele native, alegerea API/abonament și costurile rămân în sarcina Hermes și neevaluate ca preț în Inerwork.",
         "museHelp": "Muse necesită CLI 1.4.23 și folosește SDK-ul oficial fixat printr-o gazdă MSP proprie. Rulează muse pentru a configura mai întâi contul. Cheile API din mediu și cele salvate au prioritate față de conectarea în browser; starea acreditărilor raportează sursa reală. Modul cu cheie API necesită META_API_KEY în Desktop. Instrumentele native și extensiile păstrează accesul local; costurile nu sunt calculate.",
         "piHelp": "Pi folosește RPC nativ cu propriile conturi, extensii și model configurate. Rulează pi, conectează-te și selectează mai întâi providerul/modelul. Lasă External model ID gol. Instrumentele native și extensiile au acces local complet. Dialogurile umane acceptate apar în chatul live; niciun instrument al platformei și nicio acreditare din vault nu sunt transmise. Costurile rămân neevaluate ca preț.",
         "devinHelp": "Instalează Devin CLI, rulează devin auth login și verifică devin auth status. Alege calea sa absolută devin. Acest șablon lansează agentul ACP local cu permisiuni normale și necesită metoda anunțată devin-browser. Facturarea și permisiunea enterprise CLI depind de contul tău. Nu lansează --cloud și nu apelează API-ul de sarcini cloud. Lasă External model ID gol și alege modelul în Devin. Înregistrează din nou după schimbarea conturilor.",
@@ -13449,7 +13450,7 @@
         "selection": "Selecție din {app}",
         "files": "{count, plural, one {# fișier} few {# fișiere} other {# de fișiere}} din Finder",
         "clipboard": "Clipboard",
-        "allow": "Permite-i lui AgenticOS să citească ce selectezi",
+        "allow": "Permite-i lui Inerwork să citească ce selectezi",
         "attaching": "Se atașează fișierele selectate",
         "attachFailed": "Fișierele selectate nu au putut fi atașate, așa că nu s-a trimis nimic. Scoate-le pentru a întreba fără ele."
       },
@@ -13485,21 +13486,21 @@
       "anAgent": "Un agent",
       "approve": "Aprobă",
       "reject": "Respinge",
-      "inboxTitle": "AgenticOS",
+      "inboxTitle": "Inerwork",
       "questionBody": "Deschide conversația pentru a-i răspunde agentului."
     },
     "welcome": {
       "skip": "Omite deocamdată",
       "next": "Continuă",
-      "open": "Deschide AgenticOS",
+      "open": "Deschide Inerwork",
       "blobby": {
-        "title": "Fă cunoștință cu blobby",
+        "title": "Fă cunoștință cu Iner",
         "body": "Stă pe desktopul tău și te anunță când un agent are nevoie de tine. Alege cine este; îl poți transforma mai târziu într-unul dintre agenții tăi."
       },
       "shortcuts": {
         "title": "Scurtături care funcționează oriunde",
         "body": "Funcționează indiferent ce aplicație este în prim-plan.",
-        "open_console": "Deschide AgenticOS",
+        "open_console": "Deschide Inerwork",
         "quick_ask": "Întreabă orice agent",
         "screenshot_chat": "Captură de ecran într-un chat nou",
         "off": "Dezactivat",
@@ -13510,20 +13511,20 @@
       "loop": {
         "title": "Rămâi la curent",
         "body": "Cererile de aprobare sosesc ca notificări. Pentru a răspunde la majoritatea direct de acolo, activează previzualizările în Setări → Aplicația desktop.",
-        "login": "Deschide AgenticOS la conectare",
+        "login": "Deschide Inerwork la conectare",
         "keepRunning": "Continuă să ruleze când fereastra este închisă",
         "test": "Notificări",
-        "testHint": "Computerul tău întreabă o singură dată dacă AgenticOS are voie să te notifice.",
+        "testHint": "Computerul tău întreabă o singură dată dacă Inerwork are voie să te notifice.",
         "send": "Trimite un test",
         "sent": "Trimis",
-        "testTitle": "AgenticOS",
+        "testTitle": "Inerwork",
         "testBody": "Aici te vor contacta agenții tăi."
       },
       "done": {
         "title": "Totul este pregătit",
         "body": "Tot ce este aici se află în Setări, dacă vrei să modifici ceva."
       },
-      "onlyInApp": "Acest mesaj de bun venit aparține aplicației desktop AgenticOS."
+      "onlyInApp": "Acest mesaj de bun venit aparține aplicației desktop Inerwork."
     },
     "readiness": {
       "title": "Pregătirea aplicației",
@@ -13533,7 +13534,7 @@
       "askAdmin": "Cere unui administrator al organizației să configureze un model pentru această organizație.",
       "askAgentAdmin": "Cere unui administrator al organizației să publice sau să partajeze un agent pe care îl poți folosi.",
       "permissionNote": "Aceste verificări nu capturează ecranul, sunetul sau clipboardul. Permisiunile sunt opționale și sunt solicitate doar când dai clic.",
-      "screenCaptureDenied": "macOS nu a acordat acces la ecran acestei aplicații care rulează. Dacă AgenticOS este deja activat în Setările sistemului, închide și redeschide această copie a aplicației, apoi reîmprospătează. O altă copie instalată poate avea permisiuni diferite.",
+      "screenCaptureDenied": "macOS nu a acordat acces la ecran acestei aplicații care rulează. Dacă Inerwork este deja activat în Setările sistemului, închide și redeschide această copie a aplicației, apoi reîmprospătează. O altă copie instalată poate avea permisiuni diferite.",
       "retryScreenshot": "Încearcă din nou captura de ecran",
       "welcome": "Finalizează conectarea acestui desktop",
       "welcomeHint": "Activează funcțiile desktop pe care vrei să le folosești. Poți finaliza pașii opționali mai târziu.",
@@ -13586,7 +13587,7 @@
       "unmuteAll": "{count, plural, one {Reactivează sunetul pentru # conversație} few {Reactivează sunetul pentru # conversații} other {Reactivează sunetul pentru # de conversații}}",
       "mute": "Dezactivează notificările pentru această conversație",
       "unmute": "Reactivează notificările pentru această conversație",
-      "privateTitle": "Activitate AgenticOS",
+      "privateTitle": "Activitate Inerwork",
       "privateApproval": "Un agent are nevoie de aprobare. Deschide aplicația pentru a o verifica.",
       "privateQuestion": "Un agent are nevoie de răspunsul tău.",
       "privateFailed": "O sarcină a eșuat. Deschide aplicația pentru detalii.",
@@ -13599,15 +13600,15 @@
       "agent": "Agent"
     },
     "onlyInApp": {
-      "title": "Aceasta se deschide în aplicația desktop AgenticOS.",
+      "title": "Aceasta se deschide în aplicația desktop Inerwork.",
       "hint": "Deschide aplicația desktop pe computer pentru a o folosi; un browser nu are ce să afișeze aici."
     }
   },
   "mobile": {
     "addPhone": {
       "title": "Adaugă un telefon",
-      "description": "Conectează-te în aplicația AgenticOS cu contul tău scanând un cod. Codul funcționează o singură dată, timp de un minut.",
-      "step1": "Instalează AgenticOS pe telefon și deschide aplicația.",
+      "description": "Conectează-te în aplicația Inerwork cu contul tău scanând un cod. Codul funcționează o singură dată, timp de un minut.",
+      "step1": "Instalează Inerwork pe telefon și deschide aplicația.",
       "step2": "Alege Scanează un cod sau îndreaptă camera telefonului aici.",
       "step3": "Scanează codul și confirmă contul pe telefon.",
       "show": "Afișează un cod",
@@ -13615,7 +13616,7 @@
       "expiresIn": "{seconds, plural, =1 {Funcționează încă 1 secundă} few {Funcționează încă # secunde} other {Funcționează încă # de secunde}}",
       "expired": "Acel cod a expirat.",
       "failed": "Nu s-a putut genera un cod. Încearcă din nou.",
-      "qrLabel": "Un cod care conectează aplicația AgenticOS cu contul tău"
+      "qrLabel": "Un cod care conectează aplicația Inerwork cu contul tău"
     },
     "pair": {
       "failed": "Acest cod nu mai funcționează",
@@ -13632,9 +13633,9 @@
       "approve": "Aprobă",
       "reject": "Respinge",
       "runTitle": "{agent} lucrează",
-      "runBody": "Atinge pentru a urmări în AgenticOS.",
+      "runBody": "Atinge pentru a urmări în Inerwork.",
       "questionTitle": "{agent} are o întrebare pentru tine",
-      "questionBody": "Atinge pentru a răspunde în AgenticOS.",
+      "questionBody": "Atinge pentru a răspunde în Inerwork.",
       "callTitle": "În apel cu {agent}",
       "callBody": "Atinge pentru a reveni la apel.",
       "callAsking": "Te întreabă ceva — atinge pentru a răspunde.",
@@ -13647,7 +13648,7 @@
     },
     "setup": {
       "title": "Finalizează configurarea acestui telefon",
-      "welcome": "Verifică această conexiune, chiar dacă folosești deja AgenticOS în altă parte. Poți finaliza setările opționale mai târziu.",
+      "welcome": "Verifică această conexiune, chiar dacă folosești deja Inerwork în altă parte. Poți finaliza setările opționale mai târziu.",
       "hint": "Contul tău și setările acestui telefon pe acest server.",
       "account": "Cont conectat",
       "agent": "Un agent pe care îl poți folosi",
@@ -13688,14 +13689,14 @@
     "toDock": "Fixează în Dock",
     "toTray": "Fixează în bara de sistem",
     "unpin": "Anulează fixarea",
-    "dockHint": "Dă clic dreapta pe pictograma AgenticOS din Dock pentru o conversație nouă cu acest agent.",
-    "trayHint": "O conversație nouă cu acest agent din meniul barei de sistem AgenticOS.",
+    "dockHint": "Dă clic dreapta pe pictograma Inerwork din Dock pentru o conversație nouă cu acest agent.",
+    "trayHint": "O conversație nouă cu acest agent din meniul barei de sistem Inerwork.",
     "toHomeScreen": "Adaugă pe ecranul de pornire",
     "onHomeScreen": "Pe ecranul tău de pornire. Atinge-o pentru o conversație nouă.",
-    "inLongPress": "Lansatorul tău nu o poate fixa, așa că se află în lista de apăsare lungă a pictogramei AgenticOS.",
+    "inLongPress": "Lansatorul tău nu o poate fixa, așa că se află în lista de apăsare lungă a pictogramei Inerwork.",
     "failed": "Agentul nu a putut fi adăugat pe ecranul de pornire.",
     "toWidget": "Fixează în widget",
-    "inWidget": "Fixat. Adaugă widgetul Agenți fixați pe ecranul de pornire; agentul se află și în meniul pictogramei AgenticOS și în Scurtături."
+    "inWidget": "Fixat. Adaugă widgetul Agenți fixați pe ecranul de pornire; agentul se află și în meniul pictogramei Inerwork și în Scurtături."
   },
   "capabilityChoices": {
     "computer_use": {
@@ -13879,7 +13880,7 @@
         "watch_auto_stopped": "Pusă în pauză automat după {failures, plural, one {# verificare nereușită} few {# verificări nereușite} other {# de verificări nereușite}}. Verifică Activitatea și reia când ești pregătit."
       },
       "capabilityRequested": "{requester} a solicitat capability {capability} în {agent}: {reason}",
-      "suggestionsReady": "AgenticOS are {count, plural, one {o sugestie nouă} few {# sugestii noi} other {# de sugestii noi}} pentru tine.",
+      "suggestionsReady": "Inerwork are {count, plural, one {o sugestie nouă} few {# sugestii noi} other {# de sugestii noi}} pentru tine.",
       "briefing": "Monitorizările tale au găsit {count, plural, one {# element nou} few {# elemente noi} other {# de elemente noi}}.",
       "morning": "Rezumat de dimineață: {parts}.",
       "morningFindings": "găsite de monitorizări: {count}",
@@ -13937,7 +13938,7 @@
         "sandbox_connection_created": "A fost creată o conexiune sandbox.",
         "sandbox_connection_deleted": "A fost ștearsă o conexiune sandbox.",
         "admin_user_email_confirmation": "Un administrator a modificat starea de confirmare a adresei de e-mail a unui utilizator.",
-        "secret_dropbox_revocation_failed": "Dropbox nu a revocat o autorizare pe care AgenticOS a încetat să o folosească. Deconectează aplicația din secțiunea Aplicații conectate în acel cont Dropbox."
+        "secret_dropbox_revocation_failed": "Dropbox nu a revocat o autorizare pe care Inerwork a încetat să o folosească. Deconectează aplicația din secțiunea Aplicații conectate în acel cont Dropbox."
       },
       "securityEventOther": "A fost înregistrată o acțiune privilegiată: {action}",
       "backgroundTaskPaused": "Sarcinile de fundal de tipul {kind} sunt puse în pauză{scoped, select, yes { pentru {organization}} other {}}: {reason}. Reia-le pe pagina Sarcini de fundal după ce cauza este remediată.",
@@ -16485,7 +16486,7 @@
     "disconnected": "Aplicație deconectată",
     "couldNotLoad": "Nu s-au putut încărca aplicațiile conectate",
     "emptyTitle": "Nicio aplicație conectată",
-    "emptyWhy": "Adaugă AgenticOS în Claude Code sau în alt client MCP și conectează-te; va apărea aici.",
+    "emptyWhy": "Adaugă Inerwork în Claude Code sau în alt client MCP și conectează-te; va apărea aici.",
     "deploymentAdminTitle": "Administrează întreaga instalare",
     "deploymentAdminHint": "Permite configurarea setărilor și actualizărilor de implementare dincolo de organizația selectată. Doar un administrator al implementării poate acorda deployment:admin. Presetările de organizație nu includ această permisiune.",
     "loadFailed": "Cererea de conectare nu a putut fi citită."
@@ -16651,7 +16652,7 @@
     "openBuilder": "Deschide în Agent Builder",
     "suggestions": {
       "title": "Sugestii automate",
-      "description": "Alege dacă AgenticOS pregătește sugestii automate pentru tine. Revizuiește sugestiile și restaurează elementele respinse în Inbox.",
+      "description": "Alege dacă Inerwork pregătește sugestii automate pentru tine. Revizuiește sugestiile și restaurează elementele respinse în Inbox.",
       "forMe": "Sugestii nocturne pentru mine",
       "orgOff": "Organizația ta are sugestiile nocturne oprite, așa că nu se generează niciuna încă.",
       "turnedOn": "Sugestiile nocturne sunt activate pentru tine",
@@ -17897,7 +17898,7 @@
       },
       "model_id": {
         "title": "ID model extern",
-        "description": "ID exact opțional din inspect_acp_agent pe acest cont. Gol păstrează modelul propriu al programului. Acesta selectează un model de execuție, nu un profil de model AgenticOS."
+        "description": "ID exact opțional din inspect_acp_agent pe acest cont. Gol păstrează modelul propriu al programului. Acesta selectează un model de execuție, nu un profil de model Inerwork."
       },
       "api_provider": {
         "title": "Provider de cheie din vault",
@@ -17905,7 +17906,7 @@
       },
       "platform_tools": {
         "title": "Redirecționează instrumentele platformei",
-        "description": "Permite acestui mediu nativ de execuție să apeleze instrumentele deja admise în acest run AgenticOS. Permisiunile platformei, budget-urile, aprobările și filtrarea rezultatelor se aplică în continuare. Necesită computerul privat aprobat al membrului care inițiază."
+        "description": "Permite acestui mediu nativ de execuție să apeleze instrumentele deja admise în acest run Inerwork. Permisiunile platformei, budget-urile, aprobările și filtrarea rezultatelor se aplică în continuare. Necesită computerul privat aprobat al membrului care inițiază."
       }
     },
     "run_limits": {
@@ -18525,7 +18526,7 @@
   },
   "mcpConnect": {
     "title": "Conectează un client MCP",
-    "why": "Folosește AgenticOS din Claude Code, Codex, Cursor sau orice client MCP.",
+    "why": "Folosește Inerwork din Claude Code, Codex, Cursor sau orice client MCP.",
     "docs": "Ce poate face serverul MCP",
     "serverUrl": "URL-ul serverului",
     "client": "Client MCP",
@@ -18535,7 +18536,7 @@
     "keyHint": "Pentru un client care nu poate deschide un browser. Creează o cheie mai sus și seteaz-o ca AGENTICOS_API_KEY în mediul clientului.",
     "note": {
       "claude-code": {
-        "browser": "Rulează aceasta, apoi tastează /mcp în Claude Code și alege agenticos pentru a te conecta.",
+        "browser": "Rulează aceasta, apoi tastează /mcp în Claude Code și alege inerwork pentru a te conecta.",
         "key": "Rulează aceasta cu AGENTICOS_API_KEY setată în shell-ul tău."
       },
       "codex": {
@@ -18543,7 +18544,7 @@
         "key": "Codex citește cheia din AGENTICOS_API_KEY din mediul său."
       },
       "claude-desktop": {
-        "browser": "În Claude (desktop sau claude.ai), deschide Settings → Connectors → Add custom connector, denumește-l AgenticOS și lipește URL-ul serverului. Claude se conectează prin această consolă. URL-ul trebuie să fie accesibil de pe internet prin HTTPS.",
+        "browser": "În Claude (desktop sau claude.ai), deschide Settings → Connectors → Add custom connector, denumește-l Inerwork și lipește URL-ul serverului. Claude se conectează prin această consolă. URL-ul trebuie să fie accesibil de pe internet prin HTTPS.",
         "key": "Conectorii Claude se conectează întotdeauna prin browser, așa că aici nu se folosește o cheie API. Comută la „Prin browser”."
       },
       "cursor": {
@@ -22115,7 +22116,7 @@
     "loadFailed": "Nu s-au putut încărca conturile tale pentru codare",
     "retry": "Reîncearcă",
     "localHelp": "În instrumentul Coding agent, alege Sarcină privată în cloud cu contul meu pentru a folosi acest profil. Opțiunea Pe acest computer folosește autentificarea CLI locală și dosarul tău aprobat; datele de autentificare locale rămân pe computerul tău.",
-    "disconnectHelp": "Deconectarea elimină copia AgenticOS și oprește sarcinile acesteia. Revocă o autorizare ChatGPT la OpenAI din Setările ChatGPT. Sarcinile programate și cele din canale nu folosesc aceste conturi.",
+    "disconnectHelp": "Deconectarea elimină copia Inerwork și oprește sarcinile acesteia. Revocă o autorizare ChatGPT la OpenAI din Setările ChatGPT. Sarcinile programate și cele din canale nu folosesc aceste conturi.",
     "personalAccount": "Cont personal: {label}",
     "continuedSession": "Sesiune: {name} · continuată",
     "newSession": "Sesiune: {name} · nouă",
@@ -22158,7 +22159,7 @@
       "devin": "Devin",
       "meta": "Meta AI"
     },
-    "localReturnHelp": "Această autentificare revine la localhost pe computerul tău, nu la site-ul AgenticOS. Un site web nu poate citi acea filă și nu poate afișa o pagină pe acel port local. Bara de adrese conține totuși rezultatul necesar pentru a finaliza conectarea.",
+    "localReturnHelp": "Această autentificare revine la localhost pe computerul tău, nu la site-ul Inerwork. Un site web nu poate citi acea filă și nu poate afișa o pagină pe acel port local. Bara de adrese conține totuși rezultatul necesar pentru a finaliza conectarea.",
     "tableProvider": "Provider",
     "tableStatus": "Stare",
     "tableActions": "Acțiuni",
@@ -22371,7 +22372,7 @@
     "back": "Înapoi la început",
     "connectTitle": "Conectează AI și pregătește prima ta sarcină",
     "connectHint": "Alege un model de chat partajat sau adaugă un provider disponibil. Un abonament de consumator nu include automat utilizarea API. Providerul tău stabilește prețul.",
-    "localPrivacy": "Rularea AgenticOS pe acest computer păstrează datele organizației tale local. Un model AI la distanță primește totuși materialul pe care îl trimiți. Modelele locale necesită un server de modele compatibil care rulează separat.",
+    "localPrivacy": "Rularea Inerwork pe acest computer păstrează datele organizației tale local. Un model AI la distanță primește totuși materialul pe care îl trimiți. Modelele locale necesită un server de modele compatibil care rulează separat.",
     "prepare": "Pregătește un asistent de text",
     "preparing": "Se pregătește…",
     "prepareHint": "Creează un asistent de text partajat cu o limită lunară de $5 per agent, în limita budget-ului organizației. Nu este nevoie de niciun apel la model, sandbox, permisiuni pe computer sau cont extern pentru a-l pregăti. Prima ta sarcină verifică răspunsul.",
@@ -22454,7 +22455,7 @@
       "announcementTitle": "Un prim salut pentru echipa ta?",
       "announcementGuide": "Acest lucru este opțional. Un scurt mesaj de bun venit sau un link util va apărea deasupra aplicației. Poți vedea mesajul mai jos înainte de a-l salva.",
       "welcomeMessage": "Anunț pentru echipă",
-      "announcementPlaceholder": "Bun venit! Începe o conversație cu AgenticOS sau cere ajutor echipei tale.",
+      "announcementPlaceholder": "Bun venit! Începe o conversație cu Inerwork sau cere ajutor echipei tale.",
       "livePreview": "Previzualizare live",
       "announcementEmpty": "Nu va fi afișat niciun anunț.",
       "info": "Informație",
@@ -22491,7 +22492,7 @@
         "task": "Prima sarcină",
         "subscriptions": "Abonamentele tale"
       },
-      "guideName": "AgenticOS",
+      "guideName": "Inerwork",
       "advancedAccess": "Domenii de e-mail, roluri inițiale și limite ale contului ↗",
       "announcementTone": "Tip de anunț",
       "advancedSafetyHint": "Alege când este necesară aprobarea și cum folosesc linkurile publice datele live.",
@@ -22510,7 +22511,7 @@
       "personalHint": "Conturile tale sunt personale și rămân ale tale. Ele nu înlocuiesc modelul partajat pentru organizația ta."
     },
     "experience": {
-      "configureAgent": "Configurează AgenticOS",
+      "configureAgent": "Configurează Inerwork",
       "designs": "Design de inițiere",
       "variants": {
         "conversation": "Conversație",
@@ -22524,22 +22525,22 @@
         "launchpad": "Adu-ți modelele. Conectează-ți lumea. Creează ceva real."
       },
       "agenticosAside": "Rezolvă sarcini împreună cu tine și construiește agenții și workflow-urile de care are nevoie echipa ta.",
-      "agenticosName": "AgenticOS",
+      "agenticosName": "Inerwork",
       "modelsTitle": "Alege ce îți susține activitatea",
       "modelsGuide": "Ai deja un model sau o cheie API? Folosește-o aici. Poți alege și un model pe care workspace-ul tău îl are deja.",
       "modelsScope": "Alegerea ta este reținută pentru propriile tale conversații noi. Abonamentele personale rămân ale tale; setările implicite pentru agenții partajați sunt configurate în Builder.",
       "toolsTitle": "Oferă agenților tăi conexiuni utile",
       "toolsGuide": "Conectează serviciile în care lucrezi sau adu propriul tău server MCP. Tu alegi ce conturi și instrumente poate folosi fiecare agent.",
       "toolsHint": "Folosește același catalog de conexiuni ca aplicația: conectează-te la un serviciu sau adaugă un server personalizat. Totul aici este opțional.",
-      "toolsScope": "Conectarea unui cont nu oferă fiecărui agent acces la el. Asociază-i instrumentele în Builder sau cere-i ajutor lui AgenticOS.",
+      "toolsScope": "Conectarea unui cont nu oferă fiecărui agent acces la el. Asociază-i instrumentele în Builder sau cere-i ajutor lui Inerwork.",
       "launchTitle": "Cunoaște-ți primii colegi de echipă",
-      "launchGuide": "AgenticOS te ajută să îți duci treaba la bun sfârșit și construiește agenți și workflow-uri adaptate modului în care lucrează echipa ta.",
+      "launchGuide": "Inerwork te ajută să îți duci treaba la bun sfârșit și construiește agenți și workflow-uri adaptate modului în care lucrează echipa ta.",
       "dailyPartner": "Agentul tău de zi cu zi",
       "builderPartner": "Creatorul tău de agenți",
       "agenticosBody": "Cercetează, scrie, lucrează cu documente și cod. Începe cu o sarcină reală, apoi adaugă instrumentele și cunoștințele de care are nevoie.",
       "architectBody": "Descrie un proces pe care vrei să îl îmbunătățești. Architect te ajută să modelezi un agent sau un workflow, cu instrucțiuni, instrumente și conexiuni.",
-      "openAgent": "Începe cu AgenticOS",
-      "setupAgent": "Configurează AgenticOS",
+      "openAgent": "Începe cu Inerwork",
+      "setupAgent": "Configurează Inerwork",
       "openArchitect": "Construiește cu Architect",
       "agentUnavailable": "Workspace-ul tău nu a pus încă acest agent la dispoziție. Roagă un administrator să îl configureze.",
       "architectUnavailable": "Architect este dezactivat, are nevoie de un model sau nu este disponibil pentru contul tău. Administratorul tău îl poate configura în setările de workspace.",
@@ -22642,15 +22643,15 @@
         "hours": "Program de lucru"
       },
       "chat": {
-        "agent": "AgenticOS",
+        "agent": "Inerwork",
         "company": "Acum compania ta: cum se numește?",
         "language": "Mai întâi: ce limbă ar trebui să folosim?",
         "role": "Ultima întrebare: ce vei face în principal aici?",
         "ai": "Urmează partea importantă: cum ar trebui să acceseze agenții tăi un model?",
         "tools": "Ar trebui ca agenții tăi să acceseze vreun instrument, cum ar fi GitHub, Linear sau Notion? Această opțiune este opțională.",
-        "task": "Asta e tot, mulțumesc. AgenticOS te așteaptă în chat.",
+        "task": "Asta e tot, mulțumesc. Inerwork te așteaptă în chat.",
         "skipped": "Omis momentan",
-        "typing": "AgenticOS tastează",
+        "typing": "Inerwork tastează",
         "access": "Mulțumesc. Cine ar trebui să își poată crea un cont aici?",
         "mfa": "Ar trebui ca toată lumea să se conecteze cu un al doilea pas, precum o aplicație de autentificare?",
         "landing": "Unde ar trebui să înceapă persoanele noi când se alătură?",
@@ -22665,7 +22666,7 @@
       },
       "composer": {
         "choose": "Alege un răspuns mai sus",
-        "waiting": "AgenticOS tastează…"
+        "waiting": "Inerwork tastează…"
       },
       "usage": {
         "hint": "„Doar pentru mine” omite numele companiei, regulile de înscriere și invitațiile. Poți adăuga o companie mai târziu.",
@@ -22739,8 +22740,8 @@
         "later": "Cine se poate alătura, verificarea în doi pași, budget-ul și brandingul așteaptă pe lista Finalizează configurarea din tabloul de bord.",
         "laterTeam": "Verificarea în doi pași și budget-ul așteaptă pe lista Finalizează configurarea din tabloul de bord.",
         "invitationOnly": "Conturile noi se alătură prin invitație până când modifici acest lucru acolo.",
-        "preparing": "Se pregătește AgenticOS…",
-        "noModel": "Lipsește un lucru: niciun model AI nu este conectat încă, așa că AgenticOS nu poate răspunde. Chatul arată cum să conectezi unul: propriul tău abonament, o cheie de provider sau un model local.",
+        "preparing": "Se pregătește Inerwork…",
+        "noModel": "Lipsește un lucru: niciun model AI nu este conectat încă, așa că Inerwork nu poate răspunde. Chatul arată cum să conectezi unul: propriul tău abonament, o cheie de provider sau un model local.",
         "ownModel": "Abonamentul tău {model} răspunde în propriile tale conversații. Agenții colegilor de echipă au nevoie de un model partajat; adaugă unul din Finalizează configurarea în tabloul de bord.",
         "failed": "Ceva nu a mers bine: {reason}",
         "openChat": "Mergi la chat"
@@ -32368,7 +32369,7 @@
       "title": "Conectează-ți contul Copilot",
       "destination": "Folosește-ți contul pentru {model} pe GitHub.com Copilot.",
       "privacy": "Doar chat-urile tale web autentificate pot folosi această conexiune. Elimin-o din conexiunile tale personale la modele; revocă separat autorizarea OAuth din setările GitHub.",
-      "approveOwnCode": "Aprobă doar codul afișat în această fereastră AgenticOS.",
+      "approveOwnCode": "Aprobă doar codul afișat în această fereastră Inerwork.",
       "code": "Cod de dispozitiv GitHub",
       "openGitHub": "Deschide autorizarea dispozitivului GitHub",
       "pending": "Neaprobat încă. Așteaptă {seconds} secunde înainte de a verifica din nou.",
@@ -32413,7 +32414,7 @@
       "hideModels": "Ascunde Modele",
       "hideFirstTask": "Ascunde Prima sarcină",
       "defaultModel": "Model de chat implicit",
-      "defaultModelHint": "Folosit pentru agentul de pornire AgenticOS atunci când acesta nu are un model publicat.",
+      "defaultModelHint": "Folosit pentru agentul de pornire Inerwork atunci când acesta nu are un model publicat.",
       "useAgentModel": "Folosește modelul agentului de pornire",
       "startAgent": "Deschide chat cu",
       "startAgentHint": "Membrii deschid acest agent dacă au acces la el.",
@@ -32547,7 +32548,7 @@
     "organization": "Modelele organizației / Chei API",
     "custom": "Avansat / Endpoint personalizat",
     "gateway": "Gateway de abonament (endpoint personalizat)",
-    "subscriptionHint": "Modelele din acest cont folosesc instrucțiunile și instrumentele AgenticOS în conversațiile tale.",
+    "subscriptionHint": "Modelele din acest cont folosesc instrucțiunile și instrumentele Inerwork în conversațiile tale.",
     "unavailable": "Conectarea prin abonament nu este activată pe această implementare. Cere unui administrator al implementării să o activeze.",
     "loading": "Se încarcă conturile tale…",
     "connected": "Conectat",
@@ -32577,7 +32578,7 @@
   "agentDelegation": {
     "coding_agent": {
       "name": "Claude Code & Codex",
-      "description": "Delegă sarcini de programare către Claude Code sau Codex într-un workspace. Agentul tău principal AgenticOS păstrează conversația."
+      "description": "Delegă sarcini de programare către Claude Code sau Codex într-un workspace. Agentul tău principal Inerwork păstrează conversația."
     },
     "external_acp": {
       "name": "Alți agenți instalați",
@@ -32651,7 +32652,7 @@
     "importCompleteHint": "Ciornele tale private sunt gata de revizuire. Nimic nu a fost publicat sau rulat.",
     "importTitle": "Importă agentul",
     "mappingHint": "Alege ce să creezi, să refolosești sau să omiți. Resursele existente nu sunt suprascrise niciodată.",
-    "importDescription": "Încarcă un pachet ZIP AgenticOS, o configurație YAML sau JSON, ori lipește o configurație mai jos.",
+    "importDescription": "Încarcă un pachet ZIP Inerwork, o configurație YAML sau JSON, ori lipește o configurație mai jos.",
     "fileTooLarge": "Fișierele de configurație nu trebuie să depășească 4 MiB.",
     "readError": "Fișierul nu a putut fi citit. Alege-l din nou.",
     "importCounts": "Create: {created} · refolosite: {reused} · omise: {skipped}",

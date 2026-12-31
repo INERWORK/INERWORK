@@ -1,5 +1,5 @@
 ---
-source_sha: "f3dba1d7839c"
+source_sha: "bc7da72da442"
 ---
 
 # Elegir un modelo { #choosing-a-model }
@@ -100,7 +100,7 @@ Tres de los 28 no son fabricantes de modelos sino enrutadores: **OpenRouter**,
 clave y un endpoint delante de muchos modelos.
 
 Merece la pena cuando quieres control central del gasto entre equipos también
-fuera de AgenticOS, o cuando todavía estás decidiendo y quieres probar varios
+fuera de Inerwork, o cuando todavía estás decidiendo y quieres probar varios
 modelos sin un ciclo de compras por proveedor. Te cuesta un salto, un segundo
 sitio donde una petición puede fallar y — en el caso de un enrutador alojado —
 una segunda empresa viendo el tráfico.

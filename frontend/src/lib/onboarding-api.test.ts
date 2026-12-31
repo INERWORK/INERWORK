@@ -46,7 +46,7 @@ it("prepares only the explicitly selected model", async () => {
   expect(await prepareStarter(id)).toEqual({ id, name: "Starter" });
   expect(apiClient.post).toHaveBeenCalledWith("/me/onboarding/starter", { model_profile_id: id });
 });
-it("opens the first chat on AgenticOS unless an agent is named", () => {
+it("opens the first chat on Inerwork unless an agent is named", () => {
   const starter = new URL(firstChat(), "https://example.com");
   expect(starter.searchParams.get("answerer")).toBe("agenticos");
   expect(starter.searchParams.has("with")).toBe(false);
@@ -98,9 +98,9 @@ it.each(["activity", "agent", "dismissed", "completed", "walkthrough"])(
 );
 
 it("accepts a setup-only starter without adding it to runnable agents", async () => {
-  vi.mocked(apiClient.get).mockResolvedValue({ ...state, setup_agent: { id, name: "AgenticOS" } });
+  vi.mocked(apiClient.get).mockResolvedValue({ ...state, setup_agent: { id, name: "Inerwork" } });
   const result = await readOnboarding();
-  expect(result.setup_agent).toEqual({ id, name: "AgenticOS" });
+  expect(result.setup_agent).toEqual({ id, name: "Inerwork" });
   expect(result.agents).toEqual([]);
   expect(result.can_prepare).toBe(false);
 });

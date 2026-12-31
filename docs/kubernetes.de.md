@@ -1,5 +1,5 @@
 ---
-source_sha: "51712be94fdc"
+source_sha: "ac85ee1850df"
 ---
 
 # Auf Kubernetes deployen { #deploy-on-kubernetes }
@@ -318,7 +318,7 @@ auf 8080 und behielt Service-/Probe-Verweise bei. Dieser ausführbare Post-Rende
 benötigt Helm 3 (getestet 3.22.1); Helm 4 benötigt ein Post-Renderer-Plugin. Die
 Workload-Vorlage mountete private `emptyDir`-Volumes unter `/workspace` und `/tmp`
 und überließ UID/Gruppen der SCC. Secure Access nutzte das private Gateway und ein
-separates Keyring-Secret. Dies sind Anbieter-Einstellungen, keine AgenticOS-Chart-Werte.
+separates Keyring-Secret. Dies sind Anbieter-Einstellungen, keine Inerwork-Chart-Werte.
 
 **Die Bereinigung benötigt die Korrektur der Konversationslöschung aus dieser Änderung.**
 Release 1.80.0 entfernte Workspace-Referenzen vor dem Einreihen der Remote-Löschung.

@@ -30,7 +30,7 @@ vi.mock("@/hooks", () => ({
     isLoading: state.catalogLoading,
   }),
 }));
-// Discussing a proposal opens AgenticOS through the locale-aware router.
+// Discussing a proposal opens Inerwork through the locale-aware router.
 vi.mock("@/lib/locale-navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("@/components/triggers/trigger-form-dialog", () => ({
   TriggerFormDialog: ({ onCreated }: { onCreated?: () => void }) => {

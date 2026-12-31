@@ -1,27 +1,26 @@
 ---
-source_sha: "540f6186415d"
+source_sha: "6b8e29342d30"
 ---
 
 <div class="agenticos-hero" markdown>
 
-![AgenticOS](assets/logo-light.svg#only-light){ .agenticos-hero__mark }
-![AgenticOS](assets/logo-dark.svg#only-dark){ .agenticos-hero__mark }
+![Inerwork](assets/logo-light.svg#only-light){ .agenticos-hero__mark }
+![Inerwork](assets/logo-dark.svg#only-dark){ .agenticos-hero__mark }
 
 <p class="agenticos-hero__tagline">
 Otwarta platforma agentów AI na własnej infrastrukturze — dla współpracowników AI w Twojej firmie. Twórz, uruchamiaj i nadzoruj agentów na własnych serwerach i modelach: wspólny czat, RAG, skills, prawdziwa przeglądarka, MCP, budżety, zatwierdzenia i ślad audytowy.
 </p>
 
 <p class="agenticos-hero__badges">
-<a href="https://github.com/vstorm-co/agenticos/actions"><img src="https://img.shields.io/github/actions/workflow/status/vstorm-co/agenticos/ci.yml?branch=main&label=tests" alt="Tests"></a>
-<a href="https://github.com/vstorm-co/agenticos/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Licence"></a>
-<a href="https://github.com/vstorm-co/agenticos"><img src="https://img.shields.io/github/stars/vstorm-co/agenticos?style=flat" alt="Stars"></a>
+<a href="https://github.com/Forks-inc/agenticos/actions"><img src="https://img.shields.io/github/actions/workflow/status/Forks-inc/agenticos/ci.yml?branch=main&label=tests" alt="Tests"></a>
+<a href="https://github.com/Forks-inc/agenticos/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Licence"></a>
+<a href="https://github.com/Forks-inc/agenticos"><img src="https://img.shields.io/github/stars/Forks-inc/agenticos?style=flat" alt="Stars"></a>
 <img src="https://img.shields.io/badge/python-3.15-blue" alt="Python 3.15">
 </p>
 
 <p class="agenticos-hero__links" markdown>
-<a href="https://vstorm-co.github.io/vstormos-landing/">AgenticOS</a> ·
-**Dokumentacja**: <a href="https://vstorm-co.github.io/agenticos/">vstorm-co.github.io/agenticos</a><br>
-**Kod źródłowy**: <a href="https://github.com/vstorm-co/agenticos">github.com/vstorm-co/agenticos</a>
+**Dokumentacja**: <a href="https://inerwork-docs.vercel.app/">inerwork-docs.vercel.app</a><br>
+**Kod źródłowy**: <a href="https://github.com/Forks-inc/agenticos">github.com/Forks-inc/agenticos</a>
 </p>
 
 </div>
@@ -33,13 +32,13 @@ Zacznij od odpowiedzi na pytanie o dokument, którą możesz sprawdzić. Następ
 Twój zespół odpowiada za utrzymanie. Modele, parsowanie, embeddingi, narzędzia i tracing mogą korzystać z usług zewnętrznych zależnie od konfiguracji.
 
 
-Połącz typowane kroki, wywołania agentów i narzędzia MCP na wizualnej kanwie [Workflows](https://vstorm-co.github.io/agenticos/pl/workflows/). Zapisuj ustrukturyzowane wyniki w [Virtual Tables](https://vstorm-co.github.io/agenticos/pl/virtual-tables/), uruchamiaj pracę przez [Routines](https://vstorm-co.github.io/agenticos/pl/triggers/) i przeglądaj runy oraz zatwierdzenia. [Rozmowy głosowe](https://vstorm-co.github.io/agenticos/pl/voice/) i [aplikacja desktopowa](https://vstorm-co.github.io/agenticos/pl/desktop/) dają kolejne sposoby pracy z tymi samymi opublikowanymi agentami.
+Połącz typowane kroki, wywołania agentów i narzędzia MCP na wizualnej kanwie [Workflows](https://inerwork-docs.vercel.app/pl/workflows/). Zapisuj ustrukturyzowane wyniki w [Virtual Tables](https://inerwork-docs.vercel.app/pl/virtual-tables/), uruchamiaj pracę przez [Routines](https://inerwork-docs.vercel.app/pl/triggers/) i przeglądaj runy oraz zatwierdzenia. [Rozmowy głosowe](https://inerwork-docs.vercel.app/pl/voice/) i [aplikacja desktopowa](https://inerwork-docs.vercel.app/pl/desktop/) dają kolejne sposoby pracy z tymi samymi opublikowanymi agentami.
 
-Zacznij od konkretnego zadania: [LLM wiki w Project](https://vstorm-co.github.io/agenticos/pl/projects/), [widżetu agenta na stronie](https://vstorm-co.github.io/agenticos/pl/channels/) albo zespołu pracującego ze wspólnymi plikami i instrukcjami projektu. Widżet zapewnia rozmowę; rekomendacje i operacje na koszyku wymagają Twojego katalogu, integracji narzędzi i kontroli uprawnień.
+Zacznij od konkretnego zadania: [LLM wiki w Project](https://inerwork-docs.vercel.app/pl/projects/), [widżetu agenta na stronie](https://inerwork-docs.vercel.app/pl/channels/) albo zespołu pracującego ze wspólnymi plikami i instrukcjami projektu. Widżet zapewnia rozmowę; rekomendacje i operacje na koszyku wymagają Twojego katalogu, integracji narzędzi i kontroli uprawnień.
 
 ---
 
-AgenticOS to hostowana u siebie, wielotenantowa platforma do budowania,
+Inerwork to hostowana u siebie, wielotenantowa platforma do budowania,
 nadzorowania i uruchamiania agentów AI firmy.
 
 Najważniejsza rzecz jest taka:
@@ -94,7 +93,7 @@ egzekwuje limity zasobów, kontroluje dostęp, sięga sprzętu przez sterowniki,
 prowadzi system plików, daje wielu interfejsom jedną powłokę i pisze log
 audytowy.
 
-AgenticOS robi każdą z tych rzeczy dla agentów: runy, budżety sprawdzane przed
+Inerwork robi każdą z tych rzeczy dla agentów: runy, budżety sprawdzane przed
 żądaniem do modelu, katalog uprawnień z approvalami jako jego `sudo`, MCP i
 profile modeli jako jego sterowniki, kolekcje w Twoim własnym Postgresie, jeden
 runner za każdą powierzchnią i ślad audytowy zapisywany nawet wtedy, gdy run się
@@ -111,7 +110,7 @@ To właściwy kształt dla funkcji produktu. Jest to niewłaściwy kształt dla
 czterdziestu małych agentów, których firma naprawdę chce, bo **osoba, która wie,
 co agent ma mówić, to nie jest osoba z dostępem do commitowania.**
 
-Dlatego AgenticOS wyprowadza agenta poza kod, a w zamian otacza go nadzorem.
+Dlatego Inerwork wyprowadza agenta poza kod, a w zamian otacza go nadzorem.
 
 <div class="grid cards" markdown>
 
@@ -152,7 +151,7 @@ PostgreSQL 16 z [pgvector](https://github.com/pgvector/pgvector) oraz Redis.
 ## Instalacja { #installation }
 
 ```bash
-git clone https://github.com/vstorm-co/agenticos.git
+git clone https://github.com/Forks-inc/agenticos.git
 cd agenticos
 make dev
 ```
@@ -306,4 +305,4 @@ Zewnętrzne miejsca przetwarzania zależą od konfiguracji modeli, parserów, em
 ## Licencja { #licence }
 
 Apache-2.0. Zobacz
-[`LICENSE`](https://github.com/vstorm-co/agenticos/blob/main/LICENSE).
+[`LICENSE`](https://github.com/Forks-inc/agenticos/blob/main/LICENSE).

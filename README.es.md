@@ -1,29 +1,22 @@
-<!-- source_sha: da4db17ea5ec -->
+<!-- source_sha: f883e0cfee0d -->
 
 <div align="center">
 
-<img src="docs/assets/readme-banner.webp" alt="AgenticOS | AI agents for your whole company. La mascota en forma de A gira en el centro de cuatro agentes con órbitas que se cruzan." width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/logo-dark.svg">
+  <img src="brand/logo-light.svg" alt="Inerwork" width="420">
+</picture>
 
 <p>
-  <b>AgenticOS es una plataforma de agentes de IA de código abierto para toda tu empresa.</b><br>
+  <b>Inerwork es una plataforma de agentes de IA de código abierto para toda tu empresa.</b><br>
   Ejecuta agentes en tus propios servidores. Tú decides qué herramientas y archivos puede usar cada agente y qué acciones requieren aprobación.<br>
   <sub>Apache-2.0 &middot; construido sobre Pydantic AI</sub>
 </p>
 
 <p>
-  <b>AgenticOS Cloud</b><br>
-  ¿No tienes servidor? Gestionamos uno privado para tu empresa por 29 USD por persona al mes.<br>
-  <a href="https://buy.stripe.com/4gMcN4awwgkZcwPelm73G00?locale=en"><img src="https://img.shields.io/badge/Get%20my%20workspace-5B3FD6?style=for-the-badge" alt="Contratar mi workspace"></a>
-</p>
-
-<p>
-  🏆 <b>Desarrollado por Vstorm — galardonada con el Open Agentic AI Innovation Award 2026.</b><br>La Agentic AI Foundation reconoce el uso de AGENTS.md y la integración de MCP en su framework de código abierto.<br><a href="https://aaif.io/blog/winners-of-the-first-aaif-annual-technical-excellence-awards">Anuncio de AAIF</a> &middot; <a href="https://vstorm.co/agentic-ai/open-agentic-ai-standards-aaif-award/">El trabajo detrás del premio</a>
-</p>
-
-<p>
   <a href="#-míralo-en-acción">Míralo</a> &middot;
   <a href="#-lo-más-destacado">Lo más destacado</a> &middot;
-  <a href="#-qué-es-agenticos">¿Qué es?</a> &middot;
+  <a href="#-qué-es-inerwork">¿Qué es?</a> &middot;
   <a href="#-inicio-rápido">Inicio rápido</a> &middot;
   <a href="#en-tu-servidor-en-cualquier-dispositivo">Server · Desktop · Mobile</a> &middot;
   <a href="#-conecta-las-aplicaciones-que-tu-equipo-ya-usa">Integraciones</a> &middot;
@@ -31,31 +24,24 @@
   <a href="#-encuentra-tu-camino">Encuentra tu camino</a> &middot;
   <a href="#-qué-incluye-hoy">Qué incluye</a> &middot;
   <a href="#-preguntas-frecuentes">Preguntas frecuentes</a> &middot;
-  <a href="https://vstorm-co.github.io/vstormos-landing/">Sitio web</a> &middot;
-  <a href="https://vstorm-co.github.io/agenticos/presentation/">Presentación introductoria</a> &middot;
-  <a href="https://vstorm-co.github.io/agenticos/es/">Documentación</a>
+  <a href="https://inerwork-docs.vercel.app/presentation/">Presentación introductoria</a> &middot;
+  <a href="https://inerwork-docs.vercel.app/es/">Documentación</a>
 </p>
 
 <p>
   <b>Descarga la app</b><br>
-  <a href="https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_aarch64.dmg"><img src="https://img.shields.io/badge/macOS-Apple%20silicon-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Descargar para macOS, Apple silicon"></a>
-  <a href="https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_x64.dmg"><img src="https://img.shields.io/badge/macOS-Intel-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Descargar para macOS, Intel"></a>
-  <a href="https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge" alt="Descargar para Windows"></a>
-  <a href="#instalar-la-aplicación-de-escritorio"><img src="https://img.shields.io/badge/Linux-DEB%20%C2%B7%20RPM%20%C2%B7%20AppImage-333333?style=for-the-badge&logo=linux&logoColor=white" alt="Paquetes para Linux"></a>
-  <a href="https://apps.apple.com/app/agenticos-by-vstorm/id6841941462"><img src="https://img.shields.io/badge/App%20Store-iPhone-0D96F6?style=for-the-badge&logo=appstore&logoColor=white" alt="Descargar en el App Store"></a><br>
+  <a href="https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_aarch64.dmg"><img src="https://img.shields.io/badge/macOS-Apple%20silicon-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Descargar para macOS, Apple silicon"></a>
+  <a href="https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64.dmg"><img src="https://img.shields.io/badge/macOS-Intel-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Descargar para macOS, Intel"></a>
+  <a href="https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge" alt="Descargar para Windows"></a>
+  <a href="#instalar-la-aplicación-de-escritorio"><img src="https://img.shields.io/badge/Linux-DEB%20%C2%B7%20RPM%20%C2%B7%20AppImage-333333?style=for-the-badge&logo=linux&logoColor=white" alt="Paquetes para Linux"></a><br>
   <sub>Instálala, ábrela e introduce la dirección del workspace de tu equipo. <a href="#instalar-la-aplicación-de-escritorio">¿Qué archivo necesito?</a></sub>
 </p>
 
 <p>
-  <a href="https://github.com/vstorm-co/agenticos/actions/workflows/ci.yml"><img src="https://github.com/vstorm-co/agenticos/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://github.com/vstorm-co/agenticos/releases"><img src="https://img.shields.io/github/v/release/vstorm-co/agenticos?label=release&color=blue" alt="Versión"></a>
+  <a href="https://github.com/Forks-inc/agenticos/actions/workflows/ci.yml"><img src="https://github.com/Forks-inc/agenticos/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/Forks-inc/agenticos/releases"><img src="https://img.shields.io/github/v/release/Forks-inc/agenticos?label=release&color=blue" alt="Versión"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-blue" alt="Apache-2.0"></a>
   <a href="https://ai.pydantic.dev"><img src="https://img.shields.io/badge/Powered%20by-Pydantic%20AI-E92063?logo=pydantic&logoColor=white" alt="Construido con Pydantic AI"></a>
-</p>
-
-<p>
-  <a href="https://trendshift.io/repositories/220030?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-220030" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/220030" alt="vstorm-co/agenticos | Trendshift" width="250" height="55"></a>
-  <a href="https://trendshift.io/repositories/220030?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-220030" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/220030/daily?language=Python" alt="vstorm-co%2Fagenticos | Trendshift" width="250" height="55"/></a>
 </p>
 
 <p>
@@ -72,18 +58,18 @@
 
 <a href="docs/assets/readme/highlight-hero.webp"><img src="docs/assets/readme/highlight-hero.webp" alt="Un chat de proyecto en tema oscuro: el presupuesto del Sales Desk para Aster Retail, la respuesta de Jon Lee pidiendo el precio con un 10 % de descuento, la comprobación del margen del Finance Analyst y la App Client quote de App Builder." width="100%"></a>
 
-Con AgenticOS en tus servidores, tu equipo puede crear y compartir agentes en el navegador, buscar en documentos internos con RAG y conectar herramientas mediante MCP. Elige un modelo por agente, fija presupuestos y consulta el registro de auditoría. Los agentes también pueden delegar tareas de programación en Claude Code o Codex con tu suscripción actual.
+Con Inerwork en tus servidores, tu equipo puede crear y compartir agentes en el navegador, buscar en documentos internos con RAG y conectar herramientas mediante MCP. Elige un modelo por agente, fija presupuestos y consulta el registro de auditoría. Los agentes también pueden delegar tareas de programación en Claude Code o Codex con tu suscripción actual.
 
-**¿Primera vez aquí?** Recorre la [introducción en 17 diapositivas](https://vstorm-co.github.io/agenticos/presentation/) (en inglés): el problema, la idea, el producto en pantallas reales, sus controles y sus límites, y cómo empezar. Para ver cada pantalla en detalle, abre el [recorrido del producto en 47 diapositivas](https://vstorm-co.github.io/agenticos/presentation/tour/). Las flechas avanzan paso a paso en ambas; `O` muestra todas las diapositivas.
+**¿Primera vez aquí?** Recorre la [introducción en 17 diapositivas](https://inerwork-docs.vercel.app/presentation/) (en inglés): el problema, la idea, el producto en pantallas reales, sus controles y sus límites, y cómo empezar. Para ver cada pantalla en detalle, abre el [recorrido del producto en 47 diapositivas](https://inerwork-docs.vercel.app/presentation/tour/). Las flechas avanzan paso a paso en ambas; `O` muestra todas las diapositivas.
 
 ## Novedades de las últimas versiones
 
 - **Claude Code o Codex local en el chat de escritorio.** Elige un agente por conversación, autoriza una carpeta local, reanuda sesiones y corrige la tarea mientras trabaja. Inicia sesión mediante el terminal del propio agente.
 - **Tus skills e instrucciones del proyecto.** Comparte opcionalmente skills locales y `AGENTS.md` / `CLAUDE.md` con una conversación. Los chats nuevos empiezan con esta opción desactivada.
-- **Discord se suma a Slack, Teams, Telegram y Mattermost.** Responde a menciones, mensajes directos y `/ask`, con aprobaciones y preguntas en el canal. [Configurar un canal](https://vstorm-co.github.io/agenticos/es/channels/).
+- **Discord se suma a Slack, Teams, Telegram y Mattermost.** Responde a menciones, mensajes directos y `/ask`, con aprobaciones y preguntas en el canal. [Configurar un canal](https://inerwork-docs.vercel.app/es/channels/).
 - **Más posibilidades para Visuals y Apps.** Países, puntos y rutas con `AOWorldMap`, presentaciones como App con los skills incluidos y seguimiento de la salida de comandos de larga duración, como pruebas o logs.
 
-[Notas de versiones](https://github.com/vstorm-co/agenticos/releases) · [Guía de escritorio](https://vstorm-co.github.io/agenticos/es/desktop/)
+[Notas de versiones](https://github.com/Forks-inc/agenticos/releases) · [Guía de escritorio](https://inerwork-docs.vercel.app/es/desktop/)
 
 ## ⚡ Lo más destacado
 
@@ -121,7 +107,7 @@ Puedes cerrar la pestaña mientras el agente trabaja. Sigue en segundo plano y t
 
 En el panel puedes ver qué terminaron tus agentes de IA durante la noche, cuánto gastaron y qué decisiones tienes pendientes. Desde ahí puedes retomar las conversaciones.
 
-<a href="docs/assets/readme/highlight-dashboard.webp"><img src="docs/assets/readme/highlight-dashboard.webp" alt="El panel Me de Anna: sus ejecuciones y gasto en el período, un briefing con la petición de descuento de Aster y la grúa de Riverside, y un carrusel de capacidades de AgenticOS." width="100%"></a>
+<a href="docs/assets/readme/highlight-dashboard.webp"><img src="docs/assets/readme/highlight-dashboard.webp" alt="El panel Me de Anna: sus ejecuciones y gasto en el período, un briefing con la petición de descuento de Aster y la grúa de Riverside, y un carrusel de capacidades de Inerwork." width="100%"></a>
 
 ### Agentes que trabajan en equipo
 
@@ -160,11 +146,11 @@ Una demostración local con datos ficticios: Revenue Pulse muestra los ingresos 
 
 ### Un widget en tu propio sitio web
 
-El widget real de AgenticOS ejecuta un agent publicado de solo lectura en el sitio ficticio del hotel Haven. Responde a partir de la base de conocimiento del hotel. No están conectadas reservas ni pagos.
+El widget real de Inerwork ejecuta un agent publicado de solo lectura en el sitio ficticio del hotel Haven. Responde a partir de la base de conocimiento del hotel. No están conectadas reservas ni pagos.
 
-<a href="docs/assets/readme/highlight-widget.webp"><img src="docs/assets/readme/highlight-widget.webp" alt="El sitio ficticio del hotel Haven con el widget real de AgenticOS respondiendo una pregunta sobre la salida tardía desde la base de conocimiento del hotel." width="100%"></a>
+<a href="docs/assets/readme/highlight-widget.webp"><img src="docs/assets/readme/highlight-widget.webp" alt="El sitio ficticio del hotel Haven con el widget real de Inerwork respondiendo una pregunta sobre la salida tardía desde la base de conocimiento del hotel." width="100%"></a>
 
-[Crea y publica un widget web](https://vstorm-co.github.io/agenticos/es/howto/support-widget/)
+[Crea y publica un widget web](https://inerwork-docs.vercel.app/es/howto/support-widget/)
 
 ### Más de 4.700 servidores MCP
 
@@ -172,21 +158,21 @@ Conecta Notion, GitHub, Jira o tu propio servidor y elige qué herramientas pued
 
 <a href="docs/assets/readme/highlight-mcp-servers.webp"><img src="docs/assets/readme/highlight-mcp-servers.webp" alt="La galería de integraciones: cuentas integradas de Google, Microsoft, Slack e IMAP junto a servidores MCP como GitHub, Linear, Notion y Sentry, cada uno con su botón Connect." width="100%"></a>
 
-### Trabaja en AgenticOS desde Claude Code, Codex o Cursor
+### Trabaja en Inerwork desde Claude Code, Codex o Cursor
 
-AgenticOS es un servidor MCP. Añádelo con un comando e inicia sesión en el navegador: tu asistente de código puede listar y ejecutar agentes, leer runs y lo que cuestan, y buscar y alimentar bases de conocimiento, dentro de lo que hayas permitido.
+Inerwork es un servidor MCP. Añádelo con un comando e inicia sesión en el navegador: tu asistente de código puede listar y ejecutar agentes, leer runs y lo que cuestan, y buscar y alimentar bases de conocimiento, dentro de lo que hayas permitido.
 
-<a href="docs/assets/readme/highlight-mcp-server.webp"><img src="docs/assets/readme/highlight-mcp-server.webp" alt="La configuración de clientes MCP: la URL del servidor de AgenticOS, el inicio de sesión por navegador o con una clave de API y el comando de una línea que lo añade a Claude Code, con pestañas para Codex, Claude Desktop, Cursor y VS Code" width="100%"></a>
+<a href="docs/assets/readme/highlight-mcp-server.webp"><img src="docs/assets/readme/highlight-mcp-server.webp" alt="La configuración de clientes MCP: la URL del servidor de Inerwork, el inicio de sesión por navegador o con una clave de API y el comando de una línea que lo añade a Claude Code, con pestañas para Codex, Claude Desktop, Cursor y VS Code" width="100%"></a>
 
 ## 📸 Míralo en acción
 
-Consulta la [galería actual del producto](https://vstorm-co.github.io/agenticos/es/screens/). La aplicación de ejemplo que aparece abajo usa datos ficticios.
+Consulta la [galería actual del producto](https://inerwork-docs.vercel.app/es/screens/). La aplicación de ejemplo que aparece abajo usa datos ficticios.
 
 <a href="docs/assets/readme/highlight-quote.webp"><img src="docs/assets/readme/highlight-quote.webp" alt="App Client quote: 160 plazas en un control deslizante, $7,200 al mes y un botón Request 10% off." width="100%"></a>
 
 ## 🧩 Crea procesos útiles con tus agentes
 
-Conecta pasos tipados, llamadas a agentes y herramientas MCP en el editor visual de [Workflows](https://vstorm-co.github.io/agenticos/es/workflows/). Guarda resultados estructurados en [Virtual Tables](https://vstorm-co.github.io/agenticos/es/virtual-tables/), inicia trabajo con [Routines](https://vstorm-co.github.io/agenticos/es/triggers/) y revisa runs y aprobaciones. Las [llamadas de voz](https://vstorm-co.github.io/agenticos/es/voice/) y la [app de escritorio](https://vstorm-co.github.io/agenticos/es/desktop/) permiten usar los mismos agentes publicados.
+Conecta pasos tipados, llamadas a agentes y herramientas MCP en el editor visual de [Workflows](https://inerwork-docs.vercel.app/es/workflows/). Guarda resultados estructurados en [Virtual Tables](https://inerwork-docs.vercel.app/es/virtual-tables/), inicia trabajo con [Routines](https://inerwork-docs.vercel.app/es/triggers/) y revisa runs y aprobaciones. Las [llamadas de voz](https://inerwork-docs.vercel.app/es/voice/) y la [app de escritorio](https://inerwork-docs.vercel.app/es/desktop/) permiten usar los mismos agentes publicados.
 
 **Workflows visuales: desde un registro nuevo hasta una decisión revisada por una persona.**
 
@@ -198,15 +184,15 @@ Conecta pasos tipados, llamadas a agentes y herramientas MCP en el editor visual
 
 Alterna entre la tabla y el tablero Kanban para ver responsables y próximos pasos. Las empresas del ejemplo son ficticias.
 
-Empieza por una tarea concreta: una [LLM wiki en un Project](https://vstorm-co.github.io/agenticos/es/projects/), un [widget de agente en una web](https://vstorm-co.github.io/agenticos/es/channels/) o un equipo que comparte archivos e instrucciones del proyecto. El widget ofrece la conversación; las recomendaciones y acciones del carrito necesitan tu catálogo, integración de herramientas y comprobaciones de permisos.
+Empieza por una tarea concreta: una [LLM wiki en un Project](https://inerwork-docs.vercel.app/es/projects/), un [widget de agente en una web](https://inerwork-docs.vercel.app/es/channels/) o un equipo que comparte archivos e instrucciones del proyecto. El widget ofrece la conversación; las recomendaciones y acciones del carrito necesitan tu catálogo, integración de herramientas y comprobaciones de permisos.
 
-## 💡 ¿Qué es AgenticOS?
+## 💡 ¿Qué es Inerwork?
 
-**AgenticOS es una capa de código abierto (Apache-2.0) y autoalojada para crear, compartir y gobernar agentes de IA en toda la empresa.** Los equipos configuran un agente en el navegador: escriben sus instrucciones, eligen un modelo y activan herramientas. Lo conectan a los documentos y las aplicaciones de la empresa y lo publican en el chat web, Slack, Mattermost, Telegram, WhatsApp, un widget para sitios web o una API. Los administradores controlan quién puede usar cada agente, cuánto puede gastar y qué acciones necesitan la aprobación de una persona. Cada run queda registrado.
+**Inerwork es una capa de código abierto (Apache-2.0) y autoalojada para crear, compartir y gobernar agentes de IA en toda la empresa.** Los equipos configuran un agente en el navegador: escriben sus instrucciones, eligen un modelo y activan herramientas. Lo conectan a los documentos y las aplicaciones de la empresa y lo publican en el chat web, Slack, Mattermost, Telegram, WhatsApp, un widget para sitios web o una API. Los administradores controlan quién puede usar cada agente, cuánto puede gastar y qué acciones necesitan la aprobación de una persona. Cada run queda registrado.
 
 La mayoría de los frameworks de agentes te dan una biblioteca, así que cada cambio en el comportamiento de un agente es un pull request, una revisión y una release. Esa forma no encaja con los agentes pequeños que una empresa quiere de verdad, porque quien sabe qué debe decir el agente no es quien tiene acceso al repositorio. **El código define, la configuración compone:** los ingenieros amplían lo que se puede ensamblar, y la configuración solo llega a lo que el código ha registrado.
 
-Funciona en tu propia infraestructura con Docker Compose y es compatible con 28 providers de modelos, incluida tu suscripción de ChatGPT y modelos locales mediante Ollama y vLLM. Los agentes se ejecutan sobre [Pydantic AI](https://ai.pydantic.dev) y [pydantic-ai-harness](https://pydantic.dev/docs/ai/harness/); la capa que los rodea usa FastAPI, PostgreSQL con pgvector y Next.js. Lo mantiene [Vstorm](https://vstorm.co).
+Funciona en tu propia infraestructura con Docker Compose y es compatible con 28 providers de modelos, incluida tu suscripción de ChatGPT y modelos locales mediante Ollama y vLLM. Los agentes se ejecutan sobre [Pydantic AI](https://ai.pydantic.dev) y [pydantic-ai-harness](https://pydantic.dev/docs/ai/harness/); la capa que los rodea usa FastAPI, PostgreSQL con pgvector y Next.js.
 
 **Para quién es:**
 
@@ -215,17 +201,17 @@ Funciona en tu propia infraestructura con Docker Compose y es compatible con 28 
 - Equipos de TI y seguridad que necesitan **soberanía de datos, inicio de sesión de empresa, budgets, aprobaciones y un registro de auditoría** para los agentes de IA.
 - Ingenieros que quieren **puntos de extensión en Python tipado** y una consola que sus compañeros no técnicos puedan usar.
 
-<a href="docs/assets/readme/company-architecture-diagram.webp"><img src="docs/assets/readme/company-architecture-diagram.webp" alt="AgenticOS conecta el chat, los proyectos y las aplicaciones con agentes en tus servidores. Los equipos comparten reglas de acceso, presupuestos, aprobaciones y registros de auditoría." width="100%"></a>
+<a href="docs/assets/readme/company-architecture-diagram.webp"><img src="docs/assets/readme/company-architecture-diagram.webp" alt="Inerwork conecta el chat, los proyectos y las aplicaciones con agentes en tus servidores. Los equipos comparten reglas de acceso, presupuestos, aprobaciones y registros de auditoría." width="100%"></a>
 
 <p align="center"><sub><b>Cómo encaja en tu empresa.</b> Tú decides qué herramientas, documentos y modelos puede usar cada agente.</sub></p>
 
-**Cómo encaja AgenticOS en una empresa:** departamentos como finanzas, operaciones o la dirección usan agentes compartidos en el chat web, Slack o un workspace privado. Tus sistemas llaman a los agentes mediante la API, y los eventos o las programaciones los inician automáticamente. Cada solicitud pasa por los mismos controles: roles, budgets, aprobaciones, guardrails y un run registrado. Tus datos, vectores, sandboxes de código, el vault de credenciales y los modelos locales opcionales permanecen en tu infraestructura. Los modelos alojados, las herramientas SaaS y las fuentes de documentos externas solo se usan cuando las configuras.
+**Cómo encaja Inerwork en una empresa:** departamentos como finanzas, operaciones o la dirección usan agentes compartidos en el chat web, Slack o un workspace privado. Tus sistemas llaman a los agentes mediante la API, y los eventos o las programaciones los inician automáticamente. Cada solicitud pasa por los mismos controles: roles, budgets, aprobaciones, guardrails y un run registrado. Tus datos, vectores, sandboxes de código, el vault de credenciales y los modelos locales opcionales permanecen en tu infraestructura. Los modelos alojados, las herramientas SaaS y las fuentes de documentos externas solo se usan cuando las configuras.
 
 28 proveedores de modelos · más de 4700 entradas en la galería MCP · chat y Projects compartidos · workflows visuales y virtual tables · web, escritorio, API y mensajería. Configura la disponibilidad y herramientas de cada agente publicado.
 
 ## ✨ Qué puedes hacer
 
-| Para tu equipo | Qué ofrece AgenticOS |
+| Para tu equipo | Qué ofrece Inerwork |
 |---|---|
 | [Archivos y código](#-trabaja-con-archivos-y-código) | Analiza CSV, genera gráficos y documentos, trabaja en repositorios |
 | [Agentes reutilizables](#-crea-agentes-que-tu-equipo-pueda-reutilizar) | Elige modelos y herramientas, publica versiones, comparte agentes con tus compañeros |
@@ -238,30 +224,29 @@ Funciona en tu propia infraestructura con Docker Compose y es compatible con 28 
 
 ### Elige cómo empezar
 
-**Un workspace de empresa, varias formas de acceder.** El servidor ejecuta AgenticOS; la aplicación de escritorio se conecta a él. Para acceder a un workspace existente no necesitas Docker ni herramientas de desarrollo.
+**Un workspace de empresa, varias formas de acceder.** El servidor ejecuta Inerwork; la aplicación de escritorio se conecta a él. Para acceder a un workspace existente no necesitas Docker ni herramientas de desarrollo.
 
 | Tu situación | Siguiente paso |
 |---|---|
-| Tu empresa ya utiliza AgenticOS | Pide la URL del workspace y entra desde el navegador o [instala la aplicación](#instalar-la-aplicación-de-escritorio). |
-| Tu empresa necesita un workspace | Pide a TI que [despliegue un servidor](#desplegar-un-servidor-de-empresa) o [habla con Vstorm](https://vstorm.co/contact-us/). |
-| Quieres un workspace sin gestionar un servidor | [Contrata AgenticOS Cloud](https://vstorm-co.github.io/vstormos-landing/cloud/): un servidor privado que Vstorm configura y gestiona, por 29 USD por persona al mes. Tú conectas tus propios modelos de IA. |
-| Quieres probarlo en tu equipo sin usar la terminal | [Instala la aplicación de escritorio](#instalar-la-aplicación-de-escritorio), elige **En este equipo** y sigue la configuración. Revisa antes los [requisitos](https://vstorm-co.github.io/agenticos/es/desktop/#running-it); la IA necesita un modelo configurado, pero los ejemplos grabados no. |
+| Tu empresa ya utiliza Inerwork | Pide la URL del workspace y entra desde el navegador o [instala la aplicación](#instalar-la-aplicación-de-escritorio). |
+| Tu empresa necesita un workspace | Pide a TI que [despliegue un servidor](#desplegar-un-servidor-de-empresa). |
+| Quieres probarlo en tu equipo sin usar la terminal | [Instala la aplicación de escritorio](#instalar-la-aplicación-de-escritorio), elige **En este equipo** y sigue la configuración. Revisa antes los [requisitos](https://inerwork-docs.vercel.app/es/desktop/#running-it); la IA necesita un modelo configurado, pero los ejemplos grabados no. |
 | Eres desarrollador y quieres probar en local | [Ejecuta el quickstart con Docker](#pruébalo-en-local). |
 
 ### Pruébalo en local
 
 <details id="local-quickstart">
-<summary>Para desarrolladores: probar AgenticOS en local con Docker</summary>
+<summary>Para desarrolladores: probar Inerwork en local con Docker</summary>
 
 Necesitas Docker Compose y acceso a un provider de modelos. En macOS o Linux, ejecuta:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/vstorm-co/agenticos/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash
 ```
 
 En Windows, ejecuta el mismo comando dentro de WSL2 con la integración de WSL2 de Docker Desktop activada. El instalador pregunta por el provider de modelos y su clave, tu usuario y el nombre de la organización, descarga las imágenes publicadas y arranca un despliegue con un agente que ya funciona. Basta con un host de 4 vCPU y 8 GB de RAM. Después abre **http://localhost:3000** e inicia sesión con el usuario que elegiste durante la instalación.
 
-**Tu primer agente:** sigue la [guía del asistente de documentos](https://vstorm-co.github.io/agenticos/es/howto/first-document-agent/) para subir un manual, hacer preguntas y comprobar las respuestas con las fuentes citadas. Luego elige la siguiente tarea entre [30 tutoriales](https://vstorm-co.github.io/agenticos/es/use-cases/), cada uno con una entrada de ejemplo y una comprobación que puedes ejecutar.
+**Tu primer agente:** sigue la [guía del asistente de documentos](https://inerwork-docs.vercel.app/es/howto/first-document-agent/) para subir un manual, hacer preguntas y comprobar las respuestas con las fuentes citadas. Luego elige la siguiente tarea entre [30 tutoriales](https://inerwork-docs.vercel.app/es/use-cases/), cada uno con una entrada de ejemplo y una comprobación que puedes ejecutar.
 
 <details>
 <summary>Revisa el instalador o elige otro método de despliegue</summary>
@@ -269,21 +254,14 @@ En Windows, ejecuta el mismo comando dentro de WSL2 con la integración de WSL2 
 Lee el [instalador](scripts/quickstart.sh) antes de ejecutarlo. Para comprobar los requisitos sin instalar:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/vstorm-co/agenticos/main/scripts/quickstart.sh | bash -s -- --check
+curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash -s -- --check
 ```
 
-La [guía de instalación](https://vstorm-co.github.io/agenticos/es/install/) explica la configuración manual con Docker Compose, las versiones fijas y la resolución de problemas. Para desarrollar a partir del código fuente, consulta [Contribuir](https://vstorm-co.github.io/agenticos/es/help/).
+La [guía de instalación](https://inerwork-docs.vercel.app/es/install/) explica la configuración manual con Docker Compose, las versiones fijas y la resolución de problemas. Para desarrollar a partir del código fuente, consulta [Contribuir](https://inerwork-docs.vercel.app/es/help/).
 
 </details>
 
 </details>
-
-## ☁️ Desplegar con un clic
-
-<a href="https://repocloud.io/details/Agenticos/"><img src="https://d16t0pc4846x52.cloudfront.net/deploylobe.svg" alt="Desplegar en RepoCloud" height="42"></a>
-<a href="https://railway.com/deploy/agenticos"><img src="https://railway.com/button.svg" alt="Desplegar en Railway" height="42"></a>
-
-Antes de desplegar, revisa las instrucciones del proveedor, las versiones de las imágenes y los servicios incluidos. Estas plantillas de alojamiento se mantienen por separado de este repositorio. La plantilla de Railway utiliza actualmente una versión anterior de AgenticOS y no incluye el sandbox local para ejecutar código.
 
 ## En tu servidor. En cualquier dispositivo.
 
@@ -293,7 +271,7 @@ El servidor conserva el workspace. El navegador, la aplicación de escritorio y 
 
 ### Desplegar un servidor de empresa
 
-TI configura el workspace una vez y te facilita una dirección HTTPS y una cuenta. Usa esa dirección en el navegador o en la aplicación de escritorio. Si necesitas ayuda con el despliegue, [habla con Vstorm](https://vstorm.co/contact-us/).
+TI configura el workspace una vez y te facilita una dirección HTTPS y una cuenta. Usa esa dirección en el navegador o en la aplicación de escritorio.
 
 <details>
 <summary>Configuración del servidor para TI y desarrolladores</summary>
@@ -302,7 +280,7 @@ Usa un host Linux con **4 vCPU y 8 GB de RAM**, Docker Engine 24+, Compose 2.24+
 
 ```bash
 # On the server. Start from a released version so code and images stay aligned.
-git clone --branch v1.38.2 --depth 1 https://github.com/vstorm-co/agenticos.git
+git clone --branch v1.38.2 --depth 1 https://github.com/Forks-inc/agenticos.git
 cd agenticos
 bash scripts/server-init.sh
 ```
@@ -316,7 +294,7 @@ make prod PROXY=traefik
 make prod-frontend PROXY=traefik
 ```
 
-Después [crea la primera organización, el propietario y el agente](https://vstorm-co.github.io/agenticos/es/deploy/#start-it-and-create-the-first-account), abre la dirección HTTPS y añade las credenciales del proveedor de modelos. La guía cubre un proxy existente, Nginx, actualizaciones y copias de seguridad. Conserva la base de datos **y la clave del vault de `backend/.env`**.
+Después [crea la primera organización, el propietario y el agente](https://inerwork-docs.vercel.app/es/deploy/#start-it-and-create-the-first-account), abre la dirección HTTPS y añade las credenciales del proveedor de modelos. La guía cubre un proxy existente, Nginx, actualizaciones y copias de seguridad. Conserva la base de datos **y la clave del vault de `backend/.env`**.
 
 ```bash
 docker compose --env-file backend/.env -f docker-compose-prod.yml \
@@ -325,7 +303,7 @@ docker compose --env-file backend/.env -f docker-compose-prod.yml \
   --org 'Your Company' --provider anthropic --api-key '<your-api-key>'
 ```
 
-[Guía completa del servidor](https://vstorm-co.github.io/agenticos/es/deploy/) · [Lista de producción](https://vstorm-co.github.io/agenticos/es/configuration/#production-checklist)
+[Guía completa del servidor](https://inerwork-docs.vercel.app/es/deploy/) · [Lista de producción](https://inerwork-docs.vercel.app/es/configuration/#production-checklist)
 
 </details>
 
@@ -333,37 +311,25 @@ docker compose --env-file backend/.env -f docker-compose-prod.yml \
 
 ### Instalar la aplicación de escritorio
 
-Descarga el instalador de [la última versión](https://github.com/vstorm-co/agenticos/releases/latest). Los enlaces de abajo siempre apuntan a la versión más reciente:
+Descarga el instalador de [la última versión](https://github.com/Forks-inc/agenticos/releases/latest). Los enlaces de abajo siempre apuntan a la versión más reciente:
 
 | Sistema | Descargar | Instalación |
 |---|---|---|
-| <img src="docs/assets/readme/platforms/apple.svg" width="18" height="18" alt="" /> **macOS** | [Apple silicon · DMG](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_aarch64.dmg) · [Intel · DMG](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_x64.dmg) | Abre el DMG y arrastra AgenticOS a Applications. |
-| <img src="docs/assets/readme/platforms/windows.svg" width="18" height="18" alt="" /> **Windows x64** | [EXE](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_x64-setup.exe) · [MSI](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_x64_en-US.msi) | Abre el EXE y sigue el instalador. MSI es para despliegues gestionados por TI. |
-| <img src="docs/assets/readme/platforms/linux.svg" width="18" height="18" alt="" /> **Linux x64** | [DEB](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_amd64.deb) · [RPM](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS.x86_64.rpm) · [AppImage](https://github.com/vstorm-co/agenticos/releases/latest/download/AgenticOS_amd64.AppImage) | Abre DEB/RPM en el instalador de software. Para AppImage, permite su ejecución en las propiedades del archivo. |
+| <img src="docs/assets/readme/platforms/apple.svg" width="18" height="18" alt="" /> **macOS** | [Apple silicon · DMG](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_aarch64.dmg) · [Intel · DMG](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64.dmg) | Abre el DMG y arrastra Inerwork a Applications. |
+| <img src="docs/assets/readme/platforms/windows.svg" width="18" height="18" alt="" /> **Windows x64** | [EXE](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64-setup.exe) · [MSI](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64_en-US.msi) | Abre el EXE y sigue el instalador. MSI es para despliegues gestionados por TI. |
+| <img src="docs/assets/readme/platforms/linux.svg" width="18" height="18" alt="" /> **Linux x64** | [DEB](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_amd64.deb) · [RPM](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork.x86_64.rpm) · [AppImage](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_amd64.AppImage) | Abre DEB/RPM en el instalador de software. Para AppImage, permite su ejecución en las propiedades del archivo. |
 
 En Mac: **menú Apple → Acerca de este Mac**. «Chip» indica Apple silicon; «Procesador: Intel» indica un Mac Intel.
 
-**¿Prefieres Homebrew en macOS?**
-
-El [tap Homebrew del proyecto](https://github.com/vstorm-co/homebrew-agenticos) elige el instalador adecuado para tu Mac:
-
-```bash
-brew install --cask vstorm-co/agenticos/agenticos
-```
-
-**Después de instalar:** abre AgenticOS, introduce la dirección HTTPS del workspace de tu empresa e inicia sesión. Conectarte a un servidor existente no requiere Docker local. Para crear una instancia local, usa el asistente; esa opción sí necesita Docker.
-
-Los builds de macOS están firmados con el Developer ID de Vstorm y notarizados por Apple, así que un DMG descargado en el navegador se abre sin el aviso de Gatekeeper. Consulta la [guía de instalación](https://vstorm-co.github.io/agenticos/es/desktop/#installing-the-app).
+**Después de instalar:** abre Inerwork, introduce la dirección HTTPS del workspace de tu empresa e inicia sesión. Conectarte a un servidor existente no requiere Docker local. Para crear una instancia local, usa el asistente; esa opción sí necesita Docker.
 
 Escritorio añade Quick Ask, archivos locales y acceso al ordenador con tu consentimiento, además de Claude Code / Codex local. En **Settings → Desktop app**, revisa los agentes detectados e inicia sesión en su terminal. Elige uno en **Chat controls**, concede acceso completo a una carpeta de trabajo y confirma la tarea en el diálogo nativo. **My skills and instructions** es una opción independiente por chat.
 
-[Configurar escritorio y agentes locales](https://vstorm-co.github.io/agenticos/es/desktop/)
+[Configurar escritorio y agentes locales](https://inerwork-docs.vercel.app/es/desktop/)
 
-### AgenticOS en el teléfono
+### Inerwork en el teléfono
 
 **Disponible ahora sin compilar:** abre la dirección HTTPS en el navegador móvil e inicia sesión. Usa la opción de instalación; en iPhone, **Compartir → Añadir a la pantalla de inicio**. Chat, archivos y aprobaciones se adaptan al teléfono.
-
-**iPhone:** descarga [AgenticOS en el App Store](https://apps.apple.com/app/agenticos-by-vstorm/id6841941462) y vincúlalo desde **Settings → Mobile app** o introduce la dirección de tu despliegue. Solo se conecta a un servidor operado por ti o tu organización.
 
 **Android, o compilarlo tú mismo:** el código de `mobile/` incluye bloqueo biométrico, compartir, widgets e integración con notificaciones nativas. Android es un **build de desarrollo**, sin ficha en Google Play ni descarga de una versión soportada. Instala Rust y Xcode en macOS (iOS), o Android SDK/NDK y JDK (Android), y después:
 
@@ -374,21 +340,21 @@ bun run ios        # iOS development on macOS
 # or: bun run android
 ```
 
-La instalación en un dispositivo puede requerir firma y aprovisionamiento propios. Introduce un servidor accesible desde el teléfono o escanea el QR de un solo uso en **Settings → Mobile app** y confirma la cuenta. `localhost` se refiere al teléfono. El push nativo requiere configuración del despliegue; la [guía móvil](https://vstorm-co.github.io/agenticos/es/mobile/) cubre compilación, emparejamiento y notificaciones.
+La instalación en un dispositivo puede requerir firma y aprovisionamiento propios. Introduce un servidor accesible desde el teléfono o escanea el QR de un solo uso en **Settings → Mobile app** y confirma la cuenta. `localhost` se refiere al teléfono. El push nativo requiere configuración del despliegue; la [guía móvil](https://inerwork-docs.vercel.app/es/mobile/) cubre compilación, emparejamiento y notificaciones.
 
 ## 🔌 Conecta las aplicaciones que tu equipo ya usa
 
-AgenticOS conecta los agentes con los modelos, las herramientas de chat, las aplicaciones de negocio y los almacenes de documentos que la empresa ya usa, de modo que un agente puede leer un brief de Notion, buscar en documentos de SharePoint o responder en Slack con las mismas reglas de acceso y el mismo budget.
+Inerwork conecta los agentes con los modelos, las herramientas de chat, las aplicaciones de negocio y los almacenes de documentos que la empresa ya usa, de modo que un agente puede leer un brief de Notion, buscar en documentos de SharePoint o responder en Slack con las mismas reglas de acceso y el mismo budget.
 
 <a href="docs/assets/readme/integrations-hub.webp"><img src="docs/assets/readme/integrations-hub.webp" alt="Los agentes se conectan a tus modelos, herramientas, canales y fuentes de documentos. Tú controlas el acceso a cada conexión." width="100%"></a>
 
 | Conectar | Cómo | Más información |
 |---|---|---|
-| **Herramientas de chat** | Publica un agente en Slack, Mattermost, Telegram o WhatsApp, un widget para sitios web, una página alojada, la API o un WebSocket | [Canales](https://vstorm-co.github.io/agenticos/es/channels/) |
-| **Herramientas de negocio** | **más de 4700 servidores MCP** en la galería (Notion, GitHub, Jira, HubSpot, Stripe…) y tus propios servidores; elige qué herramientas puede llamar cada agente | [MCP](https://vstorm-co.github.io/agenticos/es/mcp/) |
-| **Documentos** | Sincroniza Google Drive, S3/MinIO, repositorios Git, sitios web, SharePoint, OneDrive y Dropbox en bases de conocimiento | [Fuentes de sincronización](https://vstorm-co.github.io/agenticos/es/howto/configure-sync-sources/) |
-| **Eventos** | Inicia agentes según un horario, una nueva issue de GitHub, un mensaje de Gmail o un webhook firmado | [Rutinas](https://vstorm-co.github.io/agenticos/es/triggers/) |
-| **Modelos** | 28 providers, tu suscripción de ChatGPT, tu contrato en la nube (Azure, Bedrock, Vertex) o modelos locales (Ollama, vLLM) | [Modelos](https://vstorm-co.github.io/agenticos/es/models/) |
+| **Herramientas de chat** | Publica un agente en Slack, Mattermost, Telegram o WhatsApp, un widget para sitios web, una página alojada, la API o un WebSocket | [Canales](https://inerwork-docs.vercel.app/es/channels/) |
+| **Herramientas de negocio** | **más de 4700 servidores MCP** en la galería (Notion, GitHub, Jira, HubSpot, Stripe…) y tus propios servidores; elige qué herramientas puede llamar cada agente | [MCP](https://inerwork-docs.vercel.app/es/mcp/) |
+| **Documentos** | Sincroniza Google Drive, S3/MinIO, repositorios Git, sitios web, SharePoint, OneDrive y Dropbox en bases de conocimiento | [Fuentes de sincronización](https://inerwork-docs.vercel.app/es/howto/configure-sync-sources/) |
+| **Eventos** | Inicia agentes según un horario, una nueva issue de GitHub, un mensaje de Gmail o un webhook firmado | [Rutinas](https://inerwork-docs.vercel.app/es/triggers/) |
+| **Modelos** | 28 providers, tu suscripción de ChatGPT, tu contrato en la nube (Azure, Bedrock, Vertex) o modelos locales (Ollama, vLLM) | [Modelos](https://inerwork-docs.vercel.app/es/models/) |
 
 <sub>Las entradas del registro son metadatos proporcionados por sus publicadores; cada conexión requiere su propia configuración y revisión de acceso. El correo y el calendario de Outlook se conectan mediante un servicio MCP de terceros. Los logotipos identifican opciones de conexión y no implican ninguna colaboración.</sub>
 
@@ -402,13 +368,13 @@ Elige el modelo, las instrucciones y las herramientas de un agente en el navegad
 
 El builder de agentes tiene cuatro zonas: **(1)** el nombre y el estado de publicación, donde un borrador sigue siendo privado hasta que publicas una versión; **(2)** pestañas para la caja de herramientas, los servidores MCP, los límites, la disponibilidad y el historial de versiones; **(3)** las instrucciones, escritas en lenguaje llano, como un encargo para un compañero nuevo; y **(4)** el modelo, elegido por agente entre tus providers configurados.
 
-Tus compañeros pueden usar un agente publicado en **chat web, Slack, Mattermost, Telegram o WhatsApp** cuando esos canales estén configurados, en un **widget para sitios web** o una **página alojada**, o mediante la **API** y el **WebSocket**. [Crear un agente](https://vstorm-co.github.io/agenticos/es/first-agent/) · [Conectar un canal](https://vstorm-co.github.io/agenticos/es/channels/)
+Tus compañeros pueden usar un agente publicado en **chat web, Slack, Mattermost, Telegram o WhatsApp** cuando esos canales estén configurados, en un **widget para sitios web** o una **página alojada**, o mediante la **API** y el **WebSocket**. [Crear un agente](https://inerwork-docs.vercel.app/es/first-agent/) · [Conectar un canal](https://inerwork-docs.vercel.app/es/channels/)
 
 ### 📂 Trabaja con archivos y código
 
 Pide a un agente que analice una hoja de cálculo, genere un gráfico, prepare un documento o trabaje en un repositorio. Con una sandbox basada en contenedores configurada y la ejecución de comandos habilitada, puede **leer y editar archivos, ejecutar comandos de shell y ejecutar código Python o JavaScript**. El entorno workbench incluido contiene herramientas para datos, gráficos y documentos, entre ellas LibreOffice.
 
-Si usas [Claude Code](https://code.claude.com/docs/en/overview) o [Codex](https://developers.openai.com/codex/cli/), el trabajo con archivos y comandos te resultará familiar. AgenticOS lleva esa forma de trabajar a una capa compartida y autoalojada, con conocimiento de la empresa, agentes reutilizables y controles de acceso de la organización. Lo que un agente puede lograr depende de su modelo, sus herramientas habilitadas y sus instrucciones. [Configuración de sandboxes](https://vstorm-co.github.io/agenticos/es/sandbox/)
+Si usas [Claude Code](https://code.claude.com/docs/en/overview) o [Codex](https://developers.openai.com/codex/cli/), el trabajo con archivos y comandos te resultará familiar. Inerwork lleva esa forma de trabajar a una capa compartida y autoalojada, con conocimiento de la empresa, agentes reutilizables y controles de acceso de la organización. Lo que un agente puede lograr depende de su modelo, sus herramientas habilitadas y sus instrucciones. [Configuración de sandboxes](https://inerwork-docs.vercel.app/es/sandbox/)
 
 ### 🧠 Enseña a los agentes cómo trabaja tu equipo
 
@@ -418,13 +384,13 @@ Si usas [Claude Code](https://code.claude.com/docs/en/overview) o [Codex](https:
 
 <img src="docs/assets/readme/rag-pipeline.webp" alt="De un archivo a una respuesta citada: fuentes, lectura, división, embedding, respuesta." width="100%">
 
-**Cómo funciona la generación aumentada por recuperación (RAG) en AgenticOS:** los documentos se suben o se sincronizan desde Google Drive, S3/MinIO, Git, sitios web, SharePoint, OneDrive o Dropbox. Los lee un parser: PyMuPDF y LiteParse se ejecutan en local, con OCR para documentos escaneados, mientras que LlamaParse es un servicio en la nube. Después los documentos se dividen en fragmentos, se convierten en embeddings con un modelo de OpenAI, OpenRouter u Ollama local y se guardan en PostgreSQL con pgvector. Al recibir una pregunta, el agente busca en los vectores con filtros y responde con citas.
+**Cómo funciona la generación aumentada por recuperación (RAG) en Inerwork:** los documentos se suben o se sincronizan desde Google Drive, S3/MinIO, Git, sitios web, SharePoint, OneDrive o Dropbox. Los lee un parser: PyMuPDF y LiteParse se ejecutan en local, con OCR para documentos escaneados, mientras que LlamaParse es un servicio en la nube. Después los documentos se dividen en fragmentos, se convierten en embeddings con un modelo de OpenAI, OpenRouter u Ollama local y se guardan en PostgreSQL con pgvector. Al recibir una pregunta, el agente busca en los vectores con filtros y responde con citas.
 
-[Skills](https://vstorm-co.github.io/agenticos/es/skills/) · [Contexto](https://vstorm-co.github.io/agenticos/es/context/) · [Procesamiento de documentos](https://vstorm-co.github.io/agenticos/es/file-processing/) · [Fuentes de sincronización](https://vstorm-co.github.io/agenticos/es/howto/configure-sync-sources/)
+[Skills](https://inerwork-docs.vercel.app/es/skills/) · [Contexto](https://inerwork-docs.vercel.app/es/context/) · [Procesamiento de documentos](https://inerwork-docs.vercel.app/es/file-processing/) · [Fuentes de sincronización](https://inerwork-docs.vercel.app/es/howto/configure-sync-sources/)
 
 ### 🎨 Publica resultados como páginas interactivas
 
-Los agentes pueden publicar informes, comparaciones interactivas y pequeños paneles como **aplicaciones**. Elige quién puede abrirlos; las actualizaciones conservan el mismo enlace y las versiones anteriores siguen disponibles. Los enlaces públicos pueden caducar, pedir una contraseña o limitar qué sitios pueden incrustarlos. [Compartir una aplicación](https://vstorm-co.github.io/agenticos/es/artifacts/)
+Los agentes pueden publicar informes, comparaciones interactivas y pequeños paneles como **aplicaciones**. Elige quién puede abrirlos; las actualizaciones conservan el mismo enlace y las versiones anteriores siguen disponibles. Los enlaces públicos pueden caducar, pedir una contraseña o limitar qué sitios pueden incrustarlos. [Compartir una aplicación](https://inerwork-docs.vercel.app/es/artifacts/)
 
 ### 📊 Supervisa runs, costes y aprobaciones
 
@@ -432,13 +398,13 @@ Los agentes pueden publicar informes, comparaciones interactivas y pequeños pan
 
 El dashboard responde a seis preguntas para el periodo elegido: cuántos runs hubo, cuántos terminaron, cuánto costaron y cuántas personas usaron agentes; cómo cambiaron los runs a lo largo del tiempo; qué falló, esperó una aprobación o se detuvo por un budget; de dónde vinieron los runs; y qué agentes usa realmente la gente.
 
-Personaliza el **dashboard** según tu trabajo. **Activity** permite revisar runs y llamadas a herramientas, comparar versiones de agentes y exportar registros. Los **budgets** por agente y por organización se comprueban antes de cada solicitud al modelo. Las **políticas de aprobación** hacen que las herramientas sensibles esperen a una persona, y las **rutinas** repiten tareas según un horario o eventos como una nueva issue de GitHub, un mensaje de Gmail o un webhook firmado. [Historial de runs, budgets y aprobaciones](https://vstorm-co.github.io/agenticos/es/governance/) · [Rutinas](https://vstorm-co.github.io/agenticos/es/triggers/)
+Personaliza el **dashboard** según tu trabajo. **Activity** permite revisar runs y llamadas a herramientas, comparar versiones de agentes y exportar registros. Los **budgets** por agente y por organización se comprueban antes de cada solicitud al modelo. Las **políticas de aprobación** hacen que las herramientas sensibles esperen a una persona, y las **rutinas** repiten tareas según un horario o eventos como una nueva issue de GitHub, un mensaje de Gmail o un webhook firmado. [Historial de runs, budgets y aprobaciones](https://inerwork-docs.vercel.app/es/governance/) · [Rutinas](https://inerwork-docs.vercel.app/es/triggers/)
 
 ### 👥 Organiza equipos con roles y grupos
 
-**Los roles definen qué pueden hacer las personas. Los grupos definen con quién compartes.** Usa roles como Builder, Operator, Member y Viewer y crea departamentos o grupos de trabajo como Operations, Engineering, Finance y Research. Comparte un agente, skill, colección, archivo de contexto o aplicación con un grupo en un solo paso, o limítalo a los departamentos que elijas al crearlo. [Departamentos y grupos](https://vstorm-co.github.io/agenticos/es/departments/)
+**Los roles definen qué pueden hacer las personas. Los grupos definen con quién compartes.** Usa roles como Builder, Operator, Member y Viewer y crea departamentos o grupos de trabajo como Operations, Engineering, Finance y Research. Comparte un agente, skill, colección, archivo de contexto o aplicación con un grupo en un solo paso, o limítalo a los departamentos que elijas al crearlo. [Departamentos y grupos](https://inerwork-docs.vercel.app/es/departments/)
 
-Usa las cuentas existentes de la empresa mediante **inicio de sesión único con OIDC** (Entra ID, Okta, Keycloak y otros), **acceso al directorio con LDAP** o **inicio de sesión integrado de Windows con Kerberos**. Las **asignaciones de directorio** vinculan grupos del directorio con un rol y un grupo al iniciar sesión. [Roles y permisos](https://vstorm-co.github.io/agenticos/es/permissions/) · [Inicio de sesión con directorio](https://vstorm-co.github.io/agenticos/es/directory/)
+Usa las cuentas existentes de la empresa mediante **inicio de sesión único con OIDC** (Entra ID, Okta, Keycloak y otros), **acceso al directorio con LDAP** o **inicio de sesión integrado de Windows con Kerberos**. Las **asignaciones de directorio** vinculan grupos del directorio con un rol y un grupo al iniciar sesión. [Roles y permisos](https://inerwork-docs.vercel.app/es/permissions/) · [Inicio de sesión con directorio](https://inerwork-docs.vercel.app/es/directory/)
 
 ## 🧭 Encuentra tu camino
 
@@ -449,16 +415,16 @@ Usa las cuentas existentes de la empresa mediante **inicio de sesión único con
 
 <br>
 
-| La pregunta que tus equipos no pueden responder hoy | Cómo la responde AgenticOS |
+| La pregunta que tus equipos no pueden responder hoy | Cómo la responde Inerwork |
 |---|---|
 | ¿Quién puede usar qué datos? | Roles, grupos de departamentos y uso compartido por recurso, con inicio de sesión de empresa |
 | ¿Cuánto cuesta? | Budgets mensuales por agente y por organización, comprobados antes de cada solicitud al modelo |
 | ¿Quién aprobó esa acción? | Las herramientas sensibles esperan a una persona; cada decisión queda registrada |
-| ¿Adónde van nuestros datos? | Tú operas AgenticOS y eliges cada modelo, parser y herramienta a los que puede acceder |
+| ¿Adónde van nuestros datos? | Tú operas Inerwork y eliges cada modelo, parser y herramienta a los que puede acceder |
 
 **Qué requiere:** un host (4 vCPU, 8 GB de RAM), alguien que opere el despliegue y expertos en la materia que mantengan las instrucciones y los documentos. Los costes son el uso de modelos, la infraestructura, los servicios externos y el tiempo de las personas; el software es Apache-2.0, uso comercial incluido.
 
-**Cómo empezar:** elige una tarea repetitiva y a la persona que juzgará las respuestas, configúrala con el modelo y las reglas de acceso que elijas y compruébala con criterios acordados de antemano. [Planifica el despliegue](https://vstorm-co.github.io/agenticos/es/rollout/) · [Compara enfoques](https://vstorm-co.github.io/agenticos/es/about/comparison/)
+**Cómo empezar:** elige una tarea repetitiva y a la persona que juzgará las respuestas, configúrala con el modelo y las reglas de acceso que elijas y compruébala con criterios acordados de antemano. [Planifica el despliegue](https://inerwork-docs.vercel.app/es/rollout/) · [Compara enfoques](https://inerwork-docs.vercel.app/es/about/comparison/)
 
 </details>
 
@@ -483,10 +449,10 @@ La seguridad funciona por capas. Las credenciales están en un vault con cifrado
 - **Vault:** una clave de datos por secreto, envuelta por organización y versión de clave; las claves maestras rotan; los valores no vuelven a mostrarse.
 - **Sandboxes:** la API no tiene socket de Docker; los contenedores no tienen red salvo que la necesiten, con límites de CPU, procesos y tiempo; gVisor es opcional.
 - **Registro de auditoría:** encadenado por hashes por organización, verificable y exportable.
-- **Perfil HIPAA:** [`deploy/profiles/hipaa/`](deploy/profiles/hipaa/) y `agenticos cmd doctor --profile hipaa` comprueban un despliegue en marcha frente a las salvaguardas técnicas del §164.312. Es una comprobación de configuración, no una certificación. [Lo que no afirma](https://vstorm-co.github.io/agenticos/es/security/#the-hipaa-profile-and-what-it-does-not-claim)
+- **Perfil HIPAA:** [`deploy/profiles/hipaa/`](deploy/profiles/hipaa/) y `agenticos cmd doctor --profile hipaa` comprueban un despliegue en marcha frente a las salvaguardas técnicas del §164.312. Es una comprobación de configuración, no una certificación. [Lo que no afirma](https://inerwork-docs.vercel.app/es/security/#the-hipaa-profile-and-what-it-does-not-claim)
 - **Queda en manos de tu TI:** el cifrado de disco en reposo, el cortafuegos de salida, la MFA mediante tu proveedor de identidad (sin MFA, SAML ni SCIM nativos) y las copias de seguridad que incluyan la clave del vault.
 
-[Seguridad y flujos de datos](https://vstorm-co.github.io/agenticos/es/security/) · [Protección de datos](https://vstorm-co.github.io/agenticos/es/data-protection/) · [Secretos](https://vstorm-co.github.io/agenticos/es/secrets/) · [SECURITY.md](SECURITY.es.md)
+[Seguridad y flujos de datos](https://inerwork-docs.vercel.app/es/security/) · [Protección de datos](https://inerwork-docs.vercel.app/es/data-protection/) · [Secretos](https://inerwork-docs.vercel.app/es/secrets/) · [SECURITY.md](SECURITY.es.md)
 
 </details>
 
@@ -495,9 +461,9 @@ La seguridad funciona por capas. Las credenciales están en un vault con cifrado
 
 <br>
 
-<img src="docs/assets/readme/first-tasks.webp" alt="30 tutoriales de AgenticOS sobre documentos, preguntas y respuestas, investigación, automatización, redacción y ocultación de datos sensibles." width="100%">
+<img src="docs/assets/readme/first-tasks.webp" alt="30 tutoriales de Inerwork sobre documentos, preguntas y respuestas, investigación, automatización, redacción y ocultación de datos sensibles." width="100%">
 
-[Todos los tutoriales](https://vstorm-co.github.io/agenticos/es/use-cases/). 24 tienen un run de referencia hecho por los mantenedores; son puntos de partida, no resultados de clientes.
+[Todos los tutoriales](https://inerwork-docs.vercel.app/es/use-cases/). 24 tienen un run de referencia hecho por los mantenedores; son puntos de partida, no resultados de clientes.
 
 </details>
 
@@ -515,7 +481,7 @@ La seguridad funciona por capas. Las credenciales están en un vault con cifrado
 - **Seguridad y límites:** guardrails que censuran secretos y datos personales, conversaciones largas, descarga de contenido multimedia, límites de salida de las herramientas.
 - **Canales de chat:** consulta de canales de chat para bots de Slack, Telegram y Mattermost.
 
-Además, cualquier herramienta de un servidor MCP conectado y las capabilities que tus ingenieros añadan en Python tipado. [Referencia de capabilities](https://vstorm-co.github.io/agenticos/es/reference/capabilities/)
+Además, cualquier herramienta de un servidor MCP conectado y las capabilities que tus ingenieros añadan en Python tipado. [Referencia de capabilities](https://inerwork-docs.vercel.app/es/reference/capabilities/)
 
 </details>
 
@@ -539,31 +505,31 @@ Además, cualquier herramienta de un servidor MCP conectado y las capabilities q
 
 | | Dónde se ejecuta | Código | Modelos |
 |---|---|---|---|
-| **AgenticOS** | **Tu infraestructura** | **Apache-2.0** | **28 proveedores, también locales y tu plan de ChatGPT** |
+| **Inerwork** | **Tu infraestructura** | **Apache-2.0** | **28 proveedores, también locales y tu plan de ChatGPT** |
 | OpenAI dots | La nube de OpenAI | Propietario | Solo OpenAI |
 | Grok Bot | La nube de xAI | Propietario | Solo Grok |
 | Viktor | La nube de Viktor | Propietario | OpenAI, Anthropic, Google, Kimi |
 | n8n | Autoalojado o n8n Cloud | Sustainable Use License | Muchos, también Ollama |
 
-Los compañeros de IA llegan a la nube de cada proveedor. AgenticOS es el que ejecutas tú mismo, con cualquier modelo y con el código abierto. [Todas las comparaciones, en detalle](https://vstorm-co.github.io/agenticos/es/about/comparison/).
+Los compañeros de IA llegan a la nube de cada proveedor. Inerwork es el que ejecutas tú mismo, con cualquier modelo y con el código abierto. [Todas las comparaciones, en detalle](https://inerwork-docs.vercel.app/es/about/comparison/).
 
-## 🎯 ¿Encaja AgenticOS con tu equipo?
+## 🎯 ¿Encaja Inerwork con tu equipo?
 
 Elígelo si el equipo tiene tareas recurrentes con documentos o herramientas, expertos que mantengan las instrucciones y una persona responsable de operar un despliegue autoalojado. Ten claro dónde se detiene hoy:
 
-Los permisos del sistema de origen no se reflejan automáticamente; un agente puede compartir su conocimiento vinculado con sus usuarios. El autoalojamiento necesita un operador y los resultados dependen del modelo, las herramientas y la tarea. Consulta los [límites y compromisos](https://vstorm-co.github.io/agenticos/es/about/comparison/#what-agenticos-does-not-do-yet) actuales.
+Los permisos del sistema de origen no se reflejan automáticamente; un agente puede compartir su conocimiento vinculado con sus usuarios. El autoalojamiento necesita un operador y los resultados dependen del modelo, las herramientas y la tarea. Consulta los [límites y compromisos](https://inerwork-docs.vercel.app/es/about/comparison/#what-inerwork-does-not-do-yet) actuales.
 
 ## 🔐 Controla tu despliegue, modelos y acceso
 
-**Sovereign significa controlar el despliegue, los providers de modelos, los flujos de datos y el acceso a los agentes.** AgenticOS es software Apache-2.0 que puedes inspeccionar, modificar y operar.
+**Sovereign significa controlar el despliegue, los providers de modelos, los flujos de datos y el acceso a los agentes.** Inerwork es software Apache-2.0 que puedes inspeccionar, modificar y operar.
 
-<img src="docs/assets/readme/sovereignty.webp" alt="Dos opciones de despliegue: AgenticOS autoalojado con modelos alojados bajo tu propio contrato, o totalmente local con modelos abiertos mediante Ollama o vLLM." width="100%">
+<img src="docs/assets/readme/sovereignty.webp" alt="Dos opciones de despliegue: Inerwork autoalojado con modelos alojados bajo tu propio contrato, o totalmente local con modelos abiertos mediante Ollama o vLLM." width="100%">
 
-Hay dos configuraciones habituales. **Autoalojado, con modelos alojados:** AgenticOS, los documentos, los vectores y los registros se ejecutan en tus servidores, y los modelos llegan de un provider con tu propio contrato y tus claves. **Totalmente local:** la misma capa con modelos abiertos mediante Ollama o vLLM en tu hardware, además de parsers y herramientas locales. Autoalojar la consola no hace que todos los modelos, parsers o herramientas sean locales, así que revisa cada destino que configures. [Configura los modelos](https://vstorm-co.github.io/agenticos/es/models/) · [Seguridad y flujos de datos](https://vstorm-co.github.io/agenticos/es/security/)
+Hay dos configuraciones habituales. **Autoalojado, con modelos alojados:** Inerwork, los documentos, los vectores y los registros se ejecutan en tus servidores, y los modelos llegan de un provider con tu propio contrato y tus claves. **Totalmente local:** la misma capa con modelos abiertos mediante Ollama o vLLM en tu hardware, además de parsers y herramientas locales. Autoalojar la consola no hace que todos los modelos, parsers o herramientas sean locales, así que revisa cada destino que configures. [Configura los modelos](https://inerwork-docs.vercel.app/es/models/) · [Seguridad y flujos de datos](https://inerwork-docs.vercel.app/es/security/)
 
 ## Para desarrolladores y operadores
 
-AgenticOS está construido con FastAPI, Pydantic AI, PostgreSQL con pgvector, Redis y Next.js. Los ingenieros añaden capabilities, conectores de sincronización y entradas del catálogo MCP en Python tipado; los equipos componen agentes con las capabilities registradas en la consola.
+Inerwork está construido con FastAPI, Pydantic AI, PostgreSQL con pgvector, Redis y Next.js. Los ingenieros añaden capabilities, conectores de sincronización y entradas del catálogo MCP en Python tipado; los equipos componen agentes con las capabilities registradas en la consola.
 
 | Capa | Qué se ejecuta allí |
 |---|---|
@@ -576,83 +542,61 @@ AgenticOS está construido con FastAPI, Pydantic AI, PostgreSQL con pgvector, Re
 
 Llama a un agente publicado con `POST /api/v1/agents/{id}/run` como miembro autenticado, o recibe los tokens en streaming por el WebSocket.
 
-[Arquitectura](https://vstorm-co.github.io/agenticos/es/architecture/) · [API](https://vstorm-co.github.io/agenticos/es/api/) · [Añadir una capability](https://vstorm-co.github.io/agenticos/es/howto/add-capability/) · [Referencia de capabilities](https://vstorm-co.github.io/agenticos/es/reference/capabilities/) · [Contribuir](https://vstorm-co.github.io/agenticos/es/help/)
+[Arquitectura](https://inerwork-docs.vercel.app/es/architecture/) · [API](https://inerwork-docs.vercel.app/es/api/) · [Añadir una capability](https://inerwork-docs.vercel.app/es/howto/add-capability/) · [Referencia de capabilities](https://inerwork-docs.vercel.app/es/reference/capabilities/) · [Contribuir](https://inerwork-docs.vercel.app/es/help/)
 
-La [analogía del sistema operativo](https://vstorm-co.github.io/agenticos/es/about/) explica la arquitectura. La [aplicación de escritorio](https://vstorm-co.github.io/agenticos/es/desktop/) opcional añade una ventana propia, una mascota y un atajo de captura de pantalla en macOS. [Mobile](https://vstorm-co.github.io/agenticos/es/mobile/): consola en la pantalla de inicio, la app de iPhone y builds de desarrollo para Android.
+La [analogía del sistema operativo](https://inerwork-docs.vercel.app/es/about/) explica la arquitectura. La [aplicación de escritorio](https://inerwork-docs.vercel.app/es/desktop/) opcional añade una ventana propia, una mascota y un atajo de captura de pantalla en macOS. [Mobile](https://inerwork-docs.vercel.app/es/mobile/): consola en la pantalla de inicio, la app de iPhone y builds de desarrollo para Android.
 
 ## ❓ Preguntas frecuentes
 
 <details>
-<summary><b>¿AgenticOS es gratuito para uso comercial?</b></summary>
+<summary><b>¿Inerwork es gratuito para uso comercial?</b></summary>
 
-Sí. AgenticOS tiene licencia Apache-2.0, que permite el uso comercial, la modificación y el despliegue privado. Pagas la infraestructura en la que lo ejecutas y los providers de modelos y servicios externos que elijas. El nombre y el logotipo de AgenticOS no están cubiertos por la licencia.
+Sí. Inerwork tiene licencia Apache-2.0, que permite el uso comercial, la modificación y el despliegue privado. Pagas la infraestructura en la que lo ejecutas y los providers de modelos y servicios externos que elijas. El nombre y el logotipo de Inerwork no están cubiertos por la licencia.
 
 </details>
 
 <details>
-<summary><b>¿Puede AgenticOS funcionar solo con modelos locales?</b></summary>
+<summary><b>¿Puede Inerwork funcionar solo con modelos locales?</b></summary>
 
-Sí. Configura como provider de modelos Ollama, LiteLLM o un servidor compatible con OpenAI, como vLLM o LM Studio; usa modelos de embeddings locales mediante Ollama y analiza los documentos con PyMuPDF o LiteParse. Autoalojar solo la consola no hace que todos los modelos, parsers o herramientas sean locales: comprueba cada destino que configures. [Modelos](https://vstorm-co.github.io/agenticos/es/models/) · [Flujos de datos](https://vstorm-co.github.io/agenticos/es/security/)
+Sí. Configura como provider de modelos Ollama, LiteLLM o un servidor compatible con OpenAI, como vLLM o LM Studio; usa modelos de embeddings locales mediante Ollama y analiza los documentos con PyMuPDF o LiteParse. Autoalojar solo la consola no hace que todos los modelos, parsers o herramientas sean locales: comprueba cada destino que configures. [Modelos](https://inerwork-docs.vercel.app/es/models/) · [Flujos de datos](https://inerwork-docs.vercel.app/es/security/)
 
 </details>
 
 <details>
 <summary><b>¿Qué métodos de inicio de sesión y qué roles admite?</b></summary>
 
-Correo y contraseña con enlaces mágicos, Google, inicio de sesión único genérico con OIDC (Entra ID, Okta, Keycloak, Auth0, Authentik, Google Workspace), LDAP y Kerberos. Seis roles integrados (Owner, Admin, Builder, Operator, Member, Viewer) se combinan con grupos de departamentos y uso compartido por recurso. La autenticación multifactor la aporta tu proveedor de identidad; todavía no hay MFA, SAML ni SCIM nativos. [Permisos](https://vstorm-co.github.io/agenticos/es/permissions/)
+Correo y contraseña con enlaces mágicos, Google, inicio de sesión único genérico con OIDC (Entra ID, Okta, Keycloak, Auth0, Authentik, Google Workspace), LDAP y Kerberos. Seis roles integrados (Owner, Admin, Builder, Operator, Member, Viewer) se combinan con grupos de departamentos y uso compartido por recurso. La autenticación multifactor la aporta tu proveedor de identidad; todavía no hay MFA, SAML ni SCIM nativos. [Permisos](https://inerwork-docs.vercel.app/es/permissions/)
 
 </details>
 
 <details>
-<summary><b>¿Cómo mantiene AgenticOS a los agentes bajo control?</b></summary>
+<summary><b>¿Cómo mantiene Inerwork a los agentes bajo control?</b></summary>
 
-Los budgets mensuales por agente y por organización se comprueban antes de cada solicitud al modelo. Las herramientas sensibles esperan la aprobación de una persona. Los guardrails opcionales censuran secretos y datos personales, y cada run queda registrado con su versión del agente, sus herramientas, sus tokens y su coste. [Gobernanza](https://vstorm-co.github.io/agenticos/es/governance/)
+Los budgets mensuales por agente y por organización se comprueban antes de cada solicitud al modelo. Las herramientas sensibles esperan la aprobación de una persona. Los guardrails opcionales censuran secretos y datos personales, y cada run queda registrado con su versión del agente, sus herramientas, sus tokens y su coste. [Gobernanza](https://inerwork-docs.vercel.app/es/governance/)
 
 </details>
 
 <details>
 <summary><b>¿En qué se diferencia de ChatGPT Enterprise, Copilot Studio o n8n?</b></summary>
 
-AgenticOS se ejecuta en tu infraestructura con cualquiera de 28 providers de modelos y, si lo alojas tú, no cobra por usuario ni por créditos. Crea agentes para la organización, publicados en chats, sitios web y API, en lugar de licencias de asistente para cada empleado. Frente a n8n, parte del agente en lugar de un lienzo de flujos de trabajo, y muchos equipos usan ambos. Las guías también tratan el builder autoalojado [Dify](https://vstorm-co.github.io/agenticos/es/about/dify/) y agentes de programación como Claude Code. [Comparativas](https://vstorm-co.github.io/agenticos/es/about/comparison/)
+Inerwork se ejecuta en tu infraestructura con cualquiera de 28 providers de modelos y, si lo alojas tú, no cobra por usuario ni por créditos. Crea agentes para la organización, publicados en chats, sitios web y API, en lugar de licencias de asistente para cada empleado. Frente a n8n, parte del agente en lugar de un lienzo de flujos de trabajo, y muchos equipos usan ambos. Las guías también tratan el builder autoalojado [Dify](https://inerwork-docs.vercel.app/es/about/dify/) y agentes de programación como Claude Code. [Comparativas](https://inerwork-docs.vercel.app/es/about/comparison/)
 
 </details>
 
 <details>
 <summary><b>¿Qué hace falta para ejecutarlo?</b></summary>
 
-Docker Compose en un solo host. Basta con una máquina de 4 vCPU y 8 GB de RAM, y dos workers de la API son suficientes para un equipo de diez personas. Alguien tiene que encargarse de las actualizaciones, las copias de seguridad (incluida la clave del vault), el acceso y los servicios externos que conectes. [Despliegue](https://vstorm-co.github.io/agenticos/es/deploy/) · [Puesta en marcha](https://vstorm-co.github.io/agenticos/es/rollout/)
+Docker Compose en un solo host. Basta con una máquina de 4 vCPU y 8 GB de RAM, y dos workers de la API son suficientes para un equipo de diez personas. Alguien tiene que encargarse de las actualizaciones, las copias de seguridad (incluida la clave del vault), el acceso y los servicios externos que conectes. [Despliegue](https://inerwork-docs.vercel.app/es/deploy/) · [Puesta en marcha](https://inerwork-docs.vercel.app/es/rollout/)
 
 </details>
 
 ## 💬 Comunidad
 
-- **Preguntas e ideas:** [GitHub Discussions](https://github.com/vstorm-co/agenticos/discussions).
-- **Errores y peticiones:** [issues](https://github.com/vstorm-co/agenticos/issues); el trabajo planificado se agrupa en [milestones](https://github.com/vstorm-co/agenticos/milestones).
+- **Preguntas e ideas:** [GitHub Discussions](https://github.com/Forks-inc/agenticos/discussions).
+- **Errores y peticiones:** [issues](https://github.com/Forks-inc/agenticos/issues); el trabajo planificado se agrupa en [milestones](https://github.com/Forks-inc/agenticos/milestones).
 - **Contribuir:** lee la [guía de contribución](CONTRIBUTING.es.md) y el [código de conducta](CODE_OF_CONDUCT.es.md). Informa de vulnerabilidades de forma privada como describe [SECURITY.md](SECURITY.es.md).
-- **Versiones:** lee las [notas de la versión](https://vstorm-co.github.io/agenticos/es/release-notes/) o elige **Watch → Custom → Releases** en GitHub para recibir avisos.
+- **Versiones:** lee las [notas de la versión](https://inerwork-docs.vercel.app/es/release-notes/) o elige **Watch → Custom → Releases** en GitHub para recibir avisos.
 
 ## 📄 Licencia
 
-[Apache License 2.0](LICENSE). Consulta [NOTICE](NOTICE) y los [avisos de terceros](THIRD_PARTY_NOTICES.md) para las atribuciones y los componentes incluidos.
-
-## 🤝 ¿Necesitas ayuda para llevar agentes a producción?
-
-Vstorm despliega AgenticOS en la infraestructura del cliente, escribe la documentación, define los procesos y construye capabilities a medida. El mantenimiento y el soporte se acuerdan en cada proyecto.
-
-Construido con esmero por [**Vstorm**](https://vstorm.co) · [Vstorm on GitHub](https://github.com/vstorm-co)
-
-## 👥 Colaboradores
-
-Todas las personas que han ayudado a construir AgenticOS:
-
-<a href="https://github.com/vstorm-co/agenticos/graphs/contributors"><img src="https://contrib.rocks/image?repo=vstorm-co/agenticos" alt="Avatares de todas las personas que han contribuido a AgenticOS"></a>
-
-## Historial de estrellas
-
-<a href="https://www.star-history.com/?repos=vstorm-co%2Fagenticos&type=date&legend=bottom-right">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=vstorm-co/agenticos&type=date&theme=dark&legend=bottom-right" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=vstorm-co/agenticos&type=date&legend=bottom-right" />
-   <img alt="Gráfico del historial de estrellas" src="https://api.star-history.com/chart?repos=vstorm-co/agenticos&type=date&legend=bottom-right" />
- </picture>
-</a>
+[Apache License 2.0](LICENSE). Consulta [NOTICE](NOTICE) y los [avisos de terceros](THIRD_PARTY_NOTICES.md) para las atribuciones y los componentes incluidos. Inerwork es una versión modificada de [AgenticOS](https://github.com/vstorm-co/agenticos), de Vstorm.

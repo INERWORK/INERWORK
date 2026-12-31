@@ -126,7 +126,7 @@ async def test_delayed_criterion_email_rechecks_membership_before_sending(
             "agent_name": "Agent",
             "status": "ready",
             "reason": None,
-            "app_name": "AgenticOS",
+            "app_name": "Inerwork",
             "run_url": "https://example.com/improve",
             "criteria": [
                 {

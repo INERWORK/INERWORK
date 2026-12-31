@@ -678,7 +678,7 @@ delegate to what.
 
 ## Evaluation helpers { #system-agents }
 
-Evaluation uses code-defined helpers for grading, generating cases and proposing improvements. They are configured with the dataset, and do not appear as agents to create or edit in the agent catalog. Architect and AgenticOS assistants remain ordinary product agents.
+Evaluation uses code-defined helpers for grading, generating cases and proposing improvements. They are configured with the dataset, and do not appear as agents to create or edit in the agent catalog. Architect and Inerwork assistants remain ordinary product agents.
 
 A dataset's **Grading** tab chooses the grading model, instructions, criteria and pass mark. **Settings** chooses the model and instructions for case generation and agent improvement, using the same model picker and Markdown editor as Agent Builder. Instructions initially come from the code-defined defaults. Changes require `datasets:edit`; adding a model also requires `models:manage`.
 

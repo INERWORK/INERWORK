@@ -1,5 +1,5 @@
 ---
-source_sha: "70839ec256fb"
+source_sha: "10c582236a53"
 title: "Convierte los elementos de acción de una reunión en tareas con aprobación"
 description: "Haz que un agent proponga una tarea en el tracker por cada elemento de acción real de una transcripción, y exige que una persona apruebe cada una antes de crearla."
 ---
@@ -88,7 +88,7 @@ Cada llamada de creación se aparca por separado: un modelo que propone dos tare
 
 ## Registra la prueba { #record-the-trial }
 
-Guarda la transcripción, cada tarea propuesta, cuáles se aprobaron o rechazaron y el estado posterior del propio tracker: el registro de aprobaciones de AgenticOS guarda lo que se propuso y quién decidió, no si el tracker sigue así más tarde. Una persona sigue leyendo cada propuesta, corrige un responsable equivocado antes de aprobar y no después, y decide quién puede vincular a un agent una conexión de tracker capaz de crear tareas.
+Guarda la transcripción, cada tarea propuesta, cuáles se aprobaron o rechazaron y el estado posterior del propio tracker: el registro de aprobaciones de Inerwork guarda lo que se propuso y quién decidió, no si el tracker sigue así más tarde. Una persona sigue leyendo cada propuesta, corrige un responsable equivocado antes de aprobar y no después, y decide quién puede vincular a un agent una conexión de tracker capaz de crear tareas.
 
 ## Siguientes pasos { #next-steps }
 

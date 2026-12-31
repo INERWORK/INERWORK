@@ -5,9 +5,9 @@ Personal accounts are connected in **Chat controls → Preferences → Your acco
 You can also connect your own account directly from the product’s settings in an agent’s **Toolbox**.
 
 
-## Continue with AgenticOS
+## Continue with Inerwork
 
-The shared **Continue with AgenticOS** option can be selected during account setup to see how to get access. Provider consent requires your deployment's Bridge access code. To request an access code, email **kacper.wlodarczyk@vstorm.co** with your organization, exact public AgenticOS URL, intended providers and incident contact. Vstorm reviews requests individually; access is not automatic. After approval, configure backend `OAUTH_BRIDGE_URL=https://bridge-agenticos.testapp.ovh` and the issued `OAUTH_BRIDGE_ACCESS_KEY`. Keep the key in server-side secret configuration, never in frontend variables, an agent spec or source control. Consent is enabled only when the key, destination and provider are accepted. **Use your own credentials** remains available without Vstorm approval or a bridge key.
+The shared **Continue with Inerwork** option connects an account through an OAuth bridge, so an organization needs no provider app of its own. No bridge is built in: the option appears once the operator of this deployment configures one with backend `OAUTH_BRIDGE_URL=https://bridge.example.com` and the `OAUTH_BRIDGE_ACCESS_KEY` its operator issued. Keep the key in server-side secret configuration, never in frontend variables, an agent spec or source control. Consent is enabled only when the key, destination and provider are accepted. **Use your own credentials** remains available without a bridge.
 
 Only OAuth code exchange and refresh pass through the bridge. Tokens are sealed in this deployment's owner-bound Vault; business data goes directly to Google, Microsoft or Slack. The bridge keeps its app credentials and an encryption key in server configuration, with no user-token database. Its encrypted, expiring handoff tickets require PKCE; refresh requires a receipt bound to the token and OAuth app. The bridge operator remains trusted because tokens exist transiently in its memory. Provider verification, distribution and tenant consent policies still apply.
 
@@ -37,7 +37,7 @@ Selecting Teams requests `ChannelMessage.Read.All` for channel reads. A tenant a
 
 The file and Word consent in the account wizard requests access to the signed-in user's own files. Access to shared libraries may require broader delegated file permissions, which the wizard does not request. For SharePoint sync restricted to one site, use an Entra app with `Sites.Selected` and an explicit site grant. With this permission, use folder listing or known item IDs for tools because Graph drive search requires a broader permission. [OneDrive scopes](https://learn.microsoft.com/en-us/onedrive/developer/rest-api/concepts/permissions_reference) · [Graph drive search](https://learn.microsoft.com/en-us/graph/api/driveitem-search?view=graph-rest-1.0#permissions)
 
-Excel worksheet reads require delegated `Files.ReadWrite` at Microsoft Graph. An account connected in read-only mode can list worksheets, and AgenticOS blocks appending rows. [Excel worksheet permissions](https://learn.microsoft.com/en-us/graph/api/worksheet-list?view=graph-rest-1.0#permissions)
+Excel worksheet reads require delegated `Files.ReadWrite` at Microsoft Graph. An account connected in read-only mode can list worksheets, and Inerwork blocks appending rows. [Excel worksheet permissions](https://learn.microsoft.com/en-us/graph/api/worksheet-list?view=graph-rest-1.0#permissions)
 
 Slack: the provider-console button opens a manifest with this deployment's redirect and the supported user scopes. Review the scopes before registering the app; each account's consent still requests only its selected read/write access. Save `slack_oauth_app`. An existing channel-bot app can be reused by adding the redirect and user scopes. Workspace app limits and administrator approval still apply. The **Agents → MCP Server** toggle is needed only for Slack's hosted MCP server.
 
@@ -51,11 +51,11 @@ Microsoft supports a Vault `entra_app` client secret and application permissions
 
 Microsoft application accounts record only Graph roles returned by the tenant, limited to the selected products. Selecting read-only also blocks writes locally even if Entra granted a broader role. Each renewal checks that the recorded roles remain granted; reconnect after changing consent.
 
-This setup requires a readable Graph role claim in the token returned by the fixed Microsoft token endpoint. Opaque or encrypted application tokens are refused with a delegated OAuth alternative; AgenticOS does not request directory-wide permissions to inspect consent. This claim is configuration metadata, not authentication of a platform user; Microsoft Graph validates the bearer token.
+This setup requires a readable Graph role claim in the token returned by the fixed Microsoft token endpoint. Opaque or encrypted application tokens are refused with a delegated OAuth alternative; Inerwork does not request directory-wide permissions to inspect consent. This claim is configuration metadata, not authentication of a platform user; Microsoft Graph validates the bearer token.
 
 Slack accepts existing `xoxp-` user tokens or `xoxb-` bot tokens. A bot can post as the app, but it cannot use user-only search APIs. Actual granted scopes are checked before each operation. Tokens and service-account keys are sealed in the Vault, never stored in an agent spec.
 
-Before saving a Slack trigger, watch or knowledge source, AgenticOS checks history access for every selected conversation. This verifies the matching public/private channel or direct/group-message scope and membership, without requesting extra directory permissions. Unreadable conversations are refused at setup.
+Before saving a Slack trigger, watch or knowledge source, Inerwork checks history access for every selected conversation. This verifies the matching public/private channel or direct/group-message scope and membership, without requesting extra directory permissions. Unreadable conversations are refused at setup.
 
 **IMAP** is a separate read-only mail connection using a host, verified TLS port, username, app password and fixed folder. The operator must allow the exact host in `MIRAGE_ALLOWED_HOSTS`. It reuses the installed Mirage mail client. Microsoft 365 basic-auth IMAP is not an alternative to Microsoft OAuth here.
 
@@ -67,13 +67,13 @@ For long threads, call `gmail_read_thread` with `format=metadata`, `metadataHead
 
 Microsoft products: Outlook mail, Calendar, OneDrive/SharePoint files, Excel and Word documents, and Teams chats/channels. Slack offers search, my mentions, history/threads, channels/users, lookup, posting/replies, DMs and reactions. IMAP offers search and message reads without marking them seen.
 
-A connected Google or Outlook calendar can show you as **In a meeting** ([Who can be reached](https://vstorm-co.github.io/agenticos/console/#presence)). After you opt in, AgenticOS checks the next eight hours of free/busy data about every five minutes and stores only when the current meeting ends. Outlook requires a work or school account. Meeting sharing is off by default. Turn on **Show meetings from my calendar** under **Status** to enable it for all your organizations. Only colleagues in the organization where you connected the calendar can see its busy times.
+A connected Google or Outlook calendar can show you as **In a meeting** ([Who can be reached](https://inerwork-docs.vercel.app/console/#presence)). After you opt in, Inerwork checks the next eight hours of free/busy data about every five minutes and stores only when the current meeting ends. Outlook requires a work or school account. Meeting sharing is off by default. Turn on **Show meetings from my calendar** under **Status** to enable it for all your organizations. Only colleagues in the organization where you connected the calendar can see its busy times.
 
 Choose **personal** to use the accounts of the person talking to the agent. The capability does not ask its author for user account names. Existing name filters in saved specs remain visible and can be explicitly removed. Personal tools require a private conversation nobody else reads and current organization membership: a room, a project chat, a chat shared for editing, an answer to a record comment and an agent filling a table column never reach them; the agent never borrows another member’s or its publisher’s account.
 
 Choose **organization** and select the accounts the agent may use. Existing specs with one `connection_id` remain valid; `connection_ids` admits several accounts. Publication checks every selected account and its enabled operations. Each operation rechecks the binding author's current access.
 
-The model receives account names and labels before answering, as information rather than instructions, because members choose them ([instruction authority](https://vstorm-co.github.io/agenticos/security/#instruction-authority)). It selects an account with the tool's `account_name` argument and can use several accounts in one request. If the request does not identify an account, it asks before accessing data. Missing access is explained with directions to Chat settings or Vault. Workflow operations also accept `account_name` in their input when several accounts are configured. Adding or reauthorizing an account requires reviewing a routine's sources before that routine may use it.
+The model receives account names and labels before answering, as information rather than instructions, because members choose them ([instruction authority](https://inerwork-docs.vercel.app/security/#instruction-authority)). It selects an account with the tool's `account_name` argument and can use several accounts in one request. If the request does not identify an account, it asks before accessing data. Missing access is explained with directions to Chat settings or Vault. Workflow operations also accept `account_name` in their input when several accounts are configured. Adding or reauthorizing an account requires reviewing a routine's sources before that routine may use it.
 
 Each write requires human approval in agent runs, even if a per-tool override requests otherwise. Disable tools individually to remove them. Workflows expose the same operations as `integration.<product>.<operation>` nodes, with the same account and transport checks. Writes are not automatically retried; place an approval node before writes that need human review in a workflow.
 
@@ -97,7 +97,7 @@ Each watch has an independent durable cursor; it advances only after a successfu
 
 Reconnect from the affected account row to replace credentials in place. The account ID and stable name remain, preserving agent, source and trigger references; its authorization generation changes and existing routines need a source review. Use the same authentication method. Polling errors appear on the account and clear after a successful poll. An inaccessible spreadsheet retains its own cursor while healthy spreadsheets continue. Slack change feeds exclude messages sent by the connected user or bot to prevent reply loops.
 
-See [capabilities](https://vstorm-co.github.io/agenticos/reference/capabilities/), [triggers](https://vstorm-co.github.io/agenticos/triggers/), [governance and watches](https://vstorm-co.github.io/agenticos/governance/#proactive-work) and [MCP](mcp.md) for their existing controls.
+See [capabilities](https://inerwork-docs.vercel.app/reference/capabilities/), [triggers](https://inerwork-docs.vercel.app/triggers/), [governance and watches](https://inerwork-docs.vercel.app/governance/#proactive-work) and [MCP](mcp.md) for their existing controls.
 
 Set a label such as Work when connecting; use the same label for each person’s corresponding account.
 
@@ -107,9 +107,9 @@ With delegated Teams accounts, polling skips messages from the connected user. A
 
 ## Connect without a browser
 
-IMAP and Odoo can be connected through the HTTP API. Copy the [IMAP payload](assets/setup/imap-account.example.json) or [Odoo payload](assets/setup/odoo-account.example.json) and [curl authentication template](assets/setup/agenticos-auth.example.conf) outside the repository. Replace every example value with the authorized test account and an [AgenticOS access token](api.md). Restrict both local files to the operator (`chmod 600 account.json auth.conf`); never commit filled credentials. The templates contain no working credentials.
+IMAP and Odoo can be connected through the HTTP API. Copy the [IMAP payload](assets/setup/imap-account.example.json) or [Odoo payload](assets/setup/odoo-account.example.json) and [curl authentication template](assets/setup/agenticos-auth.example.conf) outside the repository. Replace every example value with the authorized test account and an [Inerwork access token](api.md). Restrict both local files to the operator (`chmod 600 account.json auth.conf`); never commit filled credentials. The templates contain no working credentials.
 
-Allow the exact IMAP host in backend `MIRAGE_ALLOWED_HOSTS`, or the Odoo host in `ODOO_ALLOWED_HOSTS`, preserving existing entries. IMAP uses verified TLS; Odoo requires HTTPS and version 19+ JSON-2. Run the request against your AgenticOS deployment:
+Allow the exact IMAP host in backend `MIRAGE_ALLOWED_HOSTS`, or the Odoo host in `ODOO_ALLOWED_HOSTS`, preserving existing entries. IMAP uses verified TLS; Odoo requires HTTPS and version 19+ JSON-2. Run the request against your Inerwork deployment:
 
 ```bash
 curl --fail-with-body --config auth.conf --json @account.json \
@@ -120,7 +120,7 @@ For Odoo, change the final path to `/odoo`; the template keeps write access off.
 
 ### Configure polled routines from the terminal
 
-For an already connected account, `integration-trigger-setup --list` lists the native polling presets from the platform catalog without network access. `--accounts` reads accessible account IDs, ownership and reconnect/polling status from your own instance; it does not contact Google, Microsoft or another provider. Use your personal AgenticOS access token, entered at the hidden prompt or read with `--access-token-file`. The account listing requires `agents:view`; creation checks access to the selected agent and account through the existing API.
+For an already connected account, `integration-trigger-setup --list` lists the native polling presets from the platform catalog without network access. `--accounts` reads accessible account IDs, ownership and reconnect/polling status from your own instance; it does not contact Google, Microsoft or another provider. Use your personal Inerwork access token, entered at the hidden prompt or read with `--access-token-file`. The account listing requires `agents:view`; creation checks access to the selected agent and account through the existing API.
 
 ```bash
 uv run agenticos cmd integration-trigger-setup --list

@@ -1,5 +1,5 @@
 ---
-source_sha: "8d8152dbd4ee"
+source_sha: "b2ed4b331153"
 ---
 
 # Konfiguracja { #configuration }
@@ -52,7 +52,7 @@ Konfiguracja odrzuca nieustawiony `VAULT_MASTER_KEY` poza `local`/`development`.
 
 | Zmienna | Domyślnie | Opis |
 | --- | --- | --- |
-| `PROJECT_NAME` | `AgenticOS` | Nazwa wyświetlana projektu |
+| `PROJECT_NAME` | `Inerwork` | Nazwa wyświetlana projektu |
 | `API_V1_STR` | `/api/v1` | Prefiks wersji API |
 | `DEBUG` | `false` | Włącza tryb debugowania (szczegółowe błędy, auto-reload) |
 | `ENVIRONMENT` | `local` | Jedno z: `development`, `local`, `staging`, `production` |
@@ -110,9 +110,9 @@ Aby wysyłać grafiki na kanały w produkcji, ustaw `VISUAL_RENDER_CDP_URL=http:
 
 Przeglądanie publicznych stron wymaga osobnej przeglądarki: ustaw `BROWSER_SIGN_IN_CDP_URL=http://browser:9222`, `BROWSER_EGRESS_PROXY=http://browser-egress:3128` i `BROWSER_CDP_ALLOWED_HOSTS=["browser","visual-render"]`. Wdrożenie włącza profil `browser`. Agenci z opcją **Wbudowana** (Built in) korzystają z `BROWSER_SIGN_IN_CDP_URL`, gdy ich własne `cdp_url` jest puste. Przeglądarka ma wyjście wyłącznie przez proxy; Squid odrzuca prywatne adresy i metadane. Do izolowanego rysowania zachowaj `VISUAL_RENDER_CDP_URL=http://visual-render:9222`. Brak ograniczenia domen agenta pozwala na publiczne strony; jawna lista domen nadal obowiązuje.
 
-Domyślny AgenticOS używa przeglądarki **Wbudowana**, z limitem 100 kroków na wywołanie, oraz **Computer use → Docker / Sandbox** w środowisku `desktop`. To środowisko zawiera również narzędzia workbench do kodu i dokumentów. Bez połączenia z kontenerem pulpit i osobiste narzędzia codingowe w chmurze pozostają wyłączone. Brak adresu przeglądarki lub niedostępny kontener przeglądarki powoduje błąd tylko jej wywołań; agent nadal może zostać opublikowany i odpowiadać za pomocą pozostałych narzędzi. Skonfigurowane adresy nadal wymagają listy dozwolonych hostów operatora.
+Domyślny Inerwork używa przeglądarki **Wbudowana**, z limitem 100 kroków na wywołanie, oraz **Computer use → Docker / Sandbox** w środowisku `desktop`. To środowisko zawiera również narzędzia workbench do kodu i dokumentów. Bez połączenia z kontenerem pulpit i osobiste narzędzia codingowe w chmurze pozostają wyłączone. Brak adresu przeglądarki lub niedostępny kontener przeglądarki powoduje błąd tylko jej wywołań; agent nadal może zostać opublikowany i odpowiadać za pomocą pozostałych narzędzi. Skonfigurowane adresy nadal wymagają listy dozwolonych hostów operatora.
 
-AgenticOS pracuje samodzielnie, chyba że użytkownik wyraźnie poprosi o subagentów lub równoległą pracę agentów. W ustawieniach Delegates ma włączony dostęp do wszystkich dostępnych opublikowanych agentów w bieżącej organizacji. Nadal obowiązują uprawnienia, jawne przypięcia zachowują swoje wersje, a rutyny bez użytkownika nie otrzymują tego katalogu. Tworzenie dynamicznych specjalistów jest wyłączone.
+Inerwork pracuje samodzielnie, chyba że użytkownik wyraźnie poprosi o subagentów lub równoległą pracę agentów. W ustawieniach Delegates ma włączony dostęp do wszystkich dostępnych opublikowanych agentów w bieżącej organizacji. Nadal obowiązują uprawnienia, jawne przypięcia zachowują swoje wersje, a rutyny bez użytkownika nie otrzymują tego katalogu. Tworzenie dynamicznych specjalistów jest wyłączone.
 
 Renderer nie publikuje portu i nie ma dostępu do internetu, obsługuje API i worker oraz ma limit 1 CPU i 1 GiB RAM. Publikowane obrazy backendu zawierają dodatek `browser`; własny obraz wymaga `EXTRAS="--extra browser"`. Jeżeli renderowanie zawiedzie, odpowiedź na kanale wyraźnie informuje, że nie udało się dołączyć grafiki. Każde renderowanie dopuszcza najwyżej 256 żądań i 32 oczekujące odpowiedzi; kafelki map podlegają też wspólnemu limitowi `RATE_LIMIT_MAP_TILES_PER_MINUTE`.
 
@@ -195,8 +195,8 @@ zasadę, jej egzekwowanie w API i awaryjne wymuszenie operatora
 | `GOOGLE_CLIENT_SECRET` | (empty) | Client secret Google OAuth2 |
 | `GOOGLE_REDIRECT_URI` | `http://localhost:8000/api/v1/oauth/google/callback` | URL callbacku OAuth2 |
 | `FRONTEND_URL` | `http://localhost:3000` | URL frontendu dla przekierowań OAuth2 |
-| `OAUTH_BRIDGE_URL` | puste | Opcjonalny zaufany broker OAuth przez HTTPS dla kont natywnych; zobacz [Kontynuuj z AgenticOS](integrations.md#continue-with-agenticos). Pusta wartość oznacza własne credentials dostawcy. |
-| `OAUTH_BRIDGE_ACCESS_KEY` | puste | Klucz instancji wydany po weryfikacji; wnioski na dev@vstorm.co. Tylko dla backendu. Bez klucza wspólna opcja jest ukryta. |
+| `OAUTH_BRIDGE_URL` | puste | Opcjonalny zaufany broker OAuth przez HTTPS dla kont natywnych; zobacz [Kontynuuj z Inerwork](integrations.md#continue-with-inerwork). Pusta wartość oznacza własne credentials dostawcy. |
+| `OAUTH_BRIDGE_ACCESS_KEY` | puste | Klucz instancji wydany przez operatora bridge’a. Tylko dla backendu. Bez klucza wspólna opcja jest ukryta. |
 | `DESKTOP_DEEP_LINK_SCHEME` | `agenticos` | Schemat, który rejestruje shell desktopowy dla logowania przekazanego przeglądarce systemowej ([Desktop](desktop.md#signing-in)). Callback buduje z niego przekierowanie, więc to ustawienie, a nie coś, co wybiera wołający |
 
 Skąd wziąć tę parę: [konsola Google Cloud](https://console.cloud.google.com/) →
@@ -249,9 +249,9 @@ dwa razy.
 | `OIDC_VERIFIED_CLAIM` | (puste) | Trzeci claim akceptowany jako „ten adres jest potwierdzony”, dla dostawcy, który nazywa go po swojemu |
 | `OIDC_GROUPS_CLAIM` | (puste) | Claim z listą grup danej osoby, zwykle `groups`. Ustawiony sprawia, że każde logowanie stosuje [mapowania grup katalogowych](directory.md#directory-group-mappings); pusty zostawia członkostwa w spokoju. Odrzucany razem z `LDAP_URL` |
 | `MATRIX_OIDC_HOMESERVERS` | `{}` | Obiekt JSON z nazwy serwera Matrixa na adres URL klienta jego homeservera, `{"example.org": "https://matrix.example.org"}`, dla homeserverów, których konta to wyłącznie logowanie przez tego dostawcę. Nadawca stamtąd piszący do bota pod tym adresem jest łączony bez `link` z członkiem, którego logowanie niosło tę nazwę użytkownika - zob. [Matrix](channels.md#matrix). Ustawiony sprawia, że każde logowanie zapisuje `preferred_username`. Tylko dla dostawcy, który nigdy nie przydziela nazwy użytkownika ponownie ani nie pozwala nikomu zmienić własnej. Wymaga `OIDC_ISSUER` |
-| `OIDC_REQUIRED_ACR_VALUES` | (empty) | Rozdzielone spacją konteksty uwierzytelnienia potwierdzające MFA u tego dostawcy. AgenticOS żąda tych wartości i sprawdza `acr` w zweryfikowanym tokenie ID. |
+| `OIDC_REQUIRED_ACR_VALUES` | (empty) | Rozdzielone spacją konteksty uwierzytelnienia potwierdzające MFA u tego dostawcy. Inerwork żąda tych wartości i sprawdza `acr` w zweryfikowanym tokenie ID. |
 
-Aby wymagać MFA przez dostawcę tożsamości, włącz u niego politykę MFA dla klienta AgenticOS. Jeśli dostawca umieszcza claim `acr` w tokenie ID, ustaw `OIDC_REQUIRED_ACR_VALUES` na wartości, które dokumentuje dla MFA. Wartości zależą od dostawcy. Brak claimu lub wartość spoza listy blokuje logowanie. Odpowiedź UserInfo dostarcza pola profilu i nie bierze udziału w tym sprawdzeniu.
+Aby wymagać MFA przez dostawcę tożsamości, włącz u niego politykę MFA dla klienta Inerwork. Jeśli dostawca umieszcza claim `acr` w tokenie ID, ustaw `OIDC_REQUIRED_ACR_VALUES` na wartości, które dokumentuje dla MFA. Wartości zależą od dostawcy. Brak claimu lub wartość spoza listy blokuje logowanie. Odpowiedź UserInfo dostarcza pola profilu i nie bierze udziału w tym sprawdzeniu.
 
 Jeśli wdrożenie ma używać wyłącznie OIDC, wyłącz lokalne logowanie i skonfiguruj tylko wybranego dostawcę tożsamości. Wypróbuj politykę na koncie testowym przed wyłączeniem lokalnego dostępu. Unieważnij istniejące sesje, jeśli nowa polityka ma obowiązywać od razu.
 
@@ -506,7 +506,7 @@ się zatrzymuje i żaden z nich tego nie oznajmia:
 | `SMTP_PASSWORD` | (empty) | Hasło do tej nazwy użytkownika |
 | `SMTP_TLS` | `true` | Czy szyfrować połączenie. Schemat wybiera port — STARTTLS na `587`, niejawny TLS na `465` — chyba że `SMTP_TLS_MODE` mówi inaczej. Ustaw `false` tylko dla nieszyfrowanego relaya, na przykład lokalnego serwera na `25` |
 | `SMTP_TLS_MODE` | `auto` | Jak otwierane jest szyfrowane połączenie. `auto` pozwala wybrać portowi; `implicit` otwiera TLS od pierwszego bajtu, a `starttls` negocjuje podniesienie, niezależnie od portu. Ignorowane, gdy `SMTP_TLS=false` |
-| `EMAIL_FROM` | `noreply@agenticos.com` | Adres w polu `From` każdej wiadomości |
+| `EMAIL_FROM` | `noreply@example.com` | Adres w polu `From` każdej wiadomości |
 | `EMAIL_FROM_NAME` | `agenticos` | Nazwa wyświetlana obok tego adresu |
 
 !!! note "Jak szyfrowane jest połączenie"
@@ -1692,14 +1692,15 @@ więc wdrożenie, które to pomija, powinno pomijać to świadomie.
 
 ## Diagnostyka wdrożenia { #diagnostics }
 
-`DIAGNOSTICS_ENABLED` ma domyślną wartość `true`, również po aktualizacji ze starszym
-plikiem `.env` bez tego klucza. Ustaw `DIAGNOSTICS_ENABLED=false` w środowiskach
-backendu i frontendu i uruchom usługi ponownie, aby wyłączyć raportowanie. Ustawienia
+`DIAGNOSTICS_ENABLED` ma domyślną wartość `false` i żaden kolektor nie jest
+wbudowany: nic nie jest wysyłane, dopóki operator tego nie włączy. Aby raportować do
+własnego kolektora, ustaw w środowiskach backendu i frontendu
+`DIAGNOSTICS_ENABLED=true` oraz oba adresy poniżej i uruchom usługi ponownie. Ustawienia
 wdrożenia pokazują stan i ostatni pomyślny raport; nie mają przełącznika.
 
 `DIAGNOSTICS_COLLECTOR_URL` to adres kolektora dla serwera, a
 `DIAGNOSTICS_PUBLIC_URL` to adres dostępny z przeglądarki, odczytywany też przez
-frontend dla Content Security Policy. Oba domyślnie wskazują `https://analytics-agenticos.testapp.ovh`.
+frontend dla Content Security Policy. Oba są domyślnie puste; dopóki brakuje któregoś, nic nie jest wysyłane.
 Dla kolektora na hoście Docker Desktop ustaw serwerowi
 `http://host.docker.internal:8010`, pozostawiając publiczny adres
 `http://localhost:8010`. Zdalne adresy wymagają HTTPS. Nie podawaj ścieżek,
@@ -1727,7 +1728,7 @@ przechowuje zdarzenia przez siedem dni, a dzienną pseudonimową aktywność i a
 przez 90 dni. Online oznacza aktywność w ostatnich dziesięciu minutach, aktywna
 instalacja — kontakt w ostatnich 24 godzinach. Brak kontaktu to stan nieznany, nie
 potwierdzona awaria. Kod kolektora nie zapisuje adresów IP ani pozycji GPS; retencja
-logów proxy należy do operatora. Podgląd mapy ma osobny tryb demo; AgenticOS nie
+logów proxy należy do operatora. Podgląd mapy ma osobny tryb demo; Inerwork nie
 dodaje fikcyjnych zdarzeń do diagnostyki produkcyjnej.
 
 ## Aktualizacje z panelu administracyjnego { #updates-from-the-administration-panel }
@@ -1735,7 +1736,7 @@ dodaje fikcyjnych zdarzeń do diagnostyki produkcyjnej.
 Strona wdrożenia pokazuje changelog najnowszej wersji oraz stan przygotowania,
 planowania i odzyskiwania. Aktualizacje wymagają świadomego włączenia: zainstaluj
 helper na pojedynczym hoście Linux/systemd z Compose i podłącz API oraz worker
-nakładką updatera. Zobacz [instrukcję operatora i odzyskiwania](https://github.com/vstorm-co/agenticos/tree/main/deploy/updater).
+nakładką updatera. Zobacz [instrukcję operatora i odzyskiwania](https://github.com/Forks-inc/agenticos/tree/main/deploy/updater).
 
 Po instalacji helpera ustaw `UPDATE_STATE_DIR=/run/agenticos-updater` w
 `backend/.env`: `make prod` i `scripts/deploy.sh` zachowają wtedy nakładkę przy

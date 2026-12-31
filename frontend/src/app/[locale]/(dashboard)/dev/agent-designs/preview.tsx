@@ -21,6 +21,7 @@ import { AnswerFormatForm } from "@/components/agents/answer-format-form";
 import { StartersPanel } from "@/components/agents/starters-panel";
 import { Badge, Button, Input, Label, NativeSelect, Switch } from "@/components/ui";
 import { MoreOptions } from "@/components/ui/more-options";
+import { APP_NAME } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 import type { AgentStatus, ModelSettingsSpec } from "@/types/agents";
 
@@ -62,7 +63,7 @@ const SAMPLES: {
   attention?: boolean;
 }[] = [
   {
-    name: "AgenticOS",
+    name: APP_NAME,
     description:
       "Research, write and get work done with your connected apps, files and personal context.",
     status: "published",
@@ -94,7 +95,7 @@ export function AgentDesignPreview({ variant, build }: { variant: Variant; build
   const [schema, setSchema] = useState<Record<string, unknown> | null>(null);
   const [voice, setVoice] = useState(false);
   const [starters, setStarters] = useState(["Help me plan my day", "Summarize my latest messages"]);
-  const [name, setName] = useState("AgenticOS");
+  const [name, setName] = useState(APP_NAME);
   const [description, setDescription] = useState(SAMPLES[0]?.description ?? "");
   const [visibility, setVisibility] = useState("organization");
   const content: Record<Section, ReactNode> = {

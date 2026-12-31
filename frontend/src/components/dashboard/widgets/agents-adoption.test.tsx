@@ -58,7 +58,7 @@ function renderWidget(
     ],
   });
   if (dense) {
-    const ranked = ["AgenticOS", "Haiku", "Sonnet", "Glossary radar", "Opus"];
+    const ranked = ["Inerwork", "Haiku", "Sonnet", "Glossary radar", "Opus"];
     const idle = [
       "Antoni Ghostwriter",
       "Client analysis",
@@ -120,7 +120,7 @@ describe("the agent adoption widget", () => {
 
   it("keeps all five ranked agents and all five idle agents in the card", () => {
     renderWidget(true);
-    for (const name of ["AgenticOS", "Haiku", "Sonnet", "Glossary radar", "Opus"]) {
+    for (const name of ["Inerwork", "Haiku", "Sonnet", "Glossary radar", "Opus"]) {
       expect(screen.getByRole("link", { name })).toBeInTheDocument();
     }
     for (const name of [

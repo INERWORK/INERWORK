@@ -1,5 +1,5 @@
 ---
-source_sha: "416abf973d1e"
+source_sha: "873c986a3fd2"
 ---
 
 # La sandbox { #the-sandbox }
@@ -11,7 +11,7 @@ clona un repositorio o guarda notas entre mensajes.
 
 !!! info "Entornos gestionados publicados"
 
-    AgenticOS utiliza el cliente publicado `pydantic-ai-backend` y la imagen `ghcr.io/vstorm-co/sandboxd` en la versión `0.3.0`. Compose descarga la imagen publicada; no hace falta compilar desde Git. En hosts externos, ejecuta la versión correspondiente del daemon antes de activar sesiones gestionadas de Browser o Computer. Al actualizar, mantén alineados el archivo lock congelado de Python y la versión de la imagen del servicio.
+    Inerwork utiliza el cliente publicado `pydantic-ai-backend` y la imagen `ghcr.io/vstorm-co/sandboxd` en la versión `0.3.0`. Compose descarga la imagen publicada; no hace falta compilar desde Git. En hosts externos, ejecuta la versión correspondiente del daemon antes de activar sesiones gestionadas de Browser o Computer. Al actualizar, mantén alineados el archivo lock congelado de Python y la versión de la imagen del servicio.
 
 !!! danger "Esta es la única parte de la plataforma que ejecuta código que nadie de aquí escribió"
 
@@ -121,7 +121,7 @@ El actualizador del host lleva la nueva versión fijada junto con su release.
 Rechaza una imagen distinta de la del lock de la release, una release que cambia
 los volúmenes, los puertos o el usuario del servicio, y un exportador de archivos
 de proyecto en vivo que se queda en otra versión
-([guía del operador](https://github.com/vstorm-co/agenticos/tree/main/deploy/updater#sandbox-service-versions)).
+([guía del operador](https://github.com/Forks-inc/agenticos/tree/main/deploy/updater#sandbox-service-versions)).
 
 El estado conservado se queda en el host: pasar entre
 0.3.0 y 0.4.0 con contenedores conservados mantuvo los archivos de un workspace
@@ -860,13 +860,13 @@ sandbox se pausa al final de su hora en lugar de terminarse, para que un workspa
 de alcance más largo conserve sus archivos, y el barrido de destrucción la termina
 como a una de Daytona.
 
-**Una conexión OpenSandbox.** Selecciona `opensandbox` en **Ajustes → Sandboxes → Conexiones**, introduce la URL del servidor accesible desde el backend, elige su clave API en la bóveda, [guardada para esa URL](secrets.md#where-a-key-may-be-sent), y una imagen como `python:3.12-slim`. La imagen requiere una shell POSIX y herramientas básicas de archivos. El servidor se opera por separado; se admiten Docker y Kubernetes. Consulta la [configuración del servidor OpenSandbox](https://open-sandbox.ai/getting-started/configuration). Usa server/execd `release-1.2.0` o versiones posteriores compatibles; execd requiere al menos 1.1.1 para la salida de comandos. AgenticOS usa SDK 1.2 sin reintentos de comandos ni creación.
+**Una conexión OpenSandbox.** Selecciona `opensandbox` en **Ajustes → Sandboxes → Conexiones**, introduce la URL del servidor accesible desde el backend, elige su clave API en la bóveda, [guardada para esa URL](secrets.md#where-a-key-may-be-sent), y una imagen como `python:3.12-slim`. La imagen requiere una shell POSIX y herramientas básicas de archivos. El servidor se opera por separado; se admiten Docker y Kubernetes. Consulta la [configuración del servidor OpenSandbox](https://open-sandbox.ai/getting-started/configuration). Usa server/execd `release-1.2.0` o versiones posteriores compatibles; execd requiere al menos 1.1.1 para la salida de comandos. Inerwork usa SDK 1.2 sin reintentos de comandos ni creación.
 
 **Probar servidor e imagen** crea un sandbox temporal, comprueba la shell y lo elimina. Esta prueba explícita puede descargar la imagen y consumir capacidad; abrir el formulario no crea nada. Publica un agente con la capacidad sandbox existente en esta conexión. Conserva las herramientas de archivos y shell y los ámbitos compartidos. La imagen predeterminada de la conexión admite 512 caracteres; la sustitución opcional de runtime del agente mantiene el límite de 64.
 
-**Secure Access** es opcional y requiere el gateway ingress de OpenSandbox en Kubernetes. Docker rechaza este modo. Solo afecta a espacios nuevos; cambiarlo nunca recrea archivos existentes. Restablece o mueve el espacio explícitamente para cambiar de modo. AgenticOS siempre utiliza el proxy autenticado del servidor API. Protege el acceso a endpoints, no el aislamiento de procesos ni el tráfico saliente. La clave API controla todos los sandboxes del servidor: conexiones AgenticOS separadas no crean claves de servidor distintas ni aislamiento de ejecución entre organizaciones. El operador debe aislar servidor, socket Docker, cargas y redes; usa servidores separados cuando compartirlos quede fuera del límite de confianza. Mantén la API privada o tras TLS autenticado y no publiques endpoints de sandboxes.
+**Secure Access** es opcional y requiere el gateway ingress de OpenSandbox en Kubernetes. Docker rechaza este modo. Solo afecta a espacios nuevos; cambiarlo nunca recrea archivos existentes. Restablece o mueve el espacio explícitamente para cambiar de modo. Inerwork siempre utiliza el proxy autenticado del servidor API. Protege el acceso a endpoints, no el aislamiento de procesos ni el tráfico saliente. La clave API controla todos los sandboxes del servidor: conexiones Inerwork separadas no crean claves de servidor distintas ni aislamiento de ejecución entre organizaciones. El operador debe aislar servidor, socket Docker, cargas y redes; usa servidores separados cuando compartirlos quede fuera del límite de confianza. Mantén la API privada o tras TLS autenticado y no publiques endpoints de sandboxes.
 
-Un turno posterior se conecta al espacio guardado. Si falta o no está disponible, se rechaza y se conserva su referencia en vez de crear archivos vacíos silenciosamente. Restablécelo explícitamente tras recuperar los archivos necesarios. Terminar el turno cierra clientes HTTP; el espacio permanece según su ámbito. La cola duradera de eliminación existente hace la limpieza. Conserva conexión y clave hasta completar las eliminaciones pendientes. AgenticOS no enumera todos los sandboxes del servidor; los paneles de sesiones y límites específicos de sandboxd no describen este proveedor.
+Un turno posterior se conecta al espacio guardado. Si falta o no está disponible, se rechaza y se conserva su referencia en vez de crear archivos vacíos silenciosamente. Restablécelo explícitamente tras recuperar los archivos necesarios. Terminar el turno cierra clientes HTTP; el espacio permanece según su ámbito. La cola duradera de eliminación existente hace la limpieza. Conserva conexión y clave hasta completar las eliminaciones pendientes. Inerwork no enumera todos los sandboxes del servidor; los paneles de sesiones y límites específicos de sandboxd no describen este proveedor.
 
 Se validaron ciclo de vida Docker, persistencia de archivos, reconexión, rechazo de espacios ausentes y limpieza en server/execd 1.2.0.
 
@@ -887,13 +887,13 @@ la que corra el propio despliegue, así que las máquinas de cada organización
 corren, y se facturan, en su propia organización de boxd.
 
 Cada máquina se crea aislada: no tiene ruta hacia las demás máquinas boxd de la
-organización y no guarda ninguna credencial de boxd. AgenticOS se niega a
+organización y no guarda ninguna credencial de boxd. Inerwork se niega a
 conectarse a una máquina que no esté aislada y a borrarla, así que una
 referencia manipulada no puede llevar a un agente a otra máquina. Las máquinas
 se llaman `agenticos-` con un sufijo aleatorio. Guarda el snapshot por defecto
 desde una máquina que no esté en ninguna red de boxd con nombre: una máquina
 creada desde un snapshot conserva las redes de la máquina desde la que se
-guardó, y AgenticOS rechaza una máquina en una red, así que cada turno en esa
+guardó, e Inerwork rechaza una máquina en una red, así que cada turno en esa
 conexión falla.
 
 Una máquina conserva sus archivos entre turnos; cuando está inactiva, los
@@ -977,7 +977,7 @@ Compose asigna a cada proyecto su propio puente para navegadores administrados: 
 
 Antes de revertir `0387_private_browser_profiles.py`, olvide todos los perfiles de navegador guardados y espere a que sus trabajos de limpieza borren los datos remotos. La reversión se rechaza mientras quede algún registro de perfil, incluidos los pendientes de borrado remoto.
 
-La persistencia requiere activar `SANDBOXD_PERSIST_BROWSER_PROFILES` en sandboxd con un `SANDBOXD_WORKSPACE_ROOT` duradero. Los archivos compose incluidos activan esa opción; AgenticOS sigue requiriendo `BROWSER_SANDBOX_ENABLED`. Los modos persistentes requieren un único proceso sandboxd propietario del directorio de trabajo.
+La persistencia requiere activar `SANDBOXD_PERSIST_BROWSER_PROFILES` en sandboxd con un `SANDBOXD_WORKSPACE_ROOT` duradero. Los archivos compose incluidos activan esa opción; Inerwork sigue requiriendo `BROWSER_SANDBOX_ENABLED`. Los modos persistentes requieren un único proceso sandboxd propietario del directorio de trabajo.
 
 El navegador administrado conserva un perfil privado y cifrado de Chromium tras suspender la GUI: cookies, local storage e IndexedDB. Su clave se sella en el ámbito personal de Vault. El ámbito user sigue siendo por persona **y agente**, igual que los archivos del ejecutor; no comparte un navegador global entre todos los agentes. La identidad lógica sigue el ámbito de conversación, usuario o agente del ejecutor, separado además por persona y conexión. Sin la capacidad Sandbox, el ámbito predeterminado es la conversación. Los ámbitos run/channel y los proyectos compartidos o conversaciones compartidas para editar usan perfiles efímeros sin inicios de sesión personales guardados.
 
@@ -995,7 +995,7 @@ El Builder lee la política autenticada del host seleccionado sin crear contened
 
 ### Probar una compilación local sin publicar { #testing-an-unpublished-local-build }
 
-Compila el wheel del SDK en su repositorio con `uv build --wheel`. Establece `BACKEND_WHEEL` con su ruta absoluta y `SDK_CHECKOUT` con el repositorio del SDK. Ejecuta lo siguiente desde `backend/` de AgenticOS tras sincronizar normalmente las dependencias. El entorno separado de sandboxd instala los extras `server` y `docker` del lockfile del SDK, incluido el cifrado de perfiles mediante `cryptography`. Superpón el wheel exacto con `--no-deps` en ambos entornos: no debe volver a resolver ni actualizar las dependencias Pydantic AI de la aplicación. Conserva la configuración y las credenciales existentes de sandboxd en su entorno.
+Compila el wheel del SDK en su repositorio con `uv build --wheel`. Establece `BACKEND_WHEEL` con su ruta absoluta y `SDK_CHECKOUT` con el repositorio del SDK. Ejecuta lo siguiente desde `backend/` de Inerwork tras sincronizar normalmente las dependencias. El entorno separado de sandboxd instala los extras `server` y `docker` del lockfile del SDK, incluido el cifrado de perfiles mediante `cryptography`. Superpón el wheel exacto con `--no-deps` en ambos entornos: no debe volver a resolver ni actualizar las dependencias Pydantic AI de la aplicación. Conserva la configuración y las credenciales existentes de sandboxd en su entorno.
 
 ```bash
 uv pip install --python .venv/bin/python --reinstall --no-deps "$BACKEND_WHEEL"

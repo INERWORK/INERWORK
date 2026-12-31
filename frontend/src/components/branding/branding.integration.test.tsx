@@ -81,7 +81,7 @@ describe("the deployment's mark", () => {
 
   it("writes the built-in name as the full logo, and a renamed one beside its mark", () => {
     const { unmount } = render(<BrandLink />, { wrapper: branded() });
-    expect(screen.getByTestId("brand-wordmark")).toHaveAttribute("alt", "AgenticOS");
+    expect(screen.getByTestId("brand-wordmark")).toHaveAttribute("alt", "Inerwork");
     expect(screen.queryByTestId("brand-glyph")).not.toBeInTheDocument();
     unmount();
 
@@ -92,7 +92,7 @@ describe("the deployment's mark", () => {
 
   it("keeps only the character in the collapsed rail", () => {
     render(<BrandLink markOnly />, { wrapper: branded() });
-    expect(screen.getByRole("link", { name: "AgenticOS" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Inerwork" })).toBeInTheDocument();
     expect(screen.getByTestId("brand-glyph")).toBeInTheDocument();
     expect(screen.queryByTestId("brand-wordmark")).not.toBeInTheDocument();
   });

@@ -2,9 +2,9 @@
 source_sha: "7cb876b5ef26"
 ---
 
-<!-- source_sha: 6ba9e8a85274 -->
+<!-- source_sha: 44568c7936a6 -->
 
-# Współtworzenie AgenticOS
+# Współtworzenie Inerwork
 
 [English](CONTRIBUTING.md) · **Polski** · [Deutsch](CONTRIBUTING.de.md) · [Español](CONTRIBUTING.es.md)
 

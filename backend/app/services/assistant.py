@@ -648,7 +648,7 @@ def _log_install_failure(exc: AppException, failure: str, *args: object) -> None
 
 def _fallback_name(template: agent_templates.AgentTemplate) -> str:
     """The name it installs under where an agent already took the template's handle."""
-    return f"{template.name} (AgenticOS)"
+    return f"{template.name} (Inerwork)"
 
 
 def _template() -> agent_templates.AgentTemplate:

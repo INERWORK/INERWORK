@@ -1,6 +1,6 @@
-# About AgenticOS
+# About Inerwork
 
-AgenticOS is the operating system for a company's AI agents: self-hosted, open
+Inerwork is the operating system for a company's AI agents: self-hosted, open
 source, multi-tenant.
 
 It exists because of one observation. Most agent frameworks give you a library —
@@ -26,7 +26,7 @@ The word gets used loosely in this category, which is a fair complaint. It is
 worth stating what it has to mean, because an operating system is not a mood: it
 is seven jobs, and a product either does them or it does not.
 
-Use this as a test. Run it on AgenticOS, and run it on anything you are
+Use this as a test. Run it on Inerwork, and run it on anything you are
 comparing it against.
 
 | An operating system… | …and for agents that is |
@@ -39,7 +39,7 @@ comparing it against.
 | **Gives many interfaces one shell** | The same agent answering on every surface through one execution path, rather than each surface assembling its own |
 | **Writes an audit log** | Who ran what, when, what it cost, who approved it — written whether or not the run succeeded |
 
-### How AgenticOS answers each one
+### How Inerwork answers each one
 
 | | |
 |---|---|
@@ -63,7 +63,7 @@ comparing it against.
 Monitoring is the weakest of the seven. Every run records a
 `logfire_trace_id` and nothing yet reads it, so what you get today is run
 history, cost and status rather than a trend you can act on. It is on
-[the roadmap](https://github.com/vstorm-co/agenticos/blob/main/docs/ROADMAP.md) as R11.
+[the roadmap](https://github.com/Forks-inc/agenticos/blob/main/docs/ROADMAP.md) as R11.
 
 Two more gaps worth knowing before you compare: there is no SAML or SCIM yet —
 sign-in is OIDC single sign-on, LDAP, Kerberos, Google and email, and a SAML-only
@@ -99,7 +99,7 @@ with it afterwards.
 stay in your own deployment, in its database and storage. The only outbound
 requests are the ones your agents make and the ones a collection's parser or
 embedding provider needs, plus [deployment diagnostics](../configuration.md#diagnostics), which are
-on by default and can be switched off. Model prices come from a snapshot bundled
+off by default. Model prices come from a snapshot bundled
 with the release. An operating system installs on your own machine; nobody rents
 a kernel per seat.
 
@@ -131,7 +131,7 @@ is a criticism; they are different products.
 Generated from the
 [Full-Stack AI Agent Template](https://github.com/vstorm-co/full-stack-ai-agent-template),
 which is why "the platform layer" and "template-inherited" are distinctions that
-show up in the contributor docs. The platform layer — everything AgenticOS adds
+show up in the contributor docs. The platform layer — everything Inerwork adds
 on top — is held at 100% test coverage in CI. The inherited subsystems are
 reported but do not gate the build, because holding code we did not design to the
 same bar buys a coverage number rather than confidence.
@@ -139,11 +139,11 @@ same bar buys a coverage number rather than confidence.
 The six decisions behind the shape of it — why an agent is a file, why the spec
 format only moves forward, why validation happens at publish — are written for
 contributors in
-[`docs/about/design.md`](https://github.com/vstorm-co/agenticos/blob/main/docs/about/design.md).
+[`docs/about/design.md`](https://github.com/Forks-inc/agenticos/blob/main/docs/about/design.md).
 
 ## Who builds it
 
-[Vstorm](https://vstorm.co), and whoever sends a pull request.
+The Inerwork team, on top of [AgenticOS](https://github.com/vstorm-co/agenticos) by Vstorm, and whoever sends a pull request.
 
 ## Recap
 

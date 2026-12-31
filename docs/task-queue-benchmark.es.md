@@ -1,10 +1,10 @@
 ---
-source_sha: "2d65da37dcb6"
+source_sha: "d2ed5e0fb731"
 ---
 
 # El benchmark de jobs en segundo plano { #the-background-job-benchmark }
 
-Hasta la 1.9.0, cada job en segundo plano de AgenticOS se ejecutaba en Prefect,
+Hasta la 1.9.0, cada job en segundo plano de Inerwork se ejecutaba en Prefect,
 que arrancaba un proceso de Python nuevo para cada run. El 18 de octubre de 2026
 se acumularon unos 1.650 runs atrasados en un host que ya perdía CPU por steal, y
 el sitio se cayó. Antes de sustituir Prefect, pasamos diez motores, en diecisiete
@@ -18,7 +18,7 @@ ejecución.
 
 | Variante | Motor | Cómo ejecuta el trabajo |
 |---|---|---|
-| `prefect-serve` | Prefect 3 `serve`, límite 5; probado también con límite 20 y con la base de datos de Prefect en Postgres | Un proceso de Python nuevo por run: AgenticOS antes de la 1.9.0 |
+| `prefect-serve` | Prefect 3 `serve`, límite 5; probado también con límite 20 y con la base de datos de Prefect en Postgres | Un proceso de Python nuevo por run: Inerwork antes de la 1.9.0 |
 | `prefect-tasks` | Tareas en segundo plano de Prefect | Un worker de tareas de larga duración |
 | `celery-prefork`, `celery-threads` | Celery 5.6 y Beat, sobre Redis | Un pool de procesos o de hilos |
 | `taskiq` | Taskiq sobre Redis Streams, con su planificador | Asíncrono, un bucle de eventos por proceso |
@@ -30,7 +30,7 @@ ejecución.
 | `hatchet`, `hatchet-fair` | Hatchet Lite sobre Postgres; `-fair` rota entre organizaciones | Slots asíncronos de worker |
 | `pgqueue`, `pgqueue-fair` | Una cola simple en Postgres: `SKIP LOCKED`, `LISTEN/NOTIFY`, leases | Slots asíncronos; `-fair` toma por turnos de cada organización |
 
-Cada proceso de tareas importa primero la aplicación real de AgenticOS. Esa
+Cada proceso de tareas importa primero la aplicación real de Inerwork. Esa
 importación es el coste que Prefect pagaba en cada run, así que un benchmark sin
 ella ocultaría justo el coste que se estudia. Los workers tuvieron 3 CPU y 4 GB,
 la parte del host de producción para el trabajo en segundo plano. Un servicio que
@@ -200,4 +200,4 @@ python3 -m bench.report results > results/TABLES.md
 ```
 
 Las [pruebas de carga](load-testing.md) responden a otra pregunta: cuánto puede
-atender un despliegue de AgenticOS, no qué motor debería ejecutar sus jobs.
+atender un despliegue de Inerwork, no qué motor debería ejecutar sus jobs.

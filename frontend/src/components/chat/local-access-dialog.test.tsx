@@ -31,7 +31,7 @@ vi.mock("@/hooks/use-desktop", () => ({
 function ask(coding = false): Promise<LocalTarget | null> {
   let answer!: Promise<LocalTarget | null>;
   act(() => {
-    answer = useLocalAccessStore.getState().request({ id: "agent-1", name: "AgenticOS", coding });
+    answer = useLocalAccessStore.getState().request({ id: "agent-1", name: "Inerwork", coding });
   });
   return answer;
 }
@@ -58,10 +58,10 @@ it("asks for the whole computer for the agent by name", async () => {
   desktop.allow.mockResolvedValue(whole);
   mount();
   const answer = ask();
-  expect(await screen.findByRole("dialog", { name: "Where may AgenticOS work?" })).toBeVisible();
+  expect(await screen.findByRole("dialog", { name: "Where may Inerwork work?" })).toBeVisible();
   await userEvent.click(screen.getByRole("button", { name: /Whole computer/ }));
   await expect(answer).resolves.toEqual(whole);
-  expect(desktop.allow).toHaveBeenCalledWith("chat", { id: "agent-1", name: "AgenticOS" });
+  expect(desktop.allow).toHaveBeenCalledWith("chat", { id: "agent-1", name: "Inerwork" });
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 });
 
@@ -109,7 +109,7 @@ it("shows the requesting turn's reason before granting remembered access", async
   act(() => {
     void useLocalAccessStore.getState().request({
       id: "agent-1",
-      name: "AgenticOS",
+      name: "Inerwork",
       coding: false,
       reason: "Read the project README to explain its setup.",
     });

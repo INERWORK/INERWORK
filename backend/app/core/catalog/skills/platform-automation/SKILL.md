@@ -1,6 +1,6 @@
 ---
 name: platform-automation
-description: "Choose and configure AgenticOS routines, watches, event triggers, task reminders and conversation suggestions without duplicating them. Explain schedules, working chats, Inbox cases and notification destinations."
+description: "Choose and configure Inerwork routines, watches, event triggers, task reminders and conversation suggestions without duplicating them. Explain schedules, working chats, Inbox cases and notification destinations."
 category: automation
 ---
 

@@ -71,7 +71,7 @@ def run_guard(tmp_path: Path, **overrides: str) -> tuple[str, str]:
             **VALID,
             **overrides,
             "GITHUB_OUTPUT": str(output),
-            "GITHUB_REPOSITORY": "vstorm-co/agenticos",
+            "GITHUB_REPOSITORY": "Forks-inc/agenticos",
             "PATH": "/usr/bin:/bin",
         },
     )

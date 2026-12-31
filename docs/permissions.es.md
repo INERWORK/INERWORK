@@ -1,5 +1,5 @@
 ---
-source_sha: "9cb048af2233"
+source_sha: "eefd5916d8f9"
 ---
 
 # Permisos { #permissions }
@@ -115,7 +115,7 @@ tiene `<resource>:edit` en algún alcance, así que un Operator solo tiene
 `projects:create`. Las conexiones MCP son la excepción: `mcp:manage` cubre añadir
 una.
 
-Para preparar el agente inicial de AgenticOS ya instalado se necesitan permisos para editar y publicar ese agente. Si la organización aún no lo tiene, la instalación también requiere `agents:create`.
+Para preparar el agente inicial de Inerwork ya instalado se necesitan permisos para editar y publicar ese agente. Si la organización aún no lo tiene, la instalación también requiere `agents:create`.
 
 Al crear un recurso, puedes elegir quién tendrá acceso, incluidas personas y grupos concretos. Para cambiar el acceso más adelante necesitas permiso para editar ese recurso.
 

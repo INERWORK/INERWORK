@@ -288,9 +288,9 @@ and runs it, because nothing else would: `actionlint` checks the YAML and
 ## Setup
 
 ```bash
-gh api --method PUT repos/vstorm-co/agenticos/environments/ai-review
-gh secret set OPENAI_API_KEY --repo vstorm-co/agenticos --env ai-review
-gh label create ai-review --repo vstorm-co/agenticos \
+gh api --method PUT repos/Forks-inc/agenticos/environments/ai-review
+gh secret set OPENAI_API_KEY --repo Forks-inc/agenticos --env ai-review
+gh label create ai-review --repo Forks-inc/agenticos \
   --description "Run the automated reviewer" --color 5319e7
 ```
 
@@ -307,9 +307,9 @@ all required — the job refuses to run with any of them unset rather than
 falling back to a default.
 
 ```bash
-gh variable set AI_REVIEW_MODEL --repo vstorm-co/agenticos --body gpt-5.6-sol
-gh variable set AI_REVIEW_EFFORT --repo vstorm-co/agenticos --body high
-gh variable set AI_REVIEW_MAX_CHANGED_LINES --repo vstorm-co/agenticos --body 2000
+gh variable set AI_REVIEW_MODEL --repo Forks-inc/agenticos --body gpt-5.6-sol
+gh variable set AI_REVIEW_EFFORT --repo Forks-inc/agenticos --body high
+gh variable set AI_REVIEW_MAX_CHANGED_LINES --repo Forks-inc/agenticos --body 2000
 ```
 
 Those are the shape, not the current setting. Read the live values from

@@ -23,7 +23,7 @@ from pydantic import JsonValue, TypeAdapter
 
 ROOT = Path(__file__).resolve().parent.parent
 _OBJECT = TypeAdapter(dict[str, JsonValue])
-ANSWER = "AgenticOS smoke check passed."
+ANSWER = "Inerwork smoke check passed."
 
 
 def string(data: dict[str, JsonValue], key: str) -> str:
@@ -165,7 +165,7 @@ def run(version: str, report: Path | None, api_port: int, site_port: int) -> Non
   frontend:
     ports: !override ["127.0.0.1:{site_port}:3000"]
   smoke-model:
-    image: ghcr.io/vstorm-co/agenticos-backend:{version}
+    image: ghcr.io/forks-inc/agenticos-backend:{version}
     entrypoint: ["python", "/smoke-model.py"]
     volumes: ["./smoke-model.py:/smoke-model.py:ro"]
     networks: [backend]

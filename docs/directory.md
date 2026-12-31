@@ -2,7 +2,7 @@
 
 A company that runs Active Directory, OpenLDAP or FreeIPA already knows who
 works there and which teams they belong to. This page covers the three ways
-AgenticOS can use that knowledge. People can sign in with their directory
+Inerwork can use that knowledge. People can sign in with their directory
 account. A domain-joined browser can sign them in with its Kerberos ticket. And
 directory groups can decide which organizations people join, with which role,
 and which groups they are in.
@@ -151,7 +151,7 @@ still refuses it. See [Who may register](deployment.md#who-may-register).
 ## Signing in with a directory account
 
 Set `LDAP_URL` and the sign-in page offers a directory form. People type the
-username they use everywhere else and their directory password. AgenticOS checks
+username they use everywhere else and their directory password. Inerwork checks
 the password with the standard two-step bind:
 
 1. It searches `LDAP_USER_BASE_DN` with `LDAP_USER_FILTER`, using the service
@@ -219,7 +219,7 @@ LDAP_GROUP_FILTER=(member:1.2.840.113556.1.4.1941:={dn})
 ```
 
 To let only one group sign in at all, put it in `LDAP_USER_FILTER`:
-`(&(objectClass=user)(sAMAccountName={username})(memberOf=CN=AgenticOS Users,OU=Groups,DC=corp,DC=example,DC=com))`.
+`(&(objectClass=user)(sAMAccountName={username})(memberOf=CN=Inerwork Users,OU=Groups,DC=corp,DC=example,DC=com))`.
 
 ## Integrated Windows sign-in (Kerberos)
 
@@ -228,7 +228,7 @@ On a domain-joined machine, a browser pointed at a host its policy trusts answer
 the sign-in page offers a button that signs the person in with that ticket, and
 nobody types a password.
 
-The ticket names a principal, `jane@CORP.EXAMPLE.COM`. AgenticOS resolves it
+The ticket names a principal, `jane@CORP.EXAMPLE.COM`. Inerwork resolves it
 through the directory above, with `LDAP_KERBEROS_FILTER`
 (`(userPrincipalName={principal})` by default), to the **same account** the LDAP
 password sign-in reaches. So Kerberos needs `LDAP_URL` as well, and the directory
@@ -268,7 +268,7 @@ step is accepted at all. NTLM is not offered.
 ## Through an identity provider instead
 
 If your company already puts an identity provider in front of its directory,
-point AgenticOS at that instead, over [OIDC](configuration.md#single-sign-on-generic-oidc).
+point Inerwork at that instead, over [OIDC](configuration.md#single-sign-on-generic-oidc).
 Use its groups claim for the mappings. The native LDAP and Kerberos sign-in are
 then not needed. This is also the answer for multi-factor authentication, which
 the native sign-in does not do.
@@ -276,7 +276,7 @@ the native sign-in does not do.
 **Keycloak** federates both. Under **User federation**, add an **LDAP** provider
 for your directory, and switch on **Allow Kerberos authentication** there if you
 want integrated sign-in. Its **group-ldap-mapper** brings the directory's groups
-across. Then give the AgenticOS client a **Group Membership** mapper whose token
+across. Then give the Inerwork client a **Group Membership** mapper whose token
 claim is `groups`, and set:
 
 ```bash
@@ -332,5 +332,5 @@ made, so the process refuses to start with both.
   go to the account's address, like every other account's. If the directory is
   meant to be the only way in, keep those addresses under the company's own
   control, as you would for OIDC accounts.
-- **No SAML.** A SAML-only identity provider can reach AgenticOS through Keycloak,
-  which speaks SAML to it and OIDC to AgenticOS.
+- **No SAML.** A SAML-only identity provider can reach Inerwork through Keycloak,
+  which speaks SAML to it and OIDC to Inerwork.

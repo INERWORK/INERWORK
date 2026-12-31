@@ -121,7 +121,7 @@ def vector_for(text: str, dimensions: int) -> list[float]:
 
 def build(behaviour: Behaviour) -> FastAPI:
     """The server, with its behaviour bound in."""
-    app = FastAPI(title="AgenticOS load-test stub model")
+    app = FastAPI(title="Inerwork load-test stub model")
 
     @app.post("/v1/chat/completions")
     async def chat(request: Request) -> Any:

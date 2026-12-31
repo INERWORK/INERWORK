@@ -59,7 +59,7 @@ A sender who has not linked a Slack account to a member still gets an answer in 
 
 !!! info "The channel's members are the document's audience"
 
-    The agent searches the collections its spec binds, whoever asks. A Slack user's own permissions in AgenticOS do not narrow that. Choose the channel and the collection together, and never test access rules with a private document.
+    The agent searches the collections its spec binds, whoever asks. A Slack user's own permissions in Inerwork do not narrow that. Choose the channel and the collection together, and never test access rules with a private document.
 
 To link your own account, send the bot a direct message. It answers with a link. Open it in the browser where you are signed in to the console and confirm **Connect this account**. From then on your messages run as you, with your permissions and your name on the audit trail. Budgets stay the agent's and the organization's: linking does not give you a spending limit of your own. The link lasts fifteen minutes and works once. Linked accounts are listed under **Settings → Profile → Chat accounts**.
 
@@ -81,7 +81,7 @@ If the bot answers but the answer is wrong, the Slack path works. Check retrieva
 
 Keep these together, so another person can repeat the trial and compare:
 
-- the AgenticOS version, the agent version, the model profile and the collection with its document status;
+- the Inerwork version, the agent version, the model profile and the collection with its document status;
 - the Slack manifest you pasted, without tokens, and the transport;
 - each question, the reply as posted in Slack and the matching run in Activity;
 - every failure, including a silent bot, and what fixed it;

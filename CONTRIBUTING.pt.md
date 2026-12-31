@@ -1,6 +1,6 @@
 <!-- source_sha: 6ba9e8a85274 -->
 
-# Contribuindo com o AgenticOS
+# Contribuindo com o Inerwork
 
 [English](CONTRIBUTING.md) · [Polski](CONTRIBUTING.pl.md) · [Deutsch](CONTRIBUTING.de.md) · [Español](CONTRIBUTING.es.md) · **Português**
 

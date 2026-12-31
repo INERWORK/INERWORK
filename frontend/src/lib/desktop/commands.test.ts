@@ -287,11 +287,11 @@ it("validates whole-computer native consent and keeps cancellation explicit", as
   await commands.revokeWholeComputer("consent");
   expect(invoke).toHaveBeenLastCalledWith("local_revoke_computer", { id: "consent" });
   // For one agent, the consent names it, so the app holds it across its chats.
-  await commands.allowWholeComputer("chat", { id: "agent-1", name: "AgenticOS" });
+  await commands.allowWholeComputer("chat", { id: "agent-1", name: "Inerwork" });
   expect(invoke).toHaveBeenLastCalledWith("local_allow_computer", {
     conversationId: "chat",
     agentId: "agent-1",
-    agentName: "AgenticOS",
+    agentName: "Inerwork",
   });
   invoke.mockResolvedValue({ path: "/home/person" });
   await expect(commands.allowWholeComputer("chat")).rejects.toThrow("malformed");

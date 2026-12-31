@@ -34,7 +34,7 @@ export const OWNER_EMAIL = process.env.E2E_OWNER_EMAIL ?? "admin@example.com";
 export const OWNER_PASSWORD = process.env.E2E_OWNER_PASSWORD ?? "admin123";
 
 /** The published agent bootstrap leaves behind, by name and by handle. */
-export const SEEDED_AGENT_NAME = "AgenticOS";
+export const SEEDED_AGENT_NAME = "Inerwork";
 
 /** The phone title combines the selected agent and the chat menu. */
 export function seededChatAgent(page: Page): Locator {

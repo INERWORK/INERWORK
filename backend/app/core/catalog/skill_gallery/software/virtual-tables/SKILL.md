@@ -1,6 +1,6 @@
 ---
 name: virtual-tables
-description: Design and use AgenticOS typed tables for an automation's records, state, notes and reporting.
+description: Design and use Inerwork typed tables for an automation's records, state, notes and reporting.
 category: data
 ---
 
@@ -11,7 +11,7 @@ records that people or workflows must read and update. Use a knowledge base for
 retrieval from long reference documents, a context file for standing instructions,
 and a project for ongoing work with files. Never store credentials in a table.
 
-Use these tools through the AgenticOS platform MCP server (`account: platform`),
+Use these tools through the Inerwork platform MCP server (`account: platform`),
 with an allowlist for the operations the agent needs. Writes remain approval-gated
 and the requesting member's table access still applies. There is no separate Tables
 capability: use MCP tools. Stored app data bindings grant no agent tools.

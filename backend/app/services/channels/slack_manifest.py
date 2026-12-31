@@ -55,7 +55,7 @@ def slack_manifest(bot: ChannelBot) -> dict[str, Any]:
                 "messages_tab_enabled": True,
                 "messages_tab_read_only_enabled": False,
             },
-            "assistant_view": {"assistant_description": f"{bot.name} in AgenticOS"},
+            "assistant_view": {"assistant_description": f"{bot.name} in Inerwork"},
             "bot_user": {"display_name": bot.name[:80], "always_online": True},
             "slash_commands": [
                 {

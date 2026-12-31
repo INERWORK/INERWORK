@@ -1,5 +1,5 @@
 ---
-source_sha: "943b94711777"
+source_sha: "8896abb8615a"
 ---
 
 # Datenschutz { #data-protection }
@@ -42,12 +42,11 @@ einen entfernten Embedding-Provider wählt (der dann die Dokument-Chunks erhält
 eine Suchmethode auf einem Spec, ein Logfire-Token, ein MCP-Server,
 ein Kanal-Bot. Entfernen Sie die Zeile, und der Sprung ist weg.
 
-Ein Bericht ist standardmäßig aktiv und enthält keine Inhalte: Die
-[Deployment-Diagnose](#deployment-diagnostics) sendet Installationszustand, grobe
-Nutzungszähler, Zähler fehlgeschlagener Runs, Jobs und Ingestionen nach
-geschlossenen Kategorien und ein pseudonymes Aktivitätssignal an einen Kollektor.
-Ein Deployment, das **gar keinen Kontakt nach außen** will, setzt
-`DIAGNOSTICS_ENABLED=false`.
+Es gibt einen Bericht; er ist standardmäßig aus und enthält keine Inhalte: die
+[Deployment-Diagnose](#deployment-diagnostics). Wer sie einschaltet und einen
+Kollektor benennt, sendet ihm Installationszustand, grobe Nutzungszähler, Zähler
+fehlgeschlagener Runs, Jobs und Ingestionen nach geschlossenen Kategorien und ein
+pseudonymes Aktivitätssignal.
 
 Ein Deployment, das **keine dritte Partei in der Kette** will, konfiguriert sich
 entsprechend, und die Software macht mit:
@@ -84,8 +83,8 @@ Credential sendet.
 | Partei | Rolle | Was das hier bedeutet |
 | --- | --- | --- |
 | Die Organisation, die es betreibt (eine Stadt, ein Unternehmen) | **Verantwortlicher** | Entscheidet über Zwecke, Aufbewahrung, welche Provider ein Agent erreichen darf, und unterzeichnet die Verträge mit ihnen |
-| Vstorm als Autor der Software | **Keines von beiden**, bei einem selbst gehosteten Deployment | Der Code läuft auf Ihrer Infrastruktur. Vstorm sieht Ihre Prompts, Konversationen und Dokumente nie. Solange der Standard-Kollektor verwendet wird, den Vstorm betreibt, erhält er die [Deployment-Diagnose](#deployment-diagnostics); mit `DIAGNOSTICS_ENABLED=false` oder einem eigenen Kollektor erhält er keine |
-| Vstorm, wenn es das Deployment für Sie betreibt | **Auftragsverarbeiter** | Ein Auftragsverarbeitungsvertrag ist ein Vertrag zwischen uns, keine Einstellung. Er muss vor dem ersten veröffentlichten Agent existieren |
+| Das Inerwork-Projekt als Autor der Software | **Keines von beiden**, bei einem selbst gehosteten Deployment | Der Code läuft auf Ihrer Infrastruktur. Es sieht Ihre Prompts, Konversationen und Dokumente nie. Es erhält keine [Deployment-Diagnose](#deployment-diagnostics): Sie ist standardmäßig aus und geht nur an einen Kollektor, den Sie benennen |
+| Inerwork, wenn es das Deployment für Sie betreibt | **Auftragsverarbeiter** | Ein Auftragsverarbeitungsvertrag ist ein Vertrag zwischen uns, keine Einstellung. Er muss vor dem ersten veröffentlichten Agent existieren |
 | Ein Model-, Embedding-, Parsing-, Such- oder Observability-Provider | **Unterauftragsverarbeiter**, per Konfiguration gewählt | Die Plattform hält fest, _welchen_ Provider und _welchen_ Endpunkt jeder Agent nutzt. Deren Standort, Aufbewahrung und Trainingsbedingungen sind ihre und werden je Deployment geprüft |
 
 Die Plattform trainiert und finetunt nichts. Sie sendet Prompts, Dokumente und
@@ -246,8 +245,7 @@ Datenschutzbericht zählt sie zu den Dateien ohne Zeile.
 ## Was das Deployment verlässt { #what-leaves-the-deployment }
 
 Nichts geht hinaus, solange nicht eine Zeile oder eine Einstellung ein Ziel
-benennt, mit einer Ausnahme: Die [Deployment-Diagnose](#deployment-diagnostics) ist
-standardmäßig aktiv. Dies ist die vollständige Liste der Ziele, mit der Konfiguration, die
+benennt. Dies ist die vollständige Liste der Ziele, mit der Konfiguration, die
 über jedes entscheidet.
 
 Die Telefon-App bittet außerdem jede Person um Zustimmung, bevor ihre Nachrichten
@@ -259,7 +257,7 @@ mit seinen Mitgliedern abgedeckt.
 
 | Ziel | Was gesendet wird | Entschieden durch | Standort und Bedingungen |
 | --- | --- | --- | --- |
-| Der Diagnose-Kollektor | Installationszustand, grobe Nutzungszähler, Zähler fehlgeschlagener Runs, Jobs und Ingestionen nach geschlossenen Kategorien und ein pseudonymes Aktivitätssignal, das jeder Browser oder jede App sendet; keine Prompts, Konversationen, Dateinamen, Kontonamen, E-Mail-Adressen oder Provider-Schlüssel | `DIAGNOSTICS_ENABLED` (Standard `true`) und `DIAGNOSTICS_COLLECTOR_URL` | Standardmäßig `https://analytics-agenticos.testapp.ovh`; [was gesendet wird](configuration.md#diagnostics) |
+| Der Diagnose-Kollektor | Installationszustand, grobe Nutzungszähler, Zähler fehlgeschlagener Runs, Jobs und Ingestionen nach geschlossenen Kategorien und ein pseudonymes Aktivitätssignal, das jeder Browser oder jede App sendet; keine Prompts, Konversationen, Dateinamen, Kontonamen, E-Mail-Adressen oder Provider-Schlüssel | `DIAGNOSTICS_ENABLED` (Standard `false`) und `DIAGNOSTICS_COLLECTOR_URL` | Standardmäßig keiner; [was gesendet wird](configuration.md#diagnostics) |
 | Das Chat-Model | Die bisherige Conversation, eingefügte oder beschriebene Anhänge - ein Zugangsdatum, das in eines davon eingegeben oder eingefügt wird, wird so gesendet, wie es eingegeben wurde, außer die Schutzregel des Agents entfernt Geheimnisse aus der Frage ([Schutzregeln](reference/capabilities.md#guardrails)) -, abgerufene Chunks, Tool-Ergebnisse. Die [Arbeit aus eigener Initiative](governance.md#proactive-work) sendet mehr, nachts und erneut kurz nach einer Änderung wie einem abgeschlossenen Chat-Turn. Sie sendet die Chats einer Person, zurück bis zur ersten Nachricht oder bis zum letzten Löschen ihres Gedächtnisses: ihre eigenen, die der Projekte, die sie sehen kann, und die Kanal-Threads, an denen sie teilnimmt, auch archivierte, samt den Antworten der Agents und den Worten aller, die dort geschrieben haben. Sie sendet auch das Profil der Person, ihre Notizen, Aufgaben und Einträge im Posteingang, die Routinen, die sie sehen kann, mit ihren Prompts, die Namen und Beschreibungen der Projekte, Agents und Tabellen, die sie sehen kann, die Namen verbundener Dienste und verwendeter Tools und an wie vielen Tagen die Person aktiv war. Von Prompts und von Aufgaben für einen Agent wird nur Text gesendet, der den Eingabe-Guardrail des Agents passiert hat, und zwar so geschwärzt, wie er ihn schwärzt. Eine Chat-Nachricht von vor Version 1.74.0 wird so gesendet, wie sie gespeichert ist, wenn ihr Run gelöscht ist oder der Chat verzweigt wurde. Mit [`member_assertion`](models.md#member-assertions) auf einem `openai_compatible`-Profil nennt jede Anfrage außerdem ihr Mitglied in einem signierten Header: seine ID auf der Plattform oder sein OIDC-Subject mit dessen Aussteller, die IDs der Organisation und des Runs und, wo das Profil `include_email` setzt, seine bestätigte E-Mail-Adresse | Ein [Model-Profil](models.md#a-model-profile): `provider`, `model`, `base_url` und ein versiegelter Schlüssel. Siebenundzwanzig Provider; `ollama` und `litellm` sind schlüssellos und werden an einem Endpunkt erreicht, den Sie betreiben, und `openai`, `anthropic`, `google`, `huggingface` und andere akzeptieren eine `base_url`, ein EU-Endpunkt oder ein Gateway ist also ein Feld und keine Abzweigung. Ein `openai`- oder `azure`-Profil auf der Responses-API sendet `store: false`, der Provider behält also keine gespeicherte, abrufbare Antwort, sofern das Profil nicht `openai_store` setzt; die Aufbewahrung von OpenAI zur Missbrauchsüberwachung gilt weiterhin, sofern das Konto keine Zero Data Retention hat | Die des Providers. Je Profil prüfen |
 | Das Model des Fallgenerators | Die Anweisungen, Skill-Auszüge und Tool-Beschreibungen des getesteten Agents; Abschnitte der Dokumente seiner Wissensbasis; die Fragen, die Menschen ihm gestellt haben, mit dem Kommentar zu einer negativ bewerteten Antwort. Zugangsdaten werden vor dem Senden aus Abschnitten und Fragen geschwärzt | Das im Dataset konfigurierte Generierungsmodell, nur nach einem Start durch eine Person mit `datasets:edit`. Gesprächsquellen benötigen zusätzlich `runs:view`. | Die des Providers. Je Profil prüfen |
 | Das Model des Schlüssel-Extraktors | Die ganze gespeicherte Referenzantwort eines Falls, die aus dem Gespräch einer Person kopiert sein kann | Das im Dataset konfigurierte Generierungsmodell, nur wenn eine Person mit `datasets:edit`, die den Text des Falls lesen darf, seine Schlüssel anfordert | Die des Providers. Je Profil prüfen |
@@ -420,7 +418,7 @@ Issue ist, ist eine Lücke und steht als solche da.
 
 ### Traces { #traces }
 
-Die Spans eines Agenten enthalten seinen Namen. Bei vollständigen Traces enthält `user.id` die UUID des Mitglieds, das den Lauf gestartet hat, auch bei delegierten Aufrufen. Bei anonymen Besuchern, Läufen im Namen des Agenten und bei `content: none` entfällt das Attribut. AgenticOS ignoriert eingehenden Trace-Kontext und sendet kein Baggage in ausgehenden HTTP-Headern.
+Die Spans eines Agenten enthalten seinen Namen. Bei vollständigen Traces enthält `user.id` die UUID des Mitglieds, das den Lauf gestartet hat, auch bei delegierten Aufrufen. Bei anonymen Besuchern, Läufen im Namen des Agenten und bei `content: none` entfällt das Attribut. Inerwork ignoriert eingehenden Trace-Kontext und sendet kein Baggage in ausgehenden HTTP-Headern.
 
 `instrument_pydantic_ai()` läuft mit dem Standard der Bibliothek, ein Span hält
 also die Nachricht des Benutzers, die Antwort des Models und jedes Tool-Argument
@@ -528,7 +526,7 @@ macht.
   Vertragsklausel, unter der API-Daten nicht zum Training verwendet werden. Die
   eigene Position der Plattform ist ein Satz — sie trainiert nichts — und der
   Rest ist deren Sache.
-- **Ein Auftragsverarbeitungsvertrag mit Vstorm**, nur wenn Vstorm das
+- **Ein Auftragsverarbeitungsvertrag mit Inerwork**, nur wenn Inerwork das
   Deployment betreibt.
 - **Ein Aufbewahrungsplan** für Conversations, Dateien, Memory, Dokumente, Runs
   und Audit, und daneben der Backup-Ablauf. Bis
@@ -681,16 +679,13 @@ Deployment.
 Der Kollektor erhält Installationszustand, Nutzungsbereiche, gruppierte
 Fehlerzähler (eine Komponente, ein geschlossener Fehlercode und eine Anzahl, nie
 Ausnahmetext) und pseudonyme Vordergrundaktivität, die jeder angemeldete Browser
-oder jede App direkt an ihn sendet. Berichte sind standardmäßig aktiviert, auch
-nach Upgrades mit alter `.env`, und der Standard-Kollektor ist eine entfernte
-Adresse, `https://analytics-agenticos.testapp.ovh`. Die
+oder jede App direkt an ihn sendet. Berichte sind standardmäßig aus, und ein Kollektor ist nicht eingebaut. Die
 [Diagnosekonfiguration](configuration.md#diagnostics) beschreibt Felder,
-Aufbewahrung, wie Sie ihn auf einen eigenen Kollektor richten und wie Sie ihn mit
-`DIAGNOSTICS_ENABLED=false` abschalten.
+Aufbewahrung und wie Sie sie für einen eigenen Kollektor einschalten.
 
 ## Daten der iMessage-Bridge { #imessage-bridge-data }
 
-Der optionale iMessage-Kanal überträgt Nachrichtentext und ausdrücklich angehängte Dateien über den konfigurierten BlueBubbles-Mac der Organisation und Apple Nachrichten. Auf dem Mac und im Apple-Konto können weitere Kopien verbleiben. AgenticOS speichert verknüpfte Adressen, Kanalunterhaltungen, Durchläufe und Uploads gemäß den bestehenden Aufbewahrungs- und Löschregeln für Kanäle; eine Löschung hier entfernt keine Kopien auf dem Mac oder in Nachrichten. Private Benachrichtigungen benötigen ein ausdrücklich gewähltes Ziel; Gruppen übernehmen keinen privaten Profilspeicher.
+Der optionale iMessage-Kanal überträgt Nachrichtentext und ausdrücklich angehängte Dateien über den konfigurierten BlueBubbles-Mac der Organisation und Apple Nachrichten. Auf dem Mac und im Apple-Konto können weitere Kopien verbleiben. Inerwork speichert verknüpfte Adressen, Kanalunterhaltungen, Durchläufe und Uploads gemäß den bestehenden Aufbewahrungs- und Löschregeln für Kanäle; eine Löschung hier entfernt keine Kopien auf dem Mac oder in Nachrichten. Private Benachrichtigungen benötigen ein ausdrücklich gewähltes Ziel; Gruppen übernehmen keinen privaten Profilspeicher.
 
 Serverpasswort und separates Callback-Geheimnis liegen verschlüsselt im Tresor. Der HTTP-Client verbirgt das Passwort in sichtbaren Anfrageadressen; die Bridge erhält dennoch ihren erforderlichen Authentifizierungsparameter. Ihr Betreiber muss daher eigene Protokolle und Netzwerk schützen.
 

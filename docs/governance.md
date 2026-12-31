@@ -45,7 +45,7 @@ GitHub routines show an author filter when creating or editing issue, pull-reque
 and comment triggers. **Repository members (default)** admits `OWNER`, `MEMBER`
 and `COLLABORATOR`; **Members and contributors** also admits `CONTRIBUTOR`.
 **Anyone** includes first-time contributors and other reporters. These are GitHub
-author associations, not AgenticOS organization roles. Bot senders and an explicitly
+author associations, not Inerwork organization roles. Bot senders and an explicitly
 excluded connected login remain blocked under every option. The author filter does
 not apply to pushes, workflow runs or releases. Existing routines keep their policy;
 a configuration with no `authors` still means `members`.
@@ -94,7 +94,7 @@ Routine runs retain the MCP accounts and tool aliases admitted for that executio
 
 A parked routine without this admission state cannot continue managed-account MCP calls. Start a new run after reviewing its access. Ordinary interactive agent defaults and explicit approval policies are unchanged; a routine's setting for each account's tools belongs to the same [access review](#routine-access).
 
-The built-in AgenticOS platform MCP server requires **Run as me**, including when a published delegate binds it. Without a person-backed identity, the access review and routine creation refuse this configuration with an explicit explanation. Turn on Run as me or remove the platform binding from the agent and its delegates. The platform never borrows the creator’s identity automatically.
+The built-in Inerwork platform MCP server requires **Run as me**, including when a published delegate binds it. Without a person-backed identity, the access review and routine creation refuse this configuration with an explicit explanation. Turn on Run as me or remove the platform binding from the agent and its delegates. The platform never borrows the creator’s identity automatically.
 
 Routine history also lists blocked or failed attempts that ended before an agent run existed. Each shows its time, stage and a repair direction. They incur no model charges and never contain prompts, provider errors or credentials. Records remain until their routine or organization is deleted. Notification delivery failure does not remove this history. The fire-trigger worker job records a separate blocked or failed outcome; completing the queue job does not imply an agent ran successfully.
 
@@ -623,7 +623,7 @@ heartbeat recorded, unlike a text run, whose spend dies with its process.
 ### Proactive work { #proactive-work }
 
 The runs that prepare nightly suggestions are recorded under the organization's published
-**AgenticOS** starter agent (`agenticos` slug), so each has a row, a cost and a trace. The
+**Inerwork** starter agent (`agenticos` slug), so each has a row, a cost and a trace. The
 starter does not run and does not choose the model: every such run carries the
 [system role](#system-agents) that did the work. Choose the model and the limits in
 **Organization → AI & services**, on the card **Daily briefing & suggestions**.
@@ -838,7 +838,7 @@ send, the claim clears retry permission; a crash on that attempt cannot replay
 it. The old handoff token is retired on deferral. Other chat failures remain
 terminal. E-mail and push keep their existing retry rules.
 
-Slack notifications use bounded plain-text blocks and an **Open in AgenticOS**
+Slack notifications use bounded plain-text blocks and an **Open in Inerwork**
 button leading to the same authorized case in the console. Names and summaries
 cannot create mentions or automatic previews. A degraded approval notice keeps
 only its waiting fact and has no decision link. Delivery records platform
@@ -902,7 +902,7 @@ the agent's own approvals included.
 
 **Delegate agents** is one more row, for the delegates as a whole: their tools that
 change something ask unless it is **Run freely**, which needs the same permission and
-organization setting. Delegates are not configured tool by tool. Writes to AgenticOS
+organization setting. Delegates are not configured tool by tool. Writes to Inerwork
 Virtual Tables run within their live table and operation grants; an explicit agent
 approval policy still applies to them. Code mode remains disabled for routine runs.
 
@@ -1042,7 +1042,7 @@ spend and its recent executions.
 
 The nightly look reads the person's profile memory, their memory with the starter agent and older notes. One explicit request for automation, or the same request in two separate weeks, is enough to propose a routine. Every proposal quotes its source and is checked against earlier proposals and existing routines. Memory maintenance compares against current claims in the source scope and requires a quote from a user turn before recording a claim. It reads a person's message as the input [guardrail](reference/capabilities.md#guardrails) of the agent it was sent to left it, and skips a message which that guardrail refused.
 
-Memory maintenance does not require the AgenticOS starter. Its run retains the originating agent as a storage reference and is accounted as `memory_maintenance`; only platform extraction instructions and the role-selected model execute. Removing or unpublishing the starter does not disable extraction for other published agents.
+Memory maintenance does not require the Inerwork starter. Its run retains the originating agent as a storage reference and is accounted as `memory_maintenance`; only platform extraction instructions and the role-selected model execute. Removing or unpublishing the starter does not disable extraction for other published agents.
 
 A role is disabled, not deleted. **Memory maintenance** needs an explicitly chosen
 model and respects its monthly budget and the organization's cap. It reads completed
@@ -1199,7 +1199,7 @@ Two aggregates take the other side, and both are asked about one agent:
 | `?group_by=version` — the version-compare card | **included.** A specialist that only ever executes as a delegate would otherwise have nothing to compare across its versions. `include_delegations=false` leaves them out, for the strip above a list that does                                                               |
 
 That card never names an agent in `agents_on_duty` as idle: somebody's active watch runs
-on it, or it is **AgenticOS**, which the platform records its own work under.
+on it, or it is **Inerwork**, which the platform records its own work under.
 
 The invariant that survives either way: the outcomes donut's segments still sum
 to `total_runs`, and its `awaiting_approval` segment still counts the same
@@ -1850,7 +1850,7 @@ server, say: it is refused inside the run, in the same words, rather than leavin
 the run parked. A call the system finishes later, such as an export a job reports
 back on, still waits for it. A routine's reviewed grant still runs what it names; a call that
 always asks is refused. Agents made from a template or with **New agent**,
-AgenticOS included, start with `continue`; the Builder's **Wait for approval when
+Inerwork included, start with `continue`; the Builder's **Wait for approval when
 nobody is following** switch changes it. Chats, channels, the API and workflow
 steps always wait.
 
@@ -2185,7 +2185,7 @@ to a person. The client asks its person before every `decide_approval`.
 
 ### One approval for a plan { #plan-approval }
 
-When a request needs several platform writes, the AgenticOS agent first shows
+When a request needs several platform writes, the Inerwork agent first shows
 the plan with `propose_plan`: each object, whether it is new, changed, reused or
 removed, the tool and exact arguments of each write, and what it costs to run
 each week. The call changes nothing and always asks.
@@ -3143,7 +3143,7 @@ presets together. A trigger decides _when_ a routine runs; a monitoring preset
 restricts _what_ it can do. Use one routine for a responsibility, rather than
 creating a watch and a scheduled agent for the same mailbox.
 
-Inbox findings are published only through the AgenticOS MCP tool `publish_inbox_finding`. Every routine and monitor receives this reporting tool automatically, even without a platform binding. An implicit reporting credential has no general platform scopes: it is bound to one live run and can publish only to that routine's owner. It cannot choose another recipient, read personal Inbox data or administer the organization. Membership, source consent, pause and expiry are checked on every publication. Monitors must successfully read their source first; unresolved read failures prevent reporting. Urgency respects the monitor owner's setting.
+Inbox findings are published only through the Inerwork MCP tool `publish_inbox_finding`. Every routine and monitor receives this reporting tool automatically, even without a platform binding. An implicit reporting credential has no general platform scopes: it is bound to one live run and can publish only to that routine's owner. It cannot choose another recipient, read personal Inbox data or administer the organization. Membership, source consent, pause and expiry are checked on every publication. Monitors must successfully read their source first; unresolved read failures prevent reporting. Urgency respects the monitor owner's setting.
 
 The agent supplies stable item and revision IDs, useful context and any requested complete draft. An unchanged revision stays quiet; a new revision updates the same working conversation and reopens the case, while muted items remain muted. A run can publish up to eight findings. Final answers are retained in the log or explicitly selected chat destination; they are never parsed into Inbox cards. The legacy `result_mode` field remains readable, but no longer selects automatic structured delivery. For no-change checks, publish nothing unless an every-check monitor was requested.
 

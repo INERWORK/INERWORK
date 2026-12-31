@@ -5,11 +5,13 @@ import { ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { CONTROL_FOCUS, SECONDARY_CONTROL } from "@/components/ui/control-styles";
+import { DOCS_URL } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 export type MattermostSetup = "manual" | "plugin";
 
-export const MATTERMOST_PLUGIN_URL = "https://github.com/vstorm-co/agenticos-mattermost";
+/** The guide names the plugin and where its bundle comes from. */
+export const MATTERMOST_PLUGIN_URL = `${DOCS_URL}/channels/#mattermost`;
 
 export function MattermostSetupChoice({
   value,

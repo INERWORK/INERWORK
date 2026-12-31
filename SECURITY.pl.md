@@ -1,4 +1,4 @@
-<!-- source_sha: 05c8f5741f87 -->
+<!-- source_sha: 1f42648a4d99 -->
 
 # Bezpieczeństwo
 
@@ -10,7 +10,7 @@
 
 ## Zgłaszanie podatności
 
-Zgłaszaj podatności przez [prywatne security advisory](https://github.com/vstorm-co/agenticos/security/advisories/new). Nie publikuj szczegółów exploita w publicznym issue. Dołącz:
+Zgłaszaj podatności przez [prywatne security advisory](https://github.com/Forks-inc/agenticos/security/advisories/new). Nie publikuj szczegółów exploita w publicznym issue. Dołącz:
 
 - Wersję / commit, którego to dotyczy
 - Kroki do odtworzenia
@@ -25,7 +25,7 @@ Celujemy w potwierdzenie w ciągu 48h i wypuszczenie poprawki w ciągu 7 dni dla
 Model zagrożeń, opis przepływu danych (co opuszcza wdrożenie i do kogo), co jest
 gdzie szyfrowane oraz macierz kontroli — każda kontrola zmapowana na mechanizm,
 który ją realizuje, i na test, który trzyma ją w mocy — żyją w jednej kopii na
-stronie [Bezpieczeństwo](https://vstorm-co.github.io/agenticos/pl/security/)
+stronie [Bezpieczeństwo](https://inerwork-docs.vercel.app/pl/security/)
 (`docs/security.md`). Ten plik zostawia tylko dwie rzeczy, po które sięga się do
 `SECURITY.md` w repozytorium: jak zgłosić podatność, powyżej, i produkcyjną listę
 kontrolną hardeningu, poniżej. Gdzie leżą dane osobowe i co obejmuje usunięcie,

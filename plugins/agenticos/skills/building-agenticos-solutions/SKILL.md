@@ -1,6 +1,6 @@
 ---
 name: building-agenticos-solutions
-description: Builds a complete AgenticOS solution from the user's own business case or a reusable resource bundle. Use for support, repository operations, onboarding and other requests combining agents, knowledge, skills, workflows, tables or test datasets.
+description: Builds a complete Inerwork solution from the user's own business case or a reusable resource bundle. Use for support, repository operations, onboarding and other requests combining agents, knowledge, skills, workflows, tables or test datasets.
 ---
 
 # Build the user's outcome

@@ -61,7 +61,7 @@ def parse_document(text: str) -> ResourceBundle:
         return agent_snapshot(AgentSpec.model_validate(data))
     except ValidationError as exc:
         raise BadRequestError(
-            message="The file does not match the AgenticOS configuration format",
+            message="The file does not match the Inerwork configuration format",
             details={
                 "fields": field_problems(
                     exc.errors(include_input=False, include_url=False), root="file"

@@ -1,5 +1,5 @@
 ---
-source_sha: "3ff259f55dd7"
+source_sha: "b6e4c0dfbf31"
 ---
 
 # Die HTTP-API { #the-http-api }
@@ -375,7 +375,7 @@ bleiben der Sitzung vorbehalten.
 `POST /api/v1/agents` legt einen Agent aus dem Spec im Body an und lässt ein
 leeres Feld leer. Mit `"from_starter": true` füllt es, was der Spec auslässt -
 die Instruktionen, Skills, die eigenen Tools der Plattform und das Budget - aus
-dem AgenticOS-Starter-Agent, wie es **Neuer Agent** (New agent) in der Konsole tut.
+dem Inerwork-Starter-Agent, wie es **Neuer Agent** (New agent) in der Konsole tut.
 
 **Ein Run setzt eine Unterhaltung fort.** Ein Aufruf ohne `conversation_id`
 öffnet eine neue Unterhaltung für den Aussteller des Schlüssels und gibt ihre Id

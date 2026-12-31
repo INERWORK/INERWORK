@@ -23,7 +23,7 @@ vi.mock("@/hooks/use-agents", () => ({
       ? [
           {
             id: "real-agent",
-            name: "AgenticOS",
+            name: "Inerwork",
             slug: "agenticos",
             status: "published",
             is_starter: false,
@@ -33,13 +33,13 @@ vi.mock("@/hooks/use-agents", () => ({
         ? [
             {
               id: "real-agent",
-              name: "Renamed AgenticOS",
+              name: "Renamed Inerwork",
               slug: "agenticos",
               is_starter: true,
               can_edit: env.canEdit,
             },
           ]
-        : [{ id: "fake", name: "AgenticOS", slug: "impostor", is_starter: false }],
+        : [{ id: "fake", name: "Inerwork", slug: "impostor", is_starter: false }],
     error: env.error,
     isLoading: env.loading,
     refetch: env.retry,
@@ -84,7 +84,7 @@ vi.mock("@/components/agents/model-profile-picker", () => ({
 const data: Onboarding = {
   organization_id: "org",
   organization_name: "Workspace",
-  agents: [{ id: "real-agent", name: "Renamed AgenticOS" }],
+  agents: [{ id: "real-agent", name: "Renamed Inerwork" }],
   setup_agent: null,
   can_prepare: false,
   can_configure_model: false,
@@ -114,8 +114,8 @@ beforeEach(() => {
 });
 it("opens the real renamed starter, and a switched-on Architect in its own chat", async () => {
   render(<StartLaunch data={data} />);
-  expect(screen.getByRole("heading", { name: "Renamed AgenticOS" })).toBeVisible();
-  expect(screen.getByRole("link", { name: /Start with AgenticOS/ })).toHaveAttribute(
+  expect(screen.getByRole("heading", { name: "Renamed Inerwork" })).toBeVisible();
+  expect(screen.getByRole("link", { name: /Start with Inerwork/ })).toHaveAttribute(
     "href",
     "/chat?with=real-agent",
   );
@@ -145,11 +145,11 @@ it("offers the server-authorized starter setup chat before publication", () => {
         ...data,
         agents: [],
         can_prepare: true,
-        setup_agent: { id: "real-agent", name: "AgenticOS" },
+        setup_agent: { id: "real-agent", name: "Inerwork" },
       }}
     />,
   );
-  expect(screen.getByRole("link", { name: /Set up AgenticOS/ })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: /Set up Inerwork/ })).toHaveAttribute(
     "href",
     "/chat?with=real-agent",
   );
@@ -157,10 +157,10 @@ it("offers the server-authorized starter setup chat before publication", () => {
 it("offers no setup to someone who may not publish the starter", () => {
   render(
     <StartLaunch
-      data={{ ...data, agents: [], setup_agent: { id: "real-agent", name: "AgenticOS" } }}
+      data={{ ...data, agents: [], setup_agent: { id: "real-agent", name: "Inerwork" } }}
     />,
   );
-  expect(screen.queryByRole("link", { name: /Set up AgenticOS/ })).not.toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: /Set up Inerwork/ })).not.toBeInTheDocument();
   expect(screen.getByText(/not made this agent available/)).toBeVisible();
 });
 it("reports failed reads explicitly and lets the user retry", async () => {
@@ -186,7 +186,7 @@ it("offers configuration only to an authorized Architect editor", () => {
 it("recognizes a published legacy starter only when the server allows it to run", () => {
   env.legacy = true;
   render(<StartLaunch data={data} />);
-  expect(screen.getByRole("link", { name: /Start with AgenticOS/ })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: /Start with Inerwork/ })).toHaveAttribute(
     "href",
     "/chat?with=real-agent",
   );
@@ -208,15 +208,15 @@ it("lets an authorized owner explicitly prepare a missing starter with a shared 
 
 it("keeps unavailable-starter configuration behind its resource edit grant", () => {
   const { rerender } = render(<StartLaunch data={{ ...data, agents: [] }} />);
-  expect(screen.queryByRole("link", { name: "Configure AgenticOS" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "Configure Inerwork" })).not.toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Connect a model" })).not.toBeInTheDocument();
   env.canEdit = true;
   rerender(<StartLaunch data={{ ...data, agents: [] }} />);
-  expect(screen.getByRole("link", { name: "Configure AgenticOS" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "Configure Inerwork" })).toHaveAttribute(
     "href",
     "/agents/real-agent",
   );
   expect(
-    screen.queryByRole("link", { name: /Start with AgenticOS|Set up AgenticOS/ }),
+    screen.queryByRole("link", { name: /Start with Inerwork|Set up Inerwork/ }),
   ).not.toBeInTheDocument();
 });

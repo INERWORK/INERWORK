@@ -4952,8 +4952,8 @@ class TestWhatANewAgentOpensWith:
 
     An agent with no instructions still answers - as whatever the underlying model
     is by default, which is a different product on every provider and changes when
-    the model is upgraded. So a new one opens with AgenticOS's prompt, and one made
-    with the console's New agent uses the common settings from AgenticOS.
+    the model is upgraded. So a new one opens with Inerwork's prompt, and one made
+    with the console's New agent uses the common settings from Inerwork.
     """
 
     @staticmethod
@@ -5797,7 +5797,7 @@ class TestAgentTemplates:
         pages without the skill written to style them.
         """
         template = MagicMock()
-        template.key, template.name = "general/agenticos", "AgenticOS"
+        template.key, template.name = "general/agenticos", "Inerwork"
         template.description, template.instructions = "d", "You work..."
         template.capabilities = ({"id": "artifacts"},)
         template.skills = ("artifact-pages",)
@@ -5835,7 +5835,7 @@ class TestAgentTemplates:
         """A bundled copy its owner made private would otherwise be bound, reported
         as installed, and refused at publish as a skill that does not exist."""
         template = MagicMock()
-        template.key, template.name = "general/agenticos", "AgenticOS"
+        template.key, template.name = "general/agenticos", "Inerwork"
         template.description, template.instructions = "d", "You work..."
         template.capabilities = ({"id": "artifacts"},)
         template.skills = ("artifact-pages",)
@@ -5864,11 +5864,11 @@ class TestAgentTemplates:
 
     @pytest.mark.anyio
     async def test_an_agent_installed_from_a_template_wears_its_mark_and_starters(self, tmp_path):
-        """AgenticOS installs with the product's logo, as the Architect does (#2301)."""
+        """Inerwork installs with the product's logo, as the Architect does (#2301)."""
         avatar = tmp_path / "avatar.png"
         avatar.write_bytes(b"\x89PNG mark")
         template = MagicMock()
-        template.key, template.name = "general/agenticos", "AgenticOS"
+        template.key, template.name = "general/agenticos", "Inerwork"
         template.description, template.instructions = "d", "You work..."
         template.capabilities, template.skills = (), ()
         template.mcp, template.attach, template.budget_usd = (), (), None
@@ -5900,7 +5900,7 @@ class TestAgentTemplates:
         """A renamed deployment's general assistant is not introduced as the product."""
         branding.return_value = MagicMock(app_name="Acme AI")
         template = MagicMock()
-        template.key, template.name = "general/agenticos", "AgenticOS"
+        template.key, template.name = "general/agenticos", "Inerwork"
         template.description, template.instructions = "d", "You work..."
         template.capabilities, template.skills = (), ()
         template.mcp, template.attach, template.budget_usd = (), (), None
@@ -5955,7 +5955,7 @@ class TestAgentTemplates:
         industry = MagicMock()
         industry.id = "general"
         starter = MagicMock()
-        starter.key, starter.name, starter.description = "general/agenticos", "AgenticOS", "d"
+        starter.key, starter.name, starter.description = "general/agenticos", "Inerwork", "d"
         starter.capabilities, starter.skills, starter.mcp, starter.attach = (), (), (), ()
         starter.budget_usd, starter.avatar = None, None
         industry.templates = [starter]

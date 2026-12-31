@@ -56,7 +56,7 @@ new model, without touching a single agent.
 !!! tip "Or start from a template"
 
     **Agents → Agent templates** ships twenty-nine ready-made agents: twenty-eight
-    grouped by industry, and **AgenticOS** under *General purpose* - an agent for
+    grouped by industry, and **Inerwork** under *General purpose* - an agent for
     any task that works in a workspace, plans, delegates to specialists and
     researches the web. Each arrives with its instructions written, its
     capabilities switched on and the skills it needs installed alongside it.
@@ -298,7 +298,7 @@ Four things people go looking for and do not find on their own:
 - **Share it like a document** - **Share** in the Builder's header adds a person
   or a group and sets who else finds it. See [Permissions](permissions.md).
 
-**AgenticOS**, in **Chat**, answers the same questions and links to the
+**Inerwork**, in **Chat**, answers the same questions and links to the
 control.
 
 ## Next

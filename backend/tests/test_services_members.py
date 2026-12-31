@@ -771,7 +771,7 @@ class TestInvitationService:
             ),
             patch(
                 "app.services.invitation.DeploymentSettingsService.effective_app_name",
-                new=AsyncMock(return_value="AgenticOS"),
+                new=AsyncMock(return_value="Inerwork"),
             ),
             patch(
                 "app.services.invitation.get_email_service",

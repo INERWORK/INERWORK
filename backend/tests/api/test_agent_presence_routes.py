@@ -36,7 +36,7 @@ def service() -> Iterator[MagicMock]:
             items=[
                 AgentPresence(
                     agent_id=AGENT,
-                    name="AgenticOS",
+                    name="Inerwork",
                     slug="agenticos",
                     has_avatar=False,
                     pinned=True,

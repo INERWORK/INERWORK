@@ -34,11 +34,10 @@ afterwards: a model profile naming a provider, a collection choosing a parser or
 remote embedding provider (which then receives the document chunks), a search
 method on a spec, a Logfire token, an MCP server, a channel bot. Remove the row and the hop is gone.
 
-One report is on by default and carries no content: [deployment
-diagnostics](#deployment-diagnostics) send installation health, coarse usage
-counts, counts of failed runs, jobs and ingestions by closed category, and a
-pseudonymous activity signal to a collector. A deployment that wants **no
-outbound contact at all** sets `DIAGNOSTICS_ENABLED=false`.
+One report exists, is off by default and carries no content: [deployment
+diagnostics](#deployment-diagnostics). An operator who switches it on and names a
+collector sends it installation health, coarse usage counts, counts of failed
+runs, jobs and ingestions by closed category, and a pseudonymous activity signal.
 
 So a deployment that wants **no third party in the chain** configures itself
 that way and the software cooperates:
@@ -72,8 +71,8 @@ with a **Vault key** column that says whether each one sends a credential.
 | Party | Role | What that means here |
 | --- | --- | --- |
 | The organization deploying it (a city, a company) | **Controller** | Decides purposes, retention, which providers an agent may reach, and signs the agreements with them |
-| Vstorm, as the software's author | **Neither**, for a self-hosted deployment | The code runs on your infrastructure. Vstorm never sees your prompts, conversations or documents. While the default collector is in use, which Vstorm operates, it receives [deployment diagnostics](#deployment-diagnostics); with `DIAGNOSTICS_ENABLED=false` or your own collector it receives none |
-| Vstorm, if it operates the deployment for you | **Processor** | A data processing agreement is a contract between us, not a setting. It has to exist before the first agent is published |
+| The Inerwork project, as the software's author | **Neither**, for a self-hosted deployment | The code runs on your infrastructure. It never sees your prompts, conversations or documents. It receives no [deployment diagnostics](#deployment-diagnostics): they are off by default and go only to a collector you name |
+| Inerwork, if it operates the deployment for you | **Processor** | A data processing agreement is a contract between us, not a setting. It has to exist before the first agent is published |
 | A model, embedding, parsing, search or observability provider | **Sub-processor**, chosen by configuration | The platform records _which_ provider and _which_ endpoint each agent uses. Their location, retention and training terms are theirs, and are verified per deployment |
 
 The platform trains and fine-tunes nothing. It sends prompts, documents and
@@ -229,8 +228,7 @@ among the files with no row.
 
 ## What leaves the deployment
 
-Nothing leaves unless a row or a setting names a destination, with one exception:
-[deployment diagnostics](#deployment-diagnostics) are on by default. This is the
+Nothing leaves unless a row or a setting names a destination. This is the
 complete list of destinations, with the configuration that decides each.
 
 The phone app also asks each person to agree before their messages go to the
@@ -241,7 +239,7 @@ ask: the deployment's own terms with its members cover them.
 
 | Destination | What is sent | Decided by | Location and terms |
 | --- | --- | --- | --- |
-| The diagnostics collector | Installation health, coarse usage counts, counts of failed runs, jobs and ingestions by closed category, and a pseudonymous activity signal sent by each browser or app; no prompts, conversations, file names, account names, email addresses or provider keys | `DIAGNOSTICS_ENABLED` (default `true`) and `DIAGNOSTICS_COLLECTOR_URL` | `https://analytics-agenticos.testapp.ovh` by default; [what is sent](configuration.md#diagnostics) |
+| The diagnostics collector | Installation health, coarse usage counts, counts of failed runs, jobs and ingestions by closed category, and a pseudonymous activity signal sent by each browser or app; no prompts, conversations, file names, account names, email addresses or provider keys | `DIAGNOSTICS_ENABLED` (default `false`) and `DIAGNOSTICS_COLLECTOR_URL` | None by default; [what is sent](configuration.md#diagnostics) |
 | The chat model | The conversation so far, attachments pasted or described - a credential typed or pasted into either is sent as typed unless the agent's guardrail clears secrets from the question ([guardrails](reference/capabilities.md#guardrails)) -, retrieved chunks, tool results. The [proactive work](governance.md#proactive-work) sends more, at night and again soon after a change such as a finished chat turn. It sends a person's chats, back to the first message or to the last time their memory was erased: their own, those of the projects they can see and the channel threads they take part in, archived ones too, with the agents' answers and the words of everybody who wrote there. It also sends the person's profile, notes, tasks and Inbox items, the routines they can see, with their prompts, the names and descriptions of the projects, agents and tables they can see, the names of connected services and used tools, and on how many days the person was active. Of prompts and of tasks given to an agent, only the text that passed the agent's input guardrail is sent, redacted the way it redacts it. A chat message from before version 1.74.0 is sent as it is stored if its run is deleted or the chat is a fork. With [`member_assertion`](models.md#member-assertions) on an `openai_compatible` profile, every request also names its member in a signed header: their platform id, or their OIDC subject with its issuer, the organization's and the run's ids and, where the profile sets `include_email`, their verified email address | A [model profile](models.md#a-model-profile): `provider`, `model`, `base_url` and a sealed key. Twenty-seven providers; `ollama` and `litellm` are keyless and reached at an endpoint you host, and `openai`, `anthropic`, `google`, `huggingface` and others accept a `base_url`, so an EU endpoint or a gateway is a field, not a fork. An `openai` or `azure` profile on the Responses API sends `store: false`, so the provider keeps no stored, retrievable response unless the profile sets `openai_store`; OpenAI's abuse-monitoring retention still applies unless the account has zero data retention | The provider's. Verify per profile |
 | The case generator's model | The tested agent's instructions, skill excerpts and tool descriptions; passages of its knowledge-base documents; the questions people asked it, with the comment left on a rated-down answer. Credentials are redacted from the passages and questions before they are sent | The generation model configured on the dataset, only when a person with `datasets:edit` starts a generation. Conversation sources additionally require `runs:view`. | The provider's. Verify per profile |
 | The key extractor's model | A case's whole saved reference answer, which may have been copied from a person's conversation | The generation model configured on the dataset, only when a person with `datasets:edit` who may read the case's text asks for its keys | The provider's. Verify per profile |
@@ -386,7 +384,7 @@ one.
 
 ### Traces
 
-Agent spans carry the agent name. In full traces, `user.id` identifies the member behind a run by UUID, including on delegated calls. Anonymous runs, runs acting as the agent and runs with `content: none` omit that attribute. AgenticOS ignores incoming trace context and keeps baggage out of outgoing HTTP headers.
+Agent spans carry the agent name. In full traces, `user.id` identifies the member behind a run by UUID, including on delegated calls. Anonymous runs, runs acting as the agent and runs with `content: none` omit that attribute. Inerwork ignores incoming trace context and keeps baggage out of outgoing HTTP headers.
 
 `instrument_pydantic_ai()` runs with the library's default, so a span holds the
 user's message, the model's answer and every tool argument and result. With
@@ -482,7 +480,7 @@ ask for, distinct from the technical capability that makes it possible.
 - **A training exclusion per provider**: the account setting or contract term
   under which API data is not used for training. The platform's own position
   is one sentence - it trains nothing - and the rest is theirs.
-- **A processing agreement with Vstorm**, only if Vstorm operates the
+- **A processing agreement with Inerwork**, only if Inerwork operates the
   deployment.
 - **A retention schedule** for conversations, files, memory, documents, runs
   and audit, and the backup expiry beside it. Until
@@ -622,15 +620,13 @@ what this page can give it. The rest is the deployment's.
 The collector receives installation health, coarse usage buckets, grouped failure
 counts (a component, a closed error code and a count, never exception text) and
 pseudonymous foreground presence, which each signed-in browser or app sends to it
-directly. Reporting is enabled by default, including upgrades with
-older `.env` files, and the default collector is a remote address,
-`https://analytics-agenticos.testapp.ovh`. See [diagnostic configuration](configuration.md#diagnostics)
-for the exact fields, retention, how to point it at your own collector, and how to
-turn it off with `DIAGNOSTICS_ENABLED=false`.
+directly. Reporting is off by default and no collector is built in. See [diagnostic
+configuration](configuration.md#diagnostics) for the exact fields, retention and how
+to turn it on for a collector you run.
 
 ## iMessage bridge data { #imessage-bridge-data }
 
-The optional iMessage channel sends message text and explicitly attached files through the organization's configured BlueBubbles Mac and Apple Messages. The Mac and its Apple account are additional places where copies can remain. AgenticOS stores linked addresses, channel conversations, runs and uploads under the existing channel retention and erasure rules; deleting them here does not delete copies on the Mac or in Messages. Private notifications require an explicit route; group conversations never inherit private profile memory.
+The optional iMessage channel sends message text and explicitly attached files through the organization's configured BlueBubbles Mac and Apple Messages. The Mac and its Apple account are additional places where copies can remain. Inerwork stores linked addresses, channel conversations, runs and uploads under the existing channel retention and erasure rules; deleting them here does not delete copies on the Mac or in Messages. Private notifications require an explicit route; group conversations never inherit private profile memory.
 
 The server password and a separate callback credential are vault-sealed. The HTTP client keeps its password out of client-visible request URLs; the bridge itself still receives its required query credential, so its operator must protect its own logs and network.
 

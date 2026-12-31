@@ -20,7 +20,7 @@ These are starting points, not a required uniform. Define semantic tokens for ba
 - A playful activity: a warm or dark ground with high-contrast cyan, coral or yellow; oversized titles and original illustrations, with predictable controls.
 - A visual story: an image-led opening when a real/admitted image helps, a strong reading path and fewer competing elements. Generate raster illustrations through the available image tool; keep labels and numerical data as text/SVG.
 
-Use available system fonts or the runtime's local assets. A font name in CSS does not install that font. Keep a readable fallback and do not request remote fonts/CDNs. Light and dark versions need actual checking, not an automatic invert filter. Do not impose a new visual identity on the AgenticOS console itself.
+Use available system fonts or the runtime's local assets. A font name in CSS does not install that font. Keep a readable fallback and do not request remote fonts/CDNs. Light and dark versions need actual checking, not an automatic invert filter. Do not impose a new visual identity on the Inerwork console itself.
 
 ## Build a presentation as a sequence of compositions
 

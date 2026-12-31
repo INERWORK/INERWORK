@@ -1,23 +1,23 @@
 ---
-source_sha: "6a1550e4df44"
-title: "AgenticOS vs Claude Code"
-seo_title: "AgenticOS vs Claude Code: agents de empresa o de código"
-description: "Claude Code es un agent de código para desarrolladores. AgenticOS es una plataforma open source de agents de IA para empresas. Diferencias y cómo usar ambos."
+source_sha: "3643f6e4b5bc"
+title: "Inerwork vs Claude Code"
+seo_title: "Inerwork vs Claude Code: agents de empresa o de código"
+description: "Claude Code es un agent de código para desarrolladores. Inerwork es una plataforma open source de agents de IA para empresas. Diferencias y cómo usar ambos."
 ---
 
-# AgenticOS vs Claude Code { #agenticos-vs-claude-code }
+# Inerwork vs Claude Code { #inerwork-vs-claude-code }
 
-Claude Code es la herramienta de programación agéntica de Anthropic. Lee un repositorio, edita archivos, ejecuta comandos y trabaja en el terminal, el IDE, el escritorio, la web y CI. Está pensado para desarrolladores que trabajan con código. AgenticOS está pensado para los agents que usan todos los demás: un agent de políticas de RR. HH., un widget de soporte, un bot de Slack para ventas. Los equipos de negocio los configuran en un navegador, y la plataforma los gobierna.
+Claude Code es la herramienta de programación agéntica de Anthropic. Lee un repositorio, edita archivos, ejecuta comandos y trabaja en el terminal, el IDE, el escritorio, la web y CI. Está pensado para desarrolladores que trabajan con código. Inerwork está pensado para los agents que usan todos los demás: un agent de políticas de RR. HH., un widget de soporte, un bot de Slack para ventas. Los equipos de negocio los configuran en un navegador, y la plataforma los gobierna.
 
-La mayoría de los equipos de ingeniería querrán ambos. Claude Code escribe y revisa código. AgenticOS publica, gobierna y mide el consumo de los agents que ese código hace posibles.
+La mayoría de los equipos de ingeniería querrán ambos. Claude Code escribe y revisa código. Inerwork publica, gobierna y mide el consumo de los agents que ese código hace posibles.
 
-Mantenido por el equipo de AgenticOS. Fuentes revisadas el 21 de octubre de 2026. Versión de referencia de AgenticOS: v1.10.0. Alcance de Claude Code: la documentación de Anthropic en code.claude.com, sus páginas de precios y el repositorio público; no un despliegue empresarial probado.
+Mantenido por el equipo de Inerwork. Fuentes revisadas el 21 de octubre de 2026. Versión de referencia de Inerwork: v1.10.0. Alcance de Claude Code: la documentación de Anthropic en code.claude.com, sus páginas de precios y el repositorio público; no un despliegue empresarial probado.
 
-Las funciones de AgenticOS se actualizaron el 27 de noviembre de 2026 con v1.95.0. La fecha de revisión del proveedor indicada arriba no cambia; esto no es una nueva auditoría de precios.
+Las funciones de Inerwork se actualizaron el 27 de noviembre de 2026 con v1.95.0. La fecha de revisión del proveedor indicada arriba no cambia; esto no es una nueva auditoría de precios.
 
 ## De un vistazo { #at-a-glance }
 
-| Área | Claude Code | AgenticOS |
+| Área | Claude Code | Inerwork |
 | --- | --- | --- |
 | Para quién es | Desarrolladores de software | Equipos de negocio que configuran agents, y los ingenieros que los amplían |
 | Sobre qué trabaja | Un repositorio de código y una shell | Documentos, herramientas y sistemas de la empresa, mediante capabilities y MCP |
@@ -29,25 +29,25 @@ Las funciones de AgenticOS se actualizaron el 27 de noviembre de 2026 con v1.95.
 | Control del gasto | Asignación del plan, créditos de uso con límites de gasto o facturación de API; `--max-budget-usd` por ejecución en modo print | Un budget mensual por agent y por organización |
 | Precios | Incluido en Pro, Max, Team y Enterprise; Anthropic cita $150–250 por desarrollador al mes con facturación de API | Sin cuota de licencia; uso de modelos e infraestructura |
 
-## Dónde llega más lejos AgenticOS { #where-agenticos-goes-further }
+## Dónde llega más lejos Inerwork { #where-inerwork-goes-further }
 
 ### Un agent para personas que nunca abren un terminal { #an-agent-for-people-who-never-open-a-terminal }
 
-Claude Code no tiene un builder para usuarios de negocio ni un flujo de publicación para quienes no son desarrolladores. Su función Channels, en research preview, envía eventos a la sesión abierta del propio desarrollador; no publica un agent para otras personas. En AgenticOS un responsable de negocio escribe las instrucciones, activa [capabilities](../reference/capabilities.md), vincula una colección de conocimiento y [publica una versión](../concepts.md#version). El mismo agent responde entonces en [el chat web, un widget, Slack, Microsoft Teams, Telegram, Mattermost, el correo electrónico, SMS y la API](../channels.md).
+Claude Code no tiene un builder para usuarios de negocio ni un flujo de publicación para quienes no son desarrolladores. Su función Channels, en research preview, envía eventos a la sesión abierta del propio desarrollador; no publica un agent para otras personas. En Inerwork un responsable de negocio escribe las instrucciones, activa [capabilities](../reference/capabilities.md), vincula una colección de conocimiento y [publica una versión](../concepts.md#version). El mismo agent responde entonces en [el chat web, un widget, Slack, Microsoft Teams, Telegram, Mattermost, el correo electrónico, SMS y la API](../channels.md).
 
 ### Una gobernanza que reside en el servidor { #governance-that-sits-on-the-server }
 
 Anthropic dice que la configuración gestionada por servidor de Claude Code es "un control del lado del cliente, no un límite de seguridad", y que un usuario que la apunta a otro provider la elude. Anthropic recomienda la distribución mediante MDM cuando se necesita una aplicación más estricta.
 
-En AgenticOS cada regla vive en el servidor: [permisos](../permissions.md), [budgets](../governance.md#enforcement-is-before-the-request), [aprobaciones](../governance.md#approvals) y el [registro de auditoría](../governance.md#audit). Un agent no puede alcanzar una capability desactivada, digan lo que digan sus instrucciones.
+En Inerwork cada regla vive en el servidor: [permisos](../permissions.md), [budgets](../governance.md#enforcement-is-before-the-request), [aprobaciones](../governance.md#approvals) y el [registro de auditoría](../governance.md#audit). Un agent no puede alcanzar una capability desactivada, digan lo que digan sus instrucciones.
 
 ### Muchos providers, un solo interruptor { #many-providers-one-switch }
 
-Claude Code ejecuta modelos Claude. AgenticOS permite que cada agent use el modelo que se ajusta a la tarea y al budget: un modelo de frontera para el análisis, uno más barato para el triaje, uno [local](../models.md#self-hosted) para datos sensibles. Un [perfil de modelo](../models.md#a-model-profile) mueve en un solo cambio a todos los agents que lo usan.
+Claude Code ejecuta modelos Claude. Inerwork permite que cada agent use el modelo que se ajusta a la tarea y al budget: un modelo de frontera para el análisis, uno más barato para el triaje, uno [local](../models.md#self-hosted) para datos sensibles. Un [perfil de modelo](../models.md#a-model-profile) mueve en un solo cambio a todos los agents que lo usan.
 
 ### Conocimiento de la empresa, no solo el repositorio { #company-knowledge-not-only-the-repository }
 
-El contexto de Claude Code procede del repositorio, los archivos CLAUDE.md, los skills y los servidores MCP. AgenticOS añade [colecciones de documentos](../file-processing.md#rag-document-ingestion) gestionadas con sincronización desde Drive, S3, SharePoint, sitios web y git, además de [skills](../skills.md) y [archivos de contexto](../context.md) compartidos entre agents.
+El contexto de Claude Code procede del repositorio, los archivos CLAUDE.md, los skills y los servidores MCP. Inerwork añade [colecciones de documentos](../file-processing.md#rag-document-ingestion) gestionadas con sincronización desde Drive, S3, SharePoint, sitios web y git, además de [skills](../skills.md) y [archivos de contexto](../context.md) compartidos entre agents.
 
 ## Cuándo Claude Code es la herramienta adecuada { #when-claude-code-is-the-right-tool }
 
@@ -57,37 +57,37 @@ El contexto de Claude Code procede del repositorio, los archivos CLAUDE.md, los 
 
 ## Úsalos juntos { #use-them-together }
 
-AgenticOS se amplía en Python tipado, y Claude Code lo escribe bien. Una [capability](../howto/add-capability.md) que Claude Code ayuda a un ingeniero a escribir, probar y revisar se convierte en un interruptor en el Builder de todos en cuanto se fusiona. El repositorio incluye skills de agent y reglas precisamente para este trabajo.
+Inerwork se amplía en Python tipado, y Claude Code lo escribe bien. Una [capability](../howto/add-capability.md) que Claude Code ayuda a un ingeniero a escribir, probar y revisar se convierte en un interruptor en el Builder de todos en cuanto se fusiona. El repositorio incluye skills de agent y reglas precisamente para este trabajo.
 
 Un spec también [se exporta como YAML](../features.md#exportable-into-your-own-repository), así que Claude Code puede revisar un cambio en un agent en una pull request como cualquier otro archivo.
 
-Los dos también se encuentran en tiempo de ejecución. Un agent con la capability [coding agent](../reference/capabilities.md#coding-agent) pasa el trabajo de software a Claude Code en su propio sandbox, y cada paso aparece en el chat en cuanto ocurre, así que un usuario de negocio puede pedir una página o un script sin abrir una terminal. En la otra dirección, [AgenticOS es un servidor MCP](../mcp.md#agenticos-as-an-mcp-server): Claude Code se conecta iniciando sesión y puede listar y ejecutar los agents de la empresa, leer sus runs y buscar en sus bases de conocimiento.
+Los dos también se encuentran en tiempo de ejecución. Un agent con la capability [coding agent](../reference/capabilities.md#coding-agent) pasa el trabajo de software a Claude Code en su propio sandbox, y cada paso aparece en el chat en cuanto ocurre, así que un usuario de negocio puede pedir una página o un script sin abrir una terminal. En la otra dirección, [Inerwork es un servidor MCP](../mcp.md#inerwork-as-an-mcp-server): Claude Code se conecta iniciando sesión y puede listar y ejecutar los agents de la empresa, leer sus runs y buscar en sus bases de conocimiento.
 
 ## Pruébalo con una tarea { #try-it-on-one-task }
 
-Da la misma tarea a ambos: responder una pregunta a partir del [manual común](../howto/first-document-agent.md). Después da la respuesta a un compañero de fuera de ingeniería. Con Claude Code, esa persona tiene que instalarlo e iniciar sesión. Con AgenticOS basta un enlace a una [página alojada](../channels.md#a-hosted-page) o una mención en Slack. Registra el resultado con el [método de comparación](comparison.md#a-shared-trial).
+Da la misma tarea a ambos: responder una pregunta a partir del [manual común](../howto/first-document-agent.md). Después da la respuesta a un compañero de fuera de ingeniería. Con Claude Code, esa persona tiene que instalarlo e iniciar sesión. Con Inerwork basta un enlace a una [página alojada](../channels.md#a-hosted-page) o una mención en Slack. Registra el resultado con el [método de comparación](comparison.md#a-shared-trial).
 
 ## Preguntas frecuentes { #frequently-asked-questions }
 
-### ¿AgenticOS es una alternativa a Claude Code? { #is-agenticos-an-alternative-to-claude-code }
+### ¿Inerwork es una alternativa a Claude Code? { #is-inerwork-an-alternative-to-claude-code }
 
-No, hacen trabajos distintos. Claude Code es un agent de programación para desarrolladores. AgenticOS es una plataforma para los agents que usa el resto de la empresa. Muchos equipos usan ambos, y un agent de AgenticOS puede pasarle trabajo de programación a Claude Code.
+No, hacen trabajos distintos. Claude Code es un agent de programación para desarrolladores. Inerwork es una plataforma para los agents que usa el resto de la empresa. Muchos equipos usan ambos, y un agent de Inerwork puede pasarle trabajo de programación a Claude Code.
 
-### ¿Claude Code puede ayudar a construir sobre AgenticOS? { #can-claude-code-help-build-on-agenticos }
+### ¿Claude Code puede ayudar a construir sobre Inerwork? { #can-claude-code-help-build-on-inerwork }
 
-Sí. AgenticOS se amplía en Python tipado, y una capability escrita con ayuda de Claude Code queda disponible en el Builder de todos en cuanto se fusiona. El repositorio incluye skills de agent y reglas para ese trabajo.
+Sí. Inerwork se amplía en Python tipado, y una capability escrita con ayuda de Claude Code queda disponible en el Builder de todos en cuanto se fusiona. El repositorio incluye skills de agent y reglas para ese trabajo.
 
-### ¿Los agents de AgenticOS pueden usar modelos Claude? { #can-agenticos-agents-use-claude-models }
+### ¿Los agents de Inerwork pueden usar modelos Claude? { #can-inerwork-agents-use-claude-models }
 
-Sí, a través de la API de Anthropic o Amazon Bedrock, dos de los 28 providers que admite AgenticOS.
+Sí, a través de la API de Anthropic o Amazon Bedrock, dos de los 28 providers que admite Inerwork.
 
 ### ¿Claude Code es de código abierto? { #is-claude-code-open-source }
 
-No. Su repositorio indica "All rights reserved", y su uso se rige por los Commercial Terms de Anthropic. AgenticOS es Apache-2.0.
+No. Su repositorio indica "All rights reserved", y su uso se rige por los Commercial Terms de Anthropic. Inerwork es Apache-2.0.
 
 ## Comparativas relacionadas { #related-comparisons }
 
-[AgenticOS vs OpenAI Codex](codex.md) · [AgenticOS vs OpenCode](opencode.md) · [AgenticOS vs Claude](claude-apps.md) · [Todas las comparativas](comparison.md)
+[Inerwork vs OpenAI Codex](codex.md) · [Inerwork vs OpenCode](opencode.md) · [Inerwork vs Claude](claude-apps.md) · [Todas las comparativas](comparison.md)
 
 ## Fuentes { #sources }
 

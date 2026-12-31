@@ -1,7 +1,7 @@
 # Local Compose updates
 
 The optional updater lets a deployment administrator prepare, schedule and apply
-published AgenticOS releases from **Administration → Deployment**. It runs on the
+published Inerwork releases from **Administration → Deployment**. It runs on the
 Docker host, outside the application checkout. Recreating the API container does
 not interrupt it. Nothing installs or updates automatically when this code lands.
 
@@ -9,7 +9,7 @@ not interrupt it. Nothing installs or updates automatically when this code lands
 
 Use a single Linux host with systemd, Python 3.12 or later at `/usr/bin/python3`,
 Docker Engine 24+ and Compose 2.24+. The host must have Git, access to GitHub/GHCR,
-a clean AgenticOS production checkout, a running `app`, `worker` and `db`, and
+a clean Inerwork production checkout, a running `app`, `worker` and `db`, and
 local media storage. Configure a working production backend and frontend first.
 The checkout's owner must be able to write its Git metadata. Keep the updater's
 program and configuration root-owned: the API must not be able to modify them.
@@ -37,7 +37,7 @@ when it was selected only through `make prod PROXY=traefik`. The proxy choice is
 persisted in the root-owned updater configuration.
 
 This copies the helper to `/opt/agenticos-updater`, installs its systemd unit and
-starts the helper. It does **not** restart or update AgenticOS. The default GID
+starts the helper. It does **not** restart or update Inerwork. The default GID
 matches the production API image; use the actual container group if customized.
 The installer refuses a `--proxy` that differs from `PROXY` in `backend/.env`,
 and the helper refuses to run if the two drift apart later (`proxy_mismatch`):
@@ -157,7 +157,7 @@ joins its services there. Deploy that step with `scripts/deploy.sh`.
 3. Under `### Upgrading` in the changelog, name the new version. Tell hosts with
    live project files to set `SANDBOXD_FILESYSTEM_EXPORT_IMAGE` to it before they
    prepare, and hosts with a remote sandbox host to upgrade that host first
-   ([Run sandboxes on another host](https://github.com/vstorm-co/agenticos/blob/main/docs/howto/remote-sandbox.md#upgrade-with-the-deployment)).
+   ([Run sandboxes on another host](https://github.com/Forks-inc/agenticos/blob/main/docs/howto/remote-sandbox.md#upgrade-with-the-deployment)).
 
 ### Returning to the previous sandboxd
 
@@ -185,7 +185,7 @@ directions:
   runtime with the same home mount, not the full desktop image.
 - A retained Browser profile came back with the cookies set under either version.
 - A session or Browser token issued before the service was recreated is refused
-  afterwards (401 for a session, 401 or 403 for Browser). AgenticOS keeps only
+  afterwards (401 for a session, 401 or 403 for Browser). Inerwork keeps only
   session ids and the connection's own token, so its sessions reattach; another
   client reattaches with the service token to get a new one.
 

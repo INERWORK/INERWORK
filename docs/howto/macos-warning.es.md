@@ -1,20 +1,20 @@
 ---
-source_sha: "91e0fa67de40"
+source_sha: "348b5bb3269a"
 ---
 
 # Por qué macOS muestra un aviso { #why-macos-shows-a-warning }
 
-Las versiones de AgenticOS para Mac están firmadas con el certificado Developer ID Application de VSTORM SP Z O O y notarizadas por Apple. Un DMG descargado de la [página de versiones](https://github.com/vstorm-co/agenticos/releases/latest) se abre sin el diálogo **Apple no ha podido verificar esta app**. Abrir la app no le concede acceso a la pantalla ni al micrófono.
+Una app de Mac se abre sin el diálogo **Apple no ha podido verificar esta app** solo si está firmada con un certificado Developer ID y notarizada por Apple. Las notas de cada [versión](https://github.com/Forks-inc/agenticos/releases/latest) indican si lo está. Abrir la app no le concede acceso a la pantalla ni al micrófono.
 
 ## Si el aviso sigue apareciendo { #if-the-warning-still-appears }
 
-Las versiones hasta la 1.117.0 usaban un certificado autofirmado y no estaban notarizadas. Si instalas una de ellas, mueve la app a Aplicaciones, intenta abrirla una vez y luego usa **Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente**, si tu organización lo permite. Sigue las [instrucciones de Apple](https://support.apple.com/es-es/102445). No desactives Gatekeeper de forma global.
+Una versión sin notarizar muestra el aviso al abrirla por primera vez. Mueve la app a Aplicaciones, intenta abrirla una vez y luego usa **Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente**, si tu organización lo permite. Sigue las [instrucciones de Apple](https://support.apple.com/es-es/102445). No desactives Gatekeeper de forma global.
 
-Una versión actual que sigue mostrando el aviso no se descargó del proyecto o se modificó después de firmarla. Bórrala y descárgala de nuevo desde la página de versiones.
+Una versión notarizada que sigue mostrando el aviso se modificó después de firmarla. Bórrala y descárgala de nuevo desde la página de versiones.
 
 ## Instalar desde la línea de comandos { #install-from-the-command-line }
 
-`brew install --cask vstorm-co/agenticos/agenticos` y el [instalador del proyecto](https://github.com/vstorm-co/agenticos/blob/main/scripts/install_macos.sh) instalan la versión adecuada para tu Mac. El script comprueba el checksum de la versión y la huella del editor guardada en el repositorio. Se detiene si la respuesta del pin falta o está mal formada, si la firma no coincide o si falla el checksum. Antes de publicar el checksum de Homebrew, el workflow de publicación monta ambas imágenes de Mac y verifica cada app con la huella del editor guardada. Un pin ausente, una firma no válida o un firmante distinto detienen la publicación.
+El [instalador del proyecto](https://github.com/Forks-inc/agenticos/blob/main/scripts/install_macos.sh) instala la versión adecuada para tu Mac. El script comprueba el checksum de la versión y la huella del editor guardada en el repositorio. Se detiene si la respuesta del pin falta o está mal formada, si la firma no coincide o si falla el checksum. Antes de publicar el checksum de Homebrew, el workflow de publicación monta ambas imágenes de Mac y verifica cada app con la huella del editor guardada. Un pin ausente, una firma no válida o un firmante distinto detienen la publicación.
 
 ## Conservar los permisos entre actualizaciones { #keep-permissions-across-updates }
 

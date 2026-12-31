@@ -1,5 +1,5 @@
 ---
-source_sha: "8d8152dbd4ee"
+source_sha: "b2ed4b331153"
 ---
 
 # Konfiguration { #configuration }
@@ -54,7 +54,7 @@ Die Konfiguration lehnt einen nicht gesetzten `VAULT_MASTER_KEY` außerhalb von 
 
 | Variable | Standard | Beschreibung |
 | --- | --- | --- |
-| `PROJECT_NAME` | `AgenticOS` | Anzeigename des Projekts |
+| `PROJECT_NAME` | `Inerwork` | Anzeigename des Projekts |
 | `API_V1_STR` | `/api/v1` | Präfix der API-Version |
 | `DEBUG` | `false` | Debug-Modus einschalten (ausführliche Fehler, Auto-Reload) |
 | `ENVIRONMENT` | `local` | Eines von: `development`, `local`, `staging`, `production` |
@@ -112,9 +112,9 @@ Für Bilder in Produktionskanälen setzen Sie `VISUAL_RENDER_CDP_URL=http://visu
 
 Öffentliches Browsen benötigt einen separaten Browser: setzen Sie `BROWSER_SIGN_IN_CDP_URL=http://browser:9222`, `BROWSER_EGRESS_PROXY=http://browser-egress:3128` und `BROWSER_CDP_ALLOWED_HOSTS=["browser","visual-render"]`. Das Deployment aktiviert das Profil `browser`. Agents mit **Integriert** (Built in) verwenden `BROWSER_SIGN_IN_CDP_URL`, wenn ihr eigenes `cdp_url` leer ist. Nur der Proxy erlaubt ausgehenden Verkehr; Squid verweigert private und Metadaten-Adressen. Behalten Sie `VISUAL_RENDER_CDP_URL=http://visual-render:9222` für isoliertes Zeichnen. Ohne Domain-Einschränkung sind öffentliche Seiten erlaubt; eine ausdrückliche Domain-Liste gilt weiterhin.
 
-AgenticOS verwendet standardmäßig **Integriert** mit bis zu 100 Schritten pro Aufruf und **Computer use → Docker / Sandbox** mit der Laufzeit `desktop`. Diese enthält auch die Workbench-Werkzeuge für Code und Dokumente. Ohne Container-Verbindung bleiben Desktop und persönliche Cloud-Coding-Werkzeuge deaktiviert. Ein fehlender Browser-Endpunkt oder unerreichbarer Browser-Container betrifft nur Browser-Aufrufe; der Agent kann weiterhin veröffentlicht werden und mit seinen anderen Werkzeugen antworten. Konfigurierte Endpunkte benötigen weiterhin die Host-Freigabe des Betreibers.
+Inerwork verwendet standardmäßig **Integriert** mit bis zu 100 Schritten pro Aufruf und **Computer use → Docker / Sandbox** mit der Laufzeit `desktop`. Diese enthält auch die Workbench-Werkzeuge für Code und Dokumente. Ohne Container-Verbindung bleiben Desktop und persönliche Cloud-Coding-Werkzeuge deaktiviert. Ein fehlender Browser-Endpunkt oder unerreichbarer Browser-Container betrifft nur Browser-Aufrufe; der Agent kann weiterhin veröffentlicht werden und mit seinen anderen Werkzeugen antworten. Konfigurierte Endpunkte benötigen weiterhin die Host-Freigabe des Betreibers.
 
-AgenticOS arbeitet selbstständig, sofern der Nutzer nicht ausdrücklich Subagents oder parallele Agent-Arbeit verlangt. Unter Delegates ist der Zugriff auf alle zugänglichen veröffentlichten Agents der aktuellen Organisation aktiviert. Berechtigungen gelten weiterhin, ausdrücklich festgelegte Versionen bleiben erhalten und unbeaufsichtigte Routinen erhalten diesen Katalog nicht. Dynamische Spezialisten sind deaktiviert.
+Inerwork arbeitet selbstständig, sofern der Nutzer nicht ausdrücklich Subagents oder parallele Agent-Arbeit verlangt. Unter Delegates ist der Zugriff auf alle zugänglichen veröffentlichten Agents der aktuellen Organisation aktiviert. Berechtigungen gelten weiterhin, ausdrücklich festgelegte Versionen bleiben erhalten und unbeaufsichtigte Routinen erhalten diesen Katalog nicht. Dynamische Spezialisten sind deaktiviert.
 
 Der Renderer veröffentlicht keinen Port, hat keinen Internetzugang, bedient API und Worker und ist auf 1 CPU und 1 GiB RAM begrenzt. Veröffentlichte Backend-Images enthalten das Extra `browser`; eigene Images benötigen `EXTRAS="--extra browser"`. Schlägt das Rendern fehl, erklärt die Kanalantwort ausdrücklich, dass das Bild nicht angehängt werden konnte. Jeder Rendervorgang erlaubt höchstens 256 Anfragen und 32 ausstehende Antworten; Kartenkacheln teilen zusätzlich `RATE_LIMIT_MAP_TILES_PER_MINUTE` zwischen Renderern.
 
@@ -198,8 +198,8 @@ Richtlinie, ihre API-Durchsetzung und die Wiederherstellungsoption
 | `GOOGLE_CLIENT_SECRET` | (empty) | Google-OAuth2-Client-Secret |
 | `GOOGLE_REDIRECT_URI` | `http://localhost:8000/api/v1/oauth/google/callback` | Callback-URL für OAuth2 |
 | `FRONTEND_URL` | `http://localhost:3000` | Frontend-URL für die OAuth2-Weiterleitungen |
-| `OAUTH_BRIDGE_URL` | leer | Optionaler vertrauenswürdiger HTTPS-OAuth-Broker für native Konten; siehe [Mit AgenticOS fortfahren](integrations.md#continue-with-agenticos). Leer verwendet eigene Anbieter-Zugangsdaten. |
-| `OAUTH_BRIDGE_ACCESS_KEY` | leer | Nur serverseitiger Instanzschlüssel nach Prüfung; Zugang unter dev@vstorm.co beantragen. Ohne Schlüssel ist die gemeinsame Option ausgeblendet. |
+| `OAUTH_BRIDGE_URL` | leer | Optionaler vertrauenswürdiger HTTPS-OAuth-Broker für native Konten; siehe [Mit Inerwork fortfahren](integrations.md#continue-with-inerwork). Leer verwendet eigene Anbieter-Zugangsdaten. |
+| `OAUTH_BRIDGE_ACCESS_KEY` | leer | Nur serverseitiger Instanzschlüssel, den der Betreiber der Bridge ausstellt. Ohne Schlüssel ist die gemeinsame Option ausgeblendet. |
 | `DESKTOP_DEEP_LINK_SCHEME` | `agenticos` | Das Schema, das die Desktop-Hülle für eine an den Systembrowser übergebene Anmeldung registriert ([Desktop](desktop.md#signing-in)). Der Callback baut daraus eine Weiterleitung, also eine Einstellung und nichts, was ein Aufrufer wählen kann |
 
 So kommen Sie an das Paar: [Google Cloud console](https://console.cloud.google.com/) →
@@ -256,9 +256,9 @@ werden seine MFA und sein Offboarding zweimal gelöst.
 | `OIDC_VERIFIED_CLAIM` | (leer) | Ein dritter Claim, der als „diese Adresse ist bestätigt“ gilt, für einen Anbieter mit eigenem Namen dafür |
 | `OIDC_GROUPS_CLAIM` | (leer) | Der Claim, der die Gruppen einer Person auflistet, meist `groups`. Gesetzt, wendet jede Anmeldung die [Zuordnungen von Verzeichnisgruppen](directory.md#directory-group-mappings) an; leer lässt Mitgliedschaften unberührt. Zusammen mit `LDAP_URL` abgewiesen |
 | `MATRIX_OIDC_HOMESERVERS` | `{}` | Ein JSON-Objekt von einem Matrix-Servernamen zur Client-URL seines Homeservers, `{"example.org": "https://matrix.example.org"}`, für Homeserver, deren Konten nur die Anmeldung dieses Anbieters sind. Ein Absender dort, der einem Bot auf dieser URL schreibt, wird ohne `link` mit dem Mitglied verknüpft, dessen Anmeldung diesen Benutzernamen trug - siehe [Matrix](channels.md#matrix). Gesetzt, erfasst jede Anmeldung `preferred_username`. Nur für einen Anbieter, der einen Benutzernamen nie neu vergibt und niemanden den eigenen ändern lässt. Braucht `OIDC_ISSUER` |
-| `OIDC_REQUIRED_ACR_VALUES` | (empty) | Durch Leerzeichen getrennte Authentifizierungskontexte, mit denen der Anbieter MFA bestätigt. AgenticOS fordert diese Werte an und prüft `acr` im verifizierten ID-Token. |
+| `OIDC_REQUIRED_ACR_VALUES` | (empty) | Durch Leerzeichen getrennte Authentifizierungskontexte, mit denen der Anbieter MFA bestätigt. Inerwork fordert diese Werte an und prüft `acr` im verifizierten ID-Token. |
 
-Um MFA über den Identitätsanbieter zu erzwingen, wenden Sie dessen MFA-Richtlinie auf den AgenticOS-Client an. Wenn der Anbieter einen `acr`-Claim im ID-Token liefert, tragen Sie seine dokumentierten MFA-Werte in `OIDC_REQUIRED_ACR_VALUES` ein. Die Werte hängen vom Anbieter ab. Fehlende oder andere Werte verhindern die Anmeldung. Die UserInfo-Antwort liefert Profildaten und spielt bei dieser Prüfung keine Rolle.
+Um MFA über den Identitätsanbieter zu erzwingen, wenden Sie dessen MFA-Richtlinie auf den Inerwork-Client an. Wenn der Anbieter einen `acr`-Claim im ID-Token liefert, tragen Sie seine dokumentierten MFA-Werte in `OIDC_REQUIRED_ACR_VALUES` ein. Die Werte hängen vom Anbieter ab. Fehlende oder andere Werte verhindern die Anmeldung. Die UserInfo-Antwort liefert Profildaten und spielt bei dieser Prüfung keine Rolle.
 
 Soll die Installation ausschließlich OIDC verwenden, schalten Sie die lokale Anmeldung aus und konfigurieren Sie nur den vorgesehenen Anbieter. Testen Sie die Richtlinie zunächst mit einem Testkonto. Widerrufen Sie bestehende Sitzungen, wenn die neue Richtlinie sofort gelten soll.
 
@@ -526,7 +526,7 @@ angewiesen ist, hört still auf, ohne dass einer davon es ankündigt:
 | `SMTP_PASSWORD` | (empty) | Passwort zu diesem Benutzernamen |
 | `SMTP_TLS` | `true` | Ob die Verbindung verschlüsselt wird. Der Port wählt das Schema — STARTTLS auf `587`, implizites TLS auf `465` —, sofern `SMTP_TLS_MODE` nichts anderes sagt. Setzen Sie `false` nur für ein unverschlüsseltes Relay, etwa einen lokalen Server auf `25` |
 | `SMTP_TLS_MODE` | `auto` | Wie die verschlüsselte Verbindung geöffnet wird. `auto` lässt den Port entscheiden; `implicit` öffnet TLS ab dem ersten Byte und `starttls` handelt das Upgrade aus, unabhängig vom Port. Wird bei `SMTP_TLS=false` ignoriert |
-| `EMAIL_FROM` | `noreply@agenticos.com` | Die `From`-Adresse jeder Nachricht |
+| `EMAIL_FROM` | `noreply@example.com` | Die `From`-Adresse jeder Nachricht |
 | `EMAIL_FROM_NAME` | `agenticos` | Der Anzeigename, der neben dieser Adresse steht |
 
 !!! note "Wie die Verbindung verschlüsselt wird"
@@ -1788,15 +1788,16 @@ also wissentlich tun.
 
 ## Bereitstellungsdiagnose { #diagnostics }
 
-`DIAGNOSTICS_ENABLED` ist standardmäßig `true`, auch nach einem Upgrade mit einer
-älteren `.env` ohne diesen Schlüssel. Zum Deaktivieren in Backend und Frontend
-`DIAGNOSTICS_ENABLED=false` setzen und die Dienste neu starten. Die
+`DIAGNOSTICS_ENABLED` ist standardmäßig `false`, und ein Kollektor ist nicht
+eingebaut: Es wird nichts gesendet, bis ein Betreiber es einschaltet. Für einen
+eigenen Kollektor in Backend und Frontend `DIAGNOSTICS_ENABLED=true` und beide
+Adressen unten setzen und die Dienste neu starten. Die
 Bereitstellungseinstellungen zeigen den Status und den letzten erfolgreichen
 Bericht, aber keinen Schalter.
 
 `DIAGNOSTICS_COLLECTOR_URL` ist die Kollektor-Adresse für den Server;
 `DIAGNOSTICS_PUBLIC_URL` ist die browserseitige Adresse, die auch das Frontend für
-seine Content Security Policy liest. Beide verwenden standardmäßig `https://analytics-agenticos.testapp.ovh`. Für einen Kollektor auf
+seine Content Security Policy liest. Beide sind standardmäßig leer; solange eine leer ist, wird nichts gesendet. Für einen Kollektor auf
 dem Docker-Desktop-Host serverseitig `http://host.docker.internal:8010` und öffentlich
 `http://localhost:8010` verwenden. Entfernte Adressen benötigen HTTPS. Keine Pfade,
 Zugangsdaten oder Abfrageparameter angeben.
@@ -1826,14 +1827,14 @@ speichert Rohereignisse sieben Tage und tägliche pseudonyme Aktivität und Aggr
 Kontakt innerhalb 24 Stunden. Fehlender Kontakt ist unbekannt, kein bestätigter
 Ausfall. Der Kollektor speichert keine IP-Adressen oder GPS-Positionen; Proxy-Logs
 verantwortet der Betreiber. Die Kartenvorschau hat einen separaten Demo-Modus;
-AgenticOS erzeugt keine fiktiven Produktionsereignisse.
+Inerwork erzeugt keine fiktiven Produktionsereignisse.
 
 ## Updates im Administrationsbereich { #updates-from-the-administration-panel }
 
 Die Bereitstellungsseite zeigt den Changelog sowie Vorbereitung, Zeitplanung und
 Wiederherstellung. Updates sind optional: Installieren Sie den Host-Helfer auf
 einem einzelnen Linux/systemd-Host mit Compose und verbinden Sie API und Worker
-über das Updater-Overlay. Siehe [Einrichtung und Wiederherstellung](https://github.com/vstorm-co/agenticos/tree/main/deploy/updater).
+über das Updater-Overlay. Siehe [Einrichtung und Wiederherstellung](https://github.com/Forks-inc/agenticos/tree/main/deploy/updater).
 
 Setzen Sie nach der Installation `UPDATE_STATE_DIR=/run/agenticos-updater` in
 `backend/.env`: `make prod` und `scripts/deploy.sh` behalten das Overlay dann bei

@@ -1,10 +1,10 @@
 ---
-source_sha: "3e2a9620fb45"
+source_sha: "5a7c9baadd6b"
 ---
 
-# O AgenticOS { #about-agenticos }
+# O Inerwork { #about-inerwork }
 
-AgenticOS to system operacyjny dla agentów AI firmy: hostowany u siebie, otwarty
+Inerwork to system operacyjny dla agentów AI firmy: hostowany u siebie, otwarty
 źródłowo, wielotenantowy.
 
 Istnieje z powodu jednej obserwacji. Większość frameworków agentowych daje Ci
@@ -31,7 +31,7 @@ W tej kategorii to słowo bywa używane luźno i jest to uczciwy zarzut. Warto
 powiedzieć, co musi ono znaczyć, bo system operacyjny nie jest nastrojem: to
 siedem zadań, a produkt albo je wykonuje, albo nie.
 
-Użyj tego jako testu. Przepuść przez niego AgenticOS i przepuść wszystko, z czym
+Użyj tego jako testu. Przepuść przez niego Inerwork i przepuść wszystko, z czym
 go porównujesz.
 
 | System operacyjny… | …a dla agentów jest to |
@@ -44,7 +44,7 @@ go porównujesz.
 | **Daje wielu interfejsom jedną powłokę** | Ten sam agent odpowiadający na każdej powierzchni jedną ścieżką wykonania, zamiast składania jej osobno przez każdą powierzchnię |
 | **Pisze log audytowy** | Kto co uruchomił, kiedy, ile to kosztowało, kto to zatwierdził — zapisane niezależnie od tego, czy run się powiódł |
 
-### Jak AgenticOS odpowiada na każde z nich { #how-agenticos-answers-each-one }
+### Jak Inerwork odpowiada na każde z nich { #how-inerwork-answers-each-one }
 
 | | |
 |---|---|
@@ -68,7 +68,7 @@ go porównujesz.
 Monitoring jest najsłabszym z tej siódemki. Każdy run zapisuje
 `logfire_trace_id` i nic jeszcze tego nie odczytuje, więc dziś dostajesz
 historię runów, koszt i status, a nie trend, na którym można działać. Jest to na
-[roadmapie](https://github.com/vstorm-co/agenticos/blob/main/docs/ROADMAP.md) jako R11.
+[roadmapie](https://github.com/Forks-inc/agenticos/blob/main/docs/ROADMAP.md) jako R11.
 
 Dwie kolejne luki warte poznania, zanim zaczniesz porównywać: nie ma jeszcze
 SAML ani SCIM — logowanie to OIDC SSO, LDAP, Kerberos, Google i e-mail, a dostawca
@@ -104,7 +104,7 @@ komponuje z nim każdy.
 w Twoim wdrożeniu, w jego bazie danych i magazynie. Jedyne żądania wychodzące to
 te, które robią Twoi agenci, te, których potrzebuje parser albo dostawca
 embeddingów kolekcji, oraz [diagnostyka wdrożenia](../configuration.md#diagnostics),
-domyślnie włączona i możliwa do wyłączenia. Ceny modeli pochodzą ze snapshotu
+domyślnie wyłączona. Ceny modeli pochodzą ze snapshotu
 dołączonego do wydania. System operacyjny instaluje się na własnej maszynie; nikt
 nie wynajmuje jądra za stanowisko.
 
@@ -137,7 +137,7 @@ Wygenerowane z
 [Full-Stack AI Agent Template](https://github.com/vstorm-co/full-stack-ai-agent-template),
 dlatego „warstwa platformy” i „odziedziczone z szablonu” to rozróżnienia
 pojawiające się w dokumentacji dla kontrybutorów. Warstwa platformy — wszystko,
-co AgenticOS dokłada na wierzchu — jest w CI trzymana na 100% pokrycia testami.
+co Inerwork dokłada na wierzchu — jest w CI trzymana na 100% pokrycia testami.
 Odziedziczone podsystemy są raportowane, ale nie bramkują buildu, bo trzymanie
 kodu, którego nie zaprojektowaliśmy, na tej samej poprzeczce kupuje liczbę
 pokrycia, a nie pewność.
@@ -145,11 +145,11 @@ pokrycia, a nie pewność.
 Sześć decyzji stojących za kształtem tej rzeczy — dlaczego agent jest plikiem,
 dlaczego format speca porusza się tylko naprzód, dlaczego walidacja dzieje się
 przy publikacji — jest opisanych dla kontrybutorów w
-[`docs/about/design.md`](https://github.com/vstorm-co/agenticos/blob/main/docs/about/design.md).
+[`docs/about/design.md`](https://github.com/Forks-inc/agenticos/blob/main/docs/about/design.md).
 
 ## Kto to buduje { #who-builds-it }
 
-[Vstorm](https://vstorm.co) i każdy, kto przyśle pull requesta.
+Zespół Inerwork, na podstawie [AgenticOS](https://github.com/vstorm-co/agenticos) firmy Vstorm, i każdy, kto przyśle pull requesta.
 
 ## Podsumowanie { #recap }
 

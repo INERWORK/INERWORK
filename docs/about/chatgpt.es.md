@@ -1,23 +1,23 @@
 ---
-source_sha: "be478eed6376"
-title: "AgenticOS vs ChatGPT"
-seo_title: "AgenticOS vs ChatGPT Enterprise: alternativa autoalojada"
-description: "Compara ChatGPT Business, Enterprise y los workspace agents con AgenticOS: autoalojado, cualquier modelo, muchos canales, budgets por agent y auditoría."
+source_sha: "f9a5a5755566"
+title: "Inerwork vs ChatGPT"
+seo_title: "Inerwork vs ChatGPT Enterprise: alternativa autoalojada"
+description: "Compara ChatGPT Business, Enterprise y los workspace agents con Inerwork: autoalojado, cualquier modelo, muchos canales, budgets por agent y auditoría."
 ---
 
-# AgenticOS vs ChatGPT { #agenticos-vs-chatgpt }
+# Inerwork vs ChatGPT { #inerwork-vs-chatgpt }
 
-ChatGPT Business y Enterprise dan a los empleados el asistente de OpenAI, y en 2026 añadieron los workspace agents: agents compartidos que se construyen en ChatGPT y se ejecutan en ChatGPT, en Slack, según una programación o desde un trigger de API. Son lo más parecido a AgenticOS que ofrece OpenAI. Las diferencias están en dónde se ejecutan, qué modelos usan y quién puede acceder a ellos.
+ChatGPT Business y Enterprise dan a los empleados el asistente de OpenAI, y en 2026 añadieron los workspace agents: agents compartidos que se construyen en ChatGPT y se ejecutan en ChatGPT, en Slack, según una programación o desde un trigger de API. Son lo más parecido a Inerwork que ofrece OpenAI. Las diferencias están en dónde se ejecutan, qué modelos usan y quién puede acceder a ellos.
 
-AgenticOS se ejecuta en tu infraestructura, usa el modelo que elijas y publica un mismo agent en más de una docena de superficies. Entre ellas hay un widget para tu sitio web y una API que devuelve la respuesta.
+Inerwork se ejecuta en tu infraestructura, usa el modelo que elijas y publica un mismo agent en más de una docena de superficies. Entre ellas hay un widget para tu sitio web y una API que devuelve la respuesta.
 
-Mantenido por el equipo de AgenticOS. Fuentes revisadas el 21 de octubre de 2026. Versión de referencia de AgenticOS: v1.10.0. Alcance de ChatGPT: las páginas de precios, de datos empresariales, del Help Center y para desarrolladores de OpenAI, no un workspace probado. Los workspace agents están en vista previa de investigación (research preview), así que comprueba su estado actual antes de decidir.
+Mantenido por el equipo de Inerwork. Fuentes revisadas el 21 de octubre de 2026. Versión de referencia de Inerwork: v1.10.0. Alcance de ChatGPT: las páginas de precios, de datos empresariales, del Help Center y para desarrolladores de OpenAI, no un workspace probado. Los workspace agents están en vista previa de investigación (research preview), así que comprueba su estado actual antes de decidir.
 
-Las funciones de AgenticOS se actualizaron el 27 de noviembre de 2026 con v1.95.0. La fecha de revisión del proveedor indicada arriba no cambia; esto no es una nueva auditoría de precios.
+Las funciones de Inerwork se actualizaron el 27 de noviembre de 2026 con v1.95.0. La fecha de revisión del proveedor indicada arriba no cambia; esto no es una nueva auditoría de precios.
 
 ## De un vistazo { #at-a-glance }
 
-| Área | ChatGPT Business / Enterprise | AgenticOS |
+| Área | ChatGPT Business / Enterprise | Inerwork |
 | --- | --- | --- |
 | Dónde se ejecuta | La nube de OpenAI; residencia del almacenamiento en diez regiones en Enterprise | Tu infraestructura |
 | Código | Propietario | Apache-2.0 |
@@ -30,25 +30,25 @@ Las funciones de AgenticOS se actualizaron el 27 de noviembre de 2026 con v1.95.
 | Auditoría | Compliance API en Enterprise y Edu, ventana de registros de 30 días | Registro de auditoría con evidencia de manipulación, exportable como CSV o JSONL, con la retención que tú fijes |
 | Precio | Business: un puesto Standard a $20 al mes con pago anual ($25 con pago mensual), un puesto Premium a $100 ($125); Enterprise a medida; el trabajo de los agents se paga en créditos | Sin cuota de licencia; uso del modelo a las tarifas de tu provider |
 
-## Dónde AgenticOS va más allá { #where-agenticos-goes-further }
+## Dónde Inerwork va más allá { #where-inerwork-goes-further }
 
 ### Un agent al que cualquiera puede llegar, con una respuesta que vuelve { #an-agent-anyone-can-reach-with-an-answer-that-comes-back }
 
 La página para desarrolladores de OpenAI dice que el trigger de API de los workspace agents «devuelve 202 Accepted con un enlace a la conversación de ChatGPT», y que «la respuesta del agent no se puede obtener actualmente a través de la API». Consultar el estado de un run está en beta. Sus páginas no mencionan ninguna superficie de widget, Telegram o Mattermost para un agent.
 
-Un agent de AgenticOS responde con el resultado a través de la [API HTTP](../channels.md#the-public-api), transmite en streaming por un [WebSocket](../channels.md#the-raw-websocket) y se integra en tu sitio como [widget](../channels.md#the-website-widget). Una [página alojada](../channels.md#a-hosted-page) es un enlace para cualquiera. Los bots de [Slack](../channels.md#slack), [Microsoft Teams](../channels.md#microsoft-teams), Telegram, Mattermost, [Discord](../channels.md#discord) y [Matrix](../channels.md#matrix) se ejecutan como la persona vinculada que hizo la pregunta, y el mismo agent atiende [SMS](../channels.md#sms), [correo electrónico](../channels.md#email) y [llamadas telefónicas](../voice.md#telephone-calls).
+Un agent de Inerwork responde con el resultado a través de la [API HTTP](../channels.md#the-public-api), transmite en streaming por un [WebSocket](../channels.md#the-raw-websocket) y se integra en tu sitio como [widget](../channels.md#the-website-widget). Una [página alojada](../channels.md#a-hosted-page) es un enlace para cualquiera. Los bots de [Slack](../channels.md#slack), [Microsoft Teams](../channels.md#microsoft-teams), Telegram, Mattermost, [Discord](../channels.md#discord) y [Matrix](../channels.md#matrix) se ejecutan como la persona vinculada que hizo la pregunta, y el mismo agent atiende [SMS](../channels.md#sms), [correo electrónico](../channels.md#email) y [llamadas telefónicas](../voice.md#telephone-calls).
 
 ### El modelo lo decides tú { #the-model-is-your-decision }
 
-ChatGPT ejecuta modelos de OpenAI. AgenticOS llega a [28 providers](../models.md#providers), entre ellos OpenAI y Azure OpenAI, además de Anthropic, Google, Mistral, Bedrock y modelos autoalojados. Cuando aparece en cualquier parte un modelo mejor o más barato, cambias un [perfil de modelo](../models.md#a-model-profile). No se vuelve a publicar nada.
+ChatGPT ejecuta modelos de OpenAI. Inerwork llega a [28 providers](../models.md#providers), entre ellos OpenAI y Azure OpenAI, además de Anthropic, Google, Mistral, Bedrock y modelos autoalojados. Cuando aparece en cualquier parte un modelo mejor o más barato, cambias un [perfil de modelo](../models.md#a-model-profile). No se vuelve a publicar nada.
 
 ### Un budget por agent { #a-budget-per-agent }
 
-Los límites de OpenAI se aplican a workspaces, grupos y usuarios, y OpenAI advierte que un límite de exceso de cero «no garantiza» el saldo de créditos en tiempo real. En AgenticOS cada agent tiene su propio [budget mensual](../governance.md#budgets), comprobado [antes de cada petición al modelo](../governance.md#enforcement-is-before-the-request) y expresado en la moneda de tu provider, no en créditos. La [pantalla de costes](../governance.md#what-the-cost-screen-shows) muestra el gasto de cada agent.
+Los límites de OpenAI se aplican a workspaces, grupos y usuarios, y OpenAI advierte que un límite de exceso de cero «no garantiza» el saldo de créditos en tiempo real. En Inerwork cada agent tiene su propio [budget mensual](../governance.md#budgets), comprobado [antes de cada petición al modelo](../governance.md#enforcement-is-before-the-request) y expresado en la moneda de tu provider, no en créditos. La [pantalla de costes](../governance.md#what-the-cost-screen-shows) muestra el gasto de cada agent.
 
 ### Controles empresariales en todos los despliegues { #enterprise-controls-in-every-deployment }
 
-En ChatGPT, SCIM, el control de acceso basado en roles, la Compliance API y la residencia de datos son exclusivos de Enterprise. AgenticOS incluye [mapeo de grupos del directorio](../directory.md#directory-group-mappings), seis [roles integrados con concesiones por recurso](../permissions.md#layer-3-visibility-and-grants), un [registro de auditoría con detección de manipulaciones](../governance.md#audit) y [retención por clase de datos](../governance.md#retention) en el producto Apache-2.0. Los roles personalizados y SCIM todavía no están. Tus datos se quedan allí donde lo despliegues.
+En ChatGPT, SCIM, el control de acceso basado en roles, la Compliance API y la residencia de datos son exclusivos de Enterprise. Inerwork incluye [mapeo de grupos del directorio](../directory.md#directory-group-mappings), seis [roles integrados con concesiones por recurso](../permissions.md#layer-3-visibility-and-grants), un [registro de auditoría con detección de manipulaciones](../governance.md#audit) y [retención por clase de datos](../governance.md#retention) en el producto Apache-2.0. Los roles personalizados y SCIM todavía no están. Tus datos se quedan allí donde lo despliegues.
 
 ### Una plataforma que no cambia bajo tus pies { #a-platform-that-does-not-move-under-you }
 
@@ -59,37 +59,37 @@ En junio de 2026 OpenAI anunció que Agent Builder, parte de AgentKit, se cerrar
 - Quieres el asistente, deep research, el modo agent y Codex en un solo puesto, sin nada que operar.
 - Su directorio de plugins cubre los sistemas que necesitas.
 - Necesitas las certificaciones de OpenAI, su gestión de claves o sus partners de la Compliance API.
-- Necesitas SAML o SCIM hoy, algo que AgenticOS todavía no tiene.
+- Necesitas SAML o SCIM hoy, algo que Inerwork todavía no tiene.
 
 ## Úsalos juntos { #use-them-together }
 
-Mantén ChatGPT para el trabajo propio de los empleados. Usa AgenticOS para los agents que atienden a clientes, funcionan detrás de tu API o necesitan un budget y un aprobador. Añade un perfil de modelo de OpenAI y esos agents se ejecutarán sobre los mismos modelos bajo tus propios controles. Para tus propios agents, un perfil también puede [funcionar con tu suscripción de ChatGPT](../models.md#running-on-a-chatgpt-subscription) en lugar de con una clave de API, y el [coding agent](../reference/capabilities.md#coding-agent) pasa el trabajo de software a Codex en un sandbox.
+Mantén ChatGPT para el trabajo propio de los empleados. Usa Inerwork para los agents que atienden a clientes, funcionan detrás de tu API o necesitan un budget y un aprobador. Añade un perfil de modelo de OpenAI y esos agents se ejecutarán sobre los mismos modelos bajo tus propios controles. Para tus propios agents, un perfil también puede [funcionar con tu suscripción de ChatGPT](../models.md#running-on-a-chatgpt-subscription) en lugar de con una clave de API, y el [coding agent](../reference/capabilities.md#coding-agent) pasa el trabajo de software a Codex en un sandbox.
 
 ## Prueba una pregunta del manual { #try-one-handbook-question }
 
-Construye el [agent documental compartido](../howto/first-document-agent.md) como workspace agent y como agent de AgenticOS sobre el mismo modelo de OpenAI. Llama a cada uno desde un script y comprueba qué devuelve la llamada. Después ponlo delante de un visitante sin cuenta de ChatGPT. Registra el resultado con el [método de comparación](comparison.md#a-shared-trial).
+Construye el [agent documental compartido](../howto/first-document-agent.md) como workspace agent y como agent de Inerwork sobre el mismo modelo de OpenAI. Llama a cada uno desde un script y comprueba qué devuelve la llamada. Después ponlo delante de un visitante sin cuenta de ChatGPT. Registra el resultado con el [método de comparación](comparison.md#a-shared-trial).
 
 ## Preguntas frecuentes { #frequently-asked-questions }
 
-### ¿AgenticOS es una alternativa autoalojada a ChatGPT Enterprise? { #is-agenticos-a-self-hosted-alternative-to-chatgpt-enterprise }
+### ¿Inerwork es una alternativa autoalojada a ChatGPT Enterprise? { #is-inerwork-a-self-hosted-alternative-to-chatgpt-enterprise }
 
 Para los agents que son propiedad de tu organización, sí. Se ejecuta en tu infraestructura, usa OpenAI o cualquier otro provider y publica cada agent en más de una docena de superficies con su propio budget y su historial de runs. No sustituye a ChatGPT como asistente para cada empleado.
 
-### ¿AgenticOS puede usar modelos de OpenAI? { #can-agenticos-use-openai-models }
+### ¿Inerwork puede usar modelos de OpenAI? { #can-inerwork-use-openai-models }
 
 Sí. Añade un perfil de modelo para OpenAI o Azure OpenAI. Más adelante puedes pasar un agent a otro provider sin volver a publicarlo.
 
-### ¿En qué se diferencian los workspace agents de ChatGPT de los agents de AgenticOS? { #how-are-chatgpt-workspace-agents-different-from-agenticos-agents }
+### ¿En qué se diferencian los workspace agents de ChatGPT de los agents de Inerwork? { #how-are-chatgpt-workspace-agents-different-from-inerwork-agents }
 
-Los workspace agents se ejecutan en la nube de OpenAI con modelos de OpenAI, en ChatGPT, Slack, programaciones y un trigger de API cuya respuesta no se puede obtener a través de la API. Los agents de AgenticOS se ejecutan en tu infraestructura, con cualquier modelo, y responden a través de una API que devuelve el resultado, un widget, una página alojada y bots de chat.
+Los workspace agents se ejecutan en la nube de OpenAI con modelos de OpenAI, en ChatGPT, Slack, programaciones y un trigger de API cuya respuesta no se puede obtener a través de la API. Los agents de Inerwork se ejecutan en tu infraestructura, con cualquier modelo, y responden a través de una API que devuelve el resultado, un widget, una página alojada y bots de chat.
 
 ### ¿Qué sustituye a Agent Builder de OpenAI cuando se cierre? { #what-replaces-openais-agent-builder-after-it-shuts-down }
 
-OpenAI remite a sus usuarios al Agents SDK o a los workspace agents de ChatGPT. AgenticOS es una alternativa si quieres un builder que alojes tú mismo, con un formato de spec que sigue cargando entre actualizaciones.
+OpenAI remite a sus usuarios al Agents SDK o a los workspace agents de ChatGPT. Inerwork es una alternativa si quieres un builder que alojes tú mismo, con un formato de spec que sigue cargando entre actualizaciones.
 
 ## Comparativas relacionadas { #related-comparisons }
 
-[AgenticOS vs Claude](claude-apps.md) · [AgenticOS vs OpenAI Codex](codex.md) · [AgenticOS vs Copilot Studio](copilot-studio.md) · [Todas las comparativas](comparison.md)
+[Inerwork vs Claude](claude-apps.md) · [Inerwork vs OpenAI Codex](codex.md) · [Inerwork vs Copilot Studio](copilot-studio.md) · [Todas las comparativas](comparison.md)
 
 ## Fuentes { #sources }
 

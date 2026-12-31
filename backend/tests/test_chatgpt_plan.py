@@ -112,7 +112,7 @@ async def test_sign_in_names_agenticos_and_reuses_the_durable_client_and_host(se
     assert len(redis.values) == 1 and "code_verifier" not in url
     registration.client_id = None
     query = parse_qs(urlsplit(await service.start_sign_in(ctx)).query)
-    assert query["agent_name_hint"] == ["AgenticOS"]
+    assert query["agent_name_hint"] == ["Inerwork"]
 
 
 @pytest.mark.parametrize("enabled,host", [(False, uuid4()), (True, None)])

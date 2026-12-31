@@ -227,7 +227,7 @@ class RoutineSourcesRequired(AuthorizationError):
 
 class PlatformRoutineIdentityRequired(RoutineSourcesRequired):
     message = (
-        "The AgenticOS platform MCP server requires Run as me. Turn it on or remove "
+        "The Inerwork platform MCP server requires Run as me. Turn it on or remove "
         "the platform binding from this agent and its delegates."
     )
     code = "ROUTINE_PLATFORM_IDENTITY_REQUIRED"
@@ -238,7 +238,7 @@ class RoutineTrustRefused(RoutineSourcesRequired):
     code = "ROUTINE_TRUST_NOT_ALLOWED"
 
 
-PLATFORM_NEEDS_CREATOR = "AgenticOS platform MCP (needs Run as me)"
+PLATFORM_NEEDS_CREATOR = "Inerwork platform MCP (needs Run as me)"
 """How the platform binding is named in a source list while the routine does not run as its creator.
 
 A name, not a sentence: the console puts it inside its own sentence.
@@ -684,7 +684,7 @@ class RoutineSourceService:
         required_unavailable = set(unavailable)
         for ref in (ref for current in specs for ref in current.mcp_servers):
             if isinstance(ref, PlatformMcpServerRef):
-                resources.add("AgenticOS platform MCP")
+                resources.add("Inerwork platform MCP")
                 items.append(RoutineSourceItem(kind="platform"))
                 platform = True
                 if not trigger.runs_as_creator:

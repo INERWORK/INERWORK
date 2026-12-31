@@ -1,18 +1,18 @@
 ---
-title: "AgenticOS vs Mistral AI Studio"
-seo_title: "AgenticOS vs Mistral AI Studio and Le Chat Enterprise"
-description: "Compare Mistral's Le Chat Enterprise and AI Studio with AgenticOS: sovereignty through one model vendor, or an Apache-2.0 platform with any model."
+title: "Inerwork vs Mistral AI Studio"
+seo_title: "Inerwork vs Mistral AI Studio and Le Chat Enterprise"
+description: "Compare Mistral's Le Chat Enterprise and AI Studio with Inerwork: sovereignty through one model vendor, or an Apache-2.0 platform with any model."
 ---
 
-# AgenticOS vs Mistral AI Studio
+# Inerwork vs Mistral AI Studio
 
-Mistral sells a package of models and platform: Le Chat Enterprise as a company assistant, no-code agents, and AI Studio for building and running AI applications, in the cloud, serverless or self-hosted. Its brand stands for European sovereignty. AgenticOS adds a different kind of sovereignty: the platform is open source and the choice of model stays yours, Mistral's included.
+Mistral sells a package of models and platform: Le Chat Enterprise as a company assistant, no-code agents, and AI Studio for building and running AI applications, in the cloud, serverless or self-hosted. Its brand stands for European sovereignty. Inerwork adds a different kind of sovereignty: the platform is open source and the choice of model stays yours, Mistral's included.
 
-Maintained by the AgenticOS team. Sources checked 26 November 2026. AgenticOS baseline: v1.95.0. Mistral scope: its AI Studio and Le Chat Enterprise product pages and its Studio governance and approvals documentation, not a tested deployment. Pricing is not published.
+Maintained by the Inerwork team. Sources checked 26 November 2026. Inerwork baseline: v1.95.0. Mistral scope: its AI Studio and Le Chat Enterprise product pages and its Studio governance and approvals documentation, not a tested deployment. Pricing is not published.
 
 ## At a glance
 
-| Area | Le Chat Enterprise and AI Studio | AgenticOS |
+| Area | Le Chat Enterprise and AI Studio | Inerwork |
 | --- | --- | --- |
 | What it is | A company assistant, no-code agents and a platform for AI applications | A platform for company agents, workflows, apps and tables that you run |
 | Licence | Proprietary platform; open-weight models available | Apache-2.0; see [bundled component licences](../licenses.md) |
@@ -23,19 +23,19 @@ Maintained by the AgenticOS team. Sources checked 26 November 2026. AgenticOS ba
 | Channels | Le Chat apps and integrations | Web chat, widget, hosted page, HTTP API, WebSocket, Slack, Microsoft Teams, Telegram, Mattermost, Discord, Matrix, SMS, email, iMessage, telephone calls |
 | Pricing | Through sales | No licence fee; model usage at your provider's rates |
 
-## Where AgenticOS goes further
+## Where Inerwork goes further
 
 ### Sovereignty includes the choice of model
 
-With Mistral, the platform and the models come from one vendor. AgenticOS runs agents on [28 providers](../models.md#providers), including Mistral and open-weight models served on your own hardware, behind a [model profile](../models.md#a-model-profile) with [fallbacks](../models.md#fallbacks). Switching a model changes one profile, not every agent. See [choosing models](../choosing-models.md).
+With Mistral, the platform and the models come from one vendor. Inerwork runs agents on [28 providers](../models.md#providers), including Mistral and open-weight models served on your own hardware, behind a [model profile](../models.md#a-model-profile) with [fallbacks](../models.md#fallbacks). Switching a model changes one profile, not every agent. See [choosing models](../choosing-models.md).
 
 ### The platform itself is open
 
-Mistral's open weights do not make its platform open. Every part of AgenticOS is Apache-2.0: you can read what each control does, change it and run it for others.
+Mistral's open weights do not make its platform open. Every part of Inerwork is Apache-2.0: you can read what each control does, change it and run it for others.
 
 ### Governance described in public
 
-Mistral documents a monthly spending limit per workspace, approval policies per tool and audit logs on Enterprise plans. AgenticOS adds a [budget per agent](../governance.md#budgets) checked before each model request, an [approvals queue](../governance.md#approvals) for the people you choose and the [audit log](../governance.md#audit) in every deployment, and documents its [permissions](../permissions.md) in full.
+Mistral documents a monthly spending limit per workspace, approval policies per tool and audit logs on Enterprise plans. Inerwork adds a [budget per agent](../governance.md#budgets) checked before each model request, an [approvals queue](../governance.md#approvals) for the people you choose and the [audit log](../governance.md#audit) in every deployment, and documents its [permissions](../permissions.md) in full.
 
 ## When Mistral is the better fit
 
@@ -45,21 +45,21 @@ Mistral documents a monthly spending limit per workspace, approval policies per 
 
 ## Use both
 
-Mistral models work in AgenticOS like any other provider. A common setup keeps Mistral models for most agents and routes a few to another provider where it performs better, with each agent's budget and approvals in one place.
+Mistral models work in Inerwork like any other provider. A common setup keeps Mistral models for most agents and routes a few to another provider where it performs better, with each agent's budget and approvals in one place.
 
 ## Frequently asked questions
 
-### Can AgenticOS use Mistral models?
+### Can Inerwork use Mistral models?
 
 Yes. Mistral is one of the supported providers, and self-hosted open-weight models work through a custom endpoint on the model profile.
 
 ### Which is more sovereign?
 
-Both can run on your infrastructure. AgenticOS adds an open-source platform and free choice of model; Mistral offers one European vendor for models and platform.
+Both can run on your infrastructure. Inerwork adds an open-source platform and free choice of model; Mistral offers one European vendor for models and platform.
 
 ## Related comparisons
 
-[AgenticOS vs deepset](deepset.md) · [AgenticOS vs Langdock](langdock.md) · [All comparisons](comparison.md)
+[Inerwork vs deepset](deepset.md) · [Inerwork vs Langdock](langdock.md) · [All comparisons](comparison.md)
 
 ## Sources
 

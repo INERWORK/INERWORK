@@ -9,7 +9,7 @@ import { Perm, type Permission } from "@/types/permissions";
 
 /**
  * Keeping a request that worked (#2301): a routine made from it, or
- * AgenticOS asked to make an agent of it - each offered only to somebody who
+ * Inerwork asked to make an agent of it - each offered only to somebody who
  * may do it.
  */
 
@@ -83,7 +83,7 @@ describe("TurnShortcuts", () => {
     });
   });
 
-  it("asks AgenticOS to make an agent of the request", async () => {
+  it("asks Inerwork to make an agent of the request", async () => {
     render(<TurnShortcuts request={REQUEST} agentId="a-1" />);
 
     await userEvent.click(screen.getByRole("button", { name: "Make an agent of this" }));

@@ -592,7 +592,7 @@ def test_the_platform_name_defaults_to_the_products():
     )
 
     assert render(_spec("{{platform_name}}|{{channel}}"), facts).instructions == (
-        "AgenticOS|the AgenticOS console"
+        "Inerwork|the Inerwork console"
     )
 
 
@@ -605,7 +605,7 @@ async def test_the_platform_name_is_the_one_the_operator_gave():
         new=AsyncMock(side_effect=[MagicMock(app_name="Acme AI"), None]),
     ):
         assert await _real_platform_name(MagicMock()) == "Acme AI"
-        assert await _real_platform_name(MagicMock()) == "AgenticOS"
+        assert await _real_platform_name(MagicMock()) == "Inerwork"
 
 
 def test_an_agents_own_platform_name_keeps_its_value():

@@ -228,7 +228,7 @@ class TestProviderNormalisation:
         url, kwargs = client.post.call_args.args[0], client.post.call_args.kwargs
         assert url == "https://api.keenable.ai/v1/search/public"
         assert kwargs["json"] == {"query": "q", "max_results": 5, "snippet_max_length": 1000}
-        assert kwargs["headers"]["X-Keenable-Title"] == "AgenticOS"
+        assert kwargs["headers"]["X-Keenable-Title"] == "Inerwork"
         assert "X-API-Key" not in kwargs["headers"]
         assert [r.url for r in results.results] == ["https://k.dev", "https://k2.dev"]
         assert [r.content for r in results.results] == ["s", "legacy text"]

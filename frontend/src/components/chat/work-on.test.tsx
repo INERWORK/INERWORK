@@ -477,7 +477,7 @@ it("offers only existing full-access grants while a coding harness is selected",
 
 describe("an agent that works on this computer", () => {
   beforeEach(() => {
-    agentState.agents = [{ id: "agent-1", name: "AgenticOS", local_workspace: true }];
+    agentState.agents = [{ id: "agent-1", name: "Inerwork", local_workspace: true }];
     useAgentSelectionStore.setState({ selectedAgentId: "agent-1" });
     useWorkOnStore.setState({ byConversation: { chat: null } });
   });
@@ -502,9 +502,9 @@ describe("an agent that works on this computer", () => {
     computer.revoke.mockResolvedValue(undefined);
     render(<WorkOn agentCapabilities={["sandbox"]} />);
     await userEvent.click(screen.getByRole("button", { name: "Whole computer" }));
-    expect(computer.allow).toHaveBeenCalledWith("chat", { id: "agent-1", name: "AgenticOS" });
+    expect(computer.allow).toHaveBeenCalledWith("chat", { id: "agent-1", name: "Inerwork" });
     expect(
-      await screen.findByText(/Allowed for AgenticOS in every conversation/),
+      await screen.findByText(/Allowed for Inerwork in every conversation/),
     ).toBeInTheDocument();
     expect(useWorkOnStore.getState().agentTargetFor("agent-1")).toMatchObject(grant);
 

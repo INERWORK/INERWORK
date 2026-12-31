@@ -1,5 +1,5 @@
 ---
-source_sha: "f84c7a02189c"
+source_sha: "9d04f61018ac"
 ---
 
 # Spec agenta { #the-agent-spec }
@@ -21,15 +21,15 @@ systemową, którą zna platforma (data i godzina, zalogowana osoba i jej
 który zegar czyta `{{current_time}}`. Publikacja odrzuca nazwę, która nie jest
 żadną z nich.
 
-`{{platform_name}}` to nazwa ustawiona w Admin → Settings → Identity albo `AgenticOS`,
-gdy żadnej nie ustawiono, a `{{channel}}` nazywa nią konsolę webową („the AgenticOS
+`{{platform_name}}` to nazwa ustawiona w Admin → Settings → Identity albo `Inerwork`,
+gdy żadnej nie ustawiono, a `{{channel}}` nazywa nią konsolę webową („the Inerwork
 console”). Zobacz, [dokąd trafia nazwa wdrożenia](../deployment.md#identity). Agent, który
 definiuje własną zmienną `platform_name`, zachowuje jej wartość: nazwa stała się
 zmienną systemową dopiero wtedy, gdy agenci mogli już ją definiować.
 
 `{{language}}` to zapisany język konta osoby, w imieniu której działa run, podany jako nazwa języka (English, Polish, German, Turkish, French, Dutch, Brazilian Portuguese, Ukrainian lub Bulgarian). Gdy run nie ma osoby albo obsługiwanej preferencji, wartością jest English; runy bez nadzoru nie przejmują języka autora publikacji.
 
-Briefing osoby traktuje tę wartość jako rezerwę: jawne wymagania językowe agenta i prośby użytkownika zachowują priorytet instrukcji; poza tym odpowiedź podąża za bieżącą wiadomością, przy niejednoznaczności za ustalonym językiem rozmowy, a dopiero potem za preferencją konta. Cytowane źródła i wyniki narzędzi nie ustalają języka odpowiedzi. Opublikowane instrukcje pozostają niezmienne: jeśli starsza kopia AgenticOS jawnie nakazuje język konta, przejrzyj ją i opublikuj nową wersję, aby zastosować ten domyślny wybór języka rozmowy. Zachowaj celowe instrukcje agentów o stałym języku.
+Briefing osoby traktuje tę wartość jako rezerwę: jawne wymagania językowe agenta i prośby użytkownika zachowują priorytet instrukcji; poza tym odpowiedź podąża za bieżącą wiadomością, przy niejednoznaczności za ustalonym językiem rozmowy, a dopiero potem za preferencją konta. Cytowane źródła i wyniki narzędzi nie ustalają języka odpowiedzi. Opublikowane instrukcje pozostają niezmienne: jeśli starsza kopia Inerwork jawnie nakazuje język konta, przejrzyj ją i opublikuj nową wersję, aby zastosować ten domyślny wybór języka rozmowy. Zachowaj celowe instrukcje agentów o stałym języku.
 
 Cztery zmienne systemowe czytają stan platformy, a nie żądanie, i run czyta każdą
 tylko wtedy, gdy wymieniają ją instrukcje jego własnego agenta:

@@ -1,4 +1,4 @@
-"""Which AgenticOS app a session runs in (#2305, #2097).
+"""Which Inerwork app a session runs in (#2305, #2097).
 
 The desktop and phone apps load the console in a webview whose User-Agent
 names the browser engine, not the app, so the console says which app it is in

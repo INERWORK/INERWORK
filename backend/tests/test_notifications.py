@@ -1195,7 +1195,7 @@ class TestTheApprovalEmailNamesTheAction:
             ("notion_notion-search", "Search in Notion"),
             ("github_create_issue", "Create issue in GitHub"),
             ("gmail_send-email", "Send email in Gmail"),
-            ("agenticos_publish_agent", "Publish agent in AgenticOS"),
+            ("agenticos_publish_agent", "Publish agent in Inerwork"),
             ("notion_notion", "Notion notion"),
             ("x", "X"),
             ("__", "__"),

@@ -1,5 +1,5 @@
 ---
-source_sha: "3ff259f55dd7"
+source_sha: "b6e4c0dfbf31"
 ---
 
 # La API HTTP { #the-http-api }
@@ -363,7 +363,7 @@ los datasets sigue siendo solo de sesión.
 `POST /api/v1/agents` crea un agent a partir del spec del cuerpo y deja vacío un
 campo vacío. Con `"from_starter": true` rellena lo que el spec omite - las
 instrucciones, los skills, las herramientas propias de la plataforma y el
-presupuesto - desde el agent inicial AgenticOS, como hace **New agent** en la
+presupuesto - desde el agent inicial Inerwork, como hace **New agent** en la
 consola.
 
 **Un run continúa una conversación.** Una llamada sin `conversation_id` abre una

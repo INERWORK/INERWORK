@@ -3,7 +3,7 @@
 The mix is here rather than in the driver because it is the part a reader has to
 agree with. NFA-004 asks for representative workloads with their proportions and
 arrival rate stated, and "representative" is a claim about this product: an
-AgenticOS deployment is mostly people reading lists, some of them talking to an
+Inerwork deployment is mostly people reading lists, some of them talking to an
 agent, a few of them uploading a document, and a steady trickle of events firing
 routines nobody is watching. The proportions below say that in numbers, and
 `docs/load-testing.md` says where they came from so that somebody who disagrees

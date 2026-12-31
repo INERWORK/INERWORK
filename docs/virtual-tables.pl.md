@@ -1,5 +1,5 @@
 ---
-source_sha: "48b9b7f8e22f"
+source_sha: "c73235f43f89"
 ---
 
 # Virtual Tables { #virtual-tables }
@@ -1332,7 +1332,7 @@ Przy tworzeniu pustej tabeli wymagane kolumny nie potrzebują wartości domyśln
 
 ## Trwałe zadania {#durable-tasks}
 
-**Agent** również może mieć współdzieloną tablicę zadań. Dostęp wynika z aktualnych uprawnień do agenta; edycja zadań wymaga dodatkowo edycji tabel oraz możliwości uruchamiania tego agenta. Właściciel lub edytor agenta może zarządzać tablicą. Przypisanie agenta do prywatnego zadania nie udostępnia tego zadania. W AgenticOS MCP `create_task` i `ensure_task_board` używają istniejącej tabeli zakresu lub tworzą ją przy pierwszym użyciu. Wybieraj zakres prywatny dla spraw osobistych, projekt dla wyników projektu, a agenta dla jawnie wskazanej kolejki agenta. Przy niejasnym zakresie dopytaj; nie udostępniaj prywatnych treści domyślnie.
+**Agent** również może mieć współdzieloną tablicę zadań. Dostęp wynika z aktualnych uprawnień do agenta; edycja zadań wymaga dodatkowo edycji tabel oraz możliwości uruchamiania tego agenta. Właściciel lub edytor agenta może zarządzać tablicą. Przypisanie agenta do prywatnego zadania nie udostępnia tego zadania. W Inerwork MCP `create_task` i `ensure_task_board` używają istniejącej tabeli zakresu lub tworzą ją przy pierwszym użyciu. Wybieraj zakres prywatny dla spraw osobistych, projekt dla wyników projektu, a agenta dla jawnie wskazanej kolejki agenta. Przy niejasnym zakresie dopytaj; nie udostępniaj prywatnych treści domyślnie.
 
 Zadanie projektowe można utworzyć z prywatnej rozmowy spoza projektu. Pozostaw rozmowę roboczą niewskazaną: zadanie otworzy własną rozmowę w projekcie, bez podpinania prywatnego transkryptu. Jawne wskazanie rozmowy z innego projektu zostanie odrzucone.
 
@@ -1346,7 +1346,7 @@ Zadanie ma tytuł, notatki rich text, stan, osobne relacje **Osoba** i **Agent**
 
 Wyniki routines kierowane do Inbox zachowują jedno prywatne zadanie na sprawę źródłową. Nowa rewizja źródła używa tego samego zadania i rozmowy. Oznaczenie zadania jako zrobione zamyka sprawę; zamknięcie sprawy kończy zadanie. Potwierdzenie odczytania tego nie robi. Anulowanie lub usunięcie wycofuje oczekujące przypomnienia i zatrzymuje kolejne narzędzia agenta; nie cofa działania już wysłanego do zewnętrznego dostawcy. Draft maila nie jest wysłany: najpierw zleć wysłanie w rozmowie, a zadanie zakończ dopiero po sukcesie.
 
-AgenticOS MCP udostępnia `list_task_boards`, `ensure_task_board`, `list_tasks`, `get_task`, `create_task` i `update_task`. Stałe `external_id` deduplikuje źródła. Aktualizacja wymaga `expected_revision`; nieaktualna edycja zwraca 409. HTTP używa `/tasks/boards`, `/tasks` i `/tasks/{id}` pod `/api/v1`. Podstawowe pola i stany zachowują tożsamość; można dodawać własne kolumny, ale nie zmieniać typów ani archiwizować podstawowych. Tabela otrzymuje widoki Board, Planned, Agent tasks i Waiting for review. Checklista `write_plan` pozostaje wewnętrznym planem wykonania i nie planuje trwałych zobowiązań.
+Inerwork MCP udostępnia `list_task_boards`, `ensure_task_board`, `list_tasks`, `get_task`, `create_task` i `update_task`. Stałe `external_id` deduplikuje źródła. Aktualizacja wymaga `expected_revision`; nieaktualna edycja zwraca 409. HTTP używa `/tasks/boards`, `/tasks` i `/tasks/{id}` pod `/api/v1`. Podstawowe pola i stany zachowują tożsamość; można dodawać własne kolumny, ale nie zmieniać typów ani archiwizować podstawowych. Tabela otrzymuje widoki Board, Planned, Agent tasks i Waiting for review. Checklista `write_plan` pozostaje wewnętrznym planem wykonania i nie planuje trwałych zobowiązań.
 
 
 Członkostwo w grupie pozwala czytać jej tablicę zadań; zapis wymaga dodatkowo uprawnienia do edycji tabel lub jawnego grantu edycji. Gdy osoba przypisana do przypomnienia traci dostęp, zadanie zostaje zablokowane, a twórca otrzymuje sprawę w Inbox do przekazania pracy. Nowe rozmowy robocze zadań projektowych należą do tego projektu. Limit tabel może zablokować opcjonalne zadanie z wyniku routine, ale rozmowa robocza, sprawa Inbox i powiadomienie nadal są dostarczane.

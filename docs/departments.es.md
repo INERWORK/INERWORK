@@ -1,11 +1,11 @@
 ---
-source_sha: "9d1f1fd46d6d"
+source_sha: "fa2342848dc3"
 ---
 
 # Departamentos y grupos { #departments-and-groups }
 
 Las empresas se organizan en departamentos: ventas, finanzas, RR. HH., soporte.
-En AgenticOS un departamento es un [grupo](directory.md#groups), y un grupo decide
+En Inerwork un departamento es un [grupo](directory.md#groups), y un grupo decide
 quién puede usar qué. Finanzas puede tener sus propios agents, skills, archivos de
 contexto, bases de conocimiento y servidores MCP que ventas nunca ve, mientras lo que necesita
 todo el mundo sigue abierto a toda la organización.

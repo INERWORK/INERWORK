@@ -32,6 +32,7 @@ import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { useDeploymentUpdates } from "@/hooks/use-deployment-updates";
 import { useReleaseUpdate } from "@/hooks/use-release-update";
 import { ApiError } from "@/lib/api-error";
+import { SOURCE_URL } from "@/lib/brand";
 import { isNewerRelease } from "@/lib/releases";
 import { cn } from "@/lib/utils";
 
@@ -69,7 +70,7 @@ const INSTALL_COMMAND =
   "sudo /usr/bin/python3 deploy/updater/install.py \\\n  --app-dir /opt/agenticos --backend-project agenticos --proxy nginx";
 const CHECK_COMMANDS = "systemctl status agenticos-updater\njournalctl -u agenticos-updater -n 50";
 const ENV_LINE = "UPDATE_STATE_DIR=/run/agenticos-updater";
-const GUIDE = "https://github.com/vstorm-co/agenticos/tree/main/deploy/updater";
+const GUIDE = `${SOURCE_URL}/tree/main/deploy/updater`;
 
 type Method = "updater" | "offline" | "desktop" | "pipeline" | "none";
 

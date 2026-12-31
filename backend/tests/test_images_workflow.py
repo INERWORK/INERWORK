@@ -37,9 +37,9 @@ WORKFLOW = REPO_ROOT / ".github" / "workflows" / "images.yml"
 
 PUBLISHED = frozenset(
     {
-        "ghcr.io/vstorm-co/agenticos-backend",
-        "ghcr.io/vstorm-co/agenticos-frontend",
-        "ghcr.io/vstorm-co/agenticos-browser",
+        "ghcr.io/forks-inc/agenticos-backend",
+        "ghcr.io/forks-inc/agenticos-frontend",
+        "ghcr.io/forks-inc/agenticos-browser",
     }
 )
 
@@ -55,14 +55,14 @@ PULLING_COMPOSE_FILES = (
 )
 
 _IMAGE_LINE = re.compile(
-    r"^\s+image:\s*(ghcr\.io/vstorm-co/agenticos-[a-z]+)(:\S+)?\s*$", re.MULTILINE
+    r"^\s+image:\s*(ghcr\.io/forks-inc/agenticos-[a-z]+)(:\S+)?\s*$", re.MULTILINE
 )
 
 
 def _image_lines(text: str) -> list[tuple[str, str]]:
     return _IMAGE_LINE.findall(
         text.replace(
-            "${AGENTICOS_IMAGE_PREFIX:-ghcr.io/vstorm-co/agenticos}", "ghcr.io/vstorm-co/agenticos"
+            "${AGENTICOS_IMAGE_PREFIX:-ghcr.io/forks-inc/agenticos}", "ghcr.io/forks-inc/agenticos"
         )
     )
 
@@ -188,7 +188,7 @@ class TestEveryPackagePageHasADescription:
         described = {entry["image"]: entry["description"] for entry in include}
         assert set(described) == {"backend", "frontend", "browser"}
         for image, description in described.items():
-            assert "https://vstorm-co.github.io/agenticos/" in description, image
+            assert "https://inerwork-docs.vercel.app/" in description, image
             assert len(description) <= 512, f"GHCR truncates {image}'s description at 512"
 
     def test_the_manifest_list_carries_it(self, workflow: dict[str, Any]) -> None:
@@ -205,7 +205,7 @@ class TestTheComposeFilesPullWhatTheWorkflowPublishes:
     def test_the_workflow_names_every_published_image(self, workflow: dict[str, Any]) -> None:
         assert "github.repository" in workflow["env"]["IMAGE_PREFIX"]
         assert "vars.AGENTICOS_IMAGE_PREFIX" in workflow["env"]["IMAGE_PREFIX"]
-        prefix = "ghcr.io/vstorm-co/agenticos"
+        prefix = "ghcr.io/forks-inc/agenticos"
         images = workflow["jobs"]["publish"]["strategy"]["matrix"]["image"]
         assert {f"{prefix}-{image}" for image in images} == PUBLISHED
 
@@ -385,10 +385,10 @@ class TestPublishedImageSignatures:
             "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
             "FAILURE": failure or "",
             "CALLS": str(calls),
-            "IMAGE": "ghcr.io/vstorm-co/agenticos-backend",
+            "IMAGE": "ghcr.io/forks-inc/agenticos-backend",
             "SHORT": "1234567",
             "SOURCE_SHA": "b" * 40,
-            "GITHUB_REPOSITORY": "vstorm-co/agenticos",
+            "GITHUB_REPOSITORY": "Forks-inc/agenticos",
             "GITHUB_REF": "refs/tags/v1.96.0",
         }
         result = subprocess.run(
@@ -403,7 +403,7 @@ class TestPublishedImageSignatures:
             recorded[0]
             == "sign --yes -a publication-commit="
             + "b" * 40
-            + " ghcr.io/vstorm-co/agenticos-backend@"
+            + " ghcr.io/forks-inc/agenticos-backend@"
             + digest
         )
         if failure == "sign":
@@ -415,10 +415,10 @@ class TestPublishedImageSignatures:
                 in recorded[1]
             )
             assert (
-                "--certificate-identity https://github.com/vstorm-co/agenticos/.github/workflows/images.yml@refs/tags/v1.96.0"
+                "--certificate-identity https://github.com/Forks-inc/agenticos/.github/workflows/images.yml@refs/tags/v1.96.0"
                 in recorded[1]
             )
-            assert recorded[1].endswith("ghcr.io/vstorm-co/agenticos-backend@" + digest)
+            assert recorded[1].endswith("ghcr.io/forks-inc/agenticos-backend@" + digest)
 
 
 def test_agenticos_team_owns_review_routing_for_every_path() -> None:

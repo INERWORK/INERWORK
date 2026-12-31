@@ -577,7 +577,7 @@ def operator_tools(api: PlatformApi) -> tuple[OperatorTool, ...]:
     ) -> dict[str, JsonValue]:
         """Background CSV import for a signed-in member with `tables:edit`.
 
-        In an AgenticOS agent run, use inspect_project_csv and import_project_csv_batch
+        In an Inerwork agent run, use inspect_project_csv and import_project_csv_batch
         instead. The worker cannot use a run credential.
 
         `mapping` names, in the file's column order, the table column id each file

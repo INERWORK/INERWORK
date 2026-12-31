@@ -1,6 +1,6 @@
 ---
 name: platform-workflows
-description: "Design and verify AgenticOS workflow graphs, dependencies, bindings, entry points, API integrations and retries. Use for repeatable typed automation, including table events; discover node schemas before building."
+description: "Design and verify Inerwork workflow graphs, dependencies, bindings, entry points, API integrations and retries. Use for repeatable typed automation, including table events; discover node schemas before building."
 category: automation
 ---
 

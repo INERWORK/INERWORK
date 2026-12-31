@@ -1,11 +1,11 @@
 ---
-title: "Deploy and operate AgenticOS"
+title: "Deploy and operate Inerwork"
 description: "Assign ownership, understand operating costs and scope implementation help."
 ---
 
-# Deploy and operate AgenticOS
+# Deploy and operate Inerwork
 
-AgenticOS is an application your organization operates. Start with [one checkable task](howto/first-document-agent.md), then decide who maintains the deployment and who owns the agent's work.
+Inerwork is an application your organization operates. Start with [one checkable task](howto/first-document-agent.md), then decide who maintains the deployment and who owns the agent's work.
 
 ## Who maintains what
 
@@ -24,9 +24,9 @@ Use [installation](install.md), [deployment](deployment.md), [secrets](secrets.m
 
 Count model usage, infrastructure, external services, implementation and ongoing operating time. Recorded run spend is only part of that total. Check the [project and component licences](licenses.md) for your deployment.
 
-You can operate AgenticOS yourself. Vstorm can separately help with deployment in client infrastructure, documentation, process creation and custom development. An ongoing maintenance service requires an agreed scope and responsibilities. No standard price, included support or SLA follows from installing the open-source project.
+You can operate Inerwork yourself. The Inerwork team can separately help with deployment in client infrastructure, documentation, process creation and custom development. An ongoing maintenance service requires an agreed scope and responsibilities. No standard price, included support or SLA follows from installing the open-source project.
 
-For implementation help, contact [Vstorm](https://vstorm.co/) or Kacper with the task, source types, infrastructure constraints and operating owner. Private documents are not needed for the first conversation.
+For implementation help, contact [the Inerwork team](https://github.com/Forks-inc/agenticos/issues) with the task, source types, infrastructure constraints and operating owner. Private documents are not needed for the first conversation.
 
 <span id="what-your-security-review-will-ask"></span>
 

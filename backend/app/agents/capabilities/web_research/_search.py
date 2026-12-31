@@ -284,7 +284,7 @@ async def _keenable(
     query: str, max_results: int, api_key: str | None, *, objective: str | None
 ) -> list[WebSearchResult]:
     """Use query-relevant snippets, with the deprecated description as a fallback."""
-    headers = {"Content-Type": "application/json", "X-Keenable-Title": "AgenticOS"}
+    headers = {"Content-Type": "application/json", "X-Keenable-Title": "Inerwork"}
     url = "https://api.keenable.ai/v1/search/public"
     if api_key:
         headers["X-API-Key"] = api_key

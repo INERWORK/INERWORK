@@ -75,7 +75,7 @@ it("downloads only the newline-separated codes as text and then releases the loc
 
   const anchor = click.mock.instances[0];
   if (!(anchor instanceof HTMLAnchorElement)) throw new Error("Download did not click an anchor");
-  expect(anchor.download).toBe("agenticos-recovery-codes.txt");
+  expect(anchor.download).toBe("inerwork-recovery-codes.txt");
   expect(anchor.href).toBe("blob:recovery-codes");
   const blob = createUrl.mock.calls[0]?.[0];
   expect(blob).toBeInstanceOf(Blob);

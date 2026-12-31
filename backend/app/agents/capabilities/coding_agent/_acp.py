@@ -886,7 +886,7 @@ async def initialize_session(
         {
             "protocolVersion": PROTOCOL_VERSION,
             "clientCapabilities": {},
-            "clientInfo": {"name": "agenticos", "title": "AgenticOS"},
+            "clientInfo": {"name": "agenticos", "title": "Inerwork"},
         },
     )
     initialized = result if isinstance(result, dict) else {}

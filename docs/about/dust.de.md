@@ -1,19 +1,19 @@
 ---
-title: "AgenticOS vs Dust"
-seo_title: "AgenticOS vs Dust: gehostet oder auf Ihren Servern"
-description: "Dust und AgenticOS im Vergleich: ein französisches SaaS für Unternehmens-Agents gegen eine Apache-2.0-Plattform, die Sie hosten. Hosting, Limits, Audit, Preise."
-source_sha: "be4cedd13c05"
+title: "Inerwork vs Dust"
+seo_title: "Inerwork vs Dust: gehostet oder auf Ihren Servern"
+description: "Dust und Inerwork im Vergleich: ein französisches SaaS für Unternehmens-Agents gegen eine Apache-2.0-Plattform, die Sie hosten. Hosting, Limits, Audit, Preise."
+source_sha: "b80783e3e9f5"
 ---
 
-# AgenticOS vs Dust { #agenticos-vs-dust }
+# Inerwork vs Dust { #inerwork-vs-dust }
 
-Dust bezeichnet sich als Multiplayer-Betriebssystem für Unternehmens-KI: Agents, die auf Unternehmensdaten arbeiten, mit MCP als Client und Server und Agents in Slack, Microsoft Teams, E-Mail und Zendesk. Es ist ein gehosteter Dienst in einer US- oder EU-Region, mit Single-Tenant-Hosting in Enterprise. AgenticOS bietet Agents für denselben Käufer auf Infrastruktur, die Sie selbst betreiben, unter Apache-2.0 und ohne Arbeitsplatzgebühr.
+Dust bezeichnet sich als Multiplayer-Betriebssystem für Unternehmens-KI: Agents, die auf Unternehmensdaten arbeiten, mit MCP als Client und Server und Agents in Slack, Microsoft Teams, E-Mail und Zendesk. Es ist ein gehosteter Dienst in einer US- oder EU-Region, mit Single-Tenant-Hosting in Enterprise. Inerwork bietet Agents für denselben Käufer auf Infrastruktur, die Sie selbst betreiben, unter Apache-2.0 und ohne Arbeitsplatzgebühr.
 
-Verantwortlich: das AgenticOS-Team. Quellen geprüft am 26. November 2026. AgenticOS-Basis: v1.95.0. Umfang bei Dust: Website, Preisseite, Administratordokumentation und Presseberichte über die Finanzierung im Mai 2026, kein getesteter Workspace.
+Verantwortlich: das Inerwork-Team. Quellen geprüft am 26. November 2026. Inerwork-Basis: v1.95.0. Umfang bei Dust: Website, Preisseite, Administratordokumentation und Presseberichte über die Finanzierung im Mai 2026, kein getesteter Workspace.
 
 ## Auf einen Blick { #at-a-glance }
 
-| Bereich | Dust | AgenticOS |
+| Bereich | Dust | Inerwork |
 | --- | --- | --- |
 | Was es ist | Ein gehosteter Workspace für Unternehmens-Agents auf Unternehmensdaten | Eine Plattform für Unternehmens-Agents, Workflows, Apps und Tabellen, die Sie selbst betreiben |
 | Lizenz | Proprietär | Apache-2.0; siehe [Lizenzen der enthaltenen Komponenten](../licenses.md) |
@@ -21,33 +21,33 @@ Verantwortlich: das AgenticOS-Team. Quellen geprüft am 26. November 2026. Agent
 | Modelle | Mehrere Provider | 28 Provider, auch lokale |
 | Ausgabenkontrolle | Kreditlimits pro Person, Gruppe und API-Schlüssel, geprüft vor jeder Nachricht | Ein monatliches Budget pro Agent und pro Organisation, geprüft vor jeder Modellanfrage |
 | Audit | Mit Manipulationsnachweis in Enterprise | Audit-Log mit Manipulationsnachweis in jeder Bereitstellung |
-| MCP | Client und Server | Client und [Server](../mcp.md#agenticos-as-an-mcp-server) |
+| MCP | Client und Server | Client und [Server](../mcp.md#inerwork-as-an-mcp-server) |
 | Kanäle | Web, Slack, Microsoft Teams, E-Mail, Zendesk | Web-Chat, Widget, gehostete Seite, HTTP-API, WebSocket, Slack, Microsoft Teams, Telegram, Mattermost, Discord, Matrix, SMS, E-Mail, iMessage, Telefonanrufe |
 | Preise | Pro 24 €, Max 120 € pro Nutzer und Monat bei jährlicher Abrechnung; Enterprise individuell | Keine Lizenz- oder Arbeitsplatzgebühr; Modellnutzung zu den Preisen Ihres Providers |
 
-## Wo AgenticOS weiter geht { #where-agenticos-goes-further }
+## Wo Inerwork weiter geht { #where-inerwork-goes-further }
 
 ### Hosting nach Ihrer Wahl { #hosting-you-choose }
 
-Dust läuft nur in seiner eigenen Cloud. AgenticOS läuft [dort, wo Sie es bereitstellen](../deploy.md), auch On-Premises und netzwerkisoliert, mit lokalen Modellen, wenn Ihre Daten nicht hinaus dürfen. Siehe [was standardmäßig das System verlässt](../data-protection.md#nothing-leaves-by-default).
+Dust läuft nur in seiner eigenen Cloud. Inerwork läuft [dort, wo Sie es bereitstellen](../deploy.md), auch On-Premises und netzwerkisoliert, mit lokalen Modellen, wenn Ihre Daten nicht hinaus dürfen. Siehe [was standardmäßig das System verlässt](../data-protection.md#nothing-leaves-by-default).
 
 ### Limits am Agent, nicht nur an der Person { #limits-on-the-agent-not-only-on-the-person }
 
-Dust begrenzt Kredite pro Person, Gruppe und API-Schlüssel. AgenticOS begrenzt zusätzlich jeden Agent: ein [monatliches Budget](../governance.md#budgets), geprüft [vor jeder Modellanfrage](../governance.md#enforcement-is-before-the-request), sodass ein Agent, der in eine Schleife gerät oder stark genutzt wird, an seiner eigenen Grenze stoppt, ohne jemand anderen zu blockieren.
+Dust begrenzt Kredite pro Person, Gruppe und API-Schlüssel. Inerwork begrenzt zusätzlich jeden Agent: ein [monatliches Budget](../governance.md#budgets), geprüft [vor jeder Modellanfrage](../governance.md#enforcement-is-before-the-request), sodass ein Agent, der in eine Schleife gerät oder stark genutzt wird, an seiner eigenen Grenze stoppt, ohne jemand anderen zu blockieren.
 
 ### Governance im Open-Source-Produkt { #governance-in-the-open-source-product }
 
-Das [Audit-Log mit Manipulationsnachweis](../governance.md#audit), [Freigaben](../governance.md#approvals), die [Verzeichnisanmeldung](../directory.md#signing-in-with-a-directory-account) und [viele Organisationen](../concepts.md#organizations) sind in jeder AgenticOS-Bereitstellung enthalten, nicht einem Enterprise-Vertrag vorbehalten.
+Das [Audit-Log mit Manipulationsnachweis](../governance.md#audit), [Freigaben](../governance.md#approvals), die [Verzeichnisanmeldung](../directory.md#signing-in-with-a-directory-account) und [viele Organisationen](../concepts.md#organizations) sind in jeder Inerwork-Bereitstellung enthalten, nicht einem Enterprise-Vertrag vorbehalten.
 
 ### Keine Arbeitsplatzgebühr { #no-seat-fee }
 
-Dust berechnet pro Nutzer. AgenticOS berechnet nichts pro Nutzer; Sie bezahlen Modell-Provider und betreiben die Infrastruktur, selbst oder mit Vstorm.
+Dust berechnet pro Nutzer. Inerwork berechnet nichts pro Nutzer; Sie bezahlen Modell-Provider und betreiben die Infrastruktur, selbst oder mit dem Inerwork-Team.
 
 ## Wann Dust besser passt { #when-dust-is-the-better-fit }
 
 - Sie wollen einen verwalteten Dienst, der in Minuten startet, und haben kein Team für den Serverbetrieb.
 - Seine Konnektoren und die Zendesk-Integration decken Ihre Systeme ab.
-- SAML und SCIM sind Pflicht; AgenticOS hat beides noch nicht.
+- SAML und SCIM sind Pflicht; Inerwork hat beides noch nicht.
 
 ## Eine Änderung vergleichen, nicht nur eine Antwort { #compare-a-change-not-only-an-answer }
 
@@ -57,15 +57,15 @@ Bauen Sie in beiden Produkten denselben Agent auf denselben Dokumenten. Begrenze
 
 ### Lässt sich Dust selbst hosten? { #can-dust-be-self-hosted }
 
-Laut seinen öffentlichen Seiten nicht: Es läuft in der Dust-Cloud, in einer US- oder EU-Region, mit Single-Tenant-Hosting in Enterprise. AgenticOS ist von Grund auf selbst gehostet.
+Laut seinen öffentlichen Seiten nicht: Es läuft in der Dust-Cloud, in einer US- oder EU-Region, mit Single-Tenant-Hosting in Enterprise. Inerwork ist von Grund auf selbst gehostet.
 
 ### Hat Dust Ausgabenlimits? { #does-dust-have-spend-limits }
 
-Ja, Kreditlimits pro Person, Gruppe und API-Schlüssel, geprüft vor jeder Nachricht. AgenticOS ergänzt ein Budget pro Agent und pro Organisation, geprüft vor jeder Modellanfrage.
+Ja, Kreditlimits pro Person, Gruppe und API-Schlüssel, geprüft vor jeder Nachricht. Inerwork ergänzt ein Budget pro Agent und pro Organisation, geprüft vor jeder Modellanfrage.
 
 ## Verwandte Vergleiche { #related-comparisons }
 
-[AgenticOS vs Langdock](langdock.md) · [AgenticOS vs deepset](deepset.md) · [Agents in Slack](slack-agents.md) · [Alle Vergleiche](comparison.md)
+[Inerwork vs Langdock](langdock.md) · [Inerwork vs deepset](deepset.md) · [Agents in Slack](slack-agents.md) · [Alle Vergleiche](comparison.md)
 
 ## Quellen { #sources }
 

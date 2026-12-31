@@ -289,11 +289,11 @@ it("gives a fresh member their setup conversation instead of the administrator's
 
 it("lets a member enter the trusted draft setup chat instead of blocking on administrator access", async () => {
   if (!env.data) throw new Error("Missing onboarding fixture");
-  env.data.setup_agent = { id: "starter", name: "AgenticOS" };
+  env.data.setup_agent = { id: "starter", name: "Inerwork" };
   render(<StartHub />);
   expect(screen.getByText(/You can open the chat now/)).toBeVisible();
   expect(screen.queryByRole("combobox", { name: "Agent" })).not.toBeInTheDocument();
-  await userEvent.click(screen.getByRole("button", { name: "Open chat with AgenticOS" }));
+  await userEvent.click(screen.getByRole("button", { name: "Open chat with Inerwork" }));
   await waitFor(() => expect(env.push).toHaveBeenCalledOnce());
   const url = pushedUrl();
   expect(url.pathname).toBe("/chat");
@@ -305,7 +305,7 @@ it("lets a member enter the trusted draft setup chat instead of blocking on admi
 
 it("offers an owner who may prepare an agent the model to connect, not an administrator to wait for", async () => {
   if (!env.data) throw new Error("Missing onboarding fixture");
-  env.data.setup_agent = { id: "starter", name: "AgenticOS" };
+  env.data.setup_agent = { id: "starter", name: "Inerwork" };
   env.data.can_prepare = true;
   render(<StartHub />);
   expect(screen.getByText(/Connect a model when you are ready/)).toBeVisible();
@@ -319,7 +319,7 @@ it("offers an owner who may prepare an agent the model to connect, not an admini
 
 it("prefers an accessible published agent over setup guidance", async () => {
   if (!env.data) throw new Error("Missing onboarding fixture");
-  env.data.setup_agent = { id: "starter", name: "AgenticOS" };
+  env.data.setup_agent = { id: "starter", name: "Inerwork" };
   env.data.agents = [{ id: "published", name: "Team agent" }];
   render(<StartHub />);
   await userEvent.click(screen.getByRole("button", { name: "Try this task" }));

@@ -2,7 +2,7 @@
 
 `seed` fills the database with sample rows; this does something narrower and
 more useful - it produces the shortest path from `docker compose up` to an
-agent that answers a question. An empty AgenticOS is a chicken-and-egg problem:
+agent that answers a question. An empty Inerwork is a chicken-and-egg problem:
 an agent needs a model, a model needs a key, a key needs an organization. This
 walks that chain once so a new operator can see the thing work before deciding
 whether to learn it.
@@ -39,7 +39,7 @@ from app.schemas.organization import OrganizationCreate
 from app.schemas.system_agent import SystemAgentUpdate
 from app.schemas.user import UserCreate
 from app.services import agent_templates, mcp_audit
-from app.services.agent_registry import AgentRegistryService, slugify
+from app.services.agent_registry import AgentRegistryService, template_slug
 from app.services.assistant import AssistantService
 from app.services.authz import PrincipalService
 from app.services.mcp_registry import seed_entries
@@ -175,7 +175,7 @@ async def _bootstrap(
     if api_key is None:
         warning("  No API key given - add one under Settings → AI providers to run the agents.")
     else:
-        click.echo("  Open Chat and ask AgenticOS something.")
+        click.echo("  Open Chat and ask Inerwork something.")
 
 
 async def _resolve_mcp_mirror(db) -> None:
@@ -374,13 +374,13 @@ async def _configure_memory_maintenance(
 
 
 async def _resolve_starter_agents(db, ctx: AuthContext, profile_id: uuid.UUID | None) -> None:
-    """The agent a new organization opens with: AgenticOS.
+    """The agent a new organization opens with: Inerwork.
 
     It comes from its template, visible to the whole organization, and is
     published on the bootstrapped model when its spec allows - a deployment with
     no sandbox to give it leaves it a draft and says why, rather than stopping.
     The Architect is off by default and is not installed here. Idempotent: a
-    second run finds AgenticOS.
+    second run finds Inerwork.
     """
     # First, whatever else happens: a deployment that runs `sandboxd` beside the API
     # has the organization's default sandbox from the moment it is bootstrapped,
@@ -397,7 +397,7 @@ async def _resolve_starter_agents(db, ctx: AuthContext, profile_id: uuid.UUID | 
             f"Template {agent_templates.STARTER_TEMPLATE} is missing; no starter agent installed"
         )
         return
-    slug = slugify(template.name)
+    slug = template_slug(template)
     existing = await agent_repo.get_by_slug(db, slug, organization_id=ctx.organization_id)
     if existing is not None:
         if existing.current_version_id is not None:

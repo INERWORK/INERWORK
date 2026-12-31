@@ -1674,8 +1674,8 @@ it("does not move focus from a reader's control when a reply finishes", () => {
 
 describe("the empty box", () => {
   it("names who answers, the same on every screen", () => {
-    render(<ChatInput onSend={vi.fn()} agentName="AgenticOS" />);
-    expect(screen.getByRole("textbox", { name: "Message AgenticOS" })).toBeInTheDocument();
+    render(<ChatInput onSend={vi.fn()} agentName="Inerwork" />);
+    expect(screen.getByRole("textbox", { name: "Message Inerwork" })).toBeInTheDocument();
   });
 
   it("says who in general before the agent is known", () => {

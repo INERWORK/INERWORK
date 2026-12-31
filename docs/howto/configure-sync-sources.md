@@ -394,7 +394,7 @@ uv run agenticos cmd rag-source-add \
   refused too, unless the operator lists its host in
   [`OUTBOUND_PRIVATE_ALLOWLIST`](../configuration.md#project-settings).
 - **robots.txt is obeyed** for sitemaps and pages, including `Crawl-delay` up to
-  ten seconds. The crawler identifies itself as `AgenticOS-Crawler`. It waits at
+  ten seconds. The crawler identifies itself as `Inerwork-Crawler`. It waits at
   least half a second between requests, and a page that says `noindex` or
   `nofollow` is honoured. A page that a sitemap still lists after it says
   `noindex`, or after it is gone, is removed from the collection.
@@ -516,7 +516,7 @@ once.
 ### 1. Register an app in Microsoft Entra
 
 In the [Microsoft Entra admin center](https://entra.microsoft.com), open
-**App registrations → New registration**. Give it a name such as *AgenticOS
+**App registrations → New registration**. Give it a name such as *Inerwork
 sync*, keep **Accounts in this organizational directory only**, and leave the
 redirect URI empty. The source signs in as the app itself, not as a person.
 
@@ -544,7 +544,7 @@ Content-Type: application/json
 {
   "roles": ["read"],
   "grantedToIdentities": [
-    {"application": {"id": "<client-id>", "displayName": "AgenticOS sync"}}
+    {"application": {"id": "<client-id>", "displayName": "Inerwork sync"}}
   ]
 }
 ```
@@ -1094,7 +1094,7 @@ it ends at as `root_url`.
 ### Website: "robots.txt does not allow the start URL"
 
 The site asks crawlers to stay out of that path. Choose a start URL the site
-allows, or ask the site's owner to allow `AgenticOS-Crawler`.
+allows, or ask the site's owner to allow `Inerwork-Crawler`.
 
 ### Website: "… answered HTTP 403" or "… could not be reached"
 

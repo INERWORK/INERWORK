@@ -1,5 +1,5 @@
 ---
-source_sha: "d2574e208566"
+source_sha: "f15e3a733586"
 ---
 
 # Aplikacje { #artifacts }
@@ -211,7 +211,7 @@ Znaczniki HTML zmieniaj w edytorze źródła.
 
 ## Oznaczenie udostępnionych stron { #shared-page-attribution }
 
-Publiczne podglądy aplikacji domyślnie pokazują pływające oznaczenie z logo AgenticOS i linkiem do GitHuba. Strony udostępnionych rozmów pokazują takie samo oznaczenie pod rozmową. Właściciel lub administrator może ukryć stopkę dla całej organizacji w **Ustawienia organizacji → Nadzór → AgenticOS na udostępnionych stronach**. Kolejne otwarcie strony odczytuje aktualne ustawienie. Aplikacje chronione hasłem pokazują stopkę dopiero po odblokowaniu. Stopka należy do podglądu; pobierane pliki i osadzona treść aplikacji nie są modyfikowane.
+Publiczne podglądy aplikacji domyślnie pokazują pływające oznaczenie z logo Inerwork i linkiem do GitHuba. Strony udostępnionych rozmów pokazują takie samo oznaczenie pod rozmową. Właściciel lub administrator może ukryć stopkę dla całej organizacji w **Ustawienia organizacji → Nadzór → Inerwork na udostępnionych stronach**. Kolejne otwarcie strony odczytuje aktualne ustawienie. Aplikacje chronione hasłem pokazują stopkę dopiero po odblokowaniu. Stopka należy do podglądu; pobierane pliki i osadzona treść aplikacji nie są modyfikowane.
 
 ## Wygląd aplikacji { #app-appearance }
 

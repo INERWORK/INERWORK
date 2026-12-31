@@ -50,7 +50,7 @@ vi.mock("@/hooks/use-release-update", () => ({
     data: {
       latest: {
         version: advertisedVersion,
-        url: `https://github.com/vstorm-co/agenticos/releases/tag/v${advertisedVersion}`,
+        url: `https://github.com/Forks-inc/agenticos/releases/tag/v${advertisedVersion}`,
       },
     },
     refetch: vi.fn(),

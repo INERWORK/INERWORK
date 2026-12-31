@@ -1,5 +1,5 @@
 ---
-source_sha: "322ecdc03ee2"
+source_sha: "260718d8ddd3"
 ---
 
 # Ressourcen { #resources }
@@ -7,24 +7,24 @@ source_sha: "322ecdc03ee2"
 Alles rund um das Produkt statt in ihm: wie Sie Hilfe bekommen, wie Sie
 beitragen, und wie Sie die Plattform erweitern.
 
-## AgenticOS helfen { #help-agenticos }
+## Inerwork helfen { #help-inerwork }
 
 Das Projekt ist jung, und der schnellste Weg, ihm zu helfen, ist, es zu benutzen
 und zu sagen, was kaputtgegangen ist.
 
 <div class="grid cards" markdown>
 
-- :material-bug:{ .lg .middle } **[Einen Fehler melden](https://github.com/vstorm-co/agenticos/issues/new)**
+- :material-bug:{ .lg .middle } **[Einen Fehler melden](https://github.com/Forks-inc/agenticos/issues/new)**
 
     Was kaputtgeht, die Abfolge, die es auslöst, und woran Sie merken würden,
     dass es behoben ist. Das Dritte ist der Teil, der den meisten Issues fehlt.
 
-- :material-lightbulb-on:{ .lg .middle } **[Etwas vorschlagen](https://github.com/vstorm-co/agenticos/issues)**
+- :material-lightbulb-on:{ .lg .middle } **[Etwas vorschlagen](https://github.com/Forks-inc/agenticos/issues)**
 
     Sehen Sie zuerst in [die Issue-Landkarte](https://github.com/vstorm-co/agenticos/issues/168)
     — sie sagt, was schon geplant ist und was noch keinen Zuschnitt hat.
 
-- :material-star:{ .lg .middle } **[Dem Repository einen Stern geben](https://github.com/vstorm-co/agenticos)**
+- :material-star:{ .lg .middle } **[Dem Repository einen Stern geben](https://github.com/Forks-inc/agenticos)**
 
     Es ist das billigste Signal dafür, dass sich das Weitermachen lohnt.
 
@@ -55,7 +55,7 @@ Sie lesen, lesen also auch die Mitwirkenden.
 
 ## Die Plattform erweitern { #extending-the-platform }
 
-Erweitern, was AgenticOS selbst kann, in Python. Das sind Rezepte für
+Erweitern, was Inerwork selbst kann, in Python. Das sind Rezepte für
 Mitwirkende — Sie brauchen das ausgecheckte Repository.
 
 - [Eine Capability hinzufügen](../howto/add-capability.md) — ein neues Tool, das das Modell aufrufen kann
@@ -74,7 +74,7 @@ Mitwirkende — Sie brauchen das ausgecheckte Repository.
 
 ## Gebaut auf { #built-on }
 
-AgenticOS wird aus dem
+Inerwork wird aus dem
 [Full-Stack AI Agent Template](https://github.com/vstorm-co/full-stack-ai-agent-template)
 erzeugt und steht auf:
 
@@ -87,4 +87,4 @@ erzeugt und steht auf:
 ## Lizenz { #licence }
 
 Apache 2.0. Siehe
-[`LICENSE`](https://github.com/vstorm-co/agenticos/blob/main/LICENSE).
+[`LICENSE`](https://github.com/Forks-inc/agenticos/blob/main/LICENSE).

@@ -8,6 +8,18 @@ full terms.
 
 --------------------------------------------------------------------------------
 
+Inerwork
+
+Inerwork is a modified version of AgenticOS (https://github.com/vstorm-co/agenticos)
+by Vstorm. The names, logos, default addresses and other files were changed; the
+commit history of this repository records each change. Vstorm does not publish,
+endorse or support Inerwork.
+
+The source of Inerwork, including the source of every modified deployment image
+built from it, is https://github.com/Forks-inc/agenticos.
+
+--------------------------------------------------------------------------------
+
 Third-party brand marks
 
 frontend/src/lib/brand-glyphs.generated.ts contains SVG path data for the brand

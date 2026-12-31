@@ -1,5 +1,5 @@
 ---
-source_sha: "ae635034a348"
+source_sha: "922c3b614462"
 ---
 
 # Secretos y el vault { #secrets-and-the-vault }
@@ -228,7 +228,7 @@ minutos:
   La credencial solo existe a partir de ese momento.
 - **Cancel**, o cerrar el diálogo, descarta la concesión y pide a Dropbox que la
   revoque.
-- Una pestaña cerrada deja la concesión sin usar. Pasados 15 minutos, AgenticOS la
+- Una pestaña cerrada deja la concesión sin usar. Pasados 15 minutos, Inerwork la
   olvida y unos 5 minutos después la revoca en Dropbox, así que una autorización
   que nadie guardó no sigue siendo válida. Empezar otra autorización reemplaza y
   revoca una concesión que siga esperando.

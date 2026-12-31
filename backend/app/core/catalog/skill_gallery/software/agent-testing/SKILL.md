@@ -24,7 +24,7 @@ for approval.
 
 ## Where to ask them
 
-In AgenticOS, **Test** in the Builder opens a chat beside it that answers as the
+In Inerwork, **Test** in the Builder opens a chat beside it that answers as the
 unpublished draft - nothing has to be published to try it. Pin the ten questions
 there and rerun them after every change. Once a version is live, **Compare** puts
 the draft beside it and asks both the same question, so the difference you see

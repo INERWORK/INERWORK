@@ -2,7 +2,7 @@
 
 The server-side records come from Pydantic AI's `MCPToolset`, which attaches one
 to every tool that names a `ui://` page whether or not anyone asked. These tests
-pin what AgenticOS does with it: drop it where the connection's switch is off,
+pin what Inerwork does with it: drop it where the connection's switch is off,
 stamp it with the connection and the run's policy where it is on, and keep it
 small enough to store with the call.
 """

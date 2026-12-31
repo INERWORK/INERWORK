@@ -93,7 +93,7 @@ self.addEventListener("push", (event) => {
     return;
   }
   event.waitUntil(
-    self.registration.showNotification(message.title || "AgenticOS", {
+    self.registration.showNotification(message.title || "Inerwork", {
       body: message.body || "",
       tag: message.tag,
       // A person in Focus still sees a mention, without a sound or vibration.

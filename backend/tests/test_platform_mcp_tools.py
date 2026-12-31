@@ -1594,7 +1594,7 @@ class TestWhatNeverWaitsForApproval:
     async def test_a_call_that_needs_its_person_is_marked_destructive_for_outside_clients(
         self,
     ) -> None:
-        """A client outside AgenticOS has only the annotations to decide whether to ask."""
+        """A client outside Inerwork has only the annotations to decide whether to ask."""
         from app.core.platform_tool_policy import CONDITIONAL_EXECUTION
         from app.services.platform_mcp import build_platform_mcp
         from app.services.platform_mcp._tools import ALWAYS_ASKS
@@ -2820,12 +2820,12 @@ class TestTheServerIsNamedForTheDeployment:
     def test_it_is_the_product_until_told_otherwise(self) -> None:
         from app.services.platform_mcp import build_platform_mcp
 
-        assert build_platform_mcp(MagicMock())[0].name == "AgenticOS"
+        assert build_platform_mcp(MagicMock())[0].name == "Inerwork"
         assert build_platform_mcp(MagicMock(), name="Acme AI")[0].name == "Acme AI"
 
     @pytest.mark.anyio
     @pytest.mark.parametrize(
-        ("app_name", "served_as"), [(None, "AgenticOS"), ("Acme AI", "Acme AI")]
+        ("app_name", "served_as"), [(None, "Inerwork"), ("Acme AI", "Acme AI")]
     )
     async def test_serving_reads_the_name_the_deployment_was_given(
         self, app_name: str | None, served_as: str

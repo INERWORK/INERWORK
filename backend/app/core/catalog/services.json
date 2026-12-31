@@ -67,7 +67,7 @@
     "label": "Document parser (Markdown)",
     "category": "other",
     "kind": "api_key",
-    "help_url": "https://vstorm-co.github.io/agenticos/file-processing/#markdown-http",
+    "help_url": "https://inerwork-docs.vercel.app/file-processing/#markdown-http",
     "description": "Key for a document parser that answers the Markdown contract, sent as a Bearer token.",
     "icon": ""
   },
@@ -101,7 +101,7 @@
     "label": "Model gateway member assertions",
     "category": "other",
     "kind": "member_assertion_key",
-    "help_url": "https://vstorm-co.github.io/agenticos/models/#member-assertions",
+    "help_url": "https://inerwork-docs.vercel.app/models/#member-assertions",
     "description": "Signs, on each request a model profile sends to your own gateway, which member the run is for, so the gateway can count, limit and log usage per person."
   },
   {

@@ -1018,7 +1018,7 @@ class TestAPublishedDelegate:
         assert (entry.agent_id, entry.agent_version_id) == (delegate_id, pinned.id)
         instructions = prepared.built("research-bot")["spec"].instructions
         assert instructions.startswith("Cite.\n\n")
-        assert "## AgenticOS apps and execution environments" in instructions
+        assert "## Inerwork apps and execution environments" in instructions
         assert "### Selected for this run" not in instructions
 
     async def test_the_model_addresses_it_by_the_handle_the_row_owns(self):
@@ -2001,7 +2001,7 @@ class TestASpecialistTheModelInvents:
 
         assert built["shared_budget"] is prepared.prepared.built.budget
         assert built["spec"].instructions.startswith(f"{SPECIALIST_FRAME}\n\n")
-        assert "## AgenticOS apps and execution environments" in built["spec"].instructions
+        assert "## Inerwork apps and execution environments" in built["spec"].instructions
         assert "### Selected for this run" not in built["spec"].instructions
         assert built["model"].label == "fast"
 

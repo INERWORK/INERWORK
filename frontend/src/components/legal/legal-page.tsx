@@ -4,8 +4,12 @@ import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@/i18n";
 import { BrandMark } from "@/components/branding/brand-mark";
+import { SOURCE_URL } from "@/lib/brand";
 import { readBranding } from "@/lib/branding-server";
 import { ROUTES } from "@/lib/constants";
+
+const RELATED_LINK =
+  "border-foreground/15 hover:border-foreground/40 text-foreground/70 hover:text-foreground inline-flex rounded-full border px-3 py-1 text-xs font-medium transition-colors";
 
 interface LegalPageProps {
   title: string;
@@ -69,14 +73,13 @@ export async function LegalPage({ title, summary, lastUpdated, locale, children 
             {t("seeAlso")}
           </p>
           {related.map((r) => (
-            <Link
-              key={r.href}
-              href={r.href}
-              className="border-foreground/15 hover:border-foreground/40 text-foreground/70 hover:text-foreground inline-flex rounded-full border px-3 py-1 text-xs font-medium transition-colors"
-            >
+            <Link key={r.href} href={r.href} className={RELATED_LINK}>
               {r.label}
             </Link>
           ))}
+          <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer" className={RELATED_LINK}>
+            {t("sourceAndLicences")}
+          </a>
         </nav>
       </main>
     </div>

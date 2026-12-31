@@ -1,24 +1,24 @@
 ---
-title: "AgenticOS vs n8n"
-seo_title: "AgenticOS vs n8n: an Apache-2.0 alternative for AI agents"
-description: "Compare n8n with AgenticOS for AI agents: licence, SSO and roles without paid tiers, per-agent budgets instead of execution quotas, and approvals."
+title: "Inerwork vs n8n"
+seo_title: "Inerwork vs n8n: an Apache-2.0 alternative for AI agents"
+description: "Compare n8n with Inerwork for AI agents: licence, SSO and roles without paid tiers, per-agent budgets instead of execution quotas, and approvals."
 ---
 
-# AgenticOS vs n8n
+# Inerwork vs n8n
 
-n8n combines visual workflows, AI Agent nodes and native agents in preview. Its native agents have their own instructions, tools, skills, knowledge and schedules. AgenticOS also offers agents and workflows; compare the operating model, licence, access and spending controls for your task.
+n8n combines visual workflows, AI Agent nodes and native agents in preview. Its native agents have their own instructions, tools, skills, knowledge and schedules. Inerwork also offers agents and workflows; compare the operating model, licence, access and spending controls for your task.
 
-They fit together well. n8n moves data between systems on a schedule. AgenticOS runs the agents that need an owner, an approver and a spending limit.
+They fit together well. n8n moves data between systems on a schedule. Inerwork runs the agents that need an owner, an approver and a spending limit.
 
-Maintained by the AgenticOS team. Sources checked 21 October 2026. AgenticOS baseline: v1.10.0. n8n scope: its pricing page, documentation and licence at n8n@2.44.5, not a tested cloud plan or self-hosted Enterprise licence.
+Maintained by the Inerwork team. Sources checked 21 October 2026. Inerwork baseline: v1.10.0. n8n scope: its pricing page, documentation and licence at n8n@2.44.5, not a tested cloud plan or self-hosted Enterprise licence.
 
-AgenticOS feature statements refreshed on 27 November 2026 against v1.95.0. The vendor source-check date above is unchanged; this is not a fresh vendor pricing audit.
+Inerwork feature statements refreshed on 27 November 2026 against v1.95.0. The vendor source-check date above is unchanged; this is not a fresh vendor pricing audit.
 
 Native-agent availability and self-hosted knowledge setup were rechecked in the official n8n documentation on 2 November 2026. Native agents are in preview on Cloud and self-hosted plans from 2.32.3. This does not renew the pricing audit above.
 
 ## At a glance
 
-| Area | n8n | AgenticOS |
+| Area | n8n | Inerwork |
 | --- | --- | --- |
 | Unit of work | Workflows, AI Agent nodes and native agents in preview | An agent, published as a versioned spec |
 | Licence | Sustainable Use License, with `.ee` files under the n8n Enterprise License | Apache-2.0 |
@@ -31,17 +31,17 @@ Native-agent availability and self-hosted knowledge setup were rechecked in the 
 | Human approval | Per tool, through nine review channels | Per capability and per tool, and an approval policy per MCP connection (none, writes or all), through a shared queue |
 | Pricing | Community free; Cloud from €20 a month for 2,500 executions, billed annually; Business €667 a month, self-hosted | No licence fee; model usage and infrastructure |
 
-## Where AgenticOS goes further
+## Where Inerwork goes further
 
 ### A licence without the fine print
 
 n8n's Sustainable Use License allows use "only for your own internal business purposes or for non-commercial or personal use". Features in `.ee` files need a paid licence key. n8n's pricing page says a self-hosted licence key pings its licence server daily.
 
-AgenticOS is Apache-2.0. You may run it for clients, change it and build a product on it; check the [bundled component licences](../licenses.md#the-agpl-component) for the image you ship. A fresh install [sends no prompts or documents anywhere](../data-protection.md#nothing-leaves-by-default); [deployment diagnostics](../configuration.md#diagnostics) are on by default and can be switched off.
+Inerwork is Apache-2.0. You may run it for clients, change it and build a product on it; check the [bundled component licences](../licenses.md#the-agpl-component) for the image you ship. A fresh install [sends no prompts or documents anywhere](../data-protection.md#nothing-leaves-by-default); [deployment diagnostics](../configuration.md#diagnostics) are off by default.
 
 ### Enterprise controls without a plan upgrade
 
-In n8n, SSO, projects, environments, Git version control and log streaming come with paid plans. The Community Edition keeps workflows and credentials with their owner. In AgenticOS they ship in the open-source product:
+In n8n, SSO, projects, environments, Git version control and log streaming come with paid plans. The Community Edition keeps workflows and credentials with their owner. In Inerwork they ship in the open-source product:
 
 - [directory sign-in and group mappings](../directory.md#directory-group-mappings)
 - [roles and grants](../permissions.md#layer-3-visibility-and-grants)
@@ -50,25 +50,25 @@ In n8n, SSO, projects, environments, Git version control and log streaming come 
 
 ### Money, not executions
 
-n8n counts executions, and one agent turn is one execution, whatever the model spent. Its documentation describes no budget on model tokens or cost. AgenticOS meters model cost, priced from a bundled snapshot. Each agent's [budget](../governance.md#budgets) is checked [before each model request](../governance.md#enforcement-is-before-the-request), [delegated work](../governance.md#delegation-spends-the-parents-budget) counts against the parent, and the [cost screen](../governance.md#what-the-cost-screen-shows) shows spend per agent.
+n8n counts executions, and one agent turn is one execution, whatever the model spent. Its documentation describes no budget on model tokens or cost. Inerwork meters model cost, priced from a bundled snapshot. Each agent's [budget](../governance.md#budgets) is checked [before each model request](../governance.md#enforcement-is-before-the-request), [delegated work](../governance.md#delegation-spends-the-parents-budget) counts against the parent, and the [cost screen](../governance.md#what-the-cost-screen-shows) shows spend per agent.
 
 ### An agent a business owner can change
 
-Both products let an owner configure agents as well as workflows. n8n’s native agents are in preview. An AgenticOS agent changes when its owner edits the instructions and publishes. Configuration can only reach the [capabilities](../reference/capabilities.md) engineers registered, and every [version](../concepts.md#version) stays readable.
+Both products let an owner configure agents as well as workflows. n8n’s native agents are in preview. An Inerwork agent changes when its owner edits the instructions and publishes. Configuration can only reach the [capabilities](../reference/capabilities.md) engineers registered, and every [version](../concepts.md#version) stays readable.
 
 ### Knowledge as a managed collection
 
-n8n builds retrieval from nodes: loaders, embeddings and a vector store you choose. Its preview Agents feature adds a managed knowledge base that needs a configured sandbox when self-hosted. AgenticOS keeps [collections](../file-processing.md#rag-document-ingestion) in your Postgres with parser choice, OCR, image description, and [sync connectors](../howto/configure-sync-sources.md#what-a-sync-removes) that remove what the source deleted.
+n8n builds retrieval from nodes: loaders, embeddings and a vector store you choose. Its preview Agents feature adds a managed knowledge base that needs a configured sandbox when self-hosted. Inerwork keeps [collections](../file-processing.md#rag-document-ingestion) in your Postgres with parser choice, OCR, image description, and [sync connectors](../howto/configure-sync-sources.md#what-a-sync-removes) that remove what the source deleted.
 
 ## When n8n is the better fit
 
 - The job is moving data between many systems, with branches, retries and schedules.
-- You prefer this product's particular node library, integrations and workflow editing experience. AgenticOS also has a visual workflow builder; available nodes and execution semantics differ.
-- You need its human-review channels such as WhatsApp or Gmail, or its library of integration nodes. AgenticOS has [Microsoft Teams](../channels.md#microsoft-teams), [email](../channels.md#email) and [eval runs](../evals.md), but no WhatsApp channel and far fewer ready-made integrations.
+- You prefer this product's particular node library, integrations and workflow editing experience. Inerwork also has a visual workflow builder; available nodes and execution semantics differ.
+- You need its human-review channels such as WhatsApp or Gmail, or its library of integration nodes. Inerwork has [Microsoft Teams](../channels.md#microsoft-teams), [email](../channels.md#email) and [eval runs](../evals.md), but no WhatsApp channel and far fewer ready-made integrations.
 
 ## Use them together
 
-An n8n workflow can call an AgenticOS agent over the [HTTP API](../channels.md#the-public-api) and get the answer back. The agent's budget is checked, its capability approvals apply, and the run is recorded in [run history](../governance.md#what-run-history-shows). An AgenticOS [webhook trigger](../triggers.md) can start an agent when n8n posts to it.
+An n8n workflow can call an Inerwork agent over the [HTTP API](../channels.md#the-public-api) and get the answer back. The agent's budget is checked, its capability approvals apply, and the run is recorded in [run history](../governance.md#what-run-history-shows). An Inerwork [webhook trigger](../triggers.md) can start an agent when n8n posts to it.
 
 ## Try it on one task
 
@@ -76,25 +76,25 @@ Build the [shared document agent](../howto/first-document-agent.md) in both. Giv
 
 ## Frequently asked questions
 
-### Is AgenticOS an open-source alternative to n8n?
+### Is Inerwork an open-source alternative to n8n?
 
-For AI agents, yes. AgenticOS is Apache-2.0, while n8n uses the Sustainable Use License. For moving data between many systems on a visual canvas, n8n fits better, and the two work well together.
+For AI agents, yes. Inerwork is Apache-2.0, while n8n uses the Sustainable Use License. For moving data between many systems on a visual canvas, n8n fits better, and the two work well together.
 
 ### Is n8n open source?
 
 Not in the OSI sense. Its Sustainable Use License allows internal business, non-commercial and personal use, and features in `.ee` files need an n8n Enterprise licence.
 
-### Can n8n call an AgenticOS agent?
+### Can n8n call an Inerwork agent?
 
-Yes. An n8n workflow can call the AgenticOS HTTP API and get the answer back. The agent's budget is checked and the run is recorded in run history.
+Yes. An n8n workflow can call the Inerwork HTTP API and get the answer back. The agent's budget is checked and the run is recorded in run history.
 
-### How does n8n pricing compare with AgenticOS?
+### How does n8n pricing compare with Inerwork?
 
-n8n Cloud starts at €20 a month for 2,500 executions, billed annually, and counts each agent turn as one execution. AgenticOS has no licence fee and meters model cost against each agent's budget.
+n8n Cloud starts at €20 a month for 2,500 executions, billed annually, and counts each agent turn as one execution. Inerwork has no licence fee and meters model cost against each agent's budget.
 
 ## Related comparisons
 
-[AgenticOS vs Dify](dify.md) · [AgenticOS vs Copilot Studio](copilot-studio.md) · [AgenticOS vs Viktor](viktor.md) · [All comparisons](comparison.md)
+[Inerwork vs Dify](dify.md) · [Inerwork vs Copilot Studio](copilot-studio.md) · [Inerwork vs Viktor](viktor.md) · [All comparisons](comparison.md)
 
 ## Sources
 

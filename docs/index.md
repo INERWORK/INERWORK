@@ -1,22 +1,22 @@
 <div class="agenticos-hero" markdown>
 
-![AgenticOS](assets/logo-light.svg#only-light){ .agenticos-hero__mark }
-![AgenticOS](assets/logo-dark.svg#only-dark){ .agenticos-hero__mark }
+![Inerwork](assets/logo-light.svg#only-light){ .agenticos-hero__mark }
+![Inerwork](assets/logo-dark.svg#only-dark){ .agenticos-hero__mark }
 
 <p class="agenticos-hero__tagline">
 Open-source, self-hosted AI agent platform for your company's AI teammates. Build, run and govern agents on your own servers and models: shared chat, RAG, skills, a real browser, MCP, budgets, approvals and an audit trail.
 </p>
 
 <p class="agenticos-hero__badges">
-<a href="https://github.com/vstorm-co/agenticos/actions"><img src="https://img.shields.io/github/actions/workflow/status/vstorm-co/agenticos/ci.yml?branch=main&label=tests" alt="Tests"></a>
-<a href="https://github.com/vstorm-co/agenticos/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Licence"></a>
-<a href="https://github.com/vstorm-co/agenticos"><img src="https://img.shields.io/github/stars/vstorm-co/agenticos?style=flat" alt="Stars"></a>
+<a href="https://github.com/Forks-inc/agenticos/actions"><img src="https://img.shields.io/github/actions/workflow/status/Forks-inc/agenticos/ci.yml?branch=main&label=tests" alt="Tests"></a>
+<a href="https://github.com/Forks-inc/agenticos/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Licence"></a>
+<a href="https://github.com/Forks-inc/agenticos"><img src="https://img.shields.io/github/stars/Forks-inc/agenticos?style=flat" alt="Stars"></a>
 <img src="https://img.shields.io/badge/python-3.15-blue" alt="Python 3.15">
 </p>
 
 <p class="agenticos-hero__links" markdown>
-**[Website](https://vstorm-co.github.io/vstormos-landing/)** · **Documentation**: <a href="https://vstorm-co.github.io/agenticos/">vstorm-co.github.io/agenticos</a><br>
-**Source Code**: <a href="https://github.com/vstorm-co/agenticos">github.com/vstorm-co/agenticos</a>
+**Documentation**: <a href="https://inerwork-docs.vercel.app/">inerwork-docs.vercel.app</a><br>
+**Source Code**: <a href="https://github.com/Forks-inc/agenticos">github.com/Forks-inc/agenticos</a>
 </p>
 
 </div>
@@ -28,13 +28,13 @@ Start with a handbook answer you can check. Then try a request draft or a CSV ch
 Your team owns operation. Models, parsing, embeddings, tools and tracing can use external services depending on configuration.
 
 
-Use [Workflows](https://vstorm-co.github.io/agenticos/workflows/) to connect typed steps, agent calls and MCP tools on a visual canvas. Store structured results in [Virtual Tables](https://vstorm-co.github.io/agenticos/virtual-tables/), start work with [Routines](https://vstorm-co.github.io/agenticos/triggers/), and review runs and approvals. [Voice calls](https://vstorm-co.github.io/agenticos/voice/) and the [desktop app](https://vstorm-co.github.io/agenticos/desktop/) provide other ways to work with the same published agents.
+Use [Workflows](https://inerwork-docs.vercel.app/workflows/) to connect typed steps, agent calls and MCP tools on a visual canvas. Store structured results in [Virtual Tables](https://inerwork-docs.vercel.app/virtual-tables/), start work with [Routines](https://inerwork-docs.vercel.app/triggers/), and review runs and approvals. [Voice calls](https://inerwork-docs.vercel.app/voice/) and the [desktop app](https://inerwork-docs.vercel.app/desktop/) provide other ways to work with the same published agents.
 
-Start with a recognizable task: an [LLM wiki in a Project](https://vstorm-co.github.io/agenticos/projects/), a [website agent widget](https://vstorm-co.github.io/agenticos/channels/), or a team working from shared project files and instructions. A widget supplies the conversation surface; recommendations and cart actions still need your catalog, tool integration and permission checks.
+Start with a recognizable task: an [LLM wiki in a Project](https://inerwork-docs.vercel.app/projects/), a [website agent widget](https://inerwork-docs.vercel.app/channels/), or a team working from shared project files and instructions. A widget supplies the conversation surface; recommendations and cart actions still need your catalog, tool integration and permission checks.
 
 ---
 
-AgenticOS is a self-hosted, multi-tenant platform for building, governing and
+Inerwork is a self-hosted, multi-tenant platform for building, governing and
 running a company's AI agents.
 
 The key point is this:
@@ -87,7 +87,7 @@ Because the word is doing work. An operating system runs and isolates processes,
 enforces resource limits, controls access, reaches hardware through drivers,
 keeps a filesystem, gives many interfaces one shell, and writes an audit log.
 
-AgenticOS does each of those for agents: runs, budgets checked before the model
+Inerwork does each of those for agents: runs, budgets checked before the model
 request, a permission catalog with approvals as its `sudo`, MCP and model
 profiles as its drivers, collections in your own Postgres, one runner behind
 every surface, and an audit trail written even when a run fails.
@@ -103,7 +103,7 @@ That is the right shape for a product feature. It is the wrong shape for the
 forty small agents a company actually wants, because **the person who knows what
 the agent should say is not the person with commit access.**
 
-So AgenticOS moves the agent out of the code, and puts governance around it
+So Inerwork moves the agent out of the code, and puts governance around it
 instead.
 
 <div class="grid cards" markdown>
@@ -146,7 +146,7 @@ Running the services by hand instead? Python 3.15, Node with
 ## Installation
 
 ```bash
-git clone https://github.com/vstorm-co/agenticos.git
+git clone https://github.com/Forks-inc/agenticos.git
 cd agenticos
 make dev
 ```
@@ -302,4 +302,4 @@ External destinations depend on model, parser, embedding, tool, channel, sandbox
 ## Licence
 
 Apache-2.0. See
-[`LICENSE`](https://github.com/vstorm-co/agenticos/blob/main/LICENSE).
+[`LICENSE`](https://github.com/Forks-inc/agenticos/blob/main/LICENSE).

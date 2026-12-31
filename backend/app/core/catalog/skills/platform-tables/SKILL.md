@@ -1,6 +1,6 @@
 ---
 name: platform-tables
-description: "Build useful AgenticOS tables with typed columns, rich-text notes, real user/agent references, views, default Kanban and conflict-safe writes. Reuse managed Task boards for TODOs and connect records to workflows and Apps."
+description: "Build useful Inerwork tables with typed columns, rich-text notes, real user/agent references, views, default Kanban and conflict-safe writes. Reuse managed Task boards for TODOs and connect records to workflows and Apps."
 category: data
 ---
 

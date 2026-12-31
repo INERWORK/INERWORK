@@ -2542,7 +2542,7 @@ def platform_tools(api: PlatformApi) -> tuple[PlatformTool, ...]:
         context. Write a complete prompt naming work, sources, language and output.
 
         Actionable findings use publish_inbox_finding, available without an
-        AgenticOS MCP binding. Include reporting instructions in the prompt.
+        Inerwork MCP binding. Include reporting instructions in the prompt.
         Final answers go to the run log or chosen destination, never parsed into
         Inbox cards. result_mode and answer_to are legacy compatibility fields.
         A Watch is a read-only routine preset; do not create both for one task.

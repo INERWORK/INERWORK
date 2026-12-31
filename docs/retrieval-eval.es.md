@@ -1,7 +1,7 @@
 ---
 title: "Evaluación de recuperación"
 description: "Un conjunto de preguntas sobre la documentación con respuestas conocidas, y el harness que mide la recuperación por categoría, top_k y expansión."
-source_sha: "5d995318b619"
+source_sha: "d4aff05203ee"
 ---
 
 # Evaluación de recuperación { #retrieval-evaluation }
@@ -15,10 +15,10 @@ documentación, y un harness que mide la recuperación sobre él, en
 una ejecución.
 
 Empezó con una pregunta ([#2482](https://github.com/vstorm-co/agenticos/issues/2482)).
-Ante *"Does AgenticOS support SAML single sign-on?"*, un agent sobre la
+Ante *"Does Inerwork support SAML single sign-on?"*, un agent sobre la
 documentación recuperó solo la página de comparación con Dify y respondió que la
 documentación no lo dice. [El inicio de sesión de directorio](directory.md) dice
-claramente que no hay SAML, y cómo llegar a AgenticOS a través de Keycloak en su
+claramente que no hay SAML, y cómo llegar a Inerwork a través de Keycloak en su
 lugar.
 
 ## El conjunto de preguntas { #the-question-set }
@@ -28,8 +28,8 @@ lugar.
 | Categoría | Qué prueba | Ejemplo |
 |---|---|---|
 | `factual` | Un ajuste, un valor por defecto o un nombre enunciado | "If I never set a vault master key, what does the platform encrypt credentials with?" |
-| `negative` | Una pregunta del tipo "¿soportáis X?" a la que la documentación responde con un no rotundo | "Does AgenticOS support SAML single sign-on?" |
-| `cross_language` | Una pregunta en polaco respondida solo desde las páginas en inglés, o una pregunta en inglés solo desde las páginas en polaco | "Czy da się logować do AgenticOS przez SAML?" |
+| `negative` | Una pregunta del tipo "¿soportáis X?" a la que la documentación responde con un no rotundo | "Does Inerwork support SAML single sign-on?" |
+| `cross_language` | Una pregunta en polaco respondida solo desde las páginas en inglés, o una pregunta en inglés solo desde las páginas en polaco | "Czy da się logować do Inerwork przez SAML?" |
 
 Cada pregunta nombra sus páginas esperadas y, para la comprobación de la
 respuesta, los hechos que contiene una respuesta correcta. Una entrada tiene este
@@ -39,12 +39,12 @@ aspecto:
 - id: saml-single-sign-on
   category: negative
   language: en
-  question: Does AgenticOS support SAML single sign-on?
+  question: Does Inerwork support SAML single sign-on?
   expected_pages: [directory.md]
   expected_facts:
     - ["no", "not", "nie"]
     - [Keycloak*]
-  evidence: "directory.md: **No SAML.** A SAML-only identity provider can reach AgenticOS through Keycloak"
+  evidence: "directory.md: **No SAML.** A SAML-only identity provider can reach Inerwork through Keycloak"
 ```
 
 Una página se nombra sin su idioma: `directory.md` es también `directory.pl.md`,
@@ -282,16 +282,16 @@ evitar llamadas adicionales de ampliación. Conserva los valores por defecto de
 la plataforma, `default_top_k: 5` y `query_analysis_mode: off`: un corpus y un
 modelo no justifican un aumento global del contexto o coste.
 
-La [ejecución original](https://github.com/vstorm-co/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna.json), sin cambios, conserva cada respuesta,
+La [ejecución original](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna.json), sin cambios, conserva cada respuesta,
 página recuperada, consulta, hashes del corpus y ajustes del entorno. Realizó
 272 solicitudes al modelo con 872.567 tokens de entrada y 41.553 de salida,
-además de los embeddings. La [primera reevaluación](https://github.com/vstorm-co/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored.json) conserva
-las correcciones de expresiones; la [segunda reevaluación](https://github.com/vstorm-co/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v2.json)
+además de los embeddings. La [primera reevaluación](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored.json) conserva
+las correcciones de expresiones; la [segunda reevaluación](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v2.json)
 registra páginas esperadas y evaluador corregidos, hashes de fuente, conjunto y
 código, resultados por categoría y cada nuevo veredicto de recuperación y
 respuesta. Ambas reevaluaciones hicieron cero solicitudes a providers.
 
-La [corrección de Redis](https://github.com/vstorm-co/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v3.json) también acepta «managed Redis instance» como alternativa sin clúster. Eleva `10/hyde` de 30/34 a 31/34 comprobaciones de hechos; los demás veredictos y las métricas de recuperación no cambian. Registra los hashes de la fuente y evaluación anterior, el grupo de hechos y veredicto modificados, y los resúmenes de cada categoría. No hace llamadas a providers y conserva los tres archivos anteriores.
+La [corrección de Redis](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v3.json) también acepta «managed Redis instance» como alternativa sin clúster. Eleva `10/hyde` de 30/34 a 31/34 comprobaciones de hechos; los demás veredictos y las métricas de recuperación no cambian. Registra los hashes de la fuente y evaluación anterior, el grupo de hechos y veredicto modificados, y los resúmenes de cada categoría. No hace llamadas a providers y conserva los tres archivos anteriores.
 
 Son medidas de una sola ejecución. Un acierto nombra una página esperada; el
 fragmento devuelto aún puede omitir la frase que responde. Tres respuestas de

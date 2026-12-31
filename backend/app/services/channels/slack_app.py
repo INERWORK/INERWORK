@@ -290,7 +290,7 @@ class SlackSurfaces:
                     "type": "section",
                     "text": {
                         "type": "mrkdwn",
-                        "text": "Send me `link` (without a slash) in a direct message to connect your AgenticOS account.",
+                        "text": "Send me `link` (without a slash) in a direct message to connect your Inerwork account.",
                     },
                 }
             )
@@ -319,13 +319,13 @@ class SlackSurfaces:
                     {
                         "type": "button",
                         "action_id": "open_console",
-                        "text": {"type": "plain_text", "text": "Open AgenticOS"},
+                        "text": {"type": "plain_text", "text": "Open Inerwork"},
                         "url": f"{console}/dashboard",
                     },
                     {
                         "type": "button",
                         "action_id": "open_agenticos",
-                        "text": {"type": "plain_text", "text": "Ask AgenticOS"},
+                        "text": {"type": "plain_text", "text": "Ask Inerwork"},
                         "url": f"{console}/chat?new=slack&answerer=agenticos",
                     },
                 ],
@@ -348,7 +348,7 @@ class SlackSurfaces:
             if agent is not None:
                 unfurls[url] = {
                     "title": agent.name,
-                    "text": agent.description or "An agent in AgenticOS",
+                    "text": agent.description or "An agent in Inerwork",
                 }
         return unfurls
 

@@ -173,7 +173,7 @@ describe("useChatWith", () => {
   it.each([
     { activeOrg: null, expectedTenant: "org-default", expectedAgent: "a-project" },
     // The project's agent belongs to the server default, so it is not applied;
-    // the new chat starts on AgenticOS (an empty choice), not the previous agent.
+    // the new chat starts on Inerwork (an empty choice), not the previous agent.
     { activeOrg: "org-other", expectedTenant: "org-other", expectedAgent: null },
   ])(
     "keeps the project result scoped to the server default when the tenant resolves to $expectedTenant",

@@ -1,6 +1,6 @@
 """The platform's own MCP server, at `/mcp` (#2058), built on FastMCP.
 
-Claude Code or any MCP client operates AgenticOS through a curated set of tools,
+Claude Code or any MCP client operates Inerwork through a curated set of tools,
 and the in-app assistant is handed the same ones. Each is a call to the public
 API made in-process with the caller's own token, so an MCP caller can do exactly
 what that token can do over HTTP and nothing more.
@@ -97,7 +97,7 @@ def _with_domain_errors(
 
 INSTRUCTIONS = (
     """\
-Tools for operating an AgenticOS organization: its agents, runs, knowledge bases,
+Tools for operating an Inerwork organization: its agents, runs, knowledge bases,
 skills, projects and members. Every call acts as the person who issued the connection's key,
 within that key's permissions - a refusal names the permission that was missing.
 Use `whoami` when the organization or connection authority is unknown.

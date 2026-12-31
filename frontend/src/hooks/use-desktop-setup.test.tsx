@@ -169,7 +169,7 @@ it("distinguishes absent configuration, unsupported capabilities and checks in f
   expect(state("shortcuts")).toBe("missing");
   expect(result.current.revision).toBe("shell");
 });
-it("reads the model from AgenticOS while the Architect is off", () => {
+it("reads the model from Inerwork while the Architect is off", () => {
   env.model = null;
   env.agents = [
     { id: "starter", status: "draft", can_run: true, is_starter: true, can_edit: true },

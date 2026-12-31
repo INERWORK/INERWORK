@@ -1,6 +1,6 @@
-# Operate AgenticOS with an AI client
+# Operate Inerwork with an AI client
 
-The [AgenticOS plugin](https://github.com/vstorm-co/agenticos/tree/main/plugins/agenticos)
+The [Inerwork plugin](https://github.com/Forks-inc/agenticos/tree/main/plugins/agenticos)
 adds procedures to the platform MCP tools: choosing a deployment path, configuring
 dependencies, building solutions and releasing tested agents. It uses the connected
 member's authority in one organization. Installation needs a terminal or CI executor.
@@ -8,9 +8,9 @@ member's authority in one organization. Installation needs a terminal or CI exec
 ## Install and connect
 
 ```bash
-claude plugin marketplace add vstorm-co/agenticos
+claude plugin marketplace add Forks-inc/agenticos
 claude plugin install agenticos@agenticos
-claude mcp add --transport http agenticos https://<api-host>/mcp
+claude mcp add --transport http inerwork https://<api-host>/mcp
 ```
 
 Finish OAuth in the browser and select the intended organization and scopes.
@@ -20,7 +20,7 @@ contains no fixed server address. See [MCP](../mcp.md) for access and approval r
 Beyond building, the tools operate the rest of the console: table views, imports
 and archiving, record comments, tasks, project files and links, sharing with people and groups,
 apps, agent budgets, groups and roles, the approval queue, a service's sign-in
-link and the person's agenda. The [tool table](../mcp.md#agenticos-as-an-mcp-server)
+link and the person's agenda. The [tool table](../mcp.md#inerwork-as-an-mcp-server)
 lists each with the permission it needs.
 
 The baseline was tested on 1.82.2. New dependency, quality and bundle tools use

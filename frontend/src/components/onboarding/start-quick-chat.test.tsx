@@ -64,7 +64,7 @@ describe("ConversationFrame", () => {
     // The options used to replace the composer in the dock, and the dock
     // changed shape on every question.
     render(<Setup />);
-    expect(screen.getByText("AgenticOS is typing…")).toBeInTheDocument();
+    expect(screen.getByText("Inerwork is typing…")).toBeInTheDocument();
 
     const option = await screen.findByRole("button", { name: "Northwind" }, { timeout: 4000 });
     expect(within(screen.getByRole("log")).getByRole("button", { name: "Northwind" })).toBe(option);
@@ -324,7 +324,7 @@ it("lets phone users answer the question immediately without a simulated typing 
   try {
     render(<Setup />);
     expect(screen.getByRole("button", { name: "Northwind" })).toBeEnabled();
-    expect(screen.queryByText("AgenticOS is typing…")).toBeNull();
+    expect(screen.queryByText("Inerwork is typing…")).toBeNull();
   } finally {
     vi.mocked(usePhoneLayout).mockReturnValue(false);
   }

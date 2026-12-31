@@ -116,7 +116,7 @@ it("saves a correction against its recorded revision and reports a refusal", asy
   const note: MemoryNote = {
     id: "n-1",
     agent_id: "a-1",
-    agent_name: "AgenticOS",
+    agent_name: "Inerwork",
     name: "Preferences",
     description: null,
     content: "Original",

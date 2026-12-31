@@ -1,10 +1,10 @@
 ---
-source_sha: "d8f1a51c851b"
+source_sha: "0fd33e68c942"
 ---
 
 # Testy obciążeniowe i odpornościowe { #load-and-resilience-testing }
 
-AgenticOS streamuje, uruchamia pracę w tle i trzyma otwarte gniazda, a nic z tego
+Inerwork streamuje, uruchamia pracę w tle i trzyma otwarte gniazda, a nic z tego
 nie mówi, ile tego jedno wdrożenie uniesie naraz. Kod asynchroniczny nie jest
 wynikiem pojemnościowym, a zielony zestaw testów jednostkowych nie jest testem
 obciążeniowym. Dlatego istnieje zestaw, który to mierzy — w `loadtest/` — a ta

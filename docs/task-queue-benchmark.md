@@ -1,6 +1,6 @@
 # The background-job benchmark
 
-Until 1.9.0, every background job in AgenticOS ran on Prefect, which started a
+Until 1.9.0, every background job in Inerwork ran on Prefect, which started a
 new Python process for each run. On 18 October 2026 about 1,650 late runs piled
 up on a host that was already losing CPU to steal, and the site went down. Before
 replacing Prefect we ran ten engines, in seventeen configurations, through the
@@ -13,7 +13,7 @@ branch, and every run's raw events are there too.
 
 | Variant | Engine | How it runs work |
 |---|---|---|
-| `prefect-serve` | Prefect 3 `serve`, limit 5; also tried with limit 20, and with Prefect's database on Postgres | A new Python process per run: AgenticOS before 1.9.0 |
+| `prefect-serve` | Prefect 3 `serve`, limit 5; also tried with limit 20, and with Prefect's database on Postgres | A new Python process per run: Inerwork before 1.9.0 |
 | `prefect-tasks` | Prefect background tasks | A long-lived task worker |
 | `celery-prefork`, `celery-threads` | Celery 5.6 and Beat, on Redis | A pool of processes, or of threads |
 | `taskiq` | Taskiq on Redis Streams, with its scheduler | Async, one event loop per process |
@@ -25,7 +25,7 @@ branch, and every run's raw events are there too.
 | `hatchet`, `hatchet-fair` | Hatchet Lite on Postgres; `-fair` rotates between organizations | Async worker slots |
 | `pgqueue`, `pgqueue-fair` | A plain Postgres queue: `SKIP LOCKED`, `LISTEN/NOTIFY`, leases | Async slots; `-fair` claims in turn across organizations |
 
-Every task process first imports the real AgenticOS application. That import is
+Every task process first imports the real Inerwork application. That import is
 the cost Prefect paid on every run, so a benchmark without it would hide the cost
 under study. Workers got 3 CPUs and 4 GB, the production host's share for
 background work. A service an engine brings, such as Prefect's server or Hatchet's
@@ -191,4 +191,4 @@ python3 -m bench.report results > results/TABLES.md
 ```
 
 The [load suite](load-testing.md) answers a different question: how much one
-deployment of AgenticOS can serve, rather than which engine should run its jobs.
+deployment of Inerwork can serve, rather than which engine should run its jobs.

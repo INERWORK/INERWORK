@@ -502,9 +502,9 @@ it("keeps demo icons and choose-agent text off the loading trigger", () => {
   expect(screen.getByTestId("agent-picker-loading-name")).toBeVisible();
 });
 
-it("defaults to the authentic AgenticOS even before a model is connected", async () => {
+it("defaults to the authentic Inerwork even before a model is connected", async () => {
   const starter = {
-    ...agent("starter", "AgenticOS", "draft"),
+    ...agent("starter", "Inerwork", "draft"),
     is_starter: true,
     setup_required: true,
   };
@@ -516,7 +516,7 @@ it("defaults to the authentic AgenticOS even before a model is connected", async
 it("does not offer a setup draft without its run permission", () => {
   listed.mockReturnValue([
     {
-      ...agent("starter", "AgenticOS", "draft"),
+      ...agent("starter", "Inerwork", "draft"),
       is_starter: true,
       setup_required: true,
       can_run: false,

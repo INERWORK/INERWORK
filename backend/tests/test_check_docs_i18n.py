@@ -448,7 +448,7 @@ def test_published_documentation_links_follow_the_readme_locale(docs: Path) -> N
         page.write_text("# Page\n", encoding="utf-8")
         page.with_name(f"{page.stem}.pl.md").write_text("# Strona\n", encoding="utf-8")
     readme = docs.parent / "README.md"
-    base = "https://vstorm-co.github.io/agenticos/"
+    base = "https://inerwork-docs.vercel.app/"
     targets = [
         base,
         base + "mcp/#tools",

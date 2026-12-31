@@ -19,5 +19,5 @@ where to look.
 
 The formula and every refusal it makes are documented in
 [Permissions](../permissions.md#how-the-layers-combine). The source is
-[`app/services/access.py`](https://github.com/vstorm-co/agenticos/blob/main/backend/app/services/access.py),
+[`app/services/access.py`](https://github.com/Forks-inc/agenticos/blob/main/backend/app/services/access.py),
 which carries the reasoning in its docstrings.

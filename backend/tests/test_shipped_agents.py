@@ -39,7 +39,7 @@ def installed(monkeypatch: pytest.MonkeyPatch):
         AsyncMock(return_value=None),
     )
     ctx = AuthContext(user_id=uuid4(), organization_id=uuid4(), role=OrgRoleName.OWNER)
-    spec = AgentSpec(name="AgenticOS", instructions="Old guidance")
+    spec = AgentSpec(name="Inerwork", instructions="Old guidance")
     agent = SimpleNamespace(
         id=uuid4(),
         organization_id=ctx.organization_id,
@@ -463,7 +463,7 @@ async def test_verified_historical_starter_upgrades_without_overwriting_independ
     assert row.skills == list(historical.skills)
     assert row.starters == list(historical.starters)
     live = AgentSpec(
-        name="AgenticOS",
+        name="Inerwork",
         instructions=historical.instructions,
         capabilities=list(historical.capabilities),
         starters=list(historical.starters),

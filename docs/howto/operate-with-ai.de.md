@@ -1,10 +1,10 @@
 ---
-source_sha: "782eb12e2da7"
+source_sha: "f2b9a59fbdfe"
 ---
 
-# AgenticOS mit einem KI-Client bedienen { #operate-agenticos-with-an-ai-client }
+# Inerwork mit einem KI-Client bedienen { #operate-inerwork-with-an-ai-client }
 
-Das [AgenticOS-Plugin](https://github.com/vstorm-co/agenticos/tree/main/plugins/agenticos)
+Das [Inerwork-Plugin](https://github.com/Forks-inc/agenticos/tree/main/plugins/agenticos)
 ergänzt die MCP-Werkzeuge um Verfahren für Bereitstellung, Abhängigkeiten,
 Lösungen und getestete Agenten. Es handelt mit den Rechten des verbundenen
 Mitglieds in einer Organisation. Die Installation benötigt ein Terminal oder CI.
@@ -12,9 +12,9 @@ Mitglieds in einer Organisation. Die Installation benötigt ein Terminal oder CI
 ## Installieren und verbinden { #install-and-connect }
 
 ```bash
-claude plugin marketplace add vstorm-co/agenticos
+claude plugin marketplace add Forks-inc/agenticos
 claude plugin install agenticos@agenticos
-claude mcp add --transport http agenticos https://<api-host>/mcp
+claude mcp add --transport http inerwork https://<api-host>/mcp
 ```
 
 Schließen Sie OAuth im Browser ab und wählen Sie Organisation und Scopes.
@@ -25,7 +25,7 @@ enthält keine feste Serveradresse. [MCP](../mcp.md) beschreibt Zugriff und Frei
 Importe und Archivierung, Kommentare zu Datensätzen, Aufgaben, Projektdateien und Verknüpfungen, Teilen mit
 Personen und Gruppen, Apps, Agentenbudgets, Gruppen und Rollen, die
 Freigabe-Warteschlange, den Anmeldelink eines Dienstes und die Agenda der Person.
-Die [Tool-Tabelle](../mcp.md#agenticos-as-an-mcp-server) nennt für jedes die
+Die [Tool-Tabelle](../mcp.md#inerwork-as-an-mcp-server) nennt für jedes die
 nötige Berechtigung.
 
 Die Basis wurde mit 1.82.2 getestet. Neue Werkzeuge für Abhängigkeiten, Qualität

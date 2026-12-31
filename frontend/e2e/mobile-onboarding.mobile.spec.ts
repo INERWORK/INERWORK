@@ -99,7 +99,7 @@ test("native welcome explains what to do without a server", async ({ page }) => 
   await page.getByRole("button", { name: "Get the desktop app" }).tap();
   await expect
     .poll(() => page.evaluate(() => (window as unknown as { __opened: string[] }).__opened))
-    .toEqual(["https://github.com/vstorm-co/agenticos/releases/latest"]);
+    .toEqual(["https://github.com/Forks-inc/agenticos/releases/latest"]);
 
   await page.getByRole("button", { name: "Back", exact: true }).tap();
   await expect(page.getByRole("button", { name: "Scan a code" })).toBeVisible();

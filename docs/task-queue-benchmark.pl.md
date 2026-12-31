@@ -1,10 +1,10 @@
 ---
-source_sha: "2d65da37dcb6"
+source_sha: "d2ed5e0fb731"
 ---
 
 # Benchmark zadań w tle { #the-background-job-benchmark }
 
-Do wersji 1.9.0 każde zadanie w tle w AgenticOS działało na Prefekcie, który dla
+Do wersji 1.9.0 każde zadanie w tle w Inerwork działało na Prefekcie, który dla
 każdego runu uruchamiał nowy proces Pythona. 18 października 2026 na hoście,
 który już tracił CPU przez steal, zebrało się około 1650 spóźnionych runów i
 strona przestała działać. Zanim zastąpiliśmy Prefecta, przepuściliśmy dziesięć
@@ -18,7 +18,7 @@ każdego przebiegu.
 
 | Wariant | Silnik | Jak wykonuje pracę |
 |---|---|---|
-| `prefect-serve` | Prefect 3 `serve`, limit 5; sprawdzony też z limitem 20 i z bazą Prefecta w Postgresie | Nowy proces Pythona na każdy run: AgenticOS przed 1.9.0 |
+| `prefect-serve` | Prefect 3 `serve`, limit 5; sprawdzony też z limitem 20 i z bazą Prefecta w Postgresie | Nowy proces Pythona na każdy run: Inerwork przed 1.9.0 |
 | `prefect-tasks` | Zadania w tle Prefecta | Długo żyjący worker zadań |
 | `celery-prefork`, `celery-threads` | Celery 5.6 i Beat, na Redisie | Pula procesów albo wątków |
 | `taskiq` | Taskiq na Redis Streams, z własnym schedulerem | Asynchronicznie, jedna pętla zdarzeń na proces |
@@ -30,7 +30,7 @@ każdego przebiegu.
 | `hatchet`, `hatchet-fair` | Hatchet Lite na Postgresie; `-fair` rotuje między organizacjami | Asynchroniczne sloty workera |
 | `pgqueue`, `pgqueue-fair` | Zwykła kolejka w Postgresie: `SKIP LOCKED`, `LISTEN/NOTIFY`, lease'y | Asynchroniczne sloty; `-fair` pobiera po kolei z każdej organizacji |
 
-Każdy proces zadań najpierw importuje prawdziwą aplikację AgenticOS. Ten import
+Każdy proces zadań najpierw importuje prawdziwą aplikację Inerwork. Ten import
 to koszt, który Prefect płacił przy każdym runie, więc benchmark bez niego
 ukryłby właśnie badany koszt. Workery dostały 3 CPU i 4 GB, czyli tyle, ile na
 pracę w tle ma host produkcyjny. Usługa, którą przynosi silnik, na przykład
@@ -200,5 +200,5 @@ python3 -m bench.report results > results/TABLES.md
 ```
 
 [Testy obciążeniowe](load-testing.md) odpowiadają na inne pytanie: ile jedno
-wdrożenie AgenticOS może obsłużyć, a nie który silnik powinien wykonywać jego
+wdrożenie Inerwork może obsłużyć, a nie który silnik powinien wykonywać jego
 zadania.

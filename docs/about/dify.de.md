@@ -1,21 +1,21 @@
 ---
-source_sha: "e824ac136e76"
-title: "AgenticOS vs Dify"
-seo_title: "AgenticOS vs Dify: mandantenfähige Apache-2.0-Alternative"
-description: "Dify und AgenticOS, selbst gehostete KI-Agent-Plattformen, im Vergleich: Lizenzbedingungen, Mandantenfähigkeit, SSO, Budgets, Freigaben, Audit-Logs, Preise."
+source_sha: "9f103f048324"
+title: "Inerwork vs Dify"
+seo_title: "Inerwork vs Dify: mandantenfähige Apache-2.0-Alternative"
+description: "Dify und Inerwork, selbst gehostete KI-Agent-Plattformen, im Vergleich: Lizenzbedingungen, Mandantenfähigkeit, SSO, Budgets, Freigaben, Audit-Logs, Preise."
 ---
 
-# AgenticOS vs Dify { #agenticos-vs-dify }
+# Inerwork vs Dify { #inerwork-vs-dify }
 
-Beide Produkte lassen sich selbst hosten und beide beherrschen Dokumenten-Retrieval, der Unterschied liegt also woanders. Dify ist eine visuelle Arbeitsfläche für LLM-Apps und Workflows, mit mehreren Workspaces, SSO und Audit-Logs in seiner Enterprise-Edition. AgenticOS steht unter Apache-2.0 und ist bereits im Open-Source-Produkt mandantenfähig; Budgets, Freigaben, Verzeichnisanmeldung und ein Audit-Log mit Manipulationsnachweis sind enthalten.
+Beide Produkte lassen sich selbst hosten und beide beherrschen Dokumenten-Retrieval, der Unterschied liegt also woanders. Dify ist eine visuelle Arbeitsfläche für LLM-Apps und Workflows, mit mehreren Workspaces, SSO und Audit-Logs in seiner Enterprise-Edition. Inerwork steht unter Apache-2.0 und ist bereits im Open-Source-Produkt mandantenfähig; Budgets, Freigaben, Verzeichnisanmeldung und ein Audit-Log mit Manipulationsnachweis sind enthalten.
 
-Verantwortlich: das AgenticOS-Team. Quellen geprüft am 21. Oktober 2026. AgenticOS-Basis: v1.10.0. Umfang bei Dify: das öffentliche Repository in Version 1.17.1, seine Lizenz, Dokumentation und Preisseite, kein getesteter Cloud-Tarif und keine fest versionierte Bereitstellung.
+Verantwortlich: das Inerwork-Team. Quellen geprüft am 21. Oktober 2026. Inerwork-Basis: v1.10.0. Umfang bei Dify: das öffentliche Repository in Version 1.17.1, seine Lizenz, Dokumentation und Preisseite, kein getesteter Cloud-Tarif und keine fest versionierte Bereitstellung.
 
-Die AgenticOS-Funktionsangaben wurden am 27. November 2026 anhand von v1.95.0 aktualisiert. Das Prüfdatum der Anbieterquellen oben bleibt unverändert; dies ist keine neue Preisprüfung.
+Die Inerwork-Funktionsangaben wurden am 27. November 2026 anhand von v1.95.0 aktualisiert. Das Prüfdatum der Anbieterquellen oben bleibt unverändert; dies ist keine neue Preisprüfung.
 
 ## Auf einen Blick { #at-a-glance }
 
-| Bereich | Dify Community Edition | AgenticOS |
+| Bereich | Dify Community Edition | Inerwork |
 | --- | --- | --- |
 | Wie Sie bauen | Eine visuelle Arbeitsfläche aus Workflow-, Chatflow- und Agent-Knoten | Versionierte Agents und eine visuelle Workflow-Arbeitsfläche mit typisierten Schritten, Verzweigungen und Schleifen |
 | Lizenz | Dify Open Source License: Apache 2.0 mit zusätzlichen Bedingungen | Apache-2.0; siehe [Lizenzen der mitgelieferten Komponenten](../licenses.md) |
@@ -28,17 +28,17 @@ Die AgenticOS-Funktionsangaben wurden am 27. November 2026 anhand von v1.95.0 ak
 | Oberflächen | Web-App, Embed, API, MCP-Server; Slack über ein Plugin | Web-Chat, Widget, gehostete Seite, HTTP-API, WebSocket, Slack, Microsoft Teams, Telegram, Mattermost, Discord, Matrix, SMS, E-Mail, iMessage, Telefonanrufe |
 | Kubernetes | Helm-Charts aus der Community; offizielle Hochverfügbarkeit ist Enterprise | [Gepflegtes Helm-Chart](../kubernetes.md) für API, Worker und Konsole mit externen Datendiensten; OpenShift unvalidiert |
 
-## Wo AgenticOS weiter geht { #where-agenticos-goes-further }
+## Wo Inerwork weiter geht { #where-inerwork-goes-further }
 
 ### Mandantenfähig ohne kommerzielle Lizenz { #multi-tenant-without-a-commercial-licence }
 
 Difys Lizenz erlaubt die kommerzielle Nutzung und fügt zwei Bedingungen hinzu. Sie dürfen ohne schriftliche Genehmigung keine mandantenfähige Umgebung betreiben, wobei ein Mandant ein Workspace ist. Sie dürfen das Logo oder die Copyright-Angaben im Frontend weder entfernen noch ändern. Beitragende stimmen außerdem zu, dass der Hersteller die Lizenzbedingungen ändern kann.
 
-AgenticOS steht unter Apache-2.0. [Organisationen](../concepts.md#organizations) sind Mandanten, im Schema isoliert, und eine Bereitstellung kann jede Abteilung, jede Tochtergesellschaft oder jeden Kunden bedienen. Sie können die Konsole ändern und unter Ihrer eigenen Marke führen. Die Einstellungen zur [Identität der Bereitstellung](../deployment.md) umfassen Namen und Hinweise.
+Inerwork steht unter Apache-2.0. [Organisationen](../concepts.md#organizations) sind Mandanten, im Schema isoliert, und eine Bereitstellung kann jede Abteilung, jede Tochtergesellschaft oder jeden Kunden bedienen. Sie können die Konsole ändern und unter Ihrer eigenen Marke führen. Die Einstellungen zur [Identität der Bereitstellung](../deployment.md) umfassen Namen und Hinweise.
 
 ### Die Kontrollen, die ein Unternehmen verlangt, im Open-Source-Produkt { #the-controls-an-enterprise-asks-for-in-the-open-source-product }
 
-Die Preisseite von Dify führt SSO nur für Enterprise, und seine Dokumentation ordnet eigene Rollen und mehrere Workspaces Enterprise zu. AgenticOS liefert Single Sign-on und viele Organisationen im Apache-2.0-Produkt, dazu:
+Die Preisseite von Dify führt SSO nur für Enterprise, und seine Dokumentation ordnet eigene Rollen und mehrere Workspaces Enterprise zu. Inerwork liefert Single Sign-on und viele Organisationen im Apache-2.0-Produkt, dazu:
 
 - [OIDC Single Sign-on](../configuration.md#single-sign-on-generic-oidc) mit Entra, Okta, Keycloak und anderen, [LDAP und Kerberos](../directory.md#signing-in-with-a-directory-account) sowie die [Zuordnung von Verzeichnisgruppen](../directory.md#directory-group-mappings) zu Rollen.
 - [Sechs Rollen und Grants pro Ressource](../permissions.md#layer-3-visibility-and-grants), die den Zugriff auf einen Agent oder eine Sammlung erweitern.
@@ -51,20 +51,20 @@ Die sechs Rollen sind fest vorgegeben. Eigene Rollen gibt es, wie SCIM, noch nic
 
 Die Dokumentation von Dify beschreibt für die Community Edition keine Ausgabengrenze, die vor Modellaufrufen durchgesetzt wird. Mit Ihren eigenen Schlüsseln läuft die Abrechnung über das Konto des jeweiligen Providers.
 
-AgenticOS prüft das [monatliche Budget](../governance.md#budgets) jedes Agents und die Obergrenze der Organisation [vor jeder Modellanfrage](../governance.md#enforcement-is-before-the-request) und erfasst auch die Kosten eines fehlgeschlagenen Runs. [Delegierte Arbeit](../governance.md#delegation-spends-the-parents-budget) verbraucht das Budget des übergeordneten Agents, sodass ein Sub-Agent es nicht umgehen kann.
+Inerwork prüft das [monatliche Budget](../governance.md#budgets) jedes Agents und die Obergrenze der Organisation [vor jeder Modellanfrage](../governance.md#enforcement-is-before-the-request) und erfasst auch die Kosten eines fehlgeschlagenen Runs. [Delegierte Arbeit](../governance.md#delegation-spends-the-parents-budget) verbraucht das Budget des übergeordneten Agents, sodass ein Sub-Agent es nicht umgehen kann.
 
 ### Freigabe am Werkzeug, nicht nur im Ablauf { #approval-on-the-tool-not-only-in-the-flow }
 
-Der Human-Input-Knoten von Dify pausiert einen Workflow und sendet ein Formular, und die Anfrage schließt nach der ersten Antwort. In AgenticOS wird eine [Freigabe](../governance.md#approvals) pro Capability festgelegt und kann pro Werkzeug überschrieben werden. Eine MCP-Verbindung hat ihre eigene [Richtlinie](../mcp.md#which-calls-wait-for-a-person): none, writes oder all. Der Run wartet, die Personen Ihrer Wahl werden [benachrichtigt](../governance.md#alerts), und eine zweite Entscheidung über eine bereits entschiedene Freigabe wird abgelehnt.
+Der Human-Input-Knoten von Dify pausiert einen Workflow und sendet ein Formular, und die Anfrage schließt nach der ersten Antwort. In Inerwork wird eine [Freigabe](../governance.md#approvals) pro Capability festgelegt und kann pro Werkzeug überschrieben werden. Eine MCP-Verbindung hat ihre eigene [Richtlinie](../mcp.md#which-calls-wait-for-a-person): none, writes oder all. Der Run wartet, die Personen Ihrer Wahl werden [benachrichtigt](../governance.md#alerts), und eine zweite Entscheidung über eine bereits entschiedene Freigabe wird abgelehnt.
 
 ### Eine Änderung, die ein Fachteam vornehmen kann { #a-change-a-business-team-can-make }
 
-In Dify ändern Sie einen Prozess, indem Sie die Arbeitsfläche bearbeiten. In AgenticOS bearbeitet ein fachlicher Verantwortlicher die Instruktionen oder schaltet eine Capability ein oder bearbeitet einen visuellen Workflow und veröffentlicht dann. Jede [Version](../concepts.md#version) bleibt lesbar, [Umgebungen](../environments.md#the-workflow-it-is-for) befördern eine getestete Version, und der Spec [wird als YAML exportiert](../features.md#exportable-into-your-own-repository), zur Prüfung in einem Pull Request. Konfiguration erreicht nur, was Entwickler registriert haben.
+In Dify ändern Sie einen Prozess, indem Sie die Arbeitsfläche bearbeiten. In Inerwork bearbeitet ein fachlicher Verantwortlicher die Instruktionen oder schaltet eine Capability ein oder bearbeitet einen visuellen Workflow und veröffentlicht dann. Jede [Version](../concepts.md#version) bleibt lesbar, [Umgebungen](../environments.md#the-workflow-it-is-for) befördern eine getestete Version, und der Spec [wird als YAML exportiert](../features.md#exportable-into-your-own-repository), zur Prüfung in einem Pull Request. Konfiguration erreicht nur, was Entwickler registriert haben.
 
 ## Wann Dify besser passt { #when-dify-is-the-better-fit }
 
-- Du bevorzugst die Knotenbibliothek, Integrationen und Workflow-Bearbeitung dieses Produkts. AgenticOS hat ebenfalls einen visuellen Builder; verfügbare Knoten und Ausführungssemantik unterscheiden sich.
-- Sie brauchen seine Marketplace-Plugins, seine hybride Suche mit Rerank oder seine vielen Observability-Integrationen. AgenticOS hat noch keinen Reranker und kein Trace-Dashboard.
+- Du bevorzugst die Knotenbibliothek, Integrationen und Workflow-Bearbeitung dieses Produkts. Inerwork hat ebenfalls einen visuellen Builder; verfügbare Knoten und Ausführungssemantik unterscheiden sich.
+- Sie brauchen seine Marketplace-Plugins, seine hybride Suche mit Rerank oder seine vielen Observability-Integrationen. Inerwork hat noch keinen Reranker und kein Trace-Dashboard.
 - Ein Workspace genügt, oder die Bedingungen der Enterprise-Edition passen zu Ihnen.
 
 ## Eine Änderung vergleichen, nicht nur eine Antwort { #compare-a-change-not-only-an-answer }
@@ -75,25 +75,25 @@ Ergänzen Sie zwei Prüfungen, die die oben genannten Unterschiede zeigen. Legen
 
 ## Häufig gestellte Fragen { #frequently-asked-questions }
 
-### Ist AgenticOS eine Open-Source-Alternative zu Dify? { #is-agenticos-an-open-source-alternative-to-dify }
+### Ist Inerwork eine Open-Source-Alternative zu Dify? { #is-inerwork-an-open-source-alternative-to-dify }
 
-Ja. Beide lassen sich selbst hosten und beide beherrschen Dokumenten-Retrieval. AgenticOS steht unter Apache-2.0, ohne Bedingungen zu Mandantenfähigkeit oder Logo, und enthält SSO, Rollen, Budgets, Freigaben und ein Audit-Log mit Manipulationsnachweis ohne Enterprise-Edition.
+Ja. Beide lassen sich selbst hosten und beide beherrschen Dokumenten-Retrieval. Inerwork steht unter Apache-2.0, ohne Bedingungen zu Mandantenfähigkeit oder Logo, und enthält SSO, Rollen, Budgets, Freigaben und ein Audit-Log mit Manipulationsnachweis ohne Enterprise-Edition.
 
 ### Kann Dify als mandantenfähiger Dienst laufen? { #can-dify-run-as-a-multi-tenant-service }
 
-Difys Lizenz verlangt eine schriftliche Genehmigung, um eine mandantenfähige Umgebung zu betreiben, wobei ein Mandant ein Workspace ist. AgenticOS bedient unter Apache-2.0 viele Organisationen aus einer Bereitstellung.
+Difys Lizenz verlangt eine schriftliche Genehmigung, um eine mandantenfähige Umgebung zu betreiben, wobei ein Mandant ein Workspace ist. Inerwork bedient unter Apache-2.0 viele Organisationen aus einer Bereitstellung.
 
-### Hat AgenticOS einen visuellen Workflow-Builder wie Dify? { #does-agenticos-have-a-visual-workflow-builder-like-dify }
+### Hat Inerwork einen visuellen Workflow-Builder wie Dify? { #does-inerwork-have-a-visual-workflow-builder-like-dify }
 
-Ja. AgenticOS enthält einen visuellen Workflow-Builder mit typisierten Schritten, Verzweigungen, Schleifen und veröffentlichten Versionen. Dify besitzt eine eigene Knotenbibliothek und ein eigenes Ökosystem; vergleiche die für Ihre Aufgabe nötigen Knoten.
+Ja. Inerwork enthält einen visuellen Workflow-Builder mit typisierten Schritten, Verzweigungen, Schleifen und veröffentlichten Versionen. Dify besitzt eine eigene Knotenbibliothek und ein eigenes Ökosystem; vergleiche die für Ihre Aufgabe nötigen Knoten.
 
 ### Welches ist im Betrieb günstiger? { #which-one-costs-less-to-run }
 
-Die Dify Community Edition und AgenticOS lassen sich beide kostenlos selbst hosten; Sie bezahlen für Modelle und Infrastruktur. Die Enterprise-Funktionen von Dify werden von seinem Vertriebsteam bepreist. In AgenticOS sind diese Kontrollen bereits im Open-Source-Produkt enthalten.
+Die Dify Community Edition und Inerwork lassen sich beide kostenlos selbst hosten; Sie bezahlen für Modelle und Infrastruktur. Die Enterprise-Funktionen von Dify werden von seinem Vertriebsteam bepreist. In Inerwork sind diese Kontrollen bereits im Open-Source-Produkt enthalten.
 
 ## Verwandte Vergleiche { #related-comparisons }
 
-[AgenticOS vs n8n](n8n.md) · [AgenticOS vs Copilot Studio](copilot-studio.md) · [AgenticOS vs Gemini Enterprise](gemini-enterprise.md) · [Alle Vergleiche](comparison.md)
+[Inerwork vs n8n](n8n.md) · [Inerwork vs Copilot Studio](copilot-studio.md) · [Inerwork vs Gemini Enterprise](gemini-enterprise.md) · [Alle Vergleiche](comparison.md)
 
 ## Quellen { #sources }
 

@@ -1,10 +1,10 @@
 ---
-source_sha: "f7d97e79857b"
+source_sha: "ebe627c86305"
 ---
 
 # Aprende { #learn }
 
-Las secciones de abajo son la forma recomendada de aprender AgenticOS, en orden.
+Las secciones de abajo son la forma recomendada de aprender Inerwork, en orden.
 Léelas como un curso: cada una da por leídas las anteriores, y ninguna da por
 supuesto que hayas leído el código.
 

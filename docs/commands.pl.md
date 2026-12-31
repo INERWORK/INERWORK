@@ -1,5 +1,5 @@
 ---
-source_sha: "af33ebf1a1e5"
+source_sha: "60a31f9dfaff"
 ---
 
 # Polecenia { #commands }
@@ -476,7 +476,7 @@ Ujemna oszczędność oznacza, że pakowanie kosztowałoby więcej, niż oszczę
 
 ```bash
 # Docker, one downloaded compose file, four questions, and a running agent.
-curl -fsSL https://raw.githubusercontent.com/vstorm-co/agenticos/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash
 # Only report what this machine is missing.
 ./scripts/quickstart.sh --check
 # Print every command it would run, run none of them.
@@ -750,7 +750,7 @@ Więcej szczegółów znajdziesz w `docs/adding_features.md`.
 
 ## Odświeżanie Architecta {#refreshing-the-architect}
 
-Po aktualizacji sprawdź instrukcje zainstalowanego Architecta i jego przewodnik po AgenticOS, a następnie odśwież kopie bez własnych zmian:
+Po aktualizacji sprawdź instrukcje zainstalowanego Architecta i jego przewodnik po Inerwork, a następnie odśwież kopie bez własnych zmian:
 
 ```bash
 uv run agenticos cmd refresh-assistant --dry-run
@@ -762,7 +762,7 @@ Bez `--org` komenda obejmuje wszystkie organizacje. Raport rozróżnia `current`
 
 Zmiana instrukcji tworzy i publikuje nową wersję agenta, zachowując historię publikacji, model, budżet, możliwości, skille i ustawienia asystenta. Jeśli inne pola draftu różnią się od opublikowanej wersji, całe odświeżenie jest blokowane do ich opublikowania lub odrzucenia; flaga zastępowania nie omija tej kontroli. Nigdy nieopublikowany asystent otrzymuje nowe instrukcje w draftcie i nadal wymaga modelu oraz publikacji w Builderze. Brakujący i zarchiwizowani asystenci są pomijani. Brakujący lub odłączony przewodnik jest zgłaszany bez zmiany powiązań skilli.
 
-Przewodnik jest zwykłym współdzielonym skillem: aktualizacja treści i zasobów zwiększa jego wersję i obejmuje wszystkich agentów używających tej kopii. Własne zmiany przewodnika mają taką samą ochronę jak instrukcje. Kopie o nieznanym pochodzeniu pozostają `untracked`; migracja rozpoznaje wyłącznie dokładne instrukcje wcześniej dostarczone przez AgenticOS. Aktualizacja wdrożenia nie nadpisuje automatycznie zainstalowanego Architecta: uruchom tę komendę, aby przyjąć nowy szablon.
+Przewodnik jest zwykłym współdzielonym skillem: aktualizacja treści i zasobów zwiększa jego wersję i obejmuje wszystkich agentów używających tej kopii. Własne zmiany przewodnika mają taką samą ochronę jak instrukcje. Kopie o nieznanym pochodzeniu pozostają `untracked`; migracja rozpoznaje wyłącznie dokładne instrukcje wcześniej dostarczone przez Inerwork. Aktualizacja wdrożenia nie nadpisuje automatycznie zainstalowanego Architecta: uruchom tę komendę, aby przyjąć nowy szablon.
 
 Przebieg zbiorczy zgłasza organizacje bez właściciela jako pominięte i kontynuuje pracę dla pozostałych. Uruchomienie z `--org` kończy się jawnym błędem, jeśli wskazana organizacja nie ma właściciela.
 

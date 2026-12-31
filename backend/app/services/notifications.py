@@ -151,7 +151,7 @@ _SECURITY_EVENT_SUMMARY: dict[str, str] = {
     "secret.updated": "A vault secret was updated.",
     "secret.deleted": "A vault secret was deleted.",
     "secret.dropbox_revocation_failed": (
-        "Dropbox did not revoke an authorization AgenticOS stopped using. "
+        "Dropbox did not revoke an authorization Inerwork stopped using. "
         "Disconnect the app under Connected apps in that Dropbox account."
     ),
     "sandbox_connection.created": "A sandbox connection was created.",
@@ -384,7 +384,7 @@ def approval_action(tool_id: str) -> str:
     if rest and (service == PLATFORM_MCP_PREFIX or service in services or "-" in rest):
         words = [word for word in re.split(r"[-_]+", rest) if word and word.lower() != service]
         if words:
-            name = "AgenticOS" if service == PLATFORM_MCP_PREFIX else services.get(service)
+            name = "Inerwork" if service == PLATFORM_MCP_PREFIX else services.get(service)
             return f"{_sentence(words)} in {name or service.capitalize()}"
     return _sentence([word for word in re.split(r"[-_]+", tool_id) if word]) or tool_id
 
@@ -1604,9 +1604,9 @@ class NotificationService:
             event_type=NotificationEventType.SUGGESTION,
             occurrence_id=f"{user_id}:{now.date().isoformat()}",
             summary=(
-                "AgenticOS has a new suggestion for you."
+                "Inerwork has a new suggestion for you."
                 if count == 1
-                else f"AgenticOS has {count} new suggestions for you."
+                else f"Inerwork has {count} new suggestions for you."
             ),
             context_url=path,
             render_context={

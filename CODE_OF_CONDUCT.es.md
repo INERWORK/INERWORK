@@ -2,7 +2,7 @@
 source_sha: "d2293366e316"
 ---
 
-<!-- source_sha: d2293366e316 -->
+<!-- source_sha: 0ae5bd1ce229 -->
 
 # Código de conducta
 
@@ -34,7 +34,7 @@ sitio donde alguien represente al proyecto.
 
 ## Informar
 
-Escribe a **kacper.wlodarczyk@vstorm.co**. Los informes los lee un maintainer y
+Abre un [informe privado](https://github.com/Forks-inc/agenticos/security/advisories/new). Los informes los lee un maintainer y
 se mantienen confidenciales. Recibirás una respuesta; si en la situación hay un
 maintainer implicado, dilo y se ocupará otra persona.
 

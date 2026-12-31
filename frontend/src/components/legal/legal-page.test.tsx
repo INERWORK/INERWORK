@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import { SOURCE_URL } from "@/lib/brand";
 import { LegalPage } from "./legal-page";
 
 vi.mock("next-intl/server", () => ({
@@ -8,7 +9,7 @@ vi.mock("next-intl/server", () => ({
     values?.date ? `${key}:${values.date}` : key,
 }));
 vi.mock("@/lib/branding-server", () => ({
-  readBranding: async () => ({ appName: "AgenticOS" }),
+  readBranding: async () => ({ appName: "Inerwork" }),
 }));
 vi.mock("@/components/branding/brand-mark", () => ({
   BrandMark: () => null,
@@ -46,4 +47,20 @@ describe("LegalPage", () => {
       expect(screen.getByRole("article")).not.toHaveAttribute("lang");
     },
   );
+
+  it("links every reader to the source this deployment runs from", async () => {
+    render(
+      await LegalPage({
+        title: "Terms",
+        lastUpdated: "2026-05-08",
+        locale: "en",
+        children: <p>Policy prose</p>,
+      }),
+    );
+
+    expect(screen.getByRole("link", { name: "sourceAndLicences" })).toHaveAttribute(
+      "href",
+      SOURCE_URL,
+    );
+  });
 });

@@ -184,8 +184,8 @@
     "retrieved": "Truy xuất lúc {time}"
   },
   "sharedAttribution": {
-    "madeWith": "Được tạo bằng <name>AgenticOS</name>",
-    "cta": "Chạy AgenticOS của riêng bạn",
+    "madeWith": "Được tạo bằng <name>Inerwork</name>",
+    "cta": "Chạy Inerwork của riêng bạn",
     "description": "Workspace AI của bạn. Mã nguồn mở.",
     "ctaShort": "GitHub",
     "dismiss": "Đóng"
@@ -1252,7 +1252,7 @@
     "backendComputerLabel": "Máy tính",
     "backendComputerDetail": "Dùng máy tính của người dùng, được phê duyệt một lần cho mỗi agent trong ứng dụng desktop.",
     "backendComputerConsent": "Mỗi người chọn một thư mục hoặc Toàn bộ máy tính vào lần đầu nhắn tin cho agent này trong ứng dụng desktop; lựa chọn được ghi nhớ cho agent. Cài đặt này không cấp quyền truy cập và không lưu đường dẫn cá nhân. Chat được lưu trữ phải dùng ứng dụng desktop cho workspace này.",
-    "workflowTablesViaMcp": "Quy trình và Bảng là các công cụ trong máy chủ MCP của AgenticOS. Hãy thêm nó trong các máy chủ MCP và chọn các công cụ agent này cần. Các liên kết capability hiện có vẫn giữ quyền đã lưu.",
+    "workflowTablesViaMcp": "Quy trình và Bảng là các công cụ trong máy chủ MCP của Inerwork. Hãy thêm nó trong các máy chủ MCP và chọn các công cụ agent này cần. Các liên kết capability hiện có vẫn giữ quyền đã lưu.",
     "newKindLabel": "Tạo gì",
     "systemKindLabel": "Loại agent hệ thống",
     "systemKind": {
@@ -1779,11 +1779,11 @@
         "computerUseLocal": "Máy tính cục bộ",
         "skills": {
           "title": "Skill và hướng dẫn của tôi",
-          "help": "Chọn nguồn skill cục bộ cho AgenticOS trong chat này. Tệp vẫn ở trên máy tính của bạn; nội dung skill và hướng dẫn được nạp sẽ đến mô hình đã cấu hình của agent qua máy chủ của bạn. Tắt với các chat mới. Các agent lập trình cục bộ giữ cấu hình riêng của chúng.",
+          "help": "Chọn nguồn skill cục bộ cho Inerwork trong chat này. Tệp vẫn ở trên máy tính của bạn; nội dung skill và hướng dẫn được nạp sẽ đến mô hình đã cấu hình của agent qua máy chủ của bạn. Tắt với các chat mới. Các agent lập trình cục bộ giữ cấu hình riêng của chúng.",
           "count": "{count, plural, other {# skill}}",
           "hidden": "{count, plural, other {# skill bị ẩn bởi skill cùng tên ở thư mục trước đó}}.",
           "on": "Chat này có thể nạp các skill cục bộ đã bật và tuân theo hướng dẫn toàn cục của bạn, sau đó là hệ thống phân cấp AGENTS.md và CLAUDE.md của dự án.",
-          "off": "Tắt: AgenticOS không nạp skill hay hướng dẫn cục bộ của bạn."
+          "off": "Tắt: Inerwork không nạp skill hay hướng dẫn cục bộ của bạn."
         },
         "coding": {
           "title": "Agent lập trình",
@@ -1814,7 +1814,7 @@
         "primaryRuntime": "Môi trường chạy cuộc trò chuyện",
         "nativeClaude": "Claude Agent · máy tính này",
         "nativeCodex": "Codex · máy tính này",
-        "primaryRuntimeHelp": "Môi trường chạy đã chọn trả lời bằng tài khoản CLI và thiết lập mô hình riêng. Quyền công cụ và yêu cầu phê duyệt của AgenticOS vẫn áp dụng. Chỉ hỗ trợ văn bản; hãy tắt ghi đè thiết lập mô hình, Code Mode, người đánh giá và nén ngữ cảnh của nền tảng. Mức sử dụng gốc vẫn chưa được tính giá.",
+        "primaryRuntimeHelp": "Môi trường chạy đã chọn trả lời bằng tài khoản CLI và thiết lập mô hình riêng. Quyền công cụ và yêu cầu phê duyệt của Inerwork vẫn áp dụng. Chỉ hỗ trợ văn bản; hãy tắt ghi đè thiết lập mô hình, Code Mode, người đánh giá và nén ngữ cảnh của nền tảng. Mức sử dụng gốc vẫn chưa được tính giá.",
         "primaryRuntimeAccess": "Quyền truy cập công cụ của môi trường chạy",
         "primaryRuntimeEdit": "Cho phép thay đổi theo chính sách của agent",
         "primaryRuntimeModel": "ID mô hình gốc (không bắt buộc)",
@@ -2885,7 +2885,7 @@
       "savedUnchanged": "Ứng dụng đã có đúng phiên bản này",
       "savedBadge": "Đã lưu · v{version}",
       "openApp": "Mở",
-      "openInConsole": "Hiển thị trong AgenticOS",
+      "openInConsole": "Hiển thị trong Inerwork",
       "followUpLabel": "Một yêu cầu tiếp theo từ bản vẽ",
       "followUpAsks": "Bản vẽ muốn gửi nội dung này làm tin nhắn của bạn:",
       "followUpSend": "Gửi",
@@ -3131,7 +3131,7 @@
       "setup": {
         "agentAsk": "Hãy xây cho tôi một agent làm việc này: {request}",
         "take": {
-          "agent": "Xây bằng AgenticOS",
+          "agent": "Xây bằng Inerwork",
           "routine": "Thiết lập",
           "connection": "Kết nối",
           "watch": "Thiết lập theo dõi"
@@ -3149,7 +3149,7 @@
       "notNow": "Để sau",
       "take": {
         "routine": "Thiết lập",
-        "agent": "Xây bằng AgenticOS",
+        "agent": "Xây bằng Inerwork",
         "profile": "Lưu vào hồ sơ của tôi",
         "role_pack": "Thêm các tác vụ định kỳ này",
         "finding": "Xong",
@@ -3162,7 +3162,7 @@
     },
     "turnLost": "Agent đã dừng trước khi trả lời - máy chủ chạy nó đã ngừng hoạt động.",
     "turnLostAskAgain": "Hỏi lại",
-    "waitingForComputer": "Đang chờ máy tính của bạn. Hãy mở ứng dụng AgenticOS trên đó và run sẽ tiếp tục…",
+    "waitingForComputer": "Đang chờ máy tính của bạn. Hãy mở ứng dụng Inerwork trên đó và run sẽ tiếp tục…",
     "browserShownInPanel": "{host} đang mở trong bảng trình duyệt",
     "browserOpenPanel": "Mở bên cạnh cuộc trò chuyện",
     "browserResize": "Đổi kích thước bảng bên",
@@ -4657,10 +4657,10 @@
       "agentAsk": "Giúp tôi tạo agent đầu tiên. Hãy hỏi tôi muốn nó làm gì.",
       "hints": {
         "profile": "Vai trò và công việc của bạn, để câu trả lời phù hợp với bạn.",
-        "chat": "Hỏi AgenticOS bất cứ điều gì về công việc của bạn.",
+        "chat": "Hỏi Inerwork bất cứ điều gì về công việc của bạn.",
         "routine": "Để một agent làm việc theo lịch.",
         "connection": "Thư, lịch hoặc tệp của bạn, bằng chính tài khoản của bạn.",
-        "agent": "AgenticOS sẽ cùng bạn tạo một agent.",
+        "agent": "Inerwork sẽ cùng bạn tạo một agent.",
         "publish": "Để mọi người dùng được trong hội thoại và trong các kênh.",
         "knowledge": "Những tài liệu mà nó dựa vào để trả lời.",
         "channel": "Slack, Teams, Telegram, Mattermost, Discord, Matrix hoặc WhatsApp."
@@ -4716,7 +4716,7 @@
       "help": "Ngày của bạn trong nháy mắt: các agent đã làm gì, việc gì đang chờ bạn và còn gì cần thiết lập. Các thẻ chuyển giữa công việc của bạn, tổ chức và bản triển khai."
     },
     "discover": {
-      "title": "Khám phá AgenticOS",
+      "title": "Khám phá Inerwork",
       "subtitle": "Những điều agent của bạn làm được mà dễ bị bỏ sót.",
       "previous": "Mẹo trước",
       "next": "Thêm mẹo",
@@ -4735,7 +4735,7 @@
         },
         "mcp": {
           "title": "Dùng từ Claude Code hoặc Cursor",
-          "body": "AgenticOS cũng là một MCP server: kết nối Claude Code, Codex hoặc Cursor để tạo agent, chạy chúng và đọc kết quả mà không cần rời khỏi các công cụ đó.",
+          "body": "Inerwork cũng là một MCP server: kết nối Claude Code, Codex hoặc Cursor để tạo agent, chạy chúng và đọc kết quả mà không cần rời khỏi các công cụ đó.",
           "cta": "Kết nối một ứng dụng"
         },
         "subagents": {
@@ -4812,7 +4812,7 @@
       "openGroup": "Mở nhóm",
       "widen": "Hiện 90 ngày gần nhất"
     },
-    "appSession": "AgenticOS cho {platform} {version}",
+    "appSession": "Inerwork cho {platform} {version}",
     "pushOn": "Push",
     "pushOnHint": "Thiết bị này nhận thông báo đẩy",
     "finishSetup": {
@@ -5229,7 +5229,7 @@
     "whoseAccountEachParse": "Tài khoản nào được tính phí cho mỗi lần phân tích.",
     "checkingEndpointModels": "Đang hỏi endpoint này xem nó phục vụ những mô hình embedding nào…",
     "endpointModelsUnconfirmed": "Không hỏi được endpoint này xem nó phục vụ những mô hình nào, nên mọi mô hình OpenRouter đều được liệt kê. Mô hình mà nó không phục vụ sẽ lỗi ở lần tải lên đầu tiên.",
-    "endpointServesNoModel": "Endpoint này không phục vụ mô hình embedding nào mà AgenticOS cung cấp. Hãy để trống endpoint, hoặc chọn provider khác.",
+    "endpointServesNoModel": "Endpoint này không phục vụ mô hình embedding nào mà Inerwork cung cấp. Hãy để trống endpoint, hoặc chọn provider khác.",
     "endpointLacksCollectionModel": "Endpoint này không phục vụ {model}, mô hình đã tạo ra các vector của bộ sưu tập này. Hãy để trống endpoint, hoặc chọn endpoint có phục vụ nó.",
     "addServer": "Thêm máy chủ",
     "embeddingServer": "Máy chủ embedding (Ollama)",
@@ -5526,8 +5526,8 @@
       "unreachable": "Không kết nối được máy chủ. Đang hiển thị dữ liệu đã lưu trên thiết bị này lúc {time}."
     },
     "install": {
-      "offer": "Cài AgenticOS như một ứng dụng: có cửa sổ riêng, thông báo và biểu tượng trên màn hình chính.",
-      "iosHint": "Để cài AgenticOS, hãy chạm Chia sẻ, rồi chọn Thêm vào Màn hình chính.",
+      "offer": "Cài Inerwork như một ứng dụng: có cửa sổ riêng, thông báo và biểu tượng trên màn hình chính.",
+      "iosHint": "Để cài Inerwork, hãy chạm Chia sẻ, rồi chọn Thêm vào Màn hình chính.",
       "install": "Cài đặt",
       "dismiss": "Không hiện lại"
     },
@@ -5535,7 +5535,7 @@
     "sessionUnavailableHint": "Máy chủ tạm thời không khả dụng. Phiên đã lưu của bạn vẫn được giữ. Hãy thử lại khi có kết nối trở lại.",
     "retrySession": "Thử lại",
     "desktopInstall": {
-      "title": "AgenticOS trên máy tính của bạn",
+      "title": "Inerwork trên máy tính của bạn",
       "description": "Quick Ask, giọng nói và các công cụ cục bộ của bạn, chỉ cách một phím tắt.",
       "download": "Tải ứng dụng máy tính",
       "dismiss": "Nhắc lại sau 14 ngày"
@@ -5761,6 +5761,7 @@
     "reverseEngineerServiceCompete": "Dịch ngược (reverse-engineer) Dịch vụ để cạnh tranh với chúng tôi;",
     "savePreferences": "Lưu tuỳ chọn",
     "seeAlso": "Xem thêm",
+    "sourceAndLicences": "Mã nguồn và giấy phép",
     "sendTransactionalEmailAccount": "Để gửi email giao dịch (tài khoản, thanh toán, cảnh báo bảo mật);",
     "serviceDescription": "{appName} cung cấp phần mềm năng suất có AI hỗ trợ, bao gồm agent trò chuyện, retrieval augmented generation (RAG) và các công cụ dành cho nhà phát triển liên quan. Các tính năng liên tục phát triển; chúng tôi có thể thêm, thay đổi hoặc gỡ bỏ chức năng.",
     "serviceIsnAposT": "Dịch vụ không dành cho trẻ em dưới 16 tuổi. Chúng tôi không cố ý thu thập thông tin từ các em.",
@@ -6140,14 +6141,14 @@
     "unreadChats": "{count, plural, =1 {1 cuộc trò chuyện có câu trả lời mới} other {# cuộc trò chuyện có câu trả lời mới}}",
     "unreadRooms": "{count, plural, =1 {1 tin nhắn chưa đọc} other {# tin nhắn chưa đọc}}",
     "inboxCount": "{count, plural, =1 {1 đang chờ} other {# đang chờ}}",
-    "blobby": "Blobby",
+    "blobby": "Iner",
     "desktopApp": "Ứng dụng máy tính",
     "shortcuts": "Phím tắt",
     "mobileApp": "Ứng dụng di động",
     "consoleVersion": "Phiên bản console {version}",
     "updateAvailable": "Đã có phiên bản {version}",
     "updateTitle": "Có bản cập nhật",
-    "updateDescription": "Bạn đang dùng {current}. AgenticOS {latest} đã có.",
+    "updateDescription": "Bạn đang dùng {current}. Inerwork {latest} đã có.",
     "viewRelease": "Xem bản phát hành",
     "whatsNewTitle": "Có gì mới trong {version}",
     "whatsNewDescription": "Các thay đổi gần đây trong phiên bản bạn đang dùng.",
@@ -6759,7 +6760,7 @@
         "body": "API key và các thông tin xác thực khác được lưu ở đây, mã hoá khi lưu trữ. Các agent dùng chúng để truy cập công cụ cần thiết, và không ai xem lại được bí mật đã lưu."
       },
       "welcome": {
-        "title": "Chào mừng đến với AgenticOS",
+        "title": "Chào mừng đến với Inerwork",
         "body": "Đây là nơi nhóm của bạn xây dựng, chạy và quản trị các agent AI. Chúng tôi sẽ đi qua từng phần và chỉ ra những điểm đáng chú ý - mất khoảng một phút, và bạn có thể đóng bất cứ lúc nào."
       },
       "workspaces-browser": {
@@ -7128,8 +7129,8 @@
         "body": "Các quy tắc báo cho mọi người khi nhật ký này vượt ngưỡng: bao nhiêu dòng khớp, trong bao lâu, và ai được báo. Ai có thể chỉnh sửa quy trình đều có thể thêm, đổi hoặc xoá chúng."
       },
       "org-public-attribution": {
-        "title": "AgenticOS trên các trang được chia sẻ",
-        "body": "Hiển thị một huy hiệu AgenticOS nhỏ nổi kèm liên kết GitHub trên các ứng dụng, bảng điều khiển và báo cáo công khai, và bên dưới các hội thoại được chia sẻ."
+        "title": "Inerwork trên các trang được chia sẻ",
+        "body": "Hiển thị một huy hiệu Inerwork nhỏ nổi kèm liên kết GitHub trên các ứng dụng, bảng điều khiển và báo cáo công khai, và bên dưới các hội thoại được chia sẻ."
       },
       "org-rooms": {
         "title": "Phòng",
@@ -7265,7 +7266,7 @@
       },
       "org-proactivity-model": {
         "title": "Chọn mô hình chủ động",
-        "body": "Chọn provider, mô hình và khoá vault, rồi thêm hồ sơ mô hình. Tạo hồ sơ sẽ lưu ngay; Lưu áp dụng nó cho các gợi ý hằng đêm. Các gợi ý này dùng mô hình đó, độc lập với bộ khởi tạo AgenticOS. Giám sát dùng mô hình của từng agent được chọn."
+        "body": "Chọn provider, mô hình và khoá vault, rồi thêm hồ sơ mô hình. Tạo hồ sơ sẽ lưu ngay; Lưu áp dụng nó cho các gợi ý hằng đêm. Các gợi ý này dùng mô hình đó, độc lập với bộ khởi tạo Inerwork. Giám sát dùng mô hình của từng agent được chọn."
       },
       "org-proactivity": {
         "title": "Gợi ý và giám sát của trợ lý",
@@ -9030,7 +9031,7 @@
       "tagsHint": "Bất cứ điều gì hẹp hơn mà bạn muốn tìm kiếm sau này.",
       "labelCount": "{used} trên {max}",
       "evals": "Đánh giá",
-      "thisPlatformMcp": "AgenticOS (nền tảng này)",
+      "thisPlatformMcp": "Inerwork (nền tảng này)",
       "testPanelOpen": "Thử nghiệm",
       "testPanelShortcut": "Kiểm thử cạnh Builder (T)",
       "firstPublishNext": "Đặt mốc chuẩn: kiểm thử phiên bản này trên vài câu hỏi và đối chiếu các thay đổi sau này với nó.",
@@ -9200,10 +9201,10 @@
       "stepDisplayHint": "Dòng thời gian liệt kê từng bước khi nó xảy ra; kế hoạch gom chúng dưới câu hỏi.",
       "stepDisplayTimeline": "Dòng thời gian",
       "stepDisplayPlan": "Kế hoạch",
-      "slackTransport": "Cách Slack kết nối tới AgenticOS",
+      "slackTransport": "Cách Slack kết nối tới Inerwork",
       "slackCallsUs": "Slack gọi hệ thống này",
       "slackCallsUsHint": "Slack gửi mỗi tin nhắn tới địa chỉ công khai của hệ thống này. Cần signing secret.",
-      "weConnectToSlack": "AgenticOS kết nối tới Slack",
+      "weConnectToSlack": "Inerwork kết nối tới Slack",
       "weConnectToSlackHint": "Hệ thống này tự mở kết nối (Socket Mode), nên không cần địa chỉ công khai - dành cho hệ thống sau tường lửa. Cần token cấp ứng dụng.",
       "mattermostCommandWhy": "Để hỏi bằng /agent, hãy tạo một slash command trong Mattermost (Integrations - Slash Commands) với từ kích hoạt agent và URL yêu cầu này, rồi dán token mà Mattermost hiển thị bên dưới.",
       "mattermostCommandUrlCopy": "Sao chép URL",
@@ -9233,7 +9234,7 @@
       "imessageServerUrlHint": "Endpoint HTTP BlueBubbles trên máy Mac của công ty. Đăng nhập Tin nhắn trên máy Mac đó và bật REST API. Dùng mật khẩu máy chủ làm token của bot; sau khi lưu, hãy đăng ký webhook. Private API là tuỳ chọn, dùng cho biểu tượng cảm xúc.",
       "botTokenHintImessage": "Mật khẩu máy chủ BlueBubbles. Mật khẩu được lưu trong vault; đừng đặt nó trong URL máy chủ.",
       "imessageRegisterWebhook": "Đăng ký webhook iMessage",
-      "imessageWebhookHint": "Hãy lưu mọi thay đổi về endpoint hoặc mật khẩu trước. Thao tác này đăng ký một callback có xác thực trên máy chủ BlueBubbles đã lưu. Với địa chỉ AgenticOS trong mạng riêng, quản trị viên BlueBubbles phải cho phép webhook API truy cập các địa chỉ cục bộ.",
+      "imessageWebhookHint": "Hãy lưu mọi thay đổi về endpoint hoặc mật khẩu trước. Thao tác này đăng ký một callback có xác thực trên máy chủ BlueBubbles đã lưu. Với địa chỉ Inerwork trong mạng riêng, quản trị viên BlueBubbles phải cho phép webhook API truy cập các địa chỉ cục bộ.",
       "imessageReactionHint": "Tuỳ chọn. Tapback của iMessage cần BlueBubbles Private API; hãy tắt mục này nếu chỉ dùng AppleScript.",
       "botTokenHintDiscord": "Token nằm dưới mục Bot trong Discord Developer Portal. Bật Message Content Intent và tắt Public Bot tại đó, rồi mời bot với các scope bot và applications.commands.",
       "botTokenHintMatrix": "Access token của tài khoản Matrix của bot: token tương thích từ `mas-cli manage issue-compatibility-token` trên homeserver có MAS, hoặc token của đăng nhập bằng mật khẩu nếu không có MAS. Sau đó hãy mời bot vào từng phòng mà nó cần trả lời.",
@@ -9333,7 +9334,7 @@
       "whatsappAppSecret": "Giữ bí mật",
       "whatsappAppSecretHint": "Trong ứng dụng Meta, dưới các thiết lập Ứng dụng, cơ bản, mọi thông điệp gửi đến đều được kiểm tra ngược lại.",
       "whatsappVerifyToken": "Kiểm tra hiệu bài",
-      "whatsappVerifyTokenHint": "Chuỗi do bạn chọn, dài ít nhất 8 ký tự. Meta yêu cầu chuỗi này khi đăng ký webhook. AgenticOS mã hóa và lưu chuỗi, sau đó không hiển thị lại.",
+      "whatsappVerifyTokenHint": "Chuỗi do bạn chọn, dài ít nhất 8 ký tự. Meta yêu cầu chuỗi này khi đăng ký webhook. Inerwork mã hóa và lưu chuỗi, sau đó không hiển thị lại.",
       "whatsappCallback": "URL gọi ngược",
       "whatsappCallbackHint": "Meta gọi địa chỉ này. Bảng kiểm tra là cái bạn chọn khi đăng ký con robot; nó không bao giờ được hiển thị ở đây.",
       "whatsappSetupSteps": "Trong ứng dụng Meta của bạn:",
@@ -10220,7 +10221,7 @@
       "tabRunning": "Đang chạy",
       "deleteFailed": "Không thể xoá kết nối",
       "strandedTitle": "{count, plural, other {# sandbox}} vẫn còn trên provider",
-      "strandedBody": "AgenticOS không thể gỡ {count, plural, other {# sandbox}} khỏi provider phía sau {name}, và provider có thể vẫn đang tính phí. Hãy xoá chúng trong console của provider trước, rồi xác nhận ở đây để bỏ qua chúng và xoá kết nối.",
+      "strandedBody": "Inerwork không thể gỡ {count, plural, other {# sandbox}} khỏi provider phía sau {name}, và provider có thể vẫn đang tính phí. Hãy xoá chúng trong console của provider trước, rồi xác nhận ở đây để bỏ qua chúng và xoá kết nối.",
       "strandedConfirm": "Tôi đã xoá chúng, hãy xoá kết nối"
     },
     "settings": {
@@ -10363,7 +10364,7 @@
         "noTimeZone": "Chưa đặt"
       },
       "prefSuggestion": "Gợi ý cho bạn",
-      "prefSuggestionTrigger": "AgenticOS nhận thấy có điều đáng thiết lập, chẳng hạn một tác vụ định kỳ cho yêu cầu bạn cứ lặp lại. Tối đa một lần mỗi ngày, gửi cho bạn.",
+      "prefSuggestionTrigger": "Inerwork nhận thấy có điều đáng thiết lập, chẳng hạn một tác vụ định kỳ cho yêu cầu bạn cứ lặp lại. Tối đa một lần mỗi ngày, gửi cho bạn.",
       "prefCapabilityRequested": "Một capability được yêu cầu",
       "prefCapabilityRequestedTrigger": "Có người yêu cầu một capability mà một agent của bạn chưa có. Gửi cho chủ sở hữu agent, một lần cho mỗi người và capability.",
       "prefFinding": "Phát hiện từ các watch của bạn",
@@ -10372,9 +10373,9 @@
       "push": {
         "title": "Thông báo đẩy trong trình duyệt này",
         "state": {
-          "unsupported": "Trình duyệt này không thể nhận thông báo đẩy. Trên iPhone, hãy thêm AgenticOS vào Màn hình chính trước rồi mở từ đó.",
-          "blocked": "Trình duyệt này đang chặn thông báo từ AgenticOS. Hãy cho phép trong cài đặt trang web, rồi quay lại đây.",
-          "off": "Nhận thông báo tại đây khi agent cần bạn, ngay cả khi đã đóng AgenticOS. Sự kiện nào đến với bạn được đặt bên dưới.",
+          "unsupported": "Trình duyệt này không thể nhận thông báo đẩy. Trên iPhone, hãy thêm Inerwork vào Màn hình chính trước rồi mở từ đó.",
+          "blocked": "Trình duyệt này đang chặn thông báo từ Inerwork. Hãy cho phép trong cài đặt trang web, rồi quay lại đây.",
+          "off": "Nhận thông báo tại đây khi agent cần bạn, ngay cả khi đã đóng Inerwork. Sự kiện nào đến với bạn được đặt bên dưới.",
           "on": "Đang bật trong trình duyệt này. Sự kiện nào đến với bạn được đặt bên dưới, ở mục Thông báo đẩy."
         },
         "turnOn": "Bật",
@@ -10385,19 +10386,19 @@
         "failed": "Không thể thay đổi thông báo đẩy trong trình duyệt này.",
         "phone": {
           "title": "Thông báo khi ứng dụng đã đóng",
-          "noDistributor": "AgenticOS gửi các thông báo này qua ntfy, không dùng máy chủ của Google. Hãy cài ntfy từ Play Store hoặc F-Droid, mở nó một lần, rồi quay lại đây.",
-          "off": "Nhận thông báo khi agent cần bạn, ngay cả khi đã đóng AgenticOS. Thông báo được gửi qua {distributor}.",
+          "noDistributor": "Inerwork gửi các thông báo này qua ntfy, không dùng máy chủ của Google. Hãy cài ntfy từ Play Store hoặc F-Droid, mở nó một lần, rồi quay lại đây.",
+          "off": "Nhận thông báo khi agent cần bạn, ngay cả khi đã đóng Inerwork. Thông báo được gửi qua {distributor}.",
           "failed": "{distributor} không nhận đăng ký. Hãy mở nó, kiểm tra nó kết nối được đến máy chủ của mình, rồi thử lại.",
           "on": "Đang bật, qua {distributor}. Sự kiện nào đến với bạn được đặt bên dưới, ở mục Thông báo đẩy.",
           "turnOff": "Tắt trên điện thoại này",
           "notRegistered": "ntfy không cung cấp địa chỉ. Hãy mở nó và thử lại.",
-          "denied": "Thông báo đang bị tắt trong cài đặt Android. Hãy cho phép cho AgenticOS, rồi kiểm tra lại."
+          "denied": "Thông báo đang bị tắt trong cài đặt Android. Hãy cho phép cho Inerwork, rồi kiểm tra lại."
         },
         "iphone": {
           "title": "Thông báo khi ứng dụng đã đóng",
           "notConfigured": "Tổ chức của bạn chưa thiết lập thông báo cho iPhone. Quản trị viên thêm khoá APNs của công ty trong Quản trị, Cài đặt.",
-          "denied": "Thông báo đang tắt cho AgenticOS trên iPhone này. Hãy bật trong Cài đặt, Thông báo, AgenticOS, rồi quay lại đây.",
-          "off": "Nhận thông báo khi agent cần bạn, ngay cả khi đã đóng AgenticOS.",
+          "denied": "Thông báo đang tắt cho Inerwork trên iPhone này. Hãy bật trong Cài đặt, Thông báo, Inerwork, rồi quay lại đây.",
+          "off": "Nhận thông báo khi agent cần bạn, ngay cả khi đã đóng Inerwork.",
           "on": "Đang bật cho iPhone này. Sự kiện nào đến với bạn được đặt bên dưới, ở mục Thông báo đẩy.",
           "turnOff": "Tắt trên iPhone này"
         }
@@ -10439,7 +10440,7 @@
       "channelTurnedOff": "{channel, select, in_app {Trong ứng dụng} email {Email} push {Push} other {{platform}}}: đã tắt cho {count, plural, =1 {1 sự kiện} other {# sự kiện}}",
       "channelAlwaysNote": "Cảnh báo bảo mật, thay đổi cấu hình và tác vụ nền bị tạm dừng luôn được gửi qua mọi kênh. Email về budget, phê duyệt và mức sử dụng được đặt ở thẻ phía trên.",
       "undo": "Hoàn tác",
-      "mobileAccountHint": "Dùng AgenticOS trên điện thoại với cùng tài khoản.",
+      "mobileAccountHint": "Dùng Inerwork trên điện thoại với cùng tài khoản.",
       "openMobileApp": "Thiết lập ứng dụng di động",
       "help": "Các cài đặt chỉ thuộc về bạn: hồ sơ và đăng nhập, gói đăng ký, bộ nhớ, thông báo, khóa API và cách bảng điều khiển cùng ứng dụng hoạt động với bạn. Không ai khác trong tổ chức thấy chúng.",
       "prefChannelBindingRequested": "Đóng kết yêu cầu",
@@ -11128,7 +11129,7 @@
       "latestInstalled": "Không có bản phát hành ổn định mới hơn.",
       "refresh": "Làm mới trạng thái cập nhật",
       "changelog": "Đọc ghi chú phát hành",
-      "requirements": "Yêu cầu trình cập nhật trên máy chủ cục bộ, Docker Compose, một bản checkout production sạch và lưu trữ tệp cục bộ. Các thay đổi hạ tầng/image ngoài AgenticOS cần pipeline triển khai của bạn.",
+      "requirements": "Yêu cầu trình cập nhật trên máy chủ cục bộ, Docker Compose, một bản checkout production sạch và lưu trữ tệp cục bộ. Các thay đổi hạ tầng/image ngoài Inerwork cần pipeline triển khai của bạn.",
       "downtime": "Hãy dành ít nhất năm phút bảo trì; thời gian migration phụ thuộc vào cơ sở dữ liệu. Bước chuẩn bị vẫn giữ phiên bản hiện tại chạy.",
       "reconnecting": "API có thể đang khởi động lại. Trình cập nhật trên máy chủ vẫn tiếp tục độc lập; đang kết nối lại…",
       "statusUnavailable": "Không thể đọc trạng thái cập nhật. Hãy thử lại trước khi bắt đầu thao tác khác.",
@@ -11168,7 +11169,7 @@
       "connected": "Đã kết nối",
       "notResponding": "Không phản hồi",
       "notConnected": "Chưa kết nối",
-      "setupInstall": "Để cập nhật từ trang này, hãy cài trình cập nhật máy chủ một lần trên máy chủ, từ thư mục AgenticOS. Dùng đường dẫn, tên dự án Compose và proxy của bạn (nginx hoặc traefik, như PROXY trong backend/.env):",
+      "setupInstall": "Để cập nhật từ trang này, hãy cài trình cập nhật máy chủ một lần trên máy chủ, từ thư mục Inerwork. Dùng đường dẫn, tên dự án Compose và proxy của bạn (nginx hoặc traefik, như PROXY trong backend/.env):",
       "setupConnect": "Sau đó thêm dòng này vào backend/.env và khởi động lại API và worker. Các lần triển khai bằng make prod hoặc scripts/deploy.sh sẽ giữ kết nối từ đó:",
       "scheduledFor": "Bắt đầu {time}",
       "refused": "Trình cập nhật đã từ chối: {reason}",
@@ -11183,7 +11184,7 @@
         },
         "desktop": {
           "title": "Ứng dụng máy tính",
-          "hint": "Không gian làm việc này chạy trên máy tính này, do ứng dụng máy tính AgenticOS thiết lập. Hãy cập nhật ứng dụng trước, rồi chọn Update local workspace… trong menu của nó. Ứng dụng sao lưu cơ sở dữ liệu, tệp và khóa trước khi khởi động lại."
+          "hint": "Không gian làm việc này chạy trên máy tính này, do ứng dụng máy tính Inerwork thiết lập. Hãy cập nhật ứng dụng trước, rồi chọn Update local workspace… trong menu của nó. Ứng dụng sao lưu cơ sở dữ liệu, tệp và khóa trước khi khởi động lại."
         },
         "pipeline": {
           "title": "Quy trình triển khai",
@@ -12362,9 +12363,9 @@
         "catalogUnavailable": "Không tải được các mô hình giọng nói. Hãy thử lại trước khi đổi provider."
       }
     },
-    "publicAttribution": "AgenticOS trên các trang được chia sẻ",
-    "publicAttributionDescription": "Hiển thị một huy hiệu AgenticOS nhỏ nổi kèm liên kết GitHub trên các ứng dụng, bảng điều khiển và báo cáo công khai, và bên dưới các hội thoại được chia sẻ.",
-    "publicAttributionHint": "Được bật theo mặc định. Hãy tắt để ẩn thương hiệu AgenticOS trên các liên kết công khai của tổ chức này.",
+    "publicAttribution": "Inerwork trên các trang được chia sẻ",
+    "publicAttributionDescription": "Hiển thị một huy hiệu Inerwork nhỏ nổi kèm liên kết GitHub trên các ứng dụng, bảng điều khiển và báo cáo công khai, và bên dưới các hội thoại được chia sẻ.",
+    "publicAttributionHint": "Được bật theo mặc định. Hãy tắt để ẩn thương hiệu Inerwork trên các liên kết công khai của tổ chức này.",
     "publicAttributionSaved": "Đã lưu thương hiệu trang chia sẻ",
     "publicAttributionFailed": "Không thể cập nhật thương hiệu trang chia sẻ",
     "publicLiveData": "Trang công khai có dữ liệu trực tiếp",
@@ -12446,7 +12447,7 @@
           "what": "Đọc một cuộc trò chuyện đã kết thúc một lần và ghi lại các sự thật, tuỳ chọn và quyết định lâu dài trong đó, trong phạm vi riêng của hội thoại. Không có gì chạy khi nó tắt hoặc chưa có mô hình."
         }
       },
-      "starterAgentMissing": "Vai trò này hiện không làm gì: agent khởi đầu AgenticOS mà nó được ghi nhận bên dưới đã bị thiếu, chưa xuất bản hoặc bị đổi tên. Hãy xuất bản lại dưới handle agenticos."
+      "starterAgentMissing": "Vai trò này hiện không làm gì: agent khởi đầu Inerwork mà nó được ghi nhận bên dưới đã bị thiếu, chưa xuất bản hoặc bị đổi tên. Hãy xuất bản lại dưới handle agenticos."
     },
     "agentsPerChat": "Số tác tử trong một cuộc trò chuyện",
     "agentsPerChatDescription": "Mọi người có thể mời bao nhiêu tác tử vào một cuộc trò chuyện bằng @, tính cả tác tử ban đầu. Mỗi tác tử trả lời với tư cách của chính nó và đọc những gì các tác tử khác đã nói.",
@@ -12682,7 +12683,7 @@
     "dropboxAppKey": "Khoá truy cập",
     "dropboxAppSecret": "Giữ bí mật",
     "dropboxAppSecretKept": "Giữ lại trên máy phục vụ",
-    "dropboxAuthorizedBody": "Đặt tên rồi lưu để giữ quyền này. Nếu hủy, AgenticOS sẽ bỏ quyền đã cấp và yêu cầu Dropbox thu hồi. Bạn có 15 phút để lưu.",
+    "dropboxAuthorizedBody": "Đặt tên rồi lưu để giữ quyền này. Nếu hủy, Inerwork sẽ bỏ quyền đã cấp và yêu cầu Dropbox thu hồi. Bạn có 15 phút để lưu.",
     "dropboxAuthorizedTitle": "Đã cấp quyền qua Dropbox",
     "dropboxAuthorize": "Cấp quyền qua Dropbox",
     "dropboxAuthorizeHelp": "Trước tiên, tạo ứng dụng trong Dropbox App Console. Trong thẻ Permissions, chọn files.metadata.read, files.content.read và account_info.read, rồi thêm URI chuyển hướng bên dưới. Sau đó nhập khóa ứng dụng và mã bí mật tại đây để cấp quyền.",
@@ -12698,13 +12699,13 @@
     "dropboxRedirectUri": "Chuyển tiếp URI",
     "dropboxRedirectUriCopy": "Sao chép chuyển tiếp URI",
     "dropboxRedirectUriHelp": "Thêm chính xác địa chỉ này vào OAuth 2 → Redirect URIs trong Dropbox App Console. Dropbox chỉ chuyển hướng đến địa chỉ đã đăng ký ở đó.",
-    "dropboxRedirectUriHttp": "Dropbox chỉ chấp nhận địa chỉ HTTP cho localhost. Hãy chạy AgenticOS qua HTTPS hoặc dán mã làm mới.",
+    "dropboxRedirectUriHttp": "Dropbox chỉ chấp nhận địa chỉ HTTP cho localhost. Hãy chạy Inerwork qua HTTPS hoặc dán mã làm mới.",
     "dropboxRefused": "Dropbox đã từ chối khóa ứng dụng, mã bí mật hoặc yêu cầu cấp quyền. Hãy đối chiếu trong thẻ Settings của ứng dụng ở Dropbox App Console.",
     "dropboxRefusedRetype": "Dropbox đã từ chối khóa ứng dụng, mã bí mật hoặc yêu cầu cấp quyền. Hãy kiểm tra khóa ứng dụng rồi nhập lại mã bí mật.",
     "dropboxUnreachable": "Không kết nối được với Dropbox để hoàn tất cấp quyền. Hãy bắt đầu lại.",
     "dropboxPreviousKept": "Quyền Dropbox cũ vẫn có hiệu lực vì một thông tin xác thực khác đang sử dụng quyền này.",
-    "dropboxPreviousRevoking": "AgenticOS đang yêu cầu Dropbox thu hồi quyền đã cấp trước đó. Nếu Dropbox không xác nhận, quản trị viên của tổ chức sẽ được yêu cầu thu hồi quyền trên Dropbox.",
-    "secretDeletedDropbox": "Đã xóa bí mật. Agent dùng bí mật này sẽ gặp lỗi trong lần chạy kế tiếp. AgenticOS yêu cầu Dropbox thu hồi quyền nếu không còn thông tin xác thực nào khác sử dụng quyền này."
+    "dropboxPreviousRevoking": "Inerwork đang yêu cầu Dropbox thu hồi quyền đã cấp trước đó. Nếu Dropbox không xác nhận, quản trị viên của tổ chức sẽ được yêu cầu thu hồi quyền trên Dropbox.",
+    "secretDeletedDropbox": "Đã xóa bí mật. Agent dùng bí mật này sẽ gặp lỗi trong lần chạy kế tiếp. Inerwork yêu cầu Dropbox thu hồi quyền nếu không còn thông tin xác thực nào khác sử dụng quyền này."
   },
   "context": {
     "created": "Đã tạo {name}",
@@ -13359,7 +13360,7 @@
     },
     "changeFailed": "Ứng dụng desktop không nhận thay đổi đó.",
     "blobby": {
-      "label": "Blobby. Kéo để di chuyển, nhấp để vẫy tay, nhấp đúp để mở console, nhấp chuột phải để mở menu.",
+      "label": "Iner. Kéo để di chuyển, nhấp để vẫy tay, nhấp đúp để mở console, nhấp chuột phải để mở menu.",
       "newChat": "Cuộc trò chuyện mới",
       "signedOut": "Hãy đăng nhập trong console và tôi sẽ báo tin cho bạn.",
       "approvals": "{count, plural, =1 {Có một phê duyệt đang chờ bạn} other {Có # phê duyệt đang chờ bạn}}",
@@ -13412,14 +13413,14 @@
       "dropHere": "Thả vào đây và tôi sẽ bắt đầu một cuộc trò chuyện với nó."
     },
     "settings": {
-      "onlyInApp": "Các cài đặt này thuộc về ứng dụng desktop AgenticOS.",
-      "onlyInAppHint": "Hãy mở console trong ứng dụng desktop để cấu hình blobby, cửa sổ và các phím tắt toàn cục.",
+      "onlyInApp": "Các cài đặt này thuộc về ứng dụng desktop Inerwork.",
+      "onlyInAppHint": "Hãy mở console trong ứng dụng desktop để cấu hình Iner, cửa sổ và các phím tắt toàn cục.",
       "aboutTheApp": "Về ứng dụng desktop",
       "unreadable": "Ứng dụng desktop không báo cài đặt của nó là gì. Hãy khởi động lại, hoặc cập nhật nếu nó cũ hơn console này.",
       "blobby": {
         "title": "Trên màn hình của bạn",
         "description": "Kéo nó đến bất cứ đâu. Nhấp để vẫy tay, nhấp đúp để mở console, nhấp chuột phải để mở menu.",
-        "shown": "Hiện blobby",
+        "shown": "Hiện Iner",
         "shownHint": "Nó luôn nằm trên mọi cửa sổ và trên mọi màn hình nền.",
         "who": "Nó là ai",
         "whoHint": "Một trong dàn nhân vật, gương mặt của một agent của bạn, hoặc gương mặt do bạn tự chọn.",
@@ -13452,11 +13453,11 @@
         "description": "Kiểu và giao diện của console nằm trong Hồ sơ, Giao diện.",
         "launch_at_login": {
           "label": "Mở khi đăng nhập",
-          "hint": "Khởi động AgenticOS khi bạn đăng nhập vào máy tính này."
+          "hint": "Khởi động Inerwork khi bạn đăng nhập vào máy tính này."
         },
         "keep_running": {
           "label": "Tiếp tục chạy khi đóng cửa sổ",
-          "hint": "Blobby, hỏi nhanh và thông báo vẫn hoạt động; ứng dụng nằm lại trên thanh menu hoặc khay hệ thống."
+          "hint": "Iner, hỏi nhanh và thông báo vẫn hoạt động; ứng dụng nằm lại trên thanh menu hoặc khay hệ thống."
         },
         "badge": {
           "label": "Đếm những gì đang chờ",
@@ -13468,8 +13469,8 @@
         "title": "Phím tắt toàn cục",
         "description": "Nhấp vào một ô, rồi giữ các phím bổ trợ và nhấn một phím. Escape để huỷ; một tổ hợp cần ít nhất một phím bổ trợ.",
         "open_console": {
-          "label": "Mở AgenticOS",
-          "hint": "Đưa cửa sổ AgenticOS chính lên phía trước."
+          "label": "Mở Inerwork",
+          "hint": "Đưa cửa sổ Inerwork chính lên phía trước."
         },
         "quick_ask": {
           "label": "Hỏi nhanh",
@@ -13539,8 +13540,8 @@
       },
       "agents": {
         "title": "Agent lập trình trên máy tính này",
-        "description": "Claude Code và Codex được cài ở đây. Việc đăng nhập thuộc về từng agent: AgenticOS mở lệnh riêng của nó trong Terminal và không bao giờ đọc hay sao chép thông tin xác thực của nó.",
-        "installHint": "AgenticOS có thể chuẩn bị {name} cho bạn. Không cần công cụ lập trình nào.",
+        "description": "Claude Code và Codex được cài ở đây. Việc đăng nhập thuộc về từng agent: Inerwork mở lệnh riêng của nó trong Terminal và không bao giờ đọc hay sao chép thông tin xác thực của nó.",
+        "installHint": "Inerwork có thể chuẩn bị {name} cho bạn. Không cần công cụ lập trình nào.",
         "notInstalled": "Chưa cài đặt",
         "signedIn": "Đã đăng nhập",
         "signedOut": "Đã đăng xuất",
@@ -13549,7 +13550,7 @@
         "signInNamed": "Đăng nhập vào {name}",
         "signOut": "Đăng xuất",
         "signOutNamed": "Đăng xuất khỏi {name}",
-        "terminalNote": "Một cửa sổ trình duyệt mở ra để đăng nhập. AgenticOS không bao giờ đọc hay lưu thông tin xác thực agent lập trình của bạn.",
+        "terminalNote": "Một cửa sổ trình duyệt mở ra để đăng nhập. Inerwork không bao giờ đọc hay lưu thông tin xác thực agent lập trình của bạn.",
         "prepare": "Thiết lập",
         "prepareNamed": "Thiết lập {name}",
         "preparing": "Đang chuẩn bị…",
@@ -13557,7 +13558,7 @@
       },
       "externalAgents": {
         "title": "Agent ACP bên ngoài",
-        "description": "Đăng ký chương trình ACP đã cài đặt để thực hiện tác vụ trên máy tính này. Chương trình dùng tài khoản và mô hình riêng, có thể sửa tệp, chạy lệnh và phát sinh phí ngoài AgenticOS.",
+        "description": "Đăng ký chương trình ACP đã cài đặt để thực hiện tác vụ trên máy tính này. Chương trình dùng tài khoản và mô hình riêng, có thể sửa tệp, chạy lệnh và phát sinh phí ngoài Inerwork.",
         "id": "ID agent",
         "name": "Tên hiển thị",
         "program": "Đường dẫn tuyệt đối đến tệp thực thi",
@@ -13571,11 +13572,11 @@
         "custom": "Chương trình ACP tùy chỉnh",
         "antigravityHelp": "Dùng đường dẫn tuyệt đối đến agy và đối số acp. Bắt buộc đăng nhập bằng tài khoản Google cá nhân; các khóa API Gemini kế thừa từ môi trường ứng dụng bị loại bỏ. Chạy agy acp --login trước. Trong Builder, dùng ID này tại Agent ACP bên ngoài; inspect_acp_agent đọc các lựa chọn mô hình của tài khoản này. Đây là thực thi ủy quyền. Điều kiện sử dụng tài khoản thực và giới hạn gói vẫn cần được xác minh.",
         "antigravityApi": "Antigravity · khóa API Gemini",
-        "antigravityKeyHelp": "Dùng đường dẫn tuyệt đối đến agy và đối số acp. Run sử dụng khóa Gemini đã chọn từ vault, nếu không có thì dùng GEMINI_API_KEY được ứng dụng máy tính kế thừa, với phương thức đăng nhập gemini-api-key; thiếu khóa sẽ từ chối khởi động và không bao giờ chuyển sang tài khoản Google đã lưu. Áp dụng giá và điều khoản của Gemini API, không phải gói Google AI; mức sử dụng vẫn chưa được tính giá trong AgenticOS.",
-        "antigravityRisk": "Điều khoản bổ sung của Google (mục 6) hạn chế sử dụng tài khoản cá nhân qua công cụ bên thứ ba; Google có thể giới hạn hoặc đình chỉ tài khoản bị coi là vi phạm. Bạn tự chịu rủi ro khi dùng mẫu này với các agent AgenticOS; mẫu khóa API Gemini tránh rủi ro này.",
+        "antigravityKeyHelp": "Dùng đường dẫn tuyệt đối đến agy và đối số acp. Run sử dụng khóa Gemini đã chọn từ vault, nếu không có thì dùng GEMINI_API_KEY được ứng dụng máy tính kế thừa, với phương thức đăng nhập gemini-api-key; thiếu khóa sẽ từ chối khởi động và không bao giờ chuyển sang tài khoản Google đã lưu. Áp dụng giá và điều khoản của Gemini API, không phải gói Google AI; mức sử dụng vẫn chưa được tính giá trong Inerwork.",
+        "antigravityRisk": "Điều khoản bổ sung của Google (mục 6) hạn chế sử dụng tài khoản cá nhân qua công cụ bên thứ ba; Google có thể giới hạn hoặc đình chỉ tài khoản bị coi là vi phạm. Bạn tự chịu rủi ro khi dùng mẫu này với các agent Inerwork; mẫu khóa API Gemini tránh rủi ro này.",
         "antigravityRiskAccept": "Tôi hiểu tài khoản Google của mình có thể bị giới hạn hoặc đình chỉ và chấp nhận rủi ro này.",
-        "opencodeHelp": "Đăng ký tệp thực thi opencode đã cài đặt với acp. Kết nối các provider bằng opencode auth login hoặc /connect trong TUI của chương trình. inspect_acp_agent đọc bản chụp danh sách mô hình hiện tại, bao gồm các cập nhật đến chậm. Cấu hình điểm cuối tùy chỉnh trong chính OpenCode; AgenticOS không sao chép khóa vault hay ghi đè tệp của OpenCode. Mô hình có thể sử dụng quyền truy cập miễn phí, gói đăng ký hoặc số dư API.",
-        "opencodeGoHelp": "Chỉ dành cho tác vụ lập trình. Kết nối khóa Go dưới đúng tên opencode-go trong OpenCode, rồi chọn ID opencode-go/model chính xác từ inspect_acp_agent. Các không gian tên mô hình chính khác bị từ chối. Go Extra Usage có thể tiêu credit Console; cài đặt mô hình phụ của OpenCode cũng có thể phát sinh phí. Hãy kiểm tra riêng các cài đặt đó; mức sử dụng môi trường chạy chưa được tính giá trong AgenticOS.",
+        "opencodeHelp": "Đăng ký tệp thực thi opencode đã cài đặt với acp. Kết nối các provider bằng opencode auth login hoặc /connect trong TUI của chương trình. inspect_acp_agent đọc bản chụp danh sách mô hình hiện tại, bao gồm các cập nhật đến chậm. Cấu hình điểm cuối tùy chỉnh trong chính OpenCode; Inerwork không sao chép khóa vault hay ghi đè tệp của OpenCode. Mô hình có thể sử dụng quyền truy cập miễn phí, gói đăng ký hoặc số dư API.",
+        "opencodeGoHelp": "Chỉ dành cho tác vụ lập trình. Kết nối khóa Go dưới đúng tên opencode-go trong OpenCode, rồi chọn ID opencode-go/model chính xác từ inspect_acp_agent. Các không gian tên mô hình chính khác bị từ chối. Go Extra Usage có thể tiêu credit Console; cài đặt mô hình phụ của OpenCode cũng có thể phát sinh phí. Hãy kiểm tra riêng các cài đặt đó; mức sử dụng môi trường chạy chưa được tính giá trong Inerwork.",
         "cursorHelp": "Cài Cursor CLI, chạy agent login rồi kiểm tra agent status trước. Chọn đường dẫn tuyệt đối đến tệp thực thi agent. Mẫu này sử dụng tài khoản CLI và loại bỏ các ghi đè CURSOR_API_KEY cùng CURSOR_AUTH_TOKEN được kế thừa; không hỗ trợ đăng ký bằng khóa API. Mô hình và chi phí phụ thuộc tài khoản Cursor của bạn. Câu hỏi dành cho người dùng và phê duyệt kế hoạch sẽ dừng tác vụ để xem xét trong CLI. Đăng ký lại sau khi đổi tài khoản.",
         "clineApi": "Khóa API Cline",
         "clineHelp": "Cài Cline CLI hỗ trợ ACP và chọn đường dẫn tuyệt đối. Với mẫu tài khoản, hãy hoàn tất cline auth trước; các khóa kế thừa bị loại bỏ. Mẫu khóa API yêu cầu CLINE_API_KEY trong môi trường tiến trình ứng dụng máy tính; nếu thiếu khóa, mẫu từ chối chạy và không dùng tài khoản đã lưu. Cả hai cố định provider là Cline và khởi động trực tiếp bằng --acp. Credit, mô hình miễn phí và chi phí phụ thuộc tài khoản của bạn. Đăng ký lại sau khi đổi thông tin xác thực.",
@@ -13585,7 +13586,7 @@
         "qwenHelp": "Cài Qwen Code và dùng /auth trong qwen để chọn Qwen Account with Subscription. Chọn đường dẫn tuyệt đối đến qwen. Mẫu chọn rõ qwen-subscription mà không gọi ACP authenticate hay nhập token, đồng thời loại bỏ các ghi đè khóa OpenAI, điểm cuối và mô hình được kế thừa. Để trống ID mô hình bên ngoài; chọn mô hình thuộc gói đăng ký trong Qwen. CLI cũ có thể không hỗ trợ chế độ này. Quyền truy cập và hạn mức phụ thuộc tài khoản của bạn. Đăng ký lại sau khi đổi tài khoản.",
         "qwenSubscription": "Gói đăng ký Qwen",
         "museApi": "Khóa API Muse",
-        "hermesHelp": "Chọn tệp thực thi Python trong môi trường Hermes được mô tả trong tài liệu, không kèm đối số. Ứng dụng máy tính tự quản lý máy chủ ACP tiền cảnh; không kết nối vào cổng kết nối dùng chung của bạn. Mỗi cuộc trò chuyện riêng có thư mục gốc Hermes riêng. Lần khởi động đầu tiên hiển thị hướng dẫn thiết lập gốc cho thư mục đó. Hoàn tất thiết lập mô hình/provider và đăng nhập Nous Portal tại đó; không sao chép thư mục gốc hay tệp token khác. Công cụ gốc, lựa chọn API/gói đăng ký và chi phí vẫn do Hermes quản lý, chưa được tính giá trong AgenticOS.",
+        "hermesHelp": "Chọn tệp thực thi Python trong môi trường Hermes được mô tả trong tài liệu, không kèm đối số. Ứng dụng máy tính tự quản lý máy chủ ACP tiền cảnh; không kết nối vào cổng kết nối dùng chung của bạn. Mỗi cuộc trò chuyện riêng có thư mục gốc Hermes riêng. Lần khởi động đầu tiên hiển thị hướng dẫn thiết lập gốc cho thư mục đó. Hoàn tất thiết lập mô hình/provider và đăng nhập Nous Portal tại đó; không sao chép thư mục gốc hay tệp token khác. Công cụ gốc, lựa chọn API/gói đăng ký và chi phí vẫn do Hermes quản lý, chưa được tính giá trong Inerwork.",
         "museHelp": "Muse yêu cầu CLI 1.4.23 và sử dụng SDK chính thức đã ghim thông qua máy chủ MSP do ứng dụng quản lý. Chạy muse để thiết lập tài khoản trước. Khóa API từ môi trường và khóa đã lưu được ưu tiên hơn đăng nhập trình duyệt; trạng thái thông tin xác thực báo nguồn thực tế. Chế độ khóa API yêu cầu META_API_KEY trong ứng dụng máy tính. Các công cụ và tiện ích mở rộng gốc vẫn có quyền truy cập cục bộ; chi phí chưa được tính giá.",
         "piHelp": "Pi sử dụng RPC gốc với tài khoản, tiện ích mở rộng và mô hình đã cấu hình riêng. Chạy pi, đăng nhập và chọn provider/mô hình trước. Để trống ID mô hình bên ngoài. Công cụ và tiện ích mở rộng gốc có toàn quyền truy cập cục bộ. Hộp thoại hỗ trợ tương tác với người dùng xuất hiện trong trò chuyện trực tiếp; không chuyển tiếp công cụ nền tảng hay thông tin xác thực vault. Chi phí vẫn chưa được tính giá.",
         "devinHelp": "Cài Devin CLI, chạy devin auth login rồi kiểm tra devin auth status. Chọn đường dẫn tuyệt đối đến devin. Mẫu khởi động agent ACP cục bộ với quyền thông thường và yêu cầu phương thức devin-browser được công bố. Việc tính phí và quyền dùng CLI doanh nghiệp phụ thuộc tài khoản của bạn. Mẫu không khởi động --cloud hay gọi API tác vụ đám mây. Để trống ID mô hình bên ngoài và chọn mô hình trong Devin. Đăng ký lại sau khi đổi tài khoản.",
@@ -13641,7 +13642,7 @@
         "selection": "Phần chọn từ {app}",
         "files": "{count, plural, other {# tệp}} từ Finder",
         "clipboard": "Bộ nhớ tạm",
-        "allow": "Cho phép AgenticOS đọc những gì bạn chọn",
+        "allow": "Cho phép Inerwork đọc những gì bạn chọn",
         "attaching": "Đang đính kèm các tệp đã chọn",
         "attachFailed": "Không đính kèm được các tệp đã chọn nên chưa có gì được hỏi. Hãy bỏ chúng ra để hỏi mà không có chúng."
       },
@@ -13677,21 +13678,21 @@
       "anAgent": "Một agent",
       "approve": "Phê duyệt",
       "reject": "Từ chối",
-      "inboxTitle": "AgenticOS",
+      "inboxTitle": "Inerwork",
       "questionBody": "Hãy mở hội thoại để trả lời agent."
     },
     "welcome": {
       "skip": "Bỏ qua lúc này",
       "next": "Tiếp tục",
-      "open": "Mở AgenticOS",
+      "open": "Mở Inerwork",
       "blobby": {
-        "title": "Làm quen với blobby",
+        "title": "Làm quen với Iner",
         "body": "Nó ngồi trên màn hình của bạn và báo khi có agent cần bạn. Hãy chọn nó là ai; sau này bạn có thể đổi nó thành một agent của bạn."
       },
       "shortcuts": {
         "title": "Phím tắt dùng ở mọi nơi",
         "body": "Chúng hoạt động dù ứng dụng nào đang ở phía trước.",
-        "open_console": "Mở AgenticOS",
+        "open_console": "Mở Inerwork",
         "quick_ask": "Hỏi bất kỳ agent nào",
         "screenshot_chat": "Chụp màn hình vào cuộc trò chuyện mới",
         "off": "Tắt",
@@ -13702,20 +13703,20 @@
       "loop": {
         "title": "Luôn nắm bắt thông tin",
         "body": "Các yêu cầu phê duyệt đến dưới dạng thông báo. Để trả lời hầu hết ngay tại đó, hãy bật xem trước trong Cài đặt → Ứng dụng desktop.",
-        "login": "Mở AgenticOS khi đăng nhập",
+        "login": "Mở Inerwork khi đăng nhập",
         "keepRunning": "Tiếp tục chạy khi đóng cửa sổ",
         "test": "Thông báo",
-        "testHint": "Máy tính của bạn hỏi một lần xem AgenticOS có được thông báo cho bạn không.",
+        "testHint": "Máy tính của bạn hỏi một lần xem Inerwork có được thông báo cho bạn không.",
         "send": "Gửi thử",
         "sent": "Đã gửi",
-        "testTitle": "AgenticOS",
+        "testTitle": "Inerwork",
         "testBody": "Đây là nơi các agent của bạn sẽ liên hệ với bạn."
       },
       "done": {
         "title": "Bạn đã sẵn sàng",
         "body": "Mọi thứ ở đây đều nằm trong Cài đặt khi bạn muốn thay đổi."
       },
-      "onlyInApp": "Chào mừng này thuộc về ứng dụng máy tính AgenticOS."
+      "onlyInApp": "Chào mừng này thuộc về ứng dụng máy tính Inerwork."
     },
     "readiness": {
       "title": "Mức sẵn sàng của ứng dụng",
@@ -13725,7 +13726,7 @@
       "askAdmin": "Hãy nhờ quản trị viên cấu hình một mô hình cho tổ chức này.",
       "askAgentAdmin": "Hãy nhờ quản trị viên xuất bản hoặc chia sẻ một agent bạn dùng được.",
       "permissionNote": "Các lần kiểm tra này không ghi lại màn hình, âm thanh hay bộ nhớ tạm. Các quyền là tuỳ chọn và chỉ được yêu cầu khi bạn nhấp.",
-      "screenCaptureDenied": "macOS chưa cấp quyền truy cập màn hình cho ứng dụng đang chạy này. Nếu AgenticOS đã được bật trong Cài đặt hệ thống, hãy thoát và mở lại bản ứng dụng này, rồi làm mới. Một bản cài khác có thể có quyền khác.",
+      "screenCaptureDenied": "macOS chưa cấp quyền truy cập màn hình cho ứng dụng đang chạy này. Nếu Inerwork đã được bật trong Cài đặt hệ thống, hãy thoát và mở lại bản ứng dụng này, rồi làm mới. Một bản cài khác có thể có quyền khác.",
       "retryScreenshot": "Thử chụp màn hình lại",
       "welcome": "Hoàn tất kết nối desktop này",
       "welcomeHint": "Bật các tính năng desktop bạn muốn dùng. Bạn có thể hoàn tất các bước tuỳ chọn sau.",
@@ -13778,7 +13779,7 @@
       "unmuteAll": "{count, plural, other {Bật tiếng lại # hội thoại}}",
       "mute": "Tắt thông báo cho hội thoại này",
       "unmute": "Bật lại tiếng hội thoại này",
-      "privateTitle": "Hoạt động AgenticOS",
+      "privateTitle": "Hoạt động Inerwork",
       "privateApproval": "Một agent cần phê duyệt. Hãy mở ứng dụng để xem xét.",
       "privateQuestion": "Một agent cần câu trả lời của bạn.",
       "privateFailed": "Một tác vụ đã thất bại. Hãy mở ứng dụng để xem chi tiết.",
@@ -13791,7 +13792,7 @@
       "agent": "Agent"
     },
     "onlyInApp": {
-      "title": "Mục này mở trong ứng dụng desktop AgenticOS.",
+      "title": "Mục này mở trong ứng dụng desktop Inerwork.",
       "hint": "Hãy mở ứng dụng desktop trên máy tính của bạn để dùng; trình duyệt không có gì để hiện ở đây."
     }
   },
@@ -13799,8 +13800,8 @@
     "settings": {},
     "addPhone": {
       "title": "Thêm điện thoại",
-      "description": "Đăng nhập ứng dụng AgenticOS bằng tài khoản của bạn bằng cách quét mã. Mã chỉ dùng một lần, trong một phút.",
-      "step1": "Cài AgenticOS trên điện thoại và mở nó.",
+      "description": "Đăng nhập ứng dụng Inerwork bằng tài khoản của bạn bằng cách quét mã. Mã chỉ dùng một lần, trong một phút.",
+      "step1": "Cài Inerwork trên điện thoại và mở nó.",
       "step2": "Chọn Quét mã, hoặc hướng camera điện thoại vào đây.",
       "step3": "Quét mã và xác nhận tài khoản của bạn trên điện thoại.",
       "show": "Hiện mã",
@@ -13808,7 +13809,7 @@
       "expiresIn": "{seconds, plural, =1 {Còn dùng được 1 giây} other {Còn dùng được # giây}}",
       "expired": "Mã đó đã hết hạn.",
       "failed": "Không tạo được mã. Hãy thử lại.",
-      "qrLabel": "Mã để đăng nhập ứng dụng AgenticOS bằng tài khoản của bạn"
+      "qrLabel": "Mã để đăng nhập ứng dụng Inerwork bằng tài khoản của bạn"
     },
     "pair": {
       "failed": "Mã này không còn dùng được",
@@ -13825,9 +13826,9 @@
       "approve": "Phê duyệt",
       "reject": "Từ chối",
       "runTitle": "{agent} đang làm việc",
-      "runBody": "Chạm để theo dõi trong AgenticOS.",
+      "runBody": "Chạm để theo dõi trong Inerwork.",
       "questionTitle": "{agent} có câu hỏi cho bạn",
-      "questionBody": "Chạm để trả lời trong AgenticOS.",
+      "questionBody": "Chạm để trả lời trong Inerwork.",
       "callTitle": "Đang gọi với {agent}",
       "callBody": "Chạm để quay lại cuộc gọi.",
       "callAsking": "Nó đang hỏi bạn điều gì đó - chạm để trả lời.",
@@ -13840,7 +13841,7 @@
     },
     "setup": {
       "title": "Hoàn tất thiết lập điện thoại này",
-      "welcome": "Hãy xem xét kết nối này, kể cả khi bạn đã dùng AgenticOS ở nơi khác. Bạn có thể hoàn tất các cài đặt tuỳ chọn sau.",
+      "welcome": "Hãy xem xét kết nối này, kể cả khi bạn đã dùng Inerwork ở nơi khác. Bạn có thể hoàn tất các cài đặt tuỳ chọn sau.",
       "hint": "Tài khoản của bạn và cài đặt của điện thoại này trên máy chủ này.",
       "account": "Tài khoản đang đăng nhập",
       "agent": "Một agent bạn dùng được",
@@ -13881,14 +13882,14 @@
     "toDock": "Ghim vào Dock",
     "toTray": "Ghim vào khay",
     "unpin": "Bỏ ghim",
-    "dockHint": "Nhấp chuột phải vào biểu tượng AgenticOS trên Dock để mở cuộc trò chuyện mới với agent này.",
-    "trayHint": "Một cuộc trò chuyện mới với agent này từ menu khay AgenticOS.",
+    "dockHint": "Nhấp chuột phải vào biểu tượng Inerwork trên Dock để mở cuộc trò chuyện mới với agent này.",
+    "trayHint": "Một cuộc trò chuyện mới với agent này từ menu khay Inerwork.",
     "toHomeScreen": "Thêm vào màn hình chính",
     "onHomeScreen": "Trên màn hình chính của bạn. Chạm vào để mở cuộc trò chuyện mới.",
-    "inLongPress": "Trình khởi chạy của bạn không ghim được nó, nên nó nằm trong danh sách nhấn giữ của biểu tượng AgenticOS.",
+    "inLongPress": "Trình khởi chạy của bạn không ghim được nó, nên nó nằm trong danh sách nhấn giữ của biểu tượng Inerwork.",
     "failed": "Không thể thêm agent vào màn hình chính.",
     "toWidget": "Ghim vào tiện ích",
-    "inWidget": "Đã ghim. Hãy thêm tiện ích Agent đã ghim vào màn hình chính; agent cũng có trong menu của biểu tượng AgenticOS và trong Phím tắt."
+    "inWidget": "Đã ghim. Hãy thêm tiện ích Agent đã ghim vào màn hình chính; agent cũng có trong menu của biểu tượng Inerwork và trong Phím tắt."
   },
   "capabilityChoices": {
     "computer_use": {
@@ -14072,7 +14073,7 @@
         "watch_auto_stopped": "Đã tự động tạm dừng sau {failures, plural, other {# lần kiểm tra không thành công}}. Hãy xem Hoạt động và tiếp tục khi sẵn sàng."
       },
       "capabilityRequested": "{requester} đã yêu cầu {capability} trong {agent}: {reason}",
-      "suggestionsReady": "AgenticOS có {count, plural, other {# gợi ý mới}} cho bạn.",
+      "suggestionsReady": "Inerwork có {count, plural, other {# gợi ý mới}} cho bạn.",
       "briefing": "Các lượt theo dõi của bạn tìm thấy {count, plural, other {# điều mới}}.",
       "morning": "Bản tin buổi sáng: {parts}.",
       "morningFindings": "mục theo dõi tìm thấy: {count}",
@@ -14130,7 +14131,7 @@
         "sandbox_connection_created": "Một kết nối sandbox đã được tạo.",
         "sandbox_connection_deleted": "Một kết nối sandbox đã bị xoá.",
         "admin_user_email_confirmation": "Một quản trị viên đã thay đổi trạng thái xác nhận địa chỉ email của một người dùng.",
-        "secret_dropbox_revocation_failed": "Dropbox chưa thu hồi quyền mà AgenticOS đã ngừng sử dụng. Hãy ngắt kết nối ứng dụng trong mục Connected apps của tài khoản Dropbox đó."
+        "secret_dropbox_revocation_failed": "Dropbox chưa thu hồi quyền mà Inerwork đã ngừng sử dụng. Hãy ngắt kết nối ứng dụng trong mục Connected apps của tài khoản Dropbox đó."
       },
       "securityEventOther": "Đã ghi nhận một hành động đặc quyền: {action}",
       "backgroundTaskPaused": "Các tác vụ nền loại {kind} đã tạm dừng{scoped, select, yes { cho {organization}} other {}}: {reason}. Hãy tiếp tục chúng tại trang Tác vụ nền sau khi khắc phục nguyên nhân.",
@@ -16678,7 +16679,7 @@
     "disconnected": "Đã ngắt kết nối ứng dụng",
     "couldNotLoad": "Không thể tải các ứng dụng đã kết nối",
     "emptyTitle": "Chưa có ứng dụng nào được kết nối",
-    "emptyWhy": "Thêm AgenticOS vào Claude Code hoặc một MCP client khác và đăng nhập; nó sẽ xuất hiện ở đây.",
+    "emptyWhy": "Thêm Inerwork vào Claude Code hoặc một MCP client khác và đăng nhập; nó sẽ xuất hiện ở đây.",
     "deploymentAdminTitle": "Quản trị toàn bộ bản cài đặt",
     "deploymentAdminHint": "Cho phép thay đổi cài đặt triển khai và cập nhật vượt ra ngoài tổ chức đã chọn. Chỉ quản trị viên ứng dụng mới có thể cấp deployment:admin; nó không bao giờ nằm trong preset của tổ chức.",
     "loadFailed": "Không thể đọc yêu cầu đăng nhập."
@@ -16844,7 +16845,7 @@
     "openBuilder": "Mở trong Agent Builder",
     "suggestions": {
       "title": "Gợi ý tự động",
-      "description": "Chọn có để AgenticOS chuẩn bị các gợi ý tự động cho bạn hay không. Xem các gợi ý và khôi phục mục đã bỏ qua trong Hộp thư.",
+      "description": "Chọn có để Inerwork chuẩn bị các gợi ý tự động cho bạn hay không. Xem các gợi ý và khôi phục mục đã bỏ qua trong Hộp thư.",
       "forMe": "Gợi ý hằng đêm cho tôi",
       "orgOff": "Tổ chức của bạn đang tắt gợi ý hằng đêm nên chưa có gợi ý nào được tạo.",
       "turnedOn": "Gợi ý hằng đêm đang bật cho bạn",
@@ -18090,7 +18091,7 @@
       },
       "model_id": {
         "title": "ID mô hình bên ngoài",
-        "description": "ID chính xác tuỳ chọn từ inspect_acp_agent trên tài khoản này. Để trống để giữ mô hình riêng của chương trình. Đây là chọn mô hình thực thi, không phải hồ sơ mô hình AgenticOS."
+        "description": "ID chính xác tuỳ chọn từ inspect_acp_agent trên tài khoản này. Để trống để giữ mô hình riêng của chương trình. Đây là chọn mô hình thực thi, không phải hồ sơ mô hình Inerwork."
       },
       "api_provider": {
         "title": "Provider dùng khoá vault",
@@ -18098,7 +18099,7 @@
       },
       "platform_tools": {
         "title": "Chuyển tiếp công cụ nền tảng",
-        "description": "Cho phép môi trường thực thi gốc gọi các công cụ đã được chấp nhận trong run AgenticOS này. Quyền nền tảng, budget, phê duyệt và sàng lọc kết quả vẫn áp dụng. Cần máy tính riêng đã được phê duyệt của thành viên khởi tạo."
+        "description": "Cho phép môi trường thực thi gốc gọi các công cụ đã được chấp nhận trong run Inerwork này. Quyền nền tảng, budget, phê duyệt và sàng lọc kết quả vẫn áp dụng. Cần máy tính riêng đã được phê duyệt của thành viên khởi tạo."
       }
     },
     "run_limits": {
@@ -18718,7 +18719,7 @@
   },
   "mcpConnect": {
     "title": "Kết nối MCP client",
-    "why": "Dùng AgenticOS từ Claude Code, Codex, Cursor hoặc bất kỳ client MCP nào.",
+    "why": "Dùng Inerwork từ Claude Code, Codex, Cursor hoặc bất kỳ client MCP nào.",
     "docs": "Máy chủ MCP làm được gì",
     "serverUrl": "URL máy chủ",
     "client": "Ứng dụng khách MCP",
@@ -18728,7 +18729,7 @@
     "keyHint": "Dành cho client không mở được trình duyệt. Hãy tạo một key ở trên và đặt nó làm AGENTICOS_API_KEY trong môi trường của client.",
     "note": {
       "claude-code": {
-        "browser": "Chạy lệnh này, rồi gõ /mcp trong Claude Code và chọn agenticos để đăng nhập.",
+        "browser": "Chạy lệnh này, rồi gõ /mcp trong Claude Code và chọn inerwork để đăng nhập.",
         "key": "Chạy lệnh này khi AGENTICOS_API_KEY đã được đặt trong shell của bạn."
       },
       "codex": {
@@ -18736,7 +18737,7 @@
         "key": "Codex đọc key từ AGENTICOS_API_KEY trong môi trường của nó."
       },
       "claude-desktop": {
-        "browser": "Trong Claude (desktop hoặc claude.ai), mở Settings → Connectors → Add custom connector, đặt tên AgenticOS và dán URL máy chủ. Claude đăng nhập qua console này. URL phải truy cập được từ internet qua HTTPS.",
+        "browser": "Trong Claude (desktop hoặc claude.ai), mở Settings → Connectors → Add custom connector, đặt tên Inerwork và dán URL máy chủ. Claude đăng nhập qua console này. URL phải truy cập được từ internet qua HTTPS.",
         "key": "Các connector của Claude luôn đăng nhập qua trình duyệt, nên API key không được dùng ở đây. Hãy chuyển sang “Qua trình duyệt”."
       },
       "cursor": {
@@ -22308,7 +22309,7 @@
     "loadFailed": "Không thể tải các tài khoản lập trình của bạn",
     "retry": "Thử lại",
     "localHelp": "Trong công cụ Coding agent, hãy chọn Tác vụ đám mây riêng tư bằng tài khoản của tôi để dùng hồ sơ này. Tuỳ chọn Trên máy này dùng đăng nhập CLI cục bộ và thư mục bạn đã duyệt; thông tin xác thực cục bộ chỉ nằm trên máy của bạn.",
-    "disconnectHelp": "Ngắt kết nối sẽ xoá bản sao của AgenticOS và dừng các tác vụ của nó. Hãy thu hồi quyền ChatGPT tại OpenAI từ Cài đặt ChatGPT. Các công việc theo lịch và theo kênh không dùng các tài khoản này.",
+    "disconnectHelp": "Ngắt kết nối sẽ xoá bản sao của Inerwork và dừng các tác vụ của nó. Hãy thu hồi quyền ChatGPT tại OpenAI từ Cài đặt ChatGPT. Các công việc theo lịch và theo kênh không dùng các tài khoản này.",
     "personalAccount": "Tài khoản cá nhân: {label}",
     "continuedSession": "Phiên: {name} · tiếp tục",
     "newSession": "Phiên: {name} · mới",
@@ -22504,7 +22505,7 @@
     "back": "Quay lại phần bắt đầu",
     "connectTitle": "Kết nối AI và chuẩn bị tác vụ đầu tiên",
     "connectHint": "Chọn một mô hình hội thoại dùng chung hoặc thêm một provider khả dụng. Gói đăng ký cá nhân không tự động bao gồm mức sử dụng API. Provider của bạn quyết định giá.",
-    "localPrivacy": "Chạy AgenticOS trên máy tính này giữ dữ liệu của tổ chức ở cục bộ. Mô hình AI từ xa vẫn nhận tài liệu bạn gửi. Mô hình cục bộ cần một máy chủ mô hình tương thích chạy riêng.",
+    "localPrivacy": "Chạy Inerwork trên máy tính này giữ dữ liệu của tổ chức ở cục bộ. Mô hình AI từ xa vẫn nhận tài liệu bạn gửi. Mô hình cục bộ cần một máy chủ mô hình tương thích chạy riêng.",
     "prepare": "Chuẩn bị một trợ lý văn bản",
     "preparing": "Đang chuẩn bị…",
     "prepareHint": "Tạo một trợ lý văn bản dùng chung với giới hạn agent $5 mỗi tháng, nằm trong budget của tổ chức. Không cần gọi mô hình, sandbox, quyền trên máy tính hay tài khoản bên ngoài để chuẩn bị nó. Tác vụ đầu tiên của bạn sẽ kiểm chứng phản hồi.",
@@ -22587,7 +22588,7 @@
       "announcementTitle": "Lời chào đầu tiên cho nhóm của bạn?",
       "announcementGuide": "Mục này là tuỳ chọn. Một lời chào ngắn hoặc một liên kết hữu ích sẽ hiện phía trên ứng dụng. Bạn có thể xem thông điệp bên dưới trước khi lưu.",
       "welcomeMessage": "Thông báo của nhóm",
-      "announcementPlaceholder": "Chào mừng! Hãy bắt đầu một hội thoại với AgenticOS, hoặc nhờ nhóm của bạn giúp.",
+      "announcementPlaceholder": "Chào mừng! Hãy bắt đầu một hội thoại với Inerwork, hoặc nhờ nhóm của bạn giúp.",
       "livePreview": "Xem trước trực tiếp",
       "announcementEmpty": "Sẽ không có thông báo nào được hiển thị.",
       "info": "Thông tin",
@@ -22624,7 +22625,7 @@
         "task": "Tác vụ đầu tiên",
         "subscriptions": "Các gói đăng ký của bạn"
       },
-      "guideName": "AgenticOS",
+      "guideName": "Inerwork",
       "advancedAccess": "Tên miền email, vai trò khởi đầu và giới hạn tài khoản ↗",
       "announcementTone": "Loại thông báo",
       "advancedSafetyHint": "Chọn khi nào cần phê duyệt và cách các liên kết công khai dùng dữ liệu trực tiếp.",
@@ -22662,7 +22663,7 @@
       "personalHint": "Tài khoản của bạn là cá nhân và vẫn thuộc về bạn. Chúng không thay thế mô hình dùng chung của tổ chức."
     },
     "experience": {
-      "configureAgent": "Cấu hình AgenticOS",
+      "configureAgent": "Cấu hình Inerwork",
       "designs": "Thiết kế hướng dẫn bắt đầu",
       "variants": {
         "conversation": "Cuộc trò chuyện",
@@ -22676,22 +22677,22 @@
         "launchpad": "Mang theo mô hình. Kết nối thế giới của bạn. Tạo ra kết quả thực."
       },
       "agenticosAside": "Cùng bạn hoàn thành công việc và xây dựng agent cùng quy trình mà nhóm cần.",
-      "agenticosName": "AgenticOS",
+      "agenticosName": "Inerwork",
       "modelsTitle": "Chọn nền tảng hỗ trợ công việc",
       "modelsGuide": "Đã có mô hình hoặc khóa API? Hãy dùng tại đây. Bạn cũng có thể chọn mô hình workspace đã có.",
       "modelsScope": "Lựa chọn được ghi nhớ cho các cuộc trò chuyện mới của riêng bạn. Gói đăng ký cá nhân vẫn thuộc về bạn; cấu hình mặc định agent dùng chung được đặt trong Builder.",
       "toolsTitle": "Kết nối các dịch vụ hữu ích cho agent",
       "toolsGuide": "Kết nối các dịch vụ bạn làm việc hoặc thêm máy chủ MCP riêng. Bạn quyết định tài khoản và công cụ mỗi agent có thể dùng.",
       "toolsHint": "Dùng cùng danh mục kết nối với ứng dụng: đăng nhập vào dịch vụ hoặc thêm máy chủ tùy chỉnh. Mọi tùy chọn tại đây đều không bắt buộc.",
-      "toolsScope": "Kết nối tài khoản không cấp quyền sử dụng cho mọi agent. Hãy gắn công cụ trong Builder hoặc nhờ AgenticOS hỗ trợ.",
+      "toolsScope": "Kết nối tài khoản không cấp quyền sử dụng cho mọi agent. Hãy gắn công cụ trong Builder hoặc nhờ Inerwork hỗ trợ.",
       "launchTitle": "Gặp những đồng đội đầu tiên",
-      "launchGuide": "AgenticOS giúp bạn hoàn thành công việc và xây dựng agent cùng quy trình phù hợp với cách nhóm làm việc.",
+      "launchGuide": "Inerwork giúp bạn hoàn thành công việc và xây dựng agent cùng quy trình phù hợp với cách nhóm làm việc.",
       "dailyPartner": "Agent đồng hành hằng ngày",
       "builderPartner": "Trình xây dựng agent của bạn",
       "agenticosBody": "Nghiên cứu, viết, xử lý tài liệu và mã. Bắt đầu bằng một tác vụ thực tế, rồi thêm công cụ và kiến thức cần thiết.",
       "architectBody": "Mô tả quy trình bạn muốn cải thiện. Architect giúp bạn định hình agent hoặc quy trình, kèm hướng dẫn, công cụ và kết nối.",
-      "openAgent": "Bắt đầu với AgenticOS",
-      "setupAgent": "Thiết lập AgenticOS",
+      "openAgent": "Bắt đầu với Inerwork",
+      "setupAgent": "Thiết lập Inerwork",
       "openArchitect": "Xây dựng cùng Architect",
       "agentUnavailable": "Workspace chưa cung cấp agent này. Hãy yêu cầu quản trị viên thiết lập.",
       "architectUnavailable": "Architect bị tắt, cần mô hình hoặc không khả dụng với tài khoản của bạn. Quản trị viên có thể cấu hình trong cài đặt workspace.",
@@ -22794,15 +22795,15 @@
         "hours": "Giờ làm việc"
       },
       "chat": {
-        "agent": "AgenticOS",
+        "agent": "Inerwork",
         "company": "Giờ đến công ty của bạn: công ty tên là gì?",
         "language": "Trước tiên: chúng ta dùng ngôn ngữ nào?",
         "role": "Câu cuối: bạn sẽ chủ yếu làm gì ở đây?",
         "ai": "Giờ đến phần quan trọng: các agent của bạn nên kết nối với mô hình bằng cách nào?",
         "tools": "Các agent của bạn có cần dùng công cụ nào không, như GitHub, Linear hoặc Notion? Bước này không bắt buộc.",
-        "task": "Vậy là xong, cảm ơn bạn. AgenticOS đang chờ bạn trong khung chat.",
+        "task": "Vậy là xong, cảm ơn bạn. Inerwork đang chờ bạn trong khung chat.",
         "skipped": "Tạm bỏ qua",
-        "typing": "AgenticOS đang nhập",
+        "typing": "Inerwork đang nhập",
         "access": "Cảm ơn. Ai được phép tạo tài khoản ở đây?",
         "mfa": "Mọi người có nên đăng nhập với bước thứ hai, như ứng dụng xác thực không?",
         "landing": "Người mới nên bắt đầu ở đâu khi tham gia?",
@@ -22817,7 +22818,7 @@
       },
       "composer": {
         "choose": "Chọn một câu trả lời ở trên",
-        "waiting": "AgenticOS đang nhập…"
+        "waiting": "Inerwork đang nhập…"
       },
       "usage": {
         "hint": "Chỉ cho riêng bạn sẽ bỏ qua tên công ty, quy tắc đăng ký và lời mời. Bạn có thể thêm công ty sau.",
@@ -22891,8 +22892,8 @@
         "later": "Ai được tham gia, xác minh hai bước, budget và nhận diện thương hiệu đang chờ trong danh sách Hoàn tất thiết lập trên bảng điều khiển.",
         "laterTeam": "Xác minh hai bước và budget đang chờ trong danh sách Hoàn tất thiết lập trên bảng điều khiển.",
         "invitationOnly": "Tài khoản mới chỉ tham gia theo lời mời cho đến khi bạn thay đổi ở đó.",
-        "preparing": "Đang chuẩn bị AgenticOS…",
-        "noModel": "Còn thiếu một thứ: chưa có mô hình AI nào được kết nối, nên AgenticOS chưa thể trả lời. Khung chat sẽ chỉ cách kết nối: gói đăng ký của bạn, khóa nhà cung cấp hoặc mô hình cục bộ.",
+        "preparing": "Đang chuẩn bị Inerwork…",
+        "noModel": "Còn thiếu một thứ: chưa có mô hình AI nào được kết nối, nên Inerwork chưa thể trả lời. Khung chat sẽ chỉ cách kết nối: gói đăng ký của bạn, khóa nhà cung cấp hoặc mô hình cục bộ.",
         "ownModel": "Gói đăng ký {model} của bạn trả lời các cuộc chat của riêng bạn. Agent của đồng nghiệp cần một mô hình dùng chung; hãy thêm trong mục Hoàn tất thiết lập trên bảng điều khiển.",
         "failed": "Đã xảy ra lỗi: {reason}",
         "openChat": "Đến khung chat"
@@ -32382,7 +32383,7 @@
       "title": "Kết nối tài khoản Copilot của bạn",
       "destination": "Dùng tài khoản của bạn cho {model} trên GitHub.com Copilot.",
       "privacy": "Chỉ cuộc trò chuyện web khi bạn đăng nhập mới có thể dùng kết nối này. Xóa kết nối trong kết nối mô hình cá nhân; thu hồi quyền OAuth riêng trong cài đặt GitHub.",
-      "approveOwnCode": "Chỉ phê duyệt mã hiển thị trong cửa sổ AgenticOS này.",
+      "approveOwnCode": "Chỉ phê duyệt mã hiển thị trong cửa sổ Inerwork này.",
       "code": "Mã thiết bị GitHub",
       "openGitHub": "Mở trang cấp quyền thiết bị GitHub",
       "pending": "Chưa được phê duyệt. Chờ {seconds} giây trước khi kiểm tra lại.",
@@ -32427,7 +32428,7 @@
       "hideModels": "Ẩn bước Mô hình",
       "hideFirstTask": "Ẩn bước Nhiệm vụ đầu tiên",
       "defaultModel": "Mô hình trò chuyện mặc định",
-      "defaultModelHint": "Tác tử khởi đầu AgenticOS dùng mô hình này khi chưa có mô hình được phát hành.",
+      "defaultModelHint": "Tác tử khởi đầu Inerwork dùng mô hình này khi chưa có mô hình được phát hành.",
       "useAgentModel": "Dùng mô hình của tác tử khởi đầu",
       "startAgent": "Mở cuộc trò chuyện với",
       "startAgentHint": "Thành viên mở tác tử này nếu họ có quyền truy cập.",
@@ -32559,7 +32560,7 @@
   "agentDelegation": {
     "coding_agent": {
       "name": "Claude Code & Codex",
-      "description": "Giao việc lập trình cho Claude Code hoặc Codex trong workspace. Agent AgenticOS chính giữ cuộc trò chuyện."
+      "description": "Giao việc lập trình cho Claude Code hoặc Codex trong workspace. Agent Inerwork chính giữ cuộc trò chuyện."
     },
     "external_acp": {
       "name": "Agent đã cài khác",
@@ -32653,7 +32654,7 @@
     "importCompleteHint": "Các bản nháp riêng tư đã sẵn sàng để xem xét. Chưa có nội dung nào được xuất bản hay chạy.",
     "importTitle": "Nhập agent",
     "mappingHint": "Chọn nội dung cần tạo, dùng lại hoặc bỏ qua. Tài nguyên hiện có không bao giờ bị ghi đè.",
-    "importDescription": "Tải lên gói ZIP AgenticOS, cấu hình YAML hoặc JSON, hoặc dán cấu hình bên dưới.",
+    "importDescription": "Tải lên gói ZIP Inerwork, cấu hình YAML hoặc JSON, hoặc dán cấu hình bên dưới.",
     "fileTooLarge": "Tệp cấu hình không được vượt quá 4 MiB.",
     "readError": "Không thể đọc tệp. Hãy chọn lại.",
     "importCounts": "Đã tạo: {created} · dùng lại: {reused} · bỏ qua: {skipped}",
@@ -32807,7 +32808,7 @@
       "devin": "Devin",
       "meta": "Meta AI"
     },
-    "localReturnHelp": "Luồng đăng nhập này quay về localhost trên máy tính của bạn, không quay về trang AgenticOS. Trang web không thể đọc thẻ đó hay hiển thị trang trên cổng cục bộ ấy. Thanh địa chỉ vẫn chứa kết quả cần thiết để hoàn tất kết nối.",
+    "localReturnHelp": "Luồng đăng nhập này quay về localhost trên máy tính của bạn, không quay về trang Inerwork. Trang web không thể đọc thẻ đó hay hiển thị trang trên cổng cục bộ ấy. Thanh địa chỉ vẫn chứa kết quả cần thiết để hoàn tất kết nối.",
     "tableProvider": "Provider",
     "tableStatus": "Trạng thái",
     "tableActions": "Thao tác",
@@ -32957,7 +32958,7 @@
     "organization": "Mô hình / khóa API của tổ chức",
     "custom": "Nâng cao / endpoint tùy chỉnh",
     "gateway": "Gateway tài khoản đăng ký thuê bao (endpoint tùy chỉnh)",
-    "subscriptionHint": "Mô hình từ tài khoản này sử dụng chỉ dẫn và công cụ của AgenticOS trong các cuộc trò chuyện riêng của bạn.",
+    "subscriptionHint": "Mô hình từ tài khoản này sử dụng chỉ dẫn và công cụ của Inerwork trong các cuộc trò chuyện riêng của bạn.",
     "unavailable": "Đăng nhập bằng tài khoản đăng ký thuê bao chưa được bật trên bản triển khai này. Hãy nhờ quản trị viên triển khai bật tính năng.",
     "loading": "Đang tải tài khoản của bạn…",
     "connected": "Đã kết nối",

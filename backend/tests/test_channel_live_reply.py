@@ -1034,14 +1034,14 @@ class TestWhatReachesTheChatOfAnAgentTurn:
 
         joined = "\n".join(texts)
         assert "q3" not in joined and "workspace" not in joined
-        assert "AgenticOS" not in joined
+        assert "Inerwork" not in joined
 
     @pytest.mark.parametrize("streamed", [True, False])
     async def test_a_member_turn_still_hears_the_files_and_the_conversation(self, streamed: bool):
         joined = "\n".join(await self._posted(acts_as_agent=False, streamed=streamed))
 
         assert "reports/q3.xlsx" in joined
-        assert "AgenticOS conversation" in joined
+        assert "Inerwork conversation" in joined
 
 
 @pytest.mark.anyio

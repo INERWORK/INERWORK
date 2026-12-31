@@ -1,5 +1,5 @@
 ---
-source_sha: "fb503dd901b4"
+source_sha: "2f5b68da7962"
 ---
 
 # Skills { #skills }
@@ -870,7 +870,7 @@ Die Skill-Seite kennzeichnet außerdem die Skills, die der [AI Architect](consol
 bindet, mit einem `Architekt`-Abzeichen, weil eine Änderung an einem davon
 verändert, wie der Architect arbeitet.
 
-AgenticOS, Architect und neue Standardagenten binden:
+Inerwork, Architect und neue Standardagenten binden:
 `platform-agents`, `platform-workflows`, `platform-automation`, `durable-work`, `document-production`, `research-and-evidence`.
 
 Die optionalen `platform-tables`, `platform-context`, `platform-skills` und API-Leitfäden der Galerie bleiben in der Bibliothek verfügbar, sind aber nicht mehr standardmäßig gebunden. Gewöhnliche MCP-Lese- und Schreibvorgänge erfordern keinen Skill. Aktuelle Tool-Beschreibungen bestimmen Operationen, Parameter und Berechtigungen; Skills ergänzen Entwurfsentscheidungen und Prüfmethoden. Ausführliche visuelle Rezepte werden nur bei Bedarf als Ressourcen geladen.
@@ -897,7 +897,7 @@ und eine Context-Datei bearbeiten fragt immer zuerst die Person: Jeder Agent auf
 der Linie des Skills oder mit der gebundenen Datei liest die Änderung beim
 nächsten Lauf. Ein Binding kann das Bearbeiten eines Skills oder einer
 Context-Datei im Gespräch mit der Person auf frei laufen stellen ([wie](mcp.md));
-AgenticOS tut das und bestätigt vorher im Chat, sofern die Person nicht genau diese
+Inerwork tut das und bestätigt vorher im Chat, sofern die Person nicht genau diese
 Änderung ausdrücklich verlangt hat.
 
 Der Dokument-Skill enthält LaTeX-Ausgangsdateien und ein Build-/Render-Verfahren.

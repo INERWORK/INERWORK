@@ -1,23 +1,23 @@
 ---
-title: "AgenticOS vs OpenClaw"
-seo_title: "AgenticOS vs OpenClaw i NemoClaw: agenci dla firmy"
-description: "OpenClaw to osobisty agent open source; NVIDIA NemoClaw utwardza go dla firm. Porównaj z AgenticOS: wielu zarządzanych agentów budowanych w przeglądarce."
-source_sha: "cd49343f01a0"
+title: "Inerwork vs OpenClaw"
+seo_title: "Inerwork vs OpenClaw i NemoClaw: agenci dla firmy"
+description: "OpenClaw to osobisty agent open source; NVIDIA NemoClaw utwardza go dla firm. Porównaj z Inerwork: wielu zarządzanych agentów budowanych w przeglądarce."
+source_sha: "bb54fdbd69e4"
 ---
 
-# AgenticOS vs OpenClaw { #agenticos-vs-openclaw }
+# Inerwork vs OpenClaw { #inerwork-vs-openclaw }
 
-OpenClaw to osobisty agent AI open source, jeden z najczęściej oznaczanych gwiazdką projektów na GitHubie: jeden asystent działający na twoim komputerze albo serwerze, ze skillami pisanymi przez społeczność. NemoClaw od NVIDII to jego dystrybucja dla firm, która dodaje izolację poświadczeń, skille w sandboxie, polityki sieciowe, audyt i dostęp oparty na rolach. AgenticOS zaczyna tam, gdzie zaczyna firma: wielu agentów dla wielu zespołów, budowanych w przeglądarce, z uprawnieniami, budżetami, zgodami i logiem audytu od pierwszej instalacji.
+OpenClaw to osobisty agent AI open source, jeden z najczęściej oznaczanych gwiazdką projektów na GitHubie: jeden asystent działający na twoim komputerze albo serwerze, ze skillami pisanymi przez społeczność. NemoClaw od NVIDII to jego dystrybucja dla firm, która dodaje izolację poświadczeń, skille w sandboxie, polityki sieciowe, audyt i dostęp oparty na rolach. Inerwork zaczyna tam, gdzie zaczyna firma: wielu agentów dla wielu zespołów, budowanych w przeglądarce, z uprawnieniami, budżetami, zgodami i logiem audytu od pierwszej instalacji.
 
-Jeśli chcesz jednego osobistego asystenta, którego uruchamiasz sam, OpenClaw jest oczywistym wyborem open source. Jeśli firma potrzebuje agentów dla swoich zespołów, zarządzanych i współdzielonych, AgenticOS jest zbudowany właśnie do tego, i też jest open source.
+Jeśli chcesz jednego osobistego asystenta, którego uruchamiasz sam, OpenClaw jest oczywistym wyborem open source. Jeśli firma potrzebuje agentów dla swoich zespołów, zarządzanych i współdzielonych, Inerwork jest zbudowany właśnie do tego, i też jest open source.
 
-Utrzymuje zespół AgenticOS. Źródła sprawdzono 21 października 2026. Wersja bazowa AgenticOS: v1.10.0. Zakres OpenClaw i NemoClaw: publiczne relacje o projektach, w tym ogłoszenie NVIDII z 16 marca 2026, a nie przetestowane wdrożenie.
+Utrzymuje zespół Inerwork. Źródła sprawdzono 21 października 2026. Wersja bazowa Inerwork: v1.10.0. Zakres OpenClaw i NemoClaw: publiczne relacje o projektach, w tym ogłoszenie NVIDII z 16 marca 2026, a nie przetestowane wdrożenie.
 
-Opisy funkcji AgenticOS odświeżono 27 listopada 2026 na podstawie v1.95.0. Data sprawdzenia źródeł dostawcy powyżej pozostaje bez zmian; nie jest to nowy audyt jego cen.
+Opisy funkcji Inerwork odświeżono 27 listopada 2026 na podstawie v1.95.0. Data sprawdzenia źródeł dostawcy powyżej pozostaje bez zmian; nie jest to nowy audyt jego cen.
 
 ## W skrócie { #at-a-glance }
 
-| Obszar | OpenClaw / NemoClaw | AgenticOS |
+| Obszar | OpenClaw / NemoClaw | Inerwork |
 | --- | --- | --- |
 | Co dostajesz | Jednego osobistego agenta; NemoClaw utwardza go dla firm | Dowolną liczbę agentów, każdy jako wersjonowany spec, dla wielu zespołów |
 | Kto buduje | Osoba, która go uruchamia, w plikach i skillach | Każdy z odpowiednią rolą, w przeglądarce; inżynierowie rozszerzają w Pythonie |
@@ -27,39 +27,39 @@ Opisy funkcji AgenticOS odświeżono 27 listopada 2026 na podstawie v1.95.0. Dat
 | Zarządzanie | Minimalne w OpenClaw; izolacja poświadczeń, audyt i RBAC w NemoClaw | Sześć ról i granty per zasób, zgody, budżety przed każdym zapytaniem do modelu, log audytu odporny na manipulację |
 | Wielu najemców | Jedna osoba | Organizacje odizolowane w jednym wdrożeniu |
 
-## Gdzie AgenticOS idzie dalej { #where-agenticos-goes-further }
+## Gdzie Inerwork idzie dalej { #where-inerwork-goes-further }
 
 ### Zbudowany dla firmy, nie dla jednej osoby { #built-for-a-company-not-a-person }
 
-OpenClaw to asystent jednej osoby. AgenticOS prowadzi [organizacje](../permissions.md#the-built-in-roles) z rolami i grantami, więc agent HR, agent sprzedaży i agent wsparcia żyją obok siebie, każdy widoczny dla ludzi, dla których jest.
+OpenClaw to asystent jednej osoby. Inerwork prowadzi [organizacje](../permissions.md#the-built-in-roles) z rolami i grantami, więc agent HR, agent sprzedaży i agent wsparcia żyją obok siebie, każdy widoczny dla ludzi, dla których jest.
 
 ### Zarządzanie w produkcie open source { #governance-in-the-open-source-product }
 
-Relacje o OpenClaw naliczyły dziesiątki tysięcy instancji wystawionych do internetu i skille społeczności z lukami bezpieczeństwa - to właśnie lukę NemoClaw ma zamknąć. W AgenticOS [zgody](../governance.md#approvals), [budżety](../governance.md#enforcement-is-before-the-request), [vault](../secrets.md) i [log audytu](../governance.md#audit) są w produkcie na Apache-2.0, a [sandbox](../sandbox.md) uruchamia kod z dala od platformy.
+Relacje o OpenClaw naliczyły dziesiątki tysięcy instancji wystawionych do internetu i skille społeczności z lukami bezpieczeństwa - to właśnie lukę NemoClaw ma zamknąć. W Inerwork [zgody](../governance.md#approvals), [budżety](../governance.md#enforcement-is-before-the-request), [vault](../secrets.md) i [log audytu](../governance.md#audit) są w produkcie na Apache-2.0, a [sandbox](../sandbox.md) uruchamia kod z dala od platformy.
 
 ### Budowany w przeglądarce { #built-in-a-browser }
 
-Asystenta OpenClaw konfiguruje się w plikach. Agenta AgenticOS buduje się w konsoli - instrukcje, model, narzędzia, wiedza, budżet - i publikuje w wersjach, które odpowiadają w czacie w przeglądarce, Slacku, Microsoft Teams, Telegramie, Mattermost, e-mailu, SMS-ach, widgecie i przez API.
+Asystenta OpenClaw konfiguruje się w plikach. Agenta Inerwork buduje się w konsoli - instrukcje, model, narzędzia, wiedza, budżet - i publikuje w wersjach, które odpowiadają w czacie w przeglądarce, Slacku, Microsoft Teams, Telegramie, Mattermost, e-mailu, SMS-ach, widgecie i przez API.
 
 ## Kiedy OpenClaw wystarczy { #when-openclaw-is-enough }
 
 - Chcesz jednego osobistego asystenta na własnym komputerze i umiesz go sam zabezpieczyć.
 - Skille społeczności pokrywają to, czego potrzebujesz.
-- Do firmowego wdrożenia samego OpenClaw NemoClaw dodaje mechanizmy, które AgenticOS ma od początku.
+- Do firmowego wdrożenia samego OpenClaw NemoClaw dodaje mechanizmy, które Inerwork ma od początku.
 
 ## Najczęściej zadawane pytania { #frequently-asked-questions }
 
-### Czy AgenticOS jest jak OpenClaw? { #is-agenticos-like-openclaw }
+### Czy Inerwork jest jak OpenClaw? { #is-inerwork-like-openclaw }
 
-Oba są open source i działają na twojej infrastrukturze. OpenClaw to jeden osobisty agent; AgenticOS uruchamia wielu agentów dla zespołów firmy, z wbudowanymi rolami, budżetami, zgodami i logiem audytu.
+Oba są open source i działają na twojej infrastrukturze. OpenClaw to jeden osobisty agent; Inerwork uruchamia wielu agentów dla zespołów firmy, z wbudowanymi rolami, budżetami, zgodami i logiem audytu.
 
-### Czy AgenticOS to alternatywa dla NemoClaw? { #is-agenticos-an-alternative-to-nemoclaw }
+### Czy Inerwork to alternatywa dla NemoClaw? { #is-inerwork-an-alternative-to-nemoclaw }
 
-Dla firmy, która chce zarządzanych agentów hostowanych u siebie - tak. NemoClaw utwardza jednego osobistego agenta do użytku w firmie; AgenticOS od początku jest zbudowany wokół wielu agentów, zespołów i uprawnień.
+Dla firmy, która chce zarządzanych agentów hostowanych u siebie - tak. NemoClaw utwardza jednego osobistego agenta do użytku w firmie; Inerwork od początku jest zbudowany wokół wielu agentów, zespołów i uprawnień.
 
 ## Powiązane porównania { #related-comparisons }
 
-[AgenticOS vs Grok Bot](grok-bot.md) · [AgenticOS vs OpenCode](opencode.md) · [AgenticOS vs Dify](dify.md) · [Wszystkie porównania](comparison.md)
+[Inerwork vs Grok Bot](grok-bot.md) · [Inerwork vs OpenCode](opencode.md) · [Inerwork vs Dify](dify.md) · [Wszystkie porównania](comparison.md)
 
 ## Źródła { #sources }
 

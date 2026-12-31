@@ -1,6 +1,6 @@
-# AgenticOS vs Claude Duet
+# Inerwork vs Claude Duet
 
-Sources checked 2 November 2026; AgenticOS baseline v1.35.0; feature statements refreshed on 27 November 2026 against v1.95.0.
+Sources checked 2 November 2026; Inerwork baseline v1.35.0; feature statements refreshed on 27 November 2026 against v1.95.0.
 
 ## At a glance
 
@@ -8,9 +8,9 @@ Claude Duet is Anthropic’s proactive cloud agent, announced on 21 October 2026
 
 ## Which fits your task?
 
-Choose Duet when you want a managed proactive assistant and qualify for the preview. Choose AgenticOS when a company needs to configure and share agents, choose model providers and operate its own platform. AgenticOS includes shared Projects, workflows, tables, budgets and approvals. This does not establish feature parity, better answers or stronger security; no Duet account was tested.
+Choose Duet when you want a managed proactive assistant and qualify for the preview. Choose Inerwork when a company needs to configure and share agents, choose model providers and operate its own platform. Inerwork includes shared Projects, workflows, tables, budgets and approvals. This does not establish feature parity, better answers or stronger security; no Duet account was tested.
 
-[AgenticOS: Projects](../projects.md) · [Workflows](../workflows.md) · [MCP](../mcp.md) · [AgenticOS](https://vstorm-co.github.io/vstormos-landing/)
+[Inerwork: Projects](../projects.md) · [Workflows](../workflows.md) · [MCP](../mcp.md)
 
 ## Sources
 

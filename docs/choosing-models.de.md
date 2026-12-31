@@ -1,5 +1,5 @@
 ---
-source_sha: "f3dba1d7839c"
+source_sha: "bc7da72da442"
 ---
 
 # Ein Modell wählen { #choosing-a-model }
@@ -98,7 +98,7 @@ Gateway** und ein **LiteLLM-Proxy**, den Sie selbst betreiben. Jeder gibt Ihnen
 einen Schlüssel und einen Endpunkt vor vielen Modellen.
 
 Das lohnt sich, wenn Sie zentrale Ausgabenkontrolle auch über Teams außerhalb von
-AgenticOS wollen, oder wenn Sie noch unentschieden sind und mehrere Modelle
+Inerwork wollen, oder wenn Sie noch unentschieden sind und mehrere Modelle
 ausprobieren möchten, ohne pro Anbieter einen Beschaffungsvorgang zu durchlaufen.
 Es kostet Sie einen zusätzlichen Hop, eine zweite Stelle, an der eine Anfrage
 scheitern kann, und — bei einem gehosteten Router — ein zweites Unternehmen, das

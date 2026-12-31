@@ -1,7 +1,7 @@
 {
   "sharedAttribution": {
-    "madeWith": "由 <name>AgenticOS</name> 构建",
-    "cta": "运行你自己的 AgenticOS",
+    "madeWith": "由 <name>Inerwork</name> 构建",
+    "cta": "运行你自己的 Inerwork",
     "description": "你的 AI workspace。开源。",
     "ctaShort": "GitHub",
     "dismiss": "关闭"
@@ -1111,7 +1111,7 @@
     "backendComputerLabel": "计算机",
     "backendComputerDetail": "使用用户本人的计算机，在桌面应用中按 agent 批准一次。",
     "backendComputerConsent": "每位用户在桌面应用中首次向此 agent 发消息时，选择一个文件夹或“整台计算机”；该选择会为此 agent 记住。此设置不授予任何访问权限，也不存储个人路径。托管聊天必须使用桌面应用才能访问此 workspace。",
-    "workflowTablesViaMcp": "工作流和表是 AgenticOS MCP 服务器中的工具。请在 MCP 服务器下添加它，并选择此 agent 所需的工具。现有 capability 绑定保留其已保存的授权。",
+    "workflowTablesViaMcp": "工作流和表是 Inerwork MCP 服务器中的工具。请在 MCP 服务器下添加它，并选择此 agent 所需的工具。现有 capability 绑定保留其已保存的授权。",
     "newKindLabel": "创建内容",
     "systemKindLabel": "系统 agent 类型",
     "systemKind": {
@@ -1622,11 +1622,11 @@
         "computerUseLocal": "本地计算机",
         "skills": {
           "title": "我的 skill 和指令",
-          "help": "选择此聊天中用于 AgenticOS 的本地 skill 来源。文件保留在你的计算机上；加载的 skill 和指令文本会通过你的服务器发送给 agent 配置的模型。新聊天默认关闭。本地编码 agent 保留各自的配置。",
+          "help": "选择此聊天中用于 Inerwork 的本地 skill 来源。文件保留在你的计算机上；加载的 skill 和指令文本会通过你的服务器发送给 agent 配置的模型。新聊天默认关闭。本地编码 agent 保留各自的配置。",
           "count": "{count, plural, other {# 个 skill}}",
           "hidden": "{count, plural, other {# 个 skill 被更早文件夹中的同名 skill 隐藏}}。",
           "on": "此聊天可加载已启用的本地 skill，并遵循你的全局指令，然后是项目的 AGENTS.md 和 CLAUDE.md 层级。",
-          "off": "已关闭：AgenticOS 不会加载你的本地 skill 或指令。"
+          "off": "已关闭：Inerwork 不会加载你的本地 skill 或指令。"
         },
         "coding": {
           "title": "编码 agent",
@@ -1657,7 +1657,7 @@
         "primaryRuntime": "对话运行时",
         "nativeClaude": "Claude Agent · 此计算机",
         "nativeCodex": "Codex · 此计算机",
-        "primaryRuntimeHelp": "所选运行时使用其自身的 CLI 登录和模型设置来回答。AgenticOS 的工具权限和审批仍然适用。仅支持文本；模型设置覆盖、代码模式、审阅者和平台压缩均被停用。原生用量不计价。",
+        "primaryRuntimeHelp": "所选运行时使用其自身的 CLI 登录和模型设置来回答。Inerwork 的工具权限和审批仍然适用。仅支持文本；模型设置覆盖、代码模式、审阅者和平台压缩均被停用。原生用量不计价。",
         "primaryRuntimeAccess": "运行时的工具访问",
         "primaryRuntimeEdit": "在 agent 策略下允许更改",
         "primaryRuntimeModel": "原生模型 ID（可选）",
@@ -2735,7 +2735,7 @@
       "savedUnchanged": "该应用已有完全相同的版本",
       "savedBadge": "已保存 · v{version}",
       "openApp": "打开",
-      "openInConsole": "已在 AgenticOS 中显示",
+      "openInConsole": "已在 Inerwork 中显示",
       "followUpLabel": "来自绘图的后续问题",
       "followUpAsks": "绘图请求将下面的内容作为你的消息发送：",
       "followUpSend": "发送",
@@ -2977,7 +2977,7 @@
       "setup": {
         "agentAsk": "帮我创建一个能做这件事的 agent：{request}",
         "take": {
-          "agent": "使用 AgenticOS 创建",
+          "agent": "使用 Inerwork 创建",
           "routine": "设置",
           "connection": "连接",
           "watch": "设置监视"
@@ -2995,7 +2995,7 @@
       "notNow": "暂不",
       "take": {
         "routine": "设置",
-        "agent": "使用 AgenticOS 创建",
+        "agent": "使用 Inerwork 创建",
         "profile": "保存到我的个人资料",
         "role_pack": "添加这些例行任务",
         "finding": "完成",
@@ -3008,7 +3008,7 @@
     },
     "turnLost": "agent 在回答之前就停止了：运行它的服务器已消失。",
     "turnLostAskAgain": "再问一次",
-    "waitingForComputer": "正在等待你的电脑。请在电脑上打开 AgenticOS 应用，run 会继续…",
+    "waitingForComputer": "正在等待你的电脑。请在电脑上打开 Inerwork 应用，run 会继续…",
     "browserShownInPanel": "{host} 已在浏览器面板中打开",
     "browserOpenPanel": "在聊天旁打开",
     "browserResize": "调整侧边栏大小",
@@ -4512,10 +4512,10 @@
       "agentAsk": "帮我构建第一个 agent，先问问我希望它做什么。",
       "hints": {
         "profile": "你的角色和工作，让回答更贴合你。",
-        "chat": "可以向 AgenticOS 询问任何与工作有关的问题。",
+        "chat": "可以向 Inerwork 询问任何与工作有关的问题。",
         "routine": "让 agent 按计划执行任务。",
         "connection": "用你自己的账户连接邮件、日历或文件。",
-        "agent": "AgenticOS 会陪你一起构建。",
+        "agent": "Inerwork 会陪你一起构建。",
         "publish": "这样大家就能在聊天和渠道中使用它。",
         "knowledge": "它用来回答问题的文档。",
         "channel": "Slack、Teams、Telegram、Mattermost、Discord、Matrix 或 WhatsApp。"
@@ -4571,7 +4571,7 @@
       "help": "一览你的一天：agent 做了什么、哪些事项在等你，以及还有哪些待设置。标签页可在个人工作、组织和部署之间切换。"
     },
     "discover": {
-      "title": "探索 AgenticOS",
+      "title": "探索 Inerwork",
       "subtitle": "使用你自己的模型，接入你的工具，把一次聊天变成有用的成果。",
       "previous": "上一组提示",
       "next": "更多提示",
@@ -4590,7 +4590,7 @@
         },
         "mcp": {
           "title": "在 Claude Code 或 Cursor 中使用",
-          "body": "AgenticOS 也是一个 MCP 服务器：连接 Claude Code、Codex 或 Cursor 后，无需离开它们即可构建 agent、运行 agent 并查看结果。",
+          "body": "Inerwork 也是一个 MCP 服务器：连接 Claude Code、Codex 或 Cursor 后，无需离开它们即可构建 agent、运行 agent 并查看结果。",
           "cta": "连接应用"
         },
         "subagents": {
@@ -4667,7 +4667,7 @@
       "openGroup": "打开群组",
       "widen": "显示最近 90 天"
     },
-    "appSession": "AgenticOS {platform} 版 {version}",
+    "appSession": "Inerwork {platform} 版 {version}",
     "pushOn": "推送",
     "pushOnHint": "此设备会接收推送通知",
     "finishSetup": {
@@ -5088,7 +5088,7 @@
     "whoseAccountEachParse": "每次解析向谁的账户计费。",
     "checkingEndpointModels": "正在向此端点查询它提供哪些嵌入模型…",
     "endpointModelsUnconfirmed": "无法向此端点查询它提供哪些模型，因此列出了所有 OpenRouter 模型。它未提供的模型会在首次上传时失败。",
-    "endpointServesNoModel": "此端点不提供 AgenticOS 所支持的任何嵌入模型。请将端点留空，或选择其他 provider。",
+    "endpointServesNoModel": "此端点不提供 Inerwork 所支持的任何嵌入模型。请将端点留空，或选择其他 provider。",
     "endpointLacksCollectionModel": "此端点不提供 {model}，而该集合的向量正是用这个模型生成的。请将端点留空，或选择提供它的端点。",
     "connectionActive": "活跃",
     "serviceConnectionsHint": "只需注册一次、再按集合选用的端点：用于嵌入的 Ollama、带 vault 密钥的 OpenAI 兼容网关、供 LiteParse 使用的 OCR 边车。",
@@ -5382,8 +5382,8 @@
     },
     "staleRead": "此页面的部分内容已停止更新，可能已过期。{reason}",
     "install": {
-      "offer": "将 AgenticOS 安装为应用：独立窗口、通知和主屏幕图标。",
-      "iosHint": "要安装 AgenticOS，请点按“分享”，然后选择“添加到主屏幕”。",
+      "offer": "将 Inerwork 安装为应用：独立窗口、通知和主屏幕图标。",
+      "iosHint": "要安装 Inerwork，请点按“分享”，然后选择“添加到主屏幕”。",
       "install": "安装",
       "dismiss": "不再显示"
     },
@@ -5391,7 +5391,7 @@
     "sessionUnavailableHint": "服务器暂时不可用。已保留你保存的会话。连接恢复后请重试。",
     "retrySession": "重试",
     "desktopInstall": {
-      "title": "在桌面上使用 AgenticOS",
+      "title": "在桌面上使用 Inerwork",
       "description": "快速提问、语音和本地工具，一个快捷键即可调用。",
       "download": "获取桌面应用",
       "dismiss": "14 天后提醒我"
@@ -5423,6 +5423,7 @@
     "requiredKeepYouSigned": "用于保持登录状态，无法停用。",
     "savePreferences": "保存偏好设置",
     "seeAlso": "另请参阅",
+    "sourceAndLicences": "源代码与许可证",
     "terms": {
       "summary": "你与 {appName} 之间的法律协议。能用平实语言的地方就用平实语言，必须精确的地方就力求精确。",
       "title": "服务条款"
@@ -5762,14 +5763,14 @@
     "unreadChats": "{count, plural, =1 {1 个聊天有新回答} other {# 个聊天有新回答}}",
     "unreadRooms": "{count, plural, =1 {1 条未读消息} other {# 条未读消息}}",
     "inboxCount": "{count, plural, =1 {1 项待处理} other {# 项待处理}}",
-    "blobby": "Blobby",
+    "blobby": "Iner",
     "desktopApp": "桌面应用",
     "shortcuts": "快捷键",
     "mobileApp": "手机应用",
     "consoleVersion": "控制台版本 {version}",
     "updateAvailable": "版本 {version} 可用",
     "updateTitle": "有可用更新",
-    "updateDescription": "你正在使用 {current}。AgenticOS {latest} 已发布。",
+    "updateDescription": "你正在使用 {current}。Inerwork {latest} 已发布。",
     "viewRelease": "查看发布说明",
     "whatsNewTitle": "{version} 中的新功能",
     "whatsNewDescription": "你正在使用的版本中的最近更改。",
@@ -6387,7 +6388,7 @@
         "body": "API 密钥和其他凭据存放在这里，静态加密。agent 用它们访问所需的工具，且任何人都无法再次看到已存储的密钥。"
       },
       "welcome": {
-        "title": "欢迎使用 AgenticOS",
+        "title": "欢迎使用 Inerwork",
         "body": "你的团队在这里构建、运行和治理自己的 AI agent。我们会逐个板块介绍并指出值得留意的地方，大约一分钟，你随时可以关闭。"
       },
       "workspaces-browser": {
@@ -6768,8 +6769,8 @@
         "body": "当此日志超过阈值时通知相关人员的规则：匹配多少行、在多长时间内、通知谁。任何能编辑此工作流的人都可以添加、更改或删除它们。"
       },
       "org-public-attribution": {
-        "title": "共享页面上的 AgenticOS",
-        "body": "在公开的应用、仪表盘和报告上，以及共享对话的下方，显示一个带 GitHub 链接的悬浮 AgenticOS 小徽标。"
+        "title": "共享页面上的 Inerwork",
+        "body": "在公开的应用、仪表盘和报告上，以及共享对话的下方，显示一个带 GitHub 链接的悬浮 Inerwork 小徽标。"
       },
       "org-rooms": {
         "title": "房间",
@@ -6905,7 +6906,7 @@
       },
       "org-proactivity-model": {
         "title": "选择主动式模型",
-        "body": "选择 provider、模型和 vault 密钥，然后添加模型配置。创建配置会立即保存；“保存”会将其应用于夜间建议。夜间建议独立使用此模型，与 AgenticOS 起始 agent 无关。监控使用每个所选 agent 的模型。"
+        "body": "选择 provider、模型和 vault 密钥，然后添加模型配置。创建配置会立即保存；“保存”会将其应用于夜间建议。夜间建议独立使用此模型，与 Inerwork 起始 agent 无关。监控使用每个所选 agent 的模型。"
       },
       "org-proactivity": {
         "title": "助手建议与监控",
@@ -7229,7 +7230,7 @@
       },
       "agent-model-credentials": {
         "title": "谁提供模型密钥",
-        "body": "在此选择你的订阅并连接，或使用组织的 API 密钥。自定义网关和端点位于高级连接下。订阅模型会保留 AgenticOS 的指令和工具；已安装的 agent 在委派下单独配置。"
+        "body": "在此选择你的订阅并连接，或使用组织的 API 密钥。自定义网关和端点位于高级连接下。订阅模型会保留 Inerwork 的指令和工具；已安装的 agent 在委派下单独配置。"
       },
       "start-subscriptions": {
         "title": "连接你的订阅",
@@ -8654,7 +8655,7 @@
       "tagsHint": "之后想用来搜索的更细的标记都可以。",
       "labelCount": "{used} / {max}",
       "evals": "评估",
-      "thisPlatformMcp": "AgenticOS（本平台）",
+      "thisPlatformMcp": "Inerwork（本平台）",
       "testPanelOpen": "测试",
       "testPanelShortcut": "在构建器旁测试（T）",
       "firstPublishNext": "设立基线：用几个问题测试此版本，并以此检查今后的更改。",
@@ -8836,10 +8837,10 @@
       "stepDisplayHint": "时间线会按发生顺序列出每个步骤；计划会把步骤归在问题之下。",
       "stepDisplayTimeline": "时间线",
       "stepDisplayPlan": "计划",
-      "slackTransport": "Slack 如何连接到 AgenticOS",
+      "slackTransport": "Slack 如何连接到 Inerwork",
       "slackCallsUs": "Slack 调用此部署",
       "slackCallsUsHint": "Slack 会把每条消息发送到此部署的公开地址。需要签名密钥。",
-      "weConnectToSlack": "AgenticOS 连接到 Slack",
+      "weConnectToSlack": "Inerwork 连接到 Slack",
       "weConnectToSlackHint": "此部署自行建立连接（Socket Mode），因此不需要公开地址，适用于位于防火墙之后的部署。需要应用级 token。",
       "mattermostCommandWhy": "要用 /agent 提问，请在 Mattermost 中创建斜杠命令（Integrations - Slash Commands），触发词填 agent，请求 URL 填此地址，然后在下方粘贴 Mattermost 显示的 token。",
       "mattermostCommandUrlCopy": "复制 URL",
@@ -8869,7 +8870,7 @@
       "imessageServerUrlHint": "公司 Mac 上 BlueBubbles 的 HTTP 端点。请在该 Mac 上登录信息 App 并启用其 REST API。将服务器密码用作机器人 token；保存后注册 webhook。回应表情需要 Private API，该项为可选。",
       "botTokenHintImessage": "BlueBubbles 服务器密码。它存储在 vault 中；请勿将其放入服务器 URL。",
       "imessageRegisterWebhook": "注册 iMessage webhook",
-      "imessageWebhookHint": "请先保存所有端点或密码的更改。此操作会在已保存的 BlueBubbles 服务器上注册一个带身份验证的回调。如果 AgenticOS 地址位于专用网络，其 BlueBubbles 管理员必须允许 API webhook 访问本地地址。",
+      "imessageWebhookHint": "请先保存所有端点或密码的更改。此操作会在已保存的 BlueBubbles 服务器上注册一个带身份验证的回调。如果 Inerwork 地址位于专用网络，其 BlueBubbles 管理员必须允许 API webhook 访问本地地址。",
       "imessageReactionHint": "可选。iMessage 的 tapback 需要 BlueBubbles Private API；仅使用 AppleScript 时请保持关闭。",
       "botTokenHintDiscord": "Discord Developer Portal 中 Bot 下的 token。请在该处开启 Message Content Intent 并关闭 Public Bot，然后使用 bot 和 applications.commands 作用域邀请机器人。",
       "botTokenHintMatrix": "机器人 Matrix 账户的访问 token：在使用 MAS 的 homeserver 上，是通过 `mas-cli manage issue-compatibility-token` 获取的兼容 token；没有 MAS 时，则是密码登录得到的 token。之后请将机器人邀请到它需要回复的每个房间。",
@@ -9039,13 +9040,13 @@
       "mattermostSetupManualHint": "输入现有的机器人 token 和服务器 URL。",
       "mattermostSetupPlugin": "使用插件",
       "mattermostSetupPluginHint": "从 Mattermost 创建并连接机器人。",
-      "mattermostPluginIntro": "在你自己的 Mattermost 服务器上安装 AgenticOS 插件。无需 AgenticOS Bridge 账户。",
+      "mattermostPluginIntro": "在你自己的 Mattermost 服务器上安装 Inerwork 插件。无需 Inerwork Bridge 账户。",
       "mattermostPluginInstall": "下载或构建插件包，在 Mattermost → System Console → Plugin Management 中上传并启用。",
-      "mattermostPluginConfigure": "在插件设置中填写此 AgenticOS 实例的 HTTPS URL、你的组织 ID 和已发布的 agent ID。",
+      "mattermostPluginConfigure": "在插件设置中填写此 Inerwork 实例的 HTTPS URL、你的组织 ID 和已发布的 agent ID。",
       "mattermostPluginConnect": "在目标 Mattermost 频道中运行 <command>/agenticos connect</command>，并完成私密授权对话框。",
       "mattermostPluginOrganization": "组织 ID：<code>{id}</code>",
       "mattermostPluginInstructions": "插件与安装说明",
-      "mattermostPluginFinishHint": "在 Mattermost 中连接后，请在此刷新渠道。每个人在聊天前都必须关联自己的 AgenticOS 账户。",
+      "mattermostPluginFinishHint": "在 Mattermost 中连接后，请在此刷新渠道。每个人在聊天前都必须关联自己的 Inerwork 账户。",
       "mattermostPluginRefresh": "刷新渠道",
       "botTokenHintZalo": "创建机器人时 Zalo Bot Creator 在 Zalo 中发给你的 token。保存后，打开机器人的设置并注册 webhook。",
       "zaloWebhookHint": "Zalo 会把消息发送到此部署的公开地址。请在保存机器人后注册，更换 token 后需重新注册。Zalo 会立即测试该地址：防火墙或 CDN 必须放行它的请求。",
@@ -9844,7 +9845,7 @@
       "tabRunning": "运行中",
       "deleteFailed": "无法删除该连接",
       "strandedTitle": "{count, plural, other {# 个 sandbox}}仍留在 provider 上",
-      "strandedBody": "AgenticOS 无法从 {name} 背后的 provider 移除 {count, plural, other {# 个 sandbox}}，provider 可能仍在计费。请先在 provider 的控制台中删除，然后在此确认，即可不再记录并删除该连接。",
+      "strandedBody": "Inerwork 无法从 {name} 背后的 provider 移除 {count, plural, other {# 个 sandbox}}，provider 可能仍在计费。请先在 provider 的控制台中删除，然后在此确认，即可不再记录并删除该连接。",
       "strandedConfirm": "我已删除，删除此连接"
     },
     "settings": {
@@ -9987,7 +9988,7 @@
         "noTimeZone": "未设置"
       },
       "prefSuggestion": "为你推荐",
-      "prefSuggestionTrigger": "AgenticOS 发现了值得设置的事项，例如为你反复提出的请求设置例行任务。每天最多一次，仅发给你。",
+      "prefSuggestionTrigger": "Inerwork 发现了值得设置的事项，例如为你反复提出的请求设置例行任务。每天最多一次，仅发给你。",
       "prefCapabilityRequested": "有人请求某项 capability",
       "prefCapabilityRequestedTrigger": "有人请求了你的某个 agent 所缺少的 capability。发送给该 agent 的所有者，每人每项 capability 仅一次。",
       "prefFinding": "来自你的监视项的发现",
@@ -9996,9 +9997,9 @@
       "push": {
         "title": "此浏览器中的推送通知",
         "state": {
-          "unsupported": "此浏览器无法接收推送通知。在 iPhone 上，请先将 AgenticOS 添加到主屏幕，再从那里打开。",
-          "blocked": "此浏览器已屏蔽 AgenticOS 的通知。请在网站设置中允许，然后回到这里。",
-          "off": "当 agent 需要你时在此收到通知，即使 AgenticOS 已关闭。哪些事件会通知你，请在下方设置。",
+          "unsupported": "此浏览器无法接收推送通知。在 iPhone 上，请先将 Inerwork 添加到主屏幕，再从那里打开。",
+          "blocked": "此浏览器已屏蔽 Inerwork 的通知。请在网站设置中允许，然后回到这里。",
+          "off": "当 agent 需要你时在此收到通知，即使 Inerwork 已关闭。哪些事件会通知你，请在下方设置。",
           "on": "此浏览器中已开启。哪些事件会通知你，请在下方“推送”中设置。"
         },
         "turnOn": "开启",
@@ -10009,19 +10010,19 @@
         "failed": "无法在此浏览器中更改推送设置。",
         "phone": {
           "title": "应用关闭时的通知",
-          "noDistributor": "AgenticOS 通过 ntfy 发送这些通知，不经过 Google 的服务器。请从 Play 商店或 F-Droid 安装 ntfy，打开一次，然后回到这里。",
-          "off": "当 agent 需要你时收到通知，即使 AgenticOS 已关闭。通知将通过 {distributor} 送达。",
+          "noDistributor": "Inerwork 通过 ntfy 发送这些通知，不经过 Google 的服务器。请从 Play 商店或 F-Droid 安装 ntfy，打开一次，然后回到这里。",
+          "off": "当 agent 需要你时收到通知，即使 Inerwork 已关闭。通知将通过 {distributor} 送达。",
           "failed": "{distributor} 未接受注册。请打开它，检查能否连接到其服务器，然后重试。",
           "on": "已开启，通过 {distributor}。哪些事件会通知你，请在下方“推送”中设置。",
           "turnOff": "在此手机上关闭",
           "notRegistered": "ntfy 没有返回地址。请打开它后重试。",
-          "denied": "通知已在 Android 设置中被停用。请为 AgenticOS 允许通知，然后再次检查。"
+          "denied": "通知已在 Android 设置中被停用。请为 Inerwork 允许通知，然后再次检查。"
         },
         "iphone": {
           "title": "应用关闭时的通知",
           "notConfigured": "你的组织尚未设置 iPhone 通知。管理员需在“管理”“设置”中添加公司的 APNs 密钥。",
-          "denied": "此 iPhone 上 AgenticOS 的通知已关闭。请在“设置”“通知”“AgenticOS”中开启，然后回到这里。",
-          "off": "当 agent 需要你时收到通知，即使 AgenticOS 已关闭。",
+          "denied": "此 iPhone 上 Inerwork 的通知已关闭。请在“设置”“通知”“Inerwork”中开启，然后回到这里。",
+          "off": "当 agent 需要你时收到通知，即使 Inerwork 已关闭。",
           "on": "此 iPhone 已开启。哪些事件会通知你，请在下方“推送”中设置。",
           "turnOff": "在此 iPhone 上关闭"
         }
@@ -10063,7 +10064,7 @@
       "channelTurnedOff": "{channel, select, in_app {应用内} email {邮件} push {推送} other {{platform}}}：已为 {count, plural, =1 {1 个事件} other {# 个事件}}关闭",
       "channelAlwaysNote": "安全提醒、配置更改和已暂停的后台任务始终会发送到所有渠道。Budget、审批和用量邮件在上方的卡片中设置。",
       "undo": "撤销",
-      "mobileAccountHint": "使用同一账户在手机上使用 AgenticOS。",
+      "mobileAccountHint": "使用同一账户在手机上使用 Inerwork。",
       "openMobileApp": "设置手机应用",
       "help": "仅属于你本人的设置：个人资料和登录、订阅、记忆、通知、API 密钥，以及控制台和各应用对你的表现方式。组织中的其他人看不到这些设置。",
       "prefChannelBindingRequested": "绑定请求",
@@ -10204,9 +10205,9 @@
           "accountOptions": "账户选项",
           "manageIntegrations": "集成",
           "credentialsSource": "连接方式",
-          "continueAgenticos": "使用 AgenticOS 继续",
+          "continueAgenticos": "使用 Inerwork 继续",
           "ownCredentials": "使用自己的凭据",
-          "bridgePrivacy": "使用 AgenticOS OAuth 应用。token 通过我们的桥接服务交换，并存储在此部署的 Vault 中。你的工作数据直接发送给 provider。",
+          "bridgePrivacy": "使用 Inerwork OAuth 应用。token 通过我们的桥接服务交换，并存储在此部署的 Vault 中。你的工作数据直接发送给 provider。",
           "bridgeUnavailable": "此部署暂不可用。",
           "bridgeRequestAccess": "如需申请访问码，请发送邮件至 <contact></contact>。",
           "ownCredentialsHelp": "使用你所在组织的 OAuth 应用。",
@@ -10752,7 +10753,7 @@
       "latestInstalled": "没有报告更新的稳定版本。",
       "refresh": "刷新更新状态",
       "changelog": "阅读发布说明",
-      "requirements": "需要本地主机更新程序、Docker Compose、干净的生产环境 checkout 和本地文件存储。AgenticOS 之外的基础设施或镜像变更需要通过你的部署流水线完成。",
+      "requirements": "需要本地主机更新程序、Docker Compose、干净的生产环境 checkout 和本地文件存储。Inerwork 之外的基础设施或镜像变更需要通过你的部署流水线完成。",
       "downtime": "请预留至少五分钟的维护时间；迁移耗时取决于数据库。准备阶段不会影响当前版本的运行。",
       "reconnecting": "API 可能正在重启。主机更新程序会独立继续运行；正在重新连接…",
       "statusUnavailable": "无法读取更新状态。请先重试，再开始其他操作。",
@@ -10792,7 +10793,7 @@
       "connected": "已连接",
       "notResponding": "无响应",
       "notConnected": "未连接",
-      "setupInstall": "如需从此页面更新，请在服务器上从 AgenticOS checkout 目录安装一次主机更新程序。请使用你自己的路径、Compose 项目名称和代理（nginx 或 traefik，即 backend/.env 中的 PROXY）：",
+      "setupInstall": "如需从此页面更新，请在服务器上从 Inerwork checkout 目录安装一次主机更新程序。请使用你自己的路径、Compose 项目名称和代理（nginx 或 traefik，即 backend/.env 中的 PROXY）：",
       "setupConnect": "然后将这一行添加到 backend/.env，并重启 API 和 worker。之后使用 make prod 或 scripts/deploy.sh 部署会保留该连接：",
       "scheduledFor": "开始于 {time}",
       "refused": "更新程序拒绝了操作：{reason}",
@@ -10807,7 +10808,7 @@
         },
         "desktop": {
           "title": "桌面应用",
-          "hint": "此 workspace 运行在这台电脑上，由 AgenticOS 桌面应用设置。请先更新桌面应用，然后在其菜单中选择“更新本地 workspace…”。重启前会备份数据库、文件和密钥。"
+          "hint": "此 workspace 运行在这台电脑上，由 Inerwork 桌面应用设置。请先更新桌面应用，然后在其菜单中选择“更新本地 workspace…”。重启前会备份数据库、文件和密钥。"
         },
         "pipeline": {
           "title": "部署流水线",
@@ -11057,7 +11058,7 @@
       "network": "网络",
       "notKept": "已移除",
       "perOrganization": "每个组织的 sandbox 数",
-      "readFromServiceItself": "从所选 sandbox 主机读取，只能在其运维配置中更改，该主机可能是另一台服务器。AgenticOS 中刻意没有写入这些设置的端点。",
+      "readFromServiceItself": "从所选 sandbox 主机读取，只能在其运维配置中更改，该主机可能是另一台服务器。Inerwork 中刻意没有写入这些设置的端点。",
       "runtimesHeading": "agent 可以请求的运行时",
       "sandboxdIdleTimeout": "SANDBOXD_IDLE_TIMEOUT",
       "sandboxdMaxSessionsPer": "SANDBOXD_MAX_SESSIONS_PER_TENANT",
@@ -11986,9 +11987,9 @@
         "catalogUnavailable": "无法加载语音模型。更改 provider 前请重试。"
       }
     },
-    "publicAttribution": "共享页面上的 AgenticOS",
-    "publicAttributionDescription": "在公开应用、仪表盘和报告上，以及共享对话下方，显示一个带 GitHub 链接的 AgenticOS 小型浮动标识。",
-    "publicAttributionHint": "默认启用。关闭后，此组织的公开链接上不再显示 AgenticOS 品牌标识。",
+    "publicAttribution": "共享页面上的 Inerwork",
+    "publicAttributionDescription": "在公开应用、仪表盘和报告上，以及共享对话下方，显示一个带 GitHub 链接的 Inerwork 小型浮动标识。",
+    "publicAttributionHint": "默认启用。关闭后，此组织的公开链接上不再显示 Inerwork 品牌标识。",
     "publicAttributionSaved": "共享页面品牌设置已保存",
     "publicAttributionFailed": "无法更新共享页面品牌设置",
     "publicLiveData": "带实时数据的公开页面",
@@ -12070,7 +12071,7 @@
           "what": "对已结束的聊天只读取一次，并在该对话自己的范围内记录其中持久的事实、偏好和决定。关闭或未设置模型时不会运行。"
         }
       },
-      "starterAgentMissing": "此角色目前不起作用：其所属的 AgenticOS 起始 agent 已缺失、未发布或已被重命名。请以 agenticos 句柄重新发布。"
+      "starterAgentMissing": "此角色目前不起作用：其所属的 Inerwork 起始 agent 已缺失、未发布或已被重命名。请以 agenticos 句柄重新发布。"
     },
     "agentsPerChat": "一次聊天中的 agent 数",
     "agentsPerChatDescription": "人们最多可以用 @ 把多少个 agent 拉进同一次聊天（含开启聊天时的那个）。每个 agent 以自己的身份回答，并阅读其他 agent 说过的内容。",
@@ -12322,13 +12323,13 @@
     "dropboxRedirectUri": "重定向 URI",
     "dropboxRedirectUriCopy": "复制重定向 URI",
     "dropboxRedirectUriHelp": "请在 Dropbox App Console 的 OAuth 2 > Redirect URIs 下，按所示原样添加此地址。Dropbox 只会重定向到在那里注册过的地址。",
-    "dropboxRedirectUriHttp": "Dropbox 仅对 localhost 接受 http 地址。请通过 https 提供 AgenticOS，或改为粘贴 refresh token。",
+    "dropboxRedirectUriHttp": "Dropbox 仅对 localhost 接受 http 地址。请通过 https 提供 Inerwork，或改为粘贴 refresh token。",
     "dropboxRefused": "Dropbox 拒绝了 App key、App secret 或授权。请对照 Dropbox App Console 中该应用的 Settings 标签页检查。",
     "dropboxRefusedRetype": "Dropbox 拒绝了 App key、App secret 或授权。请检查 App key 并重新输入 App secret。",
     "dropboxUnreachable": "无法连接 Dropbox 以完成授权。请重新开始。",
     "dropboxPreviousKept": "此前的 Dropbox 授权保持有效，因为这里的另一个凭据在使用它。",
-    "dropboxPreviousRevoking": "AgenticOS 正在请求 Dropbox 撤销此前的授权。如果 Dropbox 未确认，会通知此组织的管理员到 Dropbox 中结束它。",
-    "secretDeletedDropbox": "密钥已删除。使用它的 agent 下次 run 时会失败。除非这里的另一个凭据在使用，否则 AgenticOS 会请求 Dropbox 撤销此授权。"
+    "dropboxPreviousRevoking": "Inerwork 正在请求 Dropbox 撤销此前的授权。如果 Dropbox 未确认，会通知此组织的管理员到 Dropbox 中结束它。",
+    "secretDeletedDropbox": "密钥已删除。使用它的 agent 下次 run 时会失败。除非这里的另一个凭据在使用，否则 Inerwork 会请求 Dropbox 撤销此授权。"
   },
   "context": {
     "created": "已创建 {name}",
@@ -12983,7 +12984,7 @@
     },
     "changeFailed": "桌面应用没有接受该更改。",
     "blobby": {
-      "label": "Blobby。拖动可移动，单击挥手，双击打开控制台，右键打开菜单。",
+      "label": "Iner。拖动可移动，单击挥手，双击打开控制台，右键打开菜单。",
       "newChat": "新建聊天",
       "signedOut": "请在控制台中登录，我会随时告诉你最新动态。",
       "approvals": "{count, plural, =1 {有一项审批在等你} other {有 # 项审批在等你}}",
@@ -13036,14 +13037,14 @@
       "dropHere": "把它拖到这里，我会用它开始一段聊天。"
     },
     "settings": {
-      "onlyInApp": "这些设置属于 AgenticOS 桌面应用。",
-      "onlyInAppHint": "请在桌面应用中打开控制台，以配置 Blobby、窗口和全局快捷键。",
+      "onlyInApp": "这些设置属于 Inerwork 桌面应用。",
+      "onlyInAppHint": "请在桌面应用中打开控制台，以配置 Iner、窗口和全局快捷键。",
       "aboutTheApp": "关于桌面应用",
       "unreadable": "桌面应用没有返回它的设置。请重启它；如果它比此控制台旧，请更新。",
       "blobby": {
         "title": "在你的桌面上",
         "description": "可拖到任意位置。单击挥手，双击打开控制台，右键打开菜单。",
-        "shown": "显示 Blobby",
+        "shown": "显示 Iner",
         "shownHint": "它会置顶于所有窗口，并出现在每个桌面上。",
         "who": "它是谁",
         "whoHint": "可以是角色阵容中的一员、你的某个 agent 的形象，或你自己设计的形象。",
@@ -13076,11 +13077,11 @@
         "description": "控制台的样式和主题在“个人资料”的“外观”中。",
         "launch_at_login": {
           "label": "登录时打开",
-          "hint": "登录这台电脑时启动 AgenticOS。"
+          "hint": "登录这台电脑时启动 Inerwork。"
         },
         "keep_running": {
           "label": "关闭窗口后保持运行",
-          "hint": "Blobby、快速提问和通知会继续工作；应用保留在菜单栏或托盘中。"
+          "hint": "Iner、快速提问和通知会继续工作；应用保留在菜单栏或托盘中。"
         },
         "badge": {
           "label": "统计待处理事项",
@@ -13092,8 +13093,8 @@
         "title": "全局快捷键",
         "description": "点击输入框，然后按住修饰键并按下一个键。按 Escape 取消；组合键至少需要一个修饰键。",
         "open_console": {
-          "label": "打开 AgenticOS",
-          "hint": "将 AgenticOS 主窗口置于最前。"
+          "label": "打开 Inerwork",
+          "hint": "将 Inerwork 主窗口置于最前。"
         },
         "quick_ask": {
           "label": "快速提问",
@@ -13163,8 +13164,8 @@
       },
       "agents": {
         "title": "这台电脑上的编码 agent",
-        "description": "此处安装的 Claude Code 和 Codex。登录由各个 agent 自己负责：AgenticOS 会在终端中打开它自己的命令，绝不会读取或复制其凭据。",
-        "installHint": "AgenticOS 可以为你准备 {name}，无需任何开发者工具。",
+        "description": "此处安装的 Claude Code 和 Codex。登录由各个 agent 自己负责：Inerwork 会在终端中打开它自己的命令，绝不会读取或复制其凭据。",
+        "installHint": "Inerwork 可以为你准备 {name}，无需任何开发者工具。",
         "notInstalled": "未安装",
         "signedIn": "已登录",
         "signedOut": "已退出登录",
@@ -13173,7 +13174,7 @@
         "signInNamed": "登录 {name}",
         "signOut": "退出登录",
         "signOutNamed": "退出登录 {name}",
-        "terminalNote": "登录时会打开一个浏览器窗口。AgenticOS 绝不会读取或存储你的编码 agent 凭据。",
+        "terminalNote": "登录时会打开一个浏览器窗口。Inerwork 绝不会读取或存储你的编码 agent 凭据。",
         "prepare": "设置",
         "prepareNamed": "设置 {name}",
         "preparing": "正在准备…",
@@ -13181,7 +13182,7 @@
       },
       "externalAgents": {
         "title": "外部 ACP agent",
-        "description": "注册一个已安装的 ACP 程序，用于这台电脑上的任务。它使用自己的登录和模型，可以更改文件并运行命令，并可能在 AgenticOS 之外产生费用。",
+        "description": "注册一个已安装的 ACP 程序，用于这台电脑上的任务。它使用自己的登录和模型，可以更改文件并运行命令，并可能在 Inerwork 之外产生费用。",
         "id": "Agent ID",
         "name": "显示名称",
         "program": "可执行文件的绝对路径",
@@ -13195,11 +13196,11 @@
         "custom": "自定义 ACP 程序",
         "antigravityHelp": "请使用 agy 的绝对路径和 acp 参数。强制使用 Google 个人账户登录；从应用环境继承的 Gemini API 密钥会被移除。请先运行 agy acp --login。在 Builder 中，在“外部 ACP agent”里使用此 ID；inspect_acp_agent 会读取此账户可选的模型。这是委托执行。真实账户的资格和套餐限制仍需验证。",
         "antigravityApi": "Antigravity · Gemini API 密钥",
-        "antigravityKeyHelp": "请使用 agy 的绝对路径和 acp 参数。run 会使用从 vault 中选定的 Gemini 密钥，否则使用 Desktop 继承的 GEMINI_API_KEY，并通过 gemini-api-key 登录；缺少密钥时会拒绝启动，且绝不会回退到已保存的 Google 登录。适用 Gemini API 的定价和条款，而非 Google AI 订阅；用量在 AgenticOS 中不计价。",
-        "antigravityRisk": "Google 的《附加条款》（第 6 条）限制通过第三方工具使用个人账户登录，Google 可能限制或暂停其认定违规的账户。将此模板用于 AgenticOS agent，风险由你自行承担；Gemini API 密钥模板可避免此问题。",
+        "antigravityKeyHelp": "请使用 agy 的绝对路径和 acp 参数。run 会使用从 vault 中选定的 Gemini 密钥，否则使用 Desktop 继承的 GEMINI_API_KEY，并通过 gemini-api-key 登录；缺少密钥时会拒绝启动，且绝不会回退到已保存的 Google 登录。适用 Gemini API 的定价和条款，而非 Google AI 订阅；用量在 Inerwork 中不计价。",
+        "antigravityRisk": "Google 的《附加条款》（第 6 条）限制通过第三方工具使用个人账户登录，Google 可能限制或暂停其认定违规的账户。将此模板用于 Inerwork agent，风险由你自行承担；Gemini API 密钥模板可避免此问题。",
         "antigravityRiskAccept": "我了解我的 Google 账户可能被限制或暂停，并接受此风险。",
-        "opencodeHelp": "请使用 acp 注册已安装的 opencode 可执行文件。使用 opencode auth login 或在其 TUI 中使用 /connect 来连接 provider。inspect_acp_agent 会读取当前的模型快照，包括延迟的更新。请在 OpenCode 本身中配置自定义端点；AgenticOS 不会复制 vault 密钥或覆盖其文件。模型可能使用免费额度、订阅或 API 余额。",
-        "opencodeGoHelp": "仅限编码任务。请在 OpenCode 中将 Go 密钥专门连接为 opencode-go，然后从 inspect_acp_agent 中选择确切的 opencode-go/model ID。其他主模型命名空间会被拒绝。Go 的额外用量可能会消耗 Console 额度，OpenCode 的辅助模型设置也可能产生其他费用。请单独检查这些设置；运行时用量在 AgenticOS 中不计价。",
+        "opencodeHelp": "请使用 acp 注册已安装的 opencode 可执行文件。使用 opencode auth login 或在其 TUI 中使用 /connect 来连接 provider。inspect_acp_agent 会读取当前的模型快照，包括延迟的更新。请在 OpenCode 本身中配置自定义端点；Inerwork 不会复制 vault 密钥或覆盖其文件。模型可能使用免费额度、订阅或 API 余额。",
+        "opencodeGoHelp": "仅限编码任务。请在 OpenCode 中将 Go 密钥专门连接为 opencode-go，然后从 inspect_acp_agent 中选择确切的 opencode-go/model ID。其他主模型命名空间会被拒绝。Go 的额外用量可能会消耗 Console 额度，OpenCode 的辅助模型设置也可能产生其他费用。请单独检查这些设置；运行时用量在 Inerwork 中不计价。",
         "cursorHelp": "请先安装 Cursor CLI，运行 agent login 并检查 agent status。选择 agent 可执行文件的绝对路径。此模板使用 CLI 账户，并移除继承的 CURSOR_API_KEY 和 CURSOR_AUTH_TOKEN 覆盖；不支持注册 API 密钥。模型和费用取决于你的 Cursor 账户。需要人工回答的问题和计划审批会使任务停止，等待在 CLI 中审核。更换账户后请重新注册。",
         "clineApi": "Cline API 密钥",
         "clineHelp": "请安装支持 ACP 的 Cline CLI，并选择其绝对路径。账户模板需先完成 cline auth；继承的密钥会被移除。API 密钥模板要求 Desktop 进程环境中有 CLINE_API_KEY，缺少密钥时会拒绝，且不会使用已保存的登录。两者都将 provider 固定为 Cline，并直接启动 --acp。额度、免费模型和费用取决于你的账户。更换凭据后请重新注册。",
@@ -13209,7 +13210,7 @@
         "qwenHelp": "请安装 Qwen Code，并在 qwen 中使用 /auth 选择“Qwen 账户（订阅）”。选择 qwen 的绝对路径。此模板明确选择 qwen-subscription，不调用 ACP authenticate，也不导入 token，并移除继承的 OpenAI 密钥、端点和模型覆盖。请将“外部模型 ID”留空；在 Qwen 中选择订阅模型。较旧的 CLI 可能不支持此模式。访问权限和配额取决于你的账户。更换账户后请重新注册。",
         "qwenSubscription": "Qwen 订阅",
         "museApi": "Muse API 密钥",
-        "hermesHelp": "请选择文档中所述 Hermes 环境里的 Python 可执行文件，不带参数。Desktop 拥有前台 ACP 宿主；它绝不会接入你的共享网关。每个私有对话都有独立的 Hermes 主目录。首次启动会显示该主目录的原生设置说明。请在那里完成模型/provider 设置和 Nous Portal 登录；不要复制其他主目录或 token 文件。原生工具、API/订阅的选择和费用仍由 Hermes 负责，在 AgenticOS 中不计价。",
+        "hermesHelp": "请选择文档中所述 Hermes 环境里的 Python 可执行文件，不带参数。Desktop 拥有前台 ACP 宿主；它绝不会接入你的共享网关。每个私有对话都有独立的 Hermes 主目录。首次启动会显示该主目录的原生设置说明。请在那里完成模型/provider 设置和 Nous Portal 登录；不要复制其他主目录或 token 文件。原生工具、API/订阅的选择和费用仍由 Hermes 负责，在 Inerwork 中不计价。",
         "museHelp": "Muse 需要 CLI 1.4.23，并通过自有的 MSP 宿主使用固定版本的官方 SDK。请先运行 muse 设置账户。环境变量和已保存的 API 密钥优先于浏览器登录；凭据状态会报告实际来源。API 密钥模式要求 Desktop 中有 META_API_KEY。原生工具和扩展保留本地访问权限；费用不计价。",
         "piHelp": "Pi 使用原生 RPC，以及它自己配置的账户、扩展和模型。请先运行 pi，登录并选择 provider/模型。请将“外部模型 ID”留空。原生工具和扩展拥有完整的本地访问权限。受支持的人工对话框会显示在实时聊天中；不会转发任何平台工具或 vault 凭据。费用保持不计价。",
         "devinHelp": "请安装 Devin CLI，运行 devin auth login 并检查 devin auth status。选择其 devin 的绝对路径。此模板以常规权限启动本地 ACP agent，并要求其声明的 devin-browser 方法。计费和企业 CLI 权限取决于你的账户。它不会启动 --cloud，也不会调用云任务 API。请将“外部模型 ID”留空，并在 Devin 中选择模型。更换账户后请重新注册。",
@@ -13265,7 +13266,7 @@
         "selection": "来自 {app} 的选中内容",
         "files": "来自 Finder 的 {count, plural, other {# 个文件}}",
         "clipboard": "剪贴板",
-        "allow": "允许 AgenticOS 读取你选中的内容",
+        "allow": "允许 Inerwork 读取你选中的内容",
         "attaching": "正在附加所选文件",
         "attachFailed": "无法附加所选文件，因此没有提问。请移除这些文件后再提问。"
       },
@@ -13301,21 +13302,21 @@
       "anAgent": "某个 agent",
       "approve": "批准",
       "reject": "拒绝",
-      "inboxTitle": "AgenticOS",
+      "inboxTitle": "Inerwork",
       "questionBody": "打开对话以回答 agent。"
     },
     "welcome": {
       "skip": "暂时跳过",
       "next": "继续",
-      "open": "打开 AgenticOS",
+      "open": "打开 Inerwork",
       "blobby": {
-        "title": "认识一下 Blobby",
+        "title": "认识一下 Iner",
         "body": "它待在你的桌面上，在 agent 需要你时提醒你。选一个形象；之后也可以换成你的某个 agent。"
       },
       "shortcuts": {
         "title": "随处可用的快捷键",
         "body": "无论哪个应用在前台，它们都有效。",
-        "open_console": "打开 AgenticOS",
+        "open_console": "打开 Inerwork",
         "quick_ask": "向任意 agent 提问",
         "screenshot_chat": "截图并新建聊天",
         "off": "关闭",
@@ -13326,20 +13327,20 @@
       "loop": {
         "title": "随时掌握动态",
         "body": "审批请求会以通知形式送达。若要直接在通知中处理大多数请求，请在“设置 → 桌面应用”中开启预览。",
-        "login": "登录时打开 AgenticOS",
+        "login": "登录时打开 Inerwork",
         "keepRunning": "关闭窗口后保持运行",
         "test": "通知",
-        "testHint": "你的电脑会询问一次，是否允许 AgenticOS 向你发送通知。",
+        "testHint": "你的电脑会询问一次，是否允许 Inerwork 向你发送通知。",
         "send": "发送测试",
         "sent": "已发送",
-        "testTitle": "AgenticOS",
+        "testTitle": "Inerwork",
         "testBody": "你的 agent 会在这里联系你。"
       },
       "done": {
         "title": "一切就绪",
         "body": "需要更改时，这里的所有内容都在“设置”中。"
       },
-      "onlyInApp": "此欢迎页属于 AgenticOS 桌面应用。"
+      "onlyInApp": "此欢迎页属于 Inerwork 桌面应用。"
     },
     "readiness": {
       "title": "应用就绪状态",
@@ -13349,7 +13350,7 @@
       "askAdmin": "请让组织管理员为此组织配置模型。",
       "askAgentAdmin": "请让组织管理员发布或共享一个你可以使用的 agent。",
       "permissionNote": "这些检查不会捕获屏幕、音频或剪贴板。权限是可选的，仅在你点击时才会请求。",
-      "screenCaptureDenied": "macOS 尚未向这个正在运行的应用授予屏幕访问权限。如果“系统设置”中已启用 AgenticOS，请退出并重新打开此副本，然后刷新。已安装的其他副本可能拥有不同的权限。",
+      "screenCaptureDenied": "macOS 尚未向这个正在运行的应用授予屏幕访问权限。如果“系统设置”中已启用 Inerwork，请退出并重新打开此副本，然后刷新。已安装的其他副本可能拥有不同的权限。",
       "retryScreenshot": "重试截图",
       "welcome": "完成此桌面应用的连接",
       "welcomeHint": "启用你想使用的桌面功能。可选步骤可以稍后完成。",
@@ -13402,7 +13403,7 @@
       "unmuteAll": "{count, plural, other {取消静音 # 个对话}}",
       "mute": "将此对话的通知静音",
       "unmute": "取消此对话的静音",
-      "privateTitle": "AgenticOS 动态",
+      "privateTitle": "Inerwork 动态",
       "privateApproval": "有 agent 需要审批。请打开应用查看。",
       "privateQuestion": "有 agent 需要你的回答。",
       "privateFailed": "有任务失败。请打开应用查看详情。",
@@ -13415,15 +13416,15 @@
       "agent": "Agent"
     },
     "onlyInApp": {
-      "title": "这需要在 AgenticOS 桌面应用中打开。",
+      "title": "这需要在 Inerwork 桌面应用中打开。",
       "hint": "请在你的电脑上打开桌面应用来使用；浏览器中没有可显示的内容。"
     }
   },
   "mobile": {
     "addPhone": {
       "title": "添加手机",
-      "description": "扫描二维码，以你的身份登录 AgenticOS 应用。二维码仅可使用一次，有效期一分钟。",
-      "step1": "在手机上安装并打开 AgenticOS。",
+      "description": "扫描二维码，以你的身份登录 Inerwork 应用。二维码仅可使用一次，有效期一分钟。",
+      "step1": "在手机上安装并打开 Inerwork。",
       "step2": "选择“扫描二维码”，或用手机相机对准这里。",
       "step3": "扫描二维码，并在手机上确认你的账户。",
       "show": "显示二维码",
@@ -13431,7 +13432,7 @@
       "expiresIn": "{seconds, plural, =1 {还可使用 1 秒} other {还可使用 # 秒}}",
       "expired": "该二维码已过期。",
       "failed": "无法生成二维码。请重试。",
-      "qrLabel": "以你的身份登录 AgenticOS 应用的二维码"
+      "qrLabel": "以你的身份登录 Inerwork 应用的二维码"
     },
     "pair": {
       "failed": "此二维码已失效",
@@ -13448,9 +13449,9 @@
       "approve": "批准",
       "reject": "拒绝",
       "runTitle": "{agent} 正在工作",
-      "runBody": "点按即可在 AgenticOS 中查看进度。",
+      "runBody": "点按即可在 Inerwork 中查看进度。",
       "questionTitle": "{agent} 有个问题想问你",
-      "questionBody": "点按即可在 AgenticOS 中回答。",
+      "questionBody": "点按即可在 Inerwork 中回答。",
       "callTitle": "正在与 {agent} 通话",
       "callBody": "点按即可返回通话。",
       "callAsking": "它正在问你一件事：点按即可回答。",
@@ -13463,7 +13464,7 @@
     },
     "setup": {
       "title": "完成此手机的设置",
-      "welcome": "请检查此连接，即使你已在其他地方使用 AgenticOS。可选设置可以稍后完成。",
+      "welcome": "请检查此连接，即使你已在其他地方使用 Inerwork。可选设置可以稍后完成。",
       "hint": "你的账户，以及此手机在此服务器上的设置。",
       "account": "已登录的账户",
       "agent": "你可以使用的 agent",
@@ -13504,14 +13505,14 @@
     "toDock": "固定到 Dock",
     "toTray": "固定到托盘",
     "unpin": "取消固定",
-    "dockHint": "在 Dock 中右键单击 AgenticOS 图标，即可与此 agent 开始新聊天。",
-    "trayHint": "可通过 AgenticOS 托盘菜单与此 agent 开始新聊天。",
+    "dockHint": "在 Dock 中右键单击 Inerwork 图标，即可与此 agent 开始新聊天。",
+    "trayHint": "可通过 Inerwork 托盘菜单与此 agent 开始新聊天。",
     "toHomeScreen": "添加到主屏幕",
     "onHomeScreen": "已在你的主屏幕上。点按即可开始新聊天。",
-    "inLongPress": "你的启动器无法固定它，因此它位于 AgenticOS 图标的长按列表中。",
+    "inLongPress": "你的启动器无法固定它，因此它位于 Inerwork 图标的长按列表中。",
     "failed": "无法将此 agent 添加到主屏幕。",
     "toWidget": "固定到小组件",
-    "inWidget": "已固定。请将“固定的 agent”小组件添加到主屏幕；该 agent 也在 AgenticOS 图标的菜单和“快捷指令”中。"
+    "inWidget": "已固定。请将“固定的 agent”小组件添加到主屏幕；该 agent 也在 Inerwork 图标的菜单和“快捷指令”中。"
   },
   "capabilityChoices": {
     "computer_use": {
@@ -13695,7 +13696,7 @@
         "watch_auto_stopped": "已因 {failures, plural, other {# 次检查未成功}}自动暂停。请查看“活动”，准备好后再恢复。"
       },
       "capabilityRequested": "{requester} 在 {agent} 中申请了 {capability}：{reason}",
-      "suggestionsReady": "AgenticOS 为你准备了 {count, plural, other {# 条新建议}}。",
+      "suggestionsReady": "Inerwork 为你准备了 {count, plural, other {# 条新建议}}。",
       "briefing": "你的监视项有 {count, plural, other {# 条新发现}}。",
       "morning": "早间简报：{parts}。",
       "morningFindings": "监视发现：{count}",
@@ -13753,7 +13754,7 @@
         "sandbox_connection_created": "sandbox 连接已创建。",
         "sandbox_connection_deleted": "sandbox 连接已删除。",
         "admin_user_email_confirmation": "管理员更改了某用户的邮箱地址是否已确认。",
-        "secret_dropbox_revocation_failed": "Dropbox 未撤销 AgenticOS 已停用的一项授权。请在该 Dropbox 账户的“已连接应用”下断开该应用。"
+        "secret_dropbox_revocation_failed": "Dropbox 未撤销 Inerwork 已停用的一项授权。请在该 Dropbox 账户的“已连接应用”下断开该应用。"
       },
       "securityEventOther": "已记录一次特权操作：{action}",
       "backgroundTaskPaused": "{kind} 类后台作业已暂停{scoped, select, yes {（{organization}）} other {}}：{reason}。原因修复后，请在“后台作业”页面恢复。",
@@ -16301,7 +16302,7 @@
     "disconnected": "应用已断开连接",
     "couldNotLoad": "无法加载已连接的应用",
     "emptyTitle": "没有已连接的应用",
-    "emptyWhy": "将 AgenticOS 添加到 Claude Code 或其他 MCP 客户端并登录后，它会显示在这里。",
+    "emptyWhy": "将 Inerwork 添加到 Claude Code 或其他 MCP 客户端并登录后，它会显示在这里。",
     "deploymentAdminTitle": "管理整个安装",
     "deploymentAdminHint": "允许所选组织之外的部署设置和更新。只有部署管理员才能授予 deployment:admin。组织预设不包含此权限。",
     "loadFailed": "无法读取登录请求。"
@@ -16467,7 +16468,7 @@
     "openBuilder": "在 Agent Builder 中打开",
     "suggestions": {
       "title": "自动建议",
-      "description": "选择 AgenticOS 是否为你准备自动建议。请在收件箱中查看建议并恢复已忽略的项目。",
+      "description": "选择 Inerwork 是否为你准备自动建议。请在收件箱中查看建议并恢复已忽略的项目。",
       "forMe": "每晚为我生成建议",
       "orgOff": "你的组织已关闭每晚建议，因此暂时不会生成建议。",
       "turnedOn": "已为你开启每晚建议",
@@ -17713,7 +17714,7 @@
       },
       "model_id": {
         "title": "外部模型 ID",
-        "description": "可选，来自此账户上 inspect_acp_agent 的精确 ID。留空则保留该程序自身的模型。它选择的是运行时模型，而不是 AgenticOS 的模型配置。"
+        "description": "可选，来自此账户上 inspect_acp_agent 的精确 ID。留空则保留该程序自身的模型。它选择的是运行时模型，而不是 Inerwork 的模型配置。"
       },
       "api_provider": {
         "title": "vault 密钥的 provider",
@@ -17721,7 +17722,7 @@
       },
       "platform_tools": {
         "title": "转发平台工具",
-        "description": "允许此原生运行时调用已获准用于本次 AgenticOS run 的工具。平台权限、budget、审批和结果筛查仍然适用。需要发起成员的私有已批准电脑。"
+        "description": "允许此原生运行时调用已获准用于本次 Inerwork run 的工具。平台权限、budget、审批和结果筛查仍然适用。需要发起成员的私有已批准电脑。"
       }
     },
     "run_limits": {
@@ -18341,7 +18342,7 @@
   },
   "mcpConnect": {
     "title": "连接 MCP 客户端",
-    "why": "在 Claude Code、Codex、Cursor 或任何 MCP 客户端中使用 AgenticOS。",
+    "why": "在 Claude Code、Codex、Cursor 或任何 MCP 客户端中使用 Inerwork。",
     "docs": "MCP 服务器能做什么",
     "serverUrl": "服务器 URL",
     "client": "MCP 客户端",
@@ -18351,7 +18352,7 @@
     "keyHint": "适用于无法打开浏览器的客户端。在上方创建密钥，并将其设为客户端环境中的 AGENTICOS_API_KEY。",
     "note": {
       "claude-code": {
-        "browser": "运行此命令，然后在 Claude Code 中输入 /mcp 并选择 agenticos 登录。",
+        "browser": "运行此命令，然后在 Claude Code 中输入 /mcp 并选择 inerwork 登录。",
         "key": "在已设置 AGENTICOS_API_KEY 的 shell 中运行此命令。"
       },
       "codex": {
@@ -18359,7 +18360,7 @@
         "key": "Codex 从其环境中的 AGENTICOS_API_KEY 读取密钥。"
       },
       "claude-desktop": {
-        "browser": "在 Claude（桌面版或 claude.ai）中，依次打开“设置 → 连接器 → 添加自定义连接器”，命名为 AgenticOS 并粘贴服务器 URL。Claude 通过此控制台登录。该 URL 必须能通过 HTTPS 从互联网访问。",
+        "browser": "在 Claude（桌面版或 claude.ai）中，依次打开“设置 → 连接器 → 添加自定义连接器”，命名为 Inerwork 并粘贴服务器 URL。Claude 通过此控制台登录。该 URL 必须能通过 HTTPS 从互联网访问。",
         "key": "Claude 的连接器始终通过浏览器登录，因此这里不使用 API 密钥。请切换到“通过浏览器”。"
       },
       "cursor": {
@@ -21931,7 +21932,7 @@
     "loadFailed": "无法加载你的编码账户",
     "retry": "重试",
     "localHelp": "在 Coding agent 工具中，选择“用我的账户运行私有云任务”即可使用此配置。选择“在这台电脑上”则改用本地 CLI 登录和你批准的文件夹；本地凭据始终留在你的电脑上。",
-    "disconnectHelp": "断开连接会移除 AgenticOS 保存的副本并停止其任务。ChatGPT 授权请在 ChatGPT 设置中向 OpenAI 撤销。计划任务和渠道任务不使用这些账户。",
+    "disconnectHelp": "断开连接会移除 Inerwork 保存的副本并停止其任务。ChatGPT 授权请在 ChatGPT 设置中向 OpenAI 撤销。计划任务和渠道任务不使用这些账户。",
     "personalAccount": "个人账户：{label}",
     "continuedSession": "会话：{name} · 已继续",
     "newSession": "会话：{name} · 新建",
@@ -21974,7 +21975,7 @@
       "devin": "Devin",
       "meta": "Meta AI"
     },
-    "localReturnHelp": "此登录会返回到你电脑上的 localhost，而不是 AgenticOS 网站。网站无法读取该标签页，也无法在该本地端口上显示页面。地址栏中仍包含完成连接所需的结果。",
+    "localReturnHelp": "此登录会返回到你电脑上的 localhost，而不是 Inerwork 网站。网站无法读取该标签页，也无法在该本地端口上显示页面。地址栏中仍包含完成连接所需的结果。",
     "tableProvider": "Provider",
     "tableStatus": "状态",
     "tableActions": "操作",
@@ -22187,7 +22188,7 @@
     "back": "返回开始页",
     "connectTitle": "连接 AI 并准备第一个任务",
     "connectHint": "选择共享的聊天模型，或添加可用的 provider。个人订阅并不自动包含 API 用量，价格由 provider 决定。",
-    "localPrivacy": "在这台电脑上运行 AgenticOS 可让组织数据保留在本地。远程 AI 模型仍会收到你发送的材料。本地模型需要另外运行兼容的模型服务器。",
+    "localPrivacy": "在这台电脑上运行 Inerwork 可让组织数据保留在本地。远程 AI 模型仍会收到你发送的材料。本地模型需要另外运行兼容的模型服务器。",
     "prepare": "准备文本助手",
     "preparing": "正在准备…",
     "prepareHint": "创建一个共享文本助手，每月 agent 上限为 $5，且在组织 budget 范围内。准备时无需调用模型，也不需要 sandbox、电脑权限或外部账户。你的第一个任务会验证其响应。",
@@ -22270,7 +22271,7 @@
       "announcementTitle": "向团队打个招呼？",
       "announcementGuide": "此项为可选。一条简短的欢迎语或一个有用的链接会显示在应用上方。保存前可以在下方查看效果。",
       "welcomeMessage": "团队公告",
-      "announcementPlaceholder": "欢迎！与 AgenticOS 开始一段对话，或向团队寻求帮助。",
+      "announcementPlaceholder": "欢迎！与 Inerwork 开始一段对话，或向团队寻求帮助。",
       "livePreview": "实时预览",
       "announcementEmpty": "不会显示任何公告。",
       "info": "信息",
@@ -22307,7 +22308,7 @@
         "task": "第一个任务",
         "subscriptions": "你的订阅"
       },
-      "guideName": "AgenticOS",
+      "guideName": "Inerwork",
       "advancedAccess": "邮箱域名、初始角色和账户限制 ↗",
       "announcementTone": "公告类型",
       "advancedSafetyHint": "选择何时需要审批，以及公开链接如何使用实时数据。",
@@ -22326,7 +22327,7 @@
       "personalHint": "这些账户属于个人，始终归你所有。它们不会替代组织的共享模型。"
     },
     "experience": {
-      "configureAgent": "配置 AgenticOS",
+      "configureAgent": "配置 Inerwork",
       "designs": "引导设计",
       "variants": {
         "conversation": "对话",
@@ -22340,22 +22341,22 @@
         "launchpad": "带上你的模型，连接你的世界，做出真正的东西。"
       },
       "agenticosAside": "与你一起完成工作，并构建团队所需的 agent 和工作流。",
-      "agenticosName": "AgenticOS",
+      "agenticosName": "Inerwork",
       "modelsTitle": "选择驱动工作的能力来源",
       "modelsGuide": "已有模型或 API 密钥？可以在这里使用。你也可以选择 workspace 中已有的模型。",
       "modelsScope": "你的选择会用于你自己的新聊天。个人订阅始终归你所有；共享的 agent 默认值在 Builder 中配置。",
       "toolsTitle": "为 agent 提供有用的连接",
       "toolsGuide": "连接你日常使用的服务，或带上自己的 MCP 服务器。每个 agent 可使用哪些账户和工具，由你决定。",
       "toolsHint": "使用与应用相同的连接目录：登录某个服务，或添加自定义服务器。这里的所有内容均为可选。",
-      "toolsScope": "连接账户并不会让每个 agent 都能访问它。请在 Builder 中绑定其工具，或让 AgenticOS 帮忙。",
+      "toolsScope": "连接账户并不会让每个 agent 都能访问它。请在 Builder 中绑定其工具，或让 Inerwork 帮忙。",
       "launchTitle": "认识你的第一批队友",
-      "launchGuide": "AgenticOS 帮你完成工作，并按团队的工作方式构建 agent 和工作流。",
+      "launchGuide": "Inerwork 帮你完成工作，并按团队的工作方式构建 agent 和工作流。",
       "dailyPartner": "你的日常 agent",
       "builderPartner": "你的 agent 构建助手",
       "agenticosBody": "调研、写作，处理文档和代码。从一个真实任务开始，再添加它所需的工具和知识。",
       "architectBody": "描述一个想要改进的流程。Architect 会帮你设计 agent 或工作流，包括指令、工具和连接。",
-      "openAgent": "从 AgenticOS 开始",
-      "setupAgent": "设置 AgenticOS",
+      "openAgent": "从 Inerwork 开始",
+      "setupAgent": "设置 Inerwork",
       "openArchitect": "用 Architect 构建",
       "agentUnavailable": "你的 workspace 尚未提供此 agent。请联系管理员进行设置。",
       "architectUnavailable": "Architect 已停用、需要模型，或你的账户无权使用。管理员可在 workspace 设置中配置。",
@@ -22458,15 +22459,15 @@
         "hours": "工作时间"
       },
       "chat": {
-        "agent": "AgenticOS",
+        "agent": "Inerwork",
         "company": "接下来说说你的公司：它叫什么名字？",
         "language": "首先：我们使用哪种语言？",
         "role": "最后一个问题：你在这里主要做什么？",
         "ai": "接下来是重点：你的 agent 应如何接入模型？",
         "tools": "你的 agent 需要接入 GitHub、Linear 或 Notion 等工具吗？此项为可选。",
-        "task": "完成了，谢谢。AgenticOS 正在聊天中等你。",
+        "task": "完成了，谢谢。Inerwork 正在聊天中等你。",
         "skipped": "暂时跳过",
-        "typing": "AgenticOS 正在输入",
+        "typing": "Inerwork 正在输入",
         "access": "谢谢。谁可以在这里创建账户？",
         "mfa": "是否要求所有人登录时增加第二步验证，比如使用验证器应用？",
         "landing": "新成员加入时应从哪里开始？",
@@ -22481,7 +22482,7 @@
       },
       "composer": {
         "choose": "请在上方选择一个答案",
-        "waiting": "AgenticOS 正在输入…"
+        "waiting": "Inerwork 正在输入…"
       },
       "usage": {
         "hint": "选择“仅自己”会跳过公司名称、注册规则和邀请。之后可以再添加公司。",
@@ -22555,8 +22556,8 @@
         "later": "谁可以加入、两步验证、budget 和品牌设置，都在仪表盘的“完成设置”清单中。",
         "laterTeam": "两步验证和 budget 在仪表盘的“完成设置”清单中。",
         "invitationOnly": "在你于那里更改之前，新账户只能通过邀请加入。",
-        "preparing": "正在准备 AgenticOS…",
-        "noModel": "还缺一样东西：尚未连接 AI 模型，AgenticOS 无法回答。聊天中会说明如何连接：你自己的订阅、provider 密钥或本地模型。",
+        "preparing": "正在准备 Inerwork…",
+        "noModel": "还缺一样东西：尚未连接 AI 模型，Inerwork 无法回答。聊天中会说明如何连接：你自己的订阅、provider 密钥或本地模型。",
         "ownModel": "你的 {model} 订阅用于回答你自己的聊天。队友的 agent 需要共享模型；请在仪表盘的“完成设置”中添加。",
         "failed": "出错了：{reason}",
         "openChat": "前往聊天"
@@ -32184,7 +32185,7 @@
       "title": "连接你的 Copilot 账户",
       "destination": "使用你的账户，通过 GitHub.com Copilot 使用 {model}。",
       "privacy": "只有你已登录的网页聊天可以使用此连接。请在个人模型连接中移除它；OAuth 授权需另行在 GitHub 设置中撤销。",
-      "approveOwnCode": "仅批准此 AgenticOS 窗口中显示的代码。",
+      "approveOwnCode": "仅批准此 Inerwork 窗口中显示的代码。",
       "code": "GitHub 设备代码",
       "openGitHub": "打开 GitHub 设备授权",
       "pending": "尚未批准。请等待 {seconds} 秒后再检查。",
@@ -32229,7 +32230,7 @@
       "hideModels": "隐藏模型",
       "hideFirstTask": "隐藏首个任务",
       "defaultModel": "默认聊天模型",
-      "defaultModelHint": "当 AgenticOS 起始 agent 没有已发布的模型时使用。",
+      "defaultModelHint": "当 Inerwork 起始 agent 没有已发布的模型时使用。",
       "useAgentModel": "使用起始 agent 的模型",
       "startAgent": "使用以下 agent 打开聊天",
       "startAgentHint": "成员如果有权访问此 agent，就会打开它。",
@@ -32363,7 +32364,7 @@
     "organization": "组织模型 / API 密钥",
     "custom": "高级 / 自定义端点",
     "gateway": "订阅网关（自定义端点）",
-    "subscriptionHint": "此账户的模型在你自己的聊天中使用 AgenticOS 的指令和工具。",
+    "subscriptionHint": "此账户的模型在你自己的聊天中使用 Inerwork 的指令和工具。",
     "unavailable": "此部署未启用订阅登录。请联系部署管理员启用。",
     "loading": "正在加载你的账户…",
     "connected": "已连接",
@@ -32393,7 +32394,7 @@
   "agentDelegation": {
     "coding_agent": {
       "name": "Claude Code & Codex",
-      "description": "在 workspace 中将编码任务委派给 Claude Code 或 Codex。AgenticOS 主 agent 继续负责对话。"
+      "description": "在 workspace 中将编码任务委派给 Claude Code 或 Codex。Inerwork 主 agent 继续负责对话。"
     },
     "external_acp": {
       "name": "其他已安装的 agent",
@@ -32467,7 +32468,7 @@
     "importCompleteHint": "你的私有草稿已可供审阅。没有发布或运行任何内容。",
     "importTitle": "导入 agent",
     "mappingHint": "选择要创建、复用或排除的内容。现有资源绝不会被覆盖。",
-    "importDescription": "上传 AgenticOS ZIP 包、YAML 或 JSON 配置，或在下方粘贴配置。",
+    "importDescription": "上传 Inerwork ZIP 包、YAML 或 JSON 配置，或在下方粘贴配置。",
     "fileTooLarge": "配置文件不得超过 4 MiB。",
     "readError": "无法读取该文件。请重新选择。",
     "importCounts": "已创建：{created} · 已复用：{reused} · 已跳过：{skipped}",

@@ -1,5 +1,5 @@
 ---
-source_sha: "f16b6643ffb9"
+source_sha: "922257976257"
 ---
 
 # Bezpieczeństwo { #security }
@@ -11,7 +11,7 @@ mechanizm w tym kodzie, który ją realizuje, i test, który trzyma ją w mocy.
 
 Opisuje to, co **jest**, a nie to, co byłoby miłe. Wiersz bez mechanizmu mówi to
 wprost i linkuje issue, które by go zbudowało. Jak zgłosić podatność i jaka jest
-produkcyjna lista kontrolna hardeningu — zobacz [`SECURITY.md`](https://github.com/vstorm-co/agenticos/blob/main/SECURITY.md)
+produkcyjna lista kontrolna hardeningu — zobacz [`SECURITY.md`](https://github.com/Forks-inc/agenticos/blob/main/SECURITY.md)
 w korzeniu repozytorium; ta strona to cała reszta, w jednej kopii.
 
 Dwie sąsiednie strony odpowiadają na pytania, które przegląd zadaje zaraz potem,
@@ -53,13 +53,13 @@ Numer telefonu może być przechowywany tylko dla klienta linii publicznej; peł
 ## Co opuszcza wdrożenie { #what-leaves-the-deployment }
 
 Poza [diagnostyką wdrożenia](configuration.md#diagnostics), która jest domyślnie
-włączona, każde wywołanie na zewnątrz jest tym, które wdrożenie skonfigurowało,
+wyłączona, każde wywołanie na zewnątrz jest tym, które wdrożenie skonfigurowało,
 i każde jest granicą, o którą przegląd u klienta zapyta.
 
 | Do | Co | Kiedy |
 |---|---|---|
 | Skonfigurowany provider modelu | Prompt, wyjście modelu, argumenty i wyniki narzędzi | Każdy run — chyba że model działa na własnej infrastrukturze operatora, wtedy nic nie wychodzi |
-| Skonfigurowany kanał (Slack, Teams, Telegram, Mattermost, Discord, WhatsApp, Feishu / Lark, Zalo) | Wygenerowane odpowiedzi agenta — tekst, obrazy i załączniki; odpowiedzi WhatsAppa idą do `graph.facebook.com`, odpowiedzi bota Feishu lub Lark do `open.feishu.cn` albo `open.larksuite.com`, zależnie od jego wersji, odpowiedzi bota Zalo do `bot-api.zaloplatforms.com`, a AgenticOS zapisuje o nadawcy tylko business-scoped ID, nazwę profilu i zamaskowany numer, nigdy ID wiadomości ani numeru telefonu w logu | Zawsze, gdy agent jest wystawiony przez ten kanał; każde `send_message` publikuje u providera (`app/services/channels/`) |
+| Skonfigurowany kanał (Slack, Teams, Telegram, Mattermost, Discord, WhatsApp, Feishu / Lark, Zalo) | Wygenerowane odpowiedzi agenta — tekst, obrazy i załączniki; odpowiedzi WhatsAppa idą do `graph.facebook.com`, odpowiedzi bota Feishu lub Lark do `open.feishu.cn` albo `open.larksuite.com`, zależnie od jego wersji, odpowiedzi bota Zalo do `bot-api.zaloplatforms.com`, a Inerwork zapisuje o nadawcy tylko business-scoped ID, nazwę profilu i zamaskowany numer, nigdy ID wiadomości ani numeru telefonu w logu | Zawsze, gdy agent jest wystawiony przez ten kanał; każde `send_message` publikuje u providera (`app/services/channels/`) |
 | Logfire | Trace'y, które niosą prompty i wyjścia, chyba że agent mówi inaczej | Dwie niezależne ścieżki. Token observability per agent trace'uje tego agenta, a jego tryb `content` decyduje, ile niesie span - `none` sprowadza go do czasu, tokenów, kosztu i nazw narzędzi (#1413). `LOGFIRE_TOKEN` na poziomie wdrożenia instrumentuje **każdy** run, tak samo w API jak w workerze (`app/core/logfire_setup.py`), więc przy nim ustawionym wychodzi treść każdego agenta, który nie poprosił o `none`; agent, który poprosił, jest przypięty do instrumentacji bez treści również na tym tracerze (`suppress_content`), więc tryb trzyma na obu ścieżkach, a specjalista tego agenta go dziedziczy - napisany inline albo wymyślony w trakcie runu. Jedna luka, której nie obejmuje: nieudane podpięcie, które jest logowane i zostawione. Żadna ze ścieżek nie jest domyślnie włączona. Stanu pośredniego z filtrem świadomie nie ma - częściowo wyczyszczony eksport to gwarancja, której nikt nie zaudytuje ([#1616](https://github.com/vstorm-co/agenticos/issues/1616)) |
 | Serwery MCP | Wywołania narzędzi i ich argumenty | Tylko dla narzędzi, do których agent jest podpięty |
 | Dostawca web search (Tavily, DuckDuckGo) | Zapytanie wyszukiwania | Tylko gdy przyznana jest capability wyszukiwania |
@@ -67,7 +67,7 @@ i każde jest granicą, o którą przegląd u klienta zapyta.
 | Serwer kafelków map wskazany przez `VISUAL_MAP_TILES` | Z tego deploymentu, nigdy ze strony: współrzędne każdego kafelka pokazywanego na mapie, którego nie ma jeszcze w pamięci podręcznej | Tylko gdy ustawienie jest włączone i ktoś otwiera mapę. Strona wysyła deploymentowi trzy liczby, każdą sprawdzoną względem przybliżenia; adres i klucz serwera zostają na serwerze ([Aplikacje](artifacts.md#how-the-page-is-isolated)) |
 | Provider głosu realtime (OpenAI, Azure OpenAI, Google, xAI) | W trakcie [rozmowy głosowej](voice.md): dźwięk rozmówcy, instrukcje agenta, definicje i wyniki narzędzi oraz wcześniejsze tury rozmowy jako tekst, gdy rozmowa się zaczyna albo łączy ponownie | Tylko dla agenta, którego sekcja Głos nazywa tego providera, i tylko póki rozmowa jest otwarta. Dźwięk nie jest tu przechowywany; to, co zatrzymuje provider, reguluje twoja umowa z nim |
 | Provider speech-to-text | Nagranie: notatka głosowa z kanału, dyktowanie w `/chat` albo nagranie odwiedzającego na hostowanej stronie lub w widgecie ustawionych na `server` | Zawsze, gdy któreś jest transkrybowane. Dyktowanie odwiedzającego jest anonimowe i poza każdym budżetem modelu, więc ogranicza je rate limit linku razy najdłuższe dyktowanie. Domyślnie dyktowanie to surowy PCM, którego próbki są liczone, a nagranie ponad limit odrzucane przed wysłaniem, więc to ograniczenie jest dokładne; wdrożenie, które [przyjmuje skompresowany dźwięk](deployment.md#what-a-dictation-may-be-uploaded-as), odczytuje zamiast tego długość z nagłówka pliku, który ręcznie zbudowany plik może zaniżyć - [kanały](channels.md#dictation-on-a-widget-or-a-hosted-page) rozpisują najgorszy przypadek w obu wariantach. Przy `browser` przeglądarka odwiedzającego wysyła zamiast tego dźwięk do własnego dostawcy i nic nie przechodzi tędy |
-| Kolektor diagnostyki | Wersja, stan bazy i workera, zgrubne liczniki użycia, liczby nieudanych runów, zadań i ingestii według zamkniętej kategorii oraz pseudonimowy sygnał aktywności; nigdy prompty, rozmowy, nazwy plików, nazwy kont, adresy e-mail, klucze providerów ani komunikaty wyjątków | Co godzinę z workera oraz, z każdej przeglądarki lub aplikacji, gdy ktoś jest aktywny; wyłączana przez `DIAGNOSTICS_ENABLED=false` albo kierowana do kolektora, który prowadzisz, przez `DIAGNOSTICS_COLLECTOR_URL` ([konfiguracja](configuration.md#diagnostics)) |
+| Kolektor diagnostyki | Wersja, stan bazy i workera, zgrubne liczniki użycia, liczby nieudanych runów, zadań i ingestii według zamkniętej kategorii oraz pseudonimowy sygnał aktywności; nigdy prompty, rozmowy, nazwy plików, nazwy kont, adresy e-mail, klucze providerów ani komunikaty wyjątków | Co godzinę z workera oraz, z każdej przeglądarki lub aplikacji, gdy ktoś jest aktywny; dopiero po włączeniu, do kolektora, który prowadzisz ([konfiguracja](configuration.md#diagnostics)) |
 
 ## Co jest gdzie szyfrowane { #what-is-encrypted-where }
 
@@ -669,7 +669,7 @@ nie sugestią.
 - Każda kontrola w macierzy nazywa mechanizm i test, i tym samym tchem nazywa
   swoje luki — dowód nienaruszalności linkuje issue, które by go zbudowało.
 - Podatności zgłaszaj i listę kontrolną hardeningu uruchamiaj z
-  [`SECURITY.md`](https://github.com/vstorm-co/agenticos/blob/main/SECURITY.md);
+  [`SECURITY.md`](https://github.com/Forks-inc/agenticos/blob/main/SECURITY.md);
   obok tej strony czytaj [Ochronę danych](data-protection.md) i
   [Licencje](licenses.md).
 
@@ -683,8 +683,8 @@ Zweryfikuj digest, który chcesz wdrożyć, wystawcę GitHub i dokładną tożsa
 IMAGE_DIGEST=sha256:...
 cosign verify \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity https://github.com/vstorm-co/agenticos/.github/workflows/images.yml@refs/heads/main \
-  "ghcr.io/vstorm-co/agenticos-backend@$IMAGE_DIGEST"
+  --certificate-identity https://github.com/Forks-inc/agenticos/.github/workflows/images.yml@refs/heads/main \
+  "ghcr.io/forks-inc/agenticos-backend@$IMAGE_DIGEST"
 ```
 
 Compose i skrypt wdrożenia nie wymuszają automatycznie weryfikacji podpisu. Błąd weryfikacji musi zatrzymać wdrożenie sterowane przez operatora. Dotychczasowe SBOM-y wydania pozostają osobnymi inwentarzami.

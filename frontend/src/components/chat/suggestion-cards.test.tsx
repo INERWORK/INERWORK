@@ -173,11 +173,11 @@ describe("SuggestionCards", () => {
     });
   });
 
-  it("asks AgenticOS to build an agent for the request", async () => {
+  it("asks Inerwork to build an agent for the request", async () => {
     state.suggestions = [suggestion("agent", { request: "Answer refund emails" })];
     render(<SuggestionCards agentId="a-1" />);
 
-    await userEvent.click(screen.getByRole("button", { name: "Build it with AgenticOS" }));
+    await userEvent.click(screen.getByRole("button", { name: "Build it with Inerwork" }));
 
     expect(useAgenticOSAskStore.getState().request?.text).toContain("Answer refund emails");
   });

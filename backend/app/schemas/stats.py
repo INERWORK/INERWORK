@@ -337,7 +337,7 @@ class UsageStats(BaseSchema):
         description=(
             "`scope=org` only: agents that are in use whether or not `by_agent` holds a run "
             "of theirs. Somebody's active watch runs on them, or the platform records its own "
-            "work under them, as it does under AgenticOS"
+            "work under them, as it does under Inerwork"
         ),
     )
     by_status: list[StatusCount] | None = None

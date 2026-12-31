@@ -1,5 +1,5 @@
 ---
-source_sha: "f8709f8b3cd5"
+source_sha: "fe9a8b918524"
 ---
 
 # Licencias y avisos de terceros { #licences-and-third-party-notices }
@@ -15,7 +15,7 @@ source_sha: "f8709f8b3cd5"
     revisaron y se zanjaron — el componente AGPL, que tiene una sección propia, y
     la imagen de Redis, que se sustituyó.
 
-AgenticOS en sí es Apache-2.0 (`LICENSE`, `NOTICE`). Lo que un despliegue ejecuta
+Inerwork en sí es Apache-2.0 (`LICENSE`, `NOTICE`). Lo que un despliegue ejecuta
 de verdad es ese código más unos quinientos paquetes de terceros, dos imágenes
 basadas en Debian, un puñado de tipografías e iconos, y los servicios y modelos
 que ese despliegue conecte. Esta página es la revisión de todo eso: qué entra en
@@ -51,7 +51,7 @@ propias licencias.
 
 Lo llevan dos archivos, y un script los mantiene honestos.
 
-**[`THIRD_PARTY_NOTICES.md`](https://github.com/vstorm-co/agenticos/blob/main/THIRD_PARTY_NOTICES.md)**
+**[`THIRD_PARTY_NOTICES.md`](https://github.com/Forks-inc/agenticos/blob/main/THIRD_PARTY_NOTICES.md)**
 se genera y se versiona. Para cada distribución de cualquiera de las dos imágenes
 registra el nombre, la versión, la expresión de licencia SPDX, la URL del código
 fuente y la evidencia de la que se leyó la licencia: una cabecera
@@ -176,7 +176,7 @@ descartarlo en favor de LiteParse (Apache-2.0, ya una dependencia), ponerlo detr
 de una opción que haya que activar, y mantenerlo declarando los términos. **Se
 mantiene, y los términos se declaran aquí.** Qué significa eso en la práctica:
 
-- **Ejecutar una release sin modificar.** No se debe nada. AgenticOS es público y
+- **Ejecutar una release sin modificar.** No se debe nada. Inerwork es público y
   Apache-2.0, así que el código fuente al que apuntaría una oferta del artículo 13
   ya está publicado.
 - **Modificar la plataforma y servirla por red** — el caso al que invita un

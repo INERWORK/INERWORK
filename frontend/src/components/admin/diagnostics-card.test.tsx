@@ -12,7 +12,7 @@ vi.mock("next-intl", () => ({
 afterEach(() => vi.clearAllMocks());
 const status = {
   enabled: true,
-  collector: "https://analytics-agenticos.testapp.ovh",
+  collector: "https://collector.acme.example",
   instance_id: null,
   last_attempt: null,
   last_success: null,

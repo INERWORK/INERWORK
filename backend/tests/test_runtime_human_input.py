@@ -821,7 +821,7 @@ async def test_runtime_choices_and_short_text_are_recorded_as_answered(
     assert stored is not None and [entry.asked_by for entry in stored[-2:]] == ["Muse", "Muse"]
 
 
-@pytest.mark.parametrize(("app_name", "shown_as"), [(None, "AgenticOS"), ("Acme AI", "Acme AI")])
+@pytest.mark.parametrize(("app_name", "shown_as"), [(None, "Inerwork"), ("Acme AI", "Acme AI")])
 async def test_the_platform_asks_under_the_deployments_own_name(
     app_name: str | None, shown_as: str
 ) -> None:
@@ -839,7 +839,7 @@ async def test_the_platform_asks_under_the_deployments_own_name(
     session = _session()
     shown = _next_frame(session)
     request = RuntimeQuestionRequest(
-        runtime_name="AgenticOS", questions=[RuntimeQuestion(id="q", question="Q")]
+        runtime_name="Inerwork", questions=[RuntimeQuestion(id="q", question="Q")]
     )
     row = MagicMock(app_name=app_name) if app_name is not None else None
     with (

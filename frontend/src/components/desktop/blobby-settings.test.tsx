@@ -39,7 +39,7 @@ describe("BlobbySettingsPanel", () => {
     expect(screen.getByRole("radio", { name: "Pebble" })).toBeChecked();
     expect(screen.getByRole("switch", { name: "Strolls" })).toBeChecked();
 
-    await userEvent.click(screen.getByRole("switch", { name: "Show blobby" }));
+    await userEvent.click(screen.getByRole("switch", { name: "Show Iner" }));
 
     expect(env.mutate).toHaveBeenCalledWith({ ...blobby, enabled: false });
   });

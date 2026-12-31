@@ -1,5 +1,5 @@
 ---
-source_sha: "a9fd1720f330"
+source_sha: "829c80d92786"
 title: "Asystent tworzenia"
 description: "Asystent tworzenia czyta, co ludzie ocenili negatywnie i jak kończyły się runy, i sugeruje zmiany w instrukcjach agenta, jego narzędziach, konfiguracji, skillach i plikach kontekstowych. O każdej decyduje człowiek."
 ---
@@ -352,7 +352,7 @@ zmianie skilla tak samo jak przy pliku.
 
 ## Opisanie nowego agenta { #describing-a-new-agent }
 
-Przycisk **Utwórz z AgenticOS** w stopce dialogu otwiera nowy czat z AgenticOS z prośbą o zbudowanie agenta wpisaną w pole wiadomości, niczego nie wysyłając. Opisz potrzeby w tej rozmowie; AgenticOS pyta przed utworzeniem zwykłej wersji roboczej. **Zrób z tego agenta** i **Zrób z tego skill** pod turą czatu oraz karty agentów w sugestiach i propozycjach konfiguracji otwierają taki sam czat z wpisaną prośbą.
+Przycisk **Utwórz z Inerwork** w stopce dialogu otwiera nowy czat z Inerwork z prośbą o zbudowanie agenta wpisaną w pole wiadomości, niczego nie wysyłając. Opisz potrzeby w tej rozmowie; Inerwork pyta przed utworzeniem zwykłej wersji roboczej. **Zrób z tego agenta** i **Zrób z tego skill** pod turą czatu oraz karty agentów w sugestiach i propozycjach konfiguracji otwierają taki sam czat z wpisaną prośbą.
 
 ## Koszt i budżet { #cost-and-budget }
 

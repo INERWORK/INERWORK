@@ -3529,7 +3529,7 @@ class TestConversationAgentFaces:
     async def test_harnesses_come_from_history_without_replacing_the_platform_agent(self) -> None:
         conv = MockConversation()
         agent = SimpleNamespace(
-            id=uuid4(), slug="assistant", name="AgenticOS", has_avatar=False, avatar_color=None
+            id=uuid4(), slug="assistant", name="Inerwork", has_avatar=False, avatar_color=None
         )
         with patch("app.services.conversation.conversation_repo") as repo:
             repo.agents_in_conversations = AsyncMock(return_value={conv.id: [agent]})
@@ -3537,7 +3537,7 @@ class TestConversationAgentFaces:
                 return_value={conv.id: ["claude_code", "codex"]}
             )
             await ConversationService(AsyncMock()).attach_agents([conv])
-        assert conv.agents[0].name == "AgenticOS"
+        assert conv.agents[0].name == "Inerwork"
         assert conv.coding_agents == ["claude_code", "codex"]
 
 

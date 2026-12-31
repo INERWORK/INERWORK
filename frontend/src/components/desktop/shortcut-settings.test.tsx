@@ -42,7 +42,7 @@ describe("ShortcutSettings", () => {
       shortcuts: [{ action: "open_console", accelerator: "CmdOrCtrl+Shift+O", problem: null }],
     } satisfies DesktopState;
     render(<ShortcutSettings />);
-    expect(field("Open AgenticOS")).toHaveValue("⌘⇧O");
+    expect(field("Open Inerwork")).toHaveValue("⌘⇧O");
   });
 
   it("holds a recorded combination in the save bar, shown only while it is unsaved", async () => {

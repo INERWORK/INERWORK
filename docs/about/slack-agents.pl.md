@@ -1,19 +1,19 @@
 ---
-title: "AgenticOS vs agenci w Slacku"
-seo_title: "AgenticOS vs Claude Tag i Slackbot: agenci w Slacku"
-description: "Porównaj Claude Tag i Slackbot z AgenticOS: agent jednego dostawcy w jednym narzędziu albo agenci firmy w Slacku, Teams, e-mailu i telefonie z dowolnym modelem."
-source_sha: "8e7bcb5cfd45"
+title: "Inerwork vs agenci w Slacku"
+seo_title: "Inerwork vs Claude Tag i Slackbot: agenci w Slacku"
+description: "Porównaj Claude Tag i Slackbot z Inerwork: agent jednego dostawcy w jednym narzędziu albo agenci firmy w Slacku, Teams, e-mailu i telefonie z dowolnym modelem."
+source_sha: "1ad112430557"
 ---
 
-# AgenticOS vs agenci w Slacku { #agenticos-vs-agents-in-slack }
+# Inerwork vs agenci w Slacku { #inerwork-vs-agents-in-slack }
 
-W 2026 „AI teammate w kanale” pojawił się wewnątrz narzędzi, których ludzie już używają. Claude Tag wprowadza Claude od Anthropic do kanałów Slacka jako wspólnego członka zespołu, z limitami wydatków per organizacja i per kanał. Slackbot od Salesforce stał się osobistym agentem, który kieruje pracę do Agentforce i agentów firm trzecich. Oba instalują się jednym kliknięciem. AgenticOS też wprowadza własnych agentów firmy do Slacka, a jednocześnie do Microsoft Teams, e-maila, SMS i telefonu, z dowolnym modelem i na Twoich serwerach.
+W 2026 „AI teammate w kanale” pojawił się wewnątrz narzędzi, których ludzie już używają. Claude Tag wprowadza Claude od Anthropic do kanałów Slacka jako wspólnego członka zespołu, z limitami wydatków per organizacja i per kanał. Slackbot od Salesforce stał się osobistym agentem, który kieruje pracę do Agentforce i agentów firm trzecich. Oba instalują się jednym kliknięciem. Inerwork też wprowadza własnych agentów firmy do Slacka, a jednocześnie do Microsoft Teams, e-maila, SMS i telefonu, z dowolnym modelem i na Twoich serwerach.
 
-Utrzymuje zespół AgenticOS. Źródła sprawdzono 26 listopada 2026. Wersja bazowa AgenticOS: v1.95.0. Zakres: ogłoszenie Claude Tag przez Anthropic z 23 czerwca 2026 i ogłoszenie Slackbota przez Salesforce z 13 stycznia 2026, a nie przetestowane workspace'y.
+Utrzymuje zespół Inerwork. Źródła sprawdzono 26 listopada 2026. Wersja bazowa Inerwork: v1.95.0. Zakres: ogłoszenie Claude Tag przez Anthropic z 23 czerwca 2026 i ogłoszenie Slackbota przez Salesforce z 13 stycznia 2026, a nie przetestowane workspace'y.
 
 ## W skrócie { #at-a-glance }
 
-| Obszar | Claude Tag | Slackbot | AgenticOS |
+| Obszar | Claude Tag | Slackbot | Inerwork |
 | --- | --- | --- | --- |
 | Czym jest | Claude jako wspólny członek zespołu w kanałach Slacka | Osobisty agent w Slacku i wejście do Agentforce i innych agentów | Agenci firmy z właścicielami, wersjami i budżetami, w wielu kanałach |
 | Gdzie działa | Slack; inne platformy zapowiedziane | Slack | Slack, Microsoft Teams, Telegram, Mattermost, Discord, Matrix, SMS, e-mail, iMessage, połączenia telefoniczne, czat webowy, widget, hostowana strona, HTTP API |
@@ -24,19 +24,19 @@ Utrzymuje zespół AgenticOS. Źródła sprawdzono 26 listopada 2026. Wersja baz
 | Audyt | W narzędziach administracyjnych Claude | W Slacku i Salesforce | Jeden log audytowy wykrywający manipulacje dla wszystkich kanałów |
 | Cennik | W planach Claude Team i Enterprise | Slack Business+ i Enterprise+ | Bez opłaty licencyjnej i za stanowisko; użycie modeli po stawkach providera |
 
-## Gdzie AgenticOS idzie dalej { #where-agenticos-goes-further }
+## Gdzie Inerwork idzie dalej { #where-inerwork-goes-further }
 
 ### Jeden agent w każdym narzędziu, a nie jedno narzędzie na agenta { #one-agent-in-every-tool-not-one-tool-per-agent }
 
-Agent każdego dostawcy żyje w jednym produkcie. Firma na Slacku i Teams, z klientami na e-mailu i telefonie, kończy z kilkoma asystentami, którzy wiedzą różne rzeczy. Opublikowany agent AgenticOS odpowiada w [Slacku](../channels.md#slack), [Microsoft Teams](../channels.md#microsoft-teams), przez [e-mail](../channels.md#email), [SMS](../channels.md#sms) i [połączenia telefoniczne](../voice.md#telephone-calls), z jednym zestawem instrukcji, jedną bazą wiedzy, jednym budżetem i jednym logiem audytowym.
+Agent każdego dostawcy żyje w jednym produkcie. Firma na Slacku i Teams, z klientami na e-mailu i telefonie, kończy z kilkoma asystentami, którzy wiedzą różne rzeczy. Opublikowany agent Inerwork odpowiada w [Slacku](../channels.md#slack), [Microsoft Teams](../channels.md#microsoft-teams), przez [e-mail](../channels.md#email), [SMS](../channels.md#sms) i [połączenia telefoniczne](../voice.md#telephone-calls), z jednym zestawem instrukcji, jedną bazą wiedzy, jednym budżetem i jednym logiem audytowym.
 
 ### Dowolny model, per agent { #any-model-per-agent }
 
-Claude Tag działa na Claude. AgenticOS może uruchomić Claude w jednym agencie, a innego providera w kolejnym, i zmienić [profil modelu](../models.md#a-model-profile) bez ponownej publikacji agentów, które go używają.
+Claude Tag działa na Claude. Inerwork może uruchomić Claude w jednym agencie, a innego providera w kolejnym, i zmienić [profil modelu](../models.md#a-model-profile) bez ponownej publikacji agentów, które go używają.
 
 ### Budżet per agent { #a-budget-per-agent }
 
-Claude Tag limituje wydatki per organizacja i per kanał. AgenticOS limituje każdego agenta, sprawdza limit [przed każdym wywołaniem modelu](../governance.md#enforcement-is-before-the-request) i liczy [pracę delegowaną](../governance.md#delegation-spends-the-parents-budget) agentowi, który ją zlecił.
+Claude Tag limituje wydatki per organizacja i per kanał. Inerwork limituje każdego agenta, sprawdza limit [przed każdym wywołaniem modelu](../governance.md#enforcement-is-before-the-request) i liczy [pracę delegowaną](../governance.md#delegation-spends-the-parents-budget) agentowi, który ją zlecił.
 
 ### Zatwierdzenia tam, gdzie padło żądanie { #approvals-where-the-request-happens }
 
@@ -54,11 +54,11 @@ Rozmowy z Twoich kanałów zostają na Twojej infrastrukturze. Zobacz [co domyś
 
 ## Najczęściej zadawane pytania { #frequently-asked-questions }
 
-### Czy AgenticOS może używać Claude w Slacku jak Claude Tag? { #can-agenticos-use-claude-in-slack-like-claude-tag }
+### Czy Inerwork może używać Claude w Slacku jak Claude Tag? { #can-inerwork-use-claude-in-slack-like-claude-tag }
 
-Tak. Agent AgenticOS może działać na Claude i odpowiadać w Slacku, a inny agent w Microsoft Teams na innym modelu. Oba piszą do tego samego logu audytowego i wydają z własnych budżetów.
+Tak. Agent Inerwork może działać na Claude i odpowiadać w Slacku, a inny agent w Microsoft Teams na innym modelu. Oba piszą do tego samego logu audytowego i wydają z własnych budżetów.
 
-### Czy AgenticOS działa też w Microsoft Teams? { #does-agenticos-work-in-microsoft-teams-too }
+### Czy Inerwork działa też w Microsoft Teams? { #does-inerwork-work-in-microsoft-teams-too }
 
 Tak. Ten sam opublikowany agent odpowiada jednocześnie w Teams, Slacku i pozostałych kanałach.
 
@@ -68,7 +68,7 @@ W chwili premiery w czerwcu 2026 Claude Tag działał w Slacku, a inne platformy
 
 ## Powiązane porównania { #related-comparisons }
 
-[AgenticOS vs Claude](claude-apps.md) · [AgenticOS vs Viktor](viktor.md) · [AgenticOS vs Copilot Studio](copilot-studio.md) · [Wszystkie porównania](comparison.md)
+[Inerwork vs Claude](claude-apps.md) · [Inerwork vs Viktor](viktor.md) · [Inerwork vs Copilot Studio](copilot-studio.md) · [Wszystkie porównania](comparison.md)
 
 ## Źródła { #sources }
 

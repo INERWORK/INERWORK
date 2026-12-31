@@ -1,11 +1,11 @@
 {
   "name": "agenticos",
-  "description": "Operate an AgenticOS organization from Claude through its MCP server: build and publish agents, diagnose runs and spend, automate with routines and workflows, and manage knowledge, tables and tasks.",
+  "description": "Operate an Inerwork organization from Claude through its MCP server: build and publish agents, diagnose runs and spend, automate with routines and workflows, and manage knowledge, tables and tasks.",
   "author": {
-    "name": "AgenticOS"
+    "name": "Inerwork"
   },
-  "homepage": "https://github.com/vstorm-co/agenticos/tree/main/plugins/agenticos",
-  "repository": "https://github.com/vstorm-co/agenticos",
+  "homepage": "https://github.com/Forks-inc/agenticos/tree/main/plugins/agenticos",
+  "repository": "https://github.com/Forks-inc/agenticos",
   "license": "Apache-2.0",
   "keywords": [
     "agenticos",

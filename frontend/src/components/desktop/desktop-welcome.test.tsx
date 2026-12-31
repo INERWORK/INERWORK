@@ -48,7 +48,7 @@ const next = () => userEvent.click(screen.getByRole("button", { name: "Continue"
 describe("DesktopWelcome", () => {
   it("walks through blobby, the shortcuts and notifications, then opens the console", async () => {
     render(<DesktopWelcome />);
-    expect(screen.getByRole("heading", { name: "Meet blobby" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Meet Iner" })).toBeInTheDocument();
     await userEvent.click(screen.getByRole("radio", { name: "Sunny" }));
     expect(env.setBlobby).toHaveBeenCalledWith({
       ...DESKTOP_STATE.blobby,
@@ -63,7 +63,7 @@ describe("DesktopWelcome", () => {
     expect(screen.getByText("⌥Space")).toBeInTheDocument();
 
     await next();
-    await userEvent.click(screen.getByRole("switch", { name: "Open AgenticOS at login" }));
+    await userEvent.click(screen.getByRole("switch", { name: "Open Inerwork at login" }));
     expect(env.setWindow).toHaveBeenCalledWith({ ...DESKTOP_STATE.window, launch_at_login: true });
     await userEvent.click(
       screen.getByRole("switch", { name: "Keep running when the window is closed" }),
@@ -81,7 +81,7 @@ describe("DesktopWelcome", () => {
     await next();
     expect(screen.getByRole("heading", { name: "You're all set" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Skip for now" })).toBeNull();
-    await userEvent.click(screen.getByRole("button", { name: "Open AgenticOS" }));
+    await userEvent.click(screen.getByRole("button", { name: "Open Inerwork" }));
     expect(env.finish).toHaveBeenCalled();
     await vi.waitFor(() => expect(env.replace).toHaveBeenCalledWith("/onboarding"));
   });
@@ -147,6 +147,6 @@ describe("DesktopWelcome", () => {
   it("says it belongs to the app in a browser", () => {
     env.shell = null;
     render(<DesktopWelcome />);
-    expect(screen.getByText("This opens in the AgenticOS desktop app.")).toBeInTheDocument();
+    expect(screen.getByText("This opens in the Inerwork desktop app.")).toBeInTheDocument();
   });
 });

@@ -7,7 +7,7 @@ codebase that satisfies it and the test that holds it true.
 
 It describes what **is**, not what would be nice. A row with no mechanism says so,
 and links the issue that would build it. For how to report a vulnerability and the
-production hardening checklist, see [`SECURITY.md`](https://github.com/vstorm-co/agenticos/blob/main/SECURITY.md)
+production hardening checklist, see [`SECURITY.md`](https://github.com/Forks-inc/agenticos/blob/main/SECURITY.md)
 at the repository root; this page is everything else, in one copy.
 
 Two neighbouring pages answer the questions a review asks next and are not
@@ -47,14 +47,14 @@ Only public-line customers may have their phone number retained; full numbers re
 
 ## What leaves the deployment
 
-Apart from [deployment diagnostics](configuration.md#diagnostics), which are on by
+Apart from [deployment diagnostics](configuration.md#diagnostics), which are off by
 default, every outbound call is one the deployment configured, and each is a
 boundary a client's review will ask about.
 
 | To | What | When |
 |---|---|---|
 | The configured model provider | The prompt, the model's output, tool arguments and results | Every run — unless the model runs on the operator's own infrastructure, in which case nothing leaves |
-| The configured channel (Slack, Teams, Telegram, Mattermost, Discord, WhatsApp, Feishu / Lark, Zalo) | The agent's generated replies — text, images and attachments; WhatsApp's go to `graph.facebook.com`, a Feishu or Lark bot's to `open.feishu.cn` or `open.larksuite.com` according to its edition, a Zalo bot's to `bot-api.zaloplatforms.com`, and AgenticOS stores only a sender's business-scoped id, profile name and masked number, never a message id or phone number in a log | Whenever an agent is exposed through that channel; each `send_message` posts to the provider (`app/services/channels/`) |
+| The configured channel (Slack, Teams, Telegram, Mattermost, Discord, WhatsApp, Feishu / Lark, Zalo) | The agent's generated replies — text, images and attachments; WhatsApp's go to `graph.facebook.com`, a Feishu or Lark bot's to `open.feishu.cn` or `open.larksuite.com` according to its edition, a Zalo bot's to `bot-api.zaloplatforms.com`, and Inerwork stores only a sender's business-scoped id, profile name and masked number, never a message id or phone number in a log | Whenever an agent is exposed through that channel; each `send_message` posts to the provider (`app/services/channels/`) |
 | Logfire | Traces, which carry prompts and outputs unless the agent says otherwise | Two independent paths. A per-agent observability token traces that agent, and its `content` mode decides how much the span carries - `none` reduces it to timing, tokens, cost and tool names (#1413). A deployment-wide `LOGFIRE_TOKEN` instruments **every** run, in the API and in the worker alike (`app/core/logfire_setup.py`), so with it set, the content of any agent that did not ask for `none` leaves; an agent that did is pinned to content-free instrumentation on that tracer too (`suppress_content`), so the mode holds on both paths, and a specialist of that agent inherits it, written inline or invented mid-run. One gap it does not cover: an attach that fails, which is logged and left. Neither path is on by default. There is deliberately no filtered middle ground - a partly-scrubbed export is a guarantee nobody can audit ([#1616](https://github.com/vstorm-co/agenticos/issues/1616)) |
 | MCP servers | Tool calls and their arguments | Only for the tools an agent is bound to |
 | A web-search vendor (Tavily, DuckDuckGo) | The search query | Only when the search capability is granted |
@@ -62,7 +62,7 @@ boundary a client's review will ask about.
 | The map tile server `VISUAL_MAP_TILES` names | From this deployment, never from a page: the coordinates of each tile a map shows that is not already cached | Only when the setting is on and someone opens a map. A page sends the deployment three numbers, each checked against its zoom; the server's address and key stay on the server ([Apps](artifacts.md#how-the-page-is-isolated)) |
 | A realtime voice provider (OpenAI, Azure OpenAI, Google, xAI) | During a [voice call](voice.md): the caller's audio, the agent's instructions, tool definitions and results, and the conversation's earlier turns as text when a call starts or reconnects | Only for an agent whose Voice section names that provider, while a call is open. No audio is stored here; what the provider keeps is governed by your agreement with it |
 | A speech-to-text provider | A recording: a channel voice note, a dictation in `/chat`, or a visitor's on a hosted page or widget set to `server` | Whenever one is transcribed. A visitor's dictation is anonymous and outside every model budget, so what bounds it is the link's rate limit times the longest dictation. By default a dictation is raw PCM whose samples are counted and refused over the limit before it is sent, so that bound is exact; a deployment that [accepts compressed audio](deployment.md#what-a-dictation-may-be-uploaded-as) reads the length from the file's header instead, which a hand-built file can understate - [channels](channels.md#dictation-on-a-widget-or-a-hosted-page) works through the worst case either way. On `browser`, the visitor's browser sends the audio to its own vendor instead, and nothing passes through here |
-| The diagnostics collector | The version, database and worker health, coarse usage counts, counts of failed runs, jobs and ingestions by closed category, and a pseudonymous activity signal; never prompts, conversations, file names, account names, email addresses, provider keys or exception messages | Hourly from the worker and, from each browser or app, while someone is active; off with `DIAGNOSTICS_ENABLED=false`, or sent to a collector you run with `DIAGNOSTICS_COLLECTOR_URL` ([configuration](configuration.md#diagnostics)) |
+| The diagnostics collector | The version, database and worker health, coarse usage counts, counts of failed runs, jobs and ingestions by closed category, and a pseudonymous activity signal; never prompts, conversations, file names, account names, email addresses, provider keys or exception messages | Hourly from the worker and, from each browser or app, while someone is active; only once switched on, to a collector you run ([configuration](configuration.md#diagnostics)) |
 
 ## What is encrypted where
 
@@ -652,7 +652,7 @@ rather than a suggestion.
 - Every control in the matrix names a mechanism and a test, and names its gaps in
   the same breath — tamper evidence links the issue that would build it.
 - Report vulnerabilities and run the hardening checklist from
-  [`SECURITY.md`](https://github.com/vstorm-co/agenticos/blob/main/SECURITY.md);
+  [`SECURITY.md`](https://github.com/Forks-inc/agenticos/blob/main/SECURITY.md);
   read [Data protection](data-protection.md) and [Licences](licenses.md) beside
   this page.
 
@@ -666,8 +666,8 @@ Verify the digest you intend to deploy, the GitHub issuer and the exact workflow
 IMAGE_DIGEST=sha256:...
 cosign verify \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity https://github.com/vstorm-co/agenticos/.github/workflows/images.yml@refs/heads/main \
-  "ghcr.io/vstorm-co/agenticos-backend@$IMAGE_DIGEST"
+  --certificate-identity https://github.com/Forks-inc/agenticos/.github/workflows/images.yml@refs/heads/main \
+  "ghcr.io/forks-inc/agenticos-backend@$IMAGE_DIGEST"
 ```
 
 Compose and the deployment script do not enforce signature verification automatically. Verification failure must stop your operator-controlled deployment. The existing release SBOMs remain separate inventory documents.

@@ -1,5 +1,5 @@
 ---
-source_sha: "d1599ab21791"
+source_sha: "62ea1481a0bb"
 title: "Odpowiedz na pytanie z handbooka w Slacku"
 description: "Umieść agenta z dokumentem na testowym kanale Slacka, zadaj te same pytania i sprawdź, do kogo należał każdy run."
 ---
@@ -60,7 +60,7 @@ Nadawca, który nie połączył konta Slacka z członkiem organizacji, i tak dos
 
 !!! info "Członkowie kanału są odbiorcami dokumentu"
 
-    Agent przeszukuje kolekcje powiązane w jego specu, niezależnie od tego, kto pyta. Własne uprawnienia użytkownika Slacka w AgenticOS tego nie zawężają. Dobieraj kanał i kolekcję razem i nigdy nie testuj reguł dostępu na prywatnym dokumencie.
+    Agent przeszukuje kolekcje powiązane w jego specu, niezależnie od tego, kto pyta. Własne uprawnienia użytkownika Slacka w Inerwork tego nie zawężają. Dobieraj kanał i kolekcję razem i nigdy nie testuj reguł dostępu na prywatnym dokumencie.
 
 Żeby połączyć własne konto, wyślij botowi wiadomość bezpośrednią. Odpowie linkiem. Otwórz go w przeglądarce, w której jesteś zalogowany do konsoli, i potwierdź **Połącz to konto** (Connect this account). Od tej chwili Twoje wiadomości wykonują się jako Ty, z Twoimi uprawnieniami i Twoim nazwiskiem w dzienniku audytu. Budżety pozostają budżetami agenta i organizacji: połączenie konta nie daje Ci osobnego limitu wydatków. Link jest ważny piętnaście minut i działa raz. Połączone konta są wymienione w **Settings → Profile → Chat accounts**.
 
@@ -82,7 +82,7 @@ Jeśli bot odpowiada, ale odpowiedź jest błędna, ścieżka Slacka działa. Sp
 
 Trzymaj to razem, żeby inna osoba mogła powtórzyć próbę i porównać wyniki:
 
-- wersję AgenticOS, wersję agenta, profil modelu i kolekcję ze statusem jej dokumentów;
+- wersję Inerwork, wersję agenta, profil modelu i kolekcję ze statusem jej dokumentów;
 - wklejony manifest Slacka, bez tokenów, oraz transport;
 - każde pytanie, odpowiedź tak, jak pojawiła się w Slacku, i odpowiadający jej run w Activity;
 - każdy błąd, w tym milczącego bota, i to, co go naprawiło;

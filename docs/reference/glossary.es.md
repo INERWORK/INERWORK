@@ -1,5 +1,5 @@
 ---
-source_sha: "a50b5e38d5aa"
+source_sha: "09523f4f96d4"
 ---
 
 # Glosario { #glossary }
@@ -42,7 +42,7 @@ tal como se ven en pantalla.
 | Sugerencia | Un cambio propuesto al draft, que se acepta, edita o descarta por separado | `spec_proposal_hunk` |
 | Cambio de ajuste | Una sugerencia de cambiar una parte de la configuración de un agent, como su modelo o una capability | hunk `spec_field` |
 | Cambio a un archivo de contexto | Un cuerpo nuevo que el asistente propone para un archivo de contexto, aplicado o descartado en la página Context | `context_proposal` |
-| AgenticOS | El agent de uso general con el que una organización nueva empieza en Chat, y aquello con lo que empieza un agent nuevo | `general/agenticos` |
+| Inerwork | El agent de uso general con el que una organización nueva empieza en Chat, y aquello con lo que empieza un agent nuevo | `general/agenticos` |
 
 ## Dónde se ejecuta { #where-it-runs }
 
@@ -199,5 +199,5 @@ se describe en [Capabilities](capabilities.md).
 | Visuals | `visuals` |
 | Read web pages | `web_fetch` |
 | Web search | `web_research` |
-| Tables | AgenticOS MCP: `list_virtual_tables`, `query_virtual_table` |
+| Tables | Inerwork MCP: `list_virtual_tables`, `query_virtual_table` |
 | Workflows | `workflows` |

@@ -359,7 +359,7 @@ class SlackAdapter(ChannelAdapter):
                             "type": "button",
                             "text": {
                                 "type": "plain_text",
-                                "text": "Open in AgenticOS",
+                                "text": "Open in Inerwork",
                                 "emoji": False,
                             },
                             "url": context_url,

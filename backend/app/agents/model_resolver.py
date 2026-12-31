@@ -363,7 +363,7 @@ class _StavRegionModel(WrapperModel):
 
 OPENCODE_SESSION_HEADER = "x-opencode-session"
 USER_AGENT = f"agenticos/{__version__}"
-"""How AgenticOS names itself to a provider that asks every client to."""
+"""How Inerwork names itself to a provider that asks every client to."""
 
 
 def provider_session(*key: UUID | str) -> str:
@@ -427,7 +427,7 @@ class _TrustedRouterProvider(OpenAICompatibleProvider):
 
     def __init__(self, *, api_key: str, base_url: str) -> None:
         super().__init__("trustedrouter", base_url=base_url, api_key=api_key)
-        self._client = self._client.with_options(default_headers={"X-Title": "AgenticOS"})
+        self._client = self._client.with_options(default_headers={"X-Title": "Inerwork"})
 
 
 class _AIAPINetworkProvider(OpenAICompatibleProvider):

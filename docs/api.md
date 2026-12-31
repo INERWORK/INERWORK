@@ -333,7 +333,7 @@ same answer twice is refused with `409`. The rest of the datasets stay session-o
 `POST /api/v1/agents` creates an agent from the spec in its body, and keeps an
 empty field empty. With `"from_starter": true` it fills what the spec leaves out -
 the instructions, skills, the platform's own tools and the budget - from the
-AgenticOS starter agent, as **New agent** in the console does.
+Inerwork starter agent, as **New agent** in the console does.
 
 **A run continues a conversation.** A call without `conversation_id` opens a new
 conversation for the key's issuer and returns its id as `conversation_id`; send

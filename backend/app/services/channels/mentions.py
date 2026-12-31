@@ -239,7 +239,7 @@ async def drawn_picture(
                     if stranger
                     else "The generated image could not be attached to this reply. "
                     "It has not been delivered to this channel. Open the conversation in "
-                    "AgenticOS to check the image or ask the operator to check media storage."
+                    "Inerwork to check the image or ask the operator to check media storage."
                 )
             return None
         if call.renderer_name == _CHART_TOOL:
@@ -259,7 +259,7 @@ async def drawn_picture(
                     "The visual could not be attached to this reply."
                     if stranger
                     else "The visual could not be attached to this reply. It is saved in the "
-                    "conversation in AgenticOS. Ask the deployment operator to check the "
+                    "conversation in Inerwork. Ask the deployment operator to check the "
                     "visual renderer."
                 )
                 # One failed render already covered all this turn's visuals.

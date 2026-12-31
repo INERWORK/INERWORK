@@ -1,5 +1,5 @@
 ---
-source_sha: "1fa58c568cd5"
+source_sha: "2b0a5ea6dd83"
 ---
 
 # Configura las fuentes de sincronización { #configure-sync-sources }
@@ -414,7 +414,7 @@ uv run agenticos cmd rag-source-add \
   loopback, link-local o de metadatos de la nube siempre se rechaza al guardar la fuente.
   Una que resuelve a una dirección privada también se rechaza, salvo que el operador liste su host en [`OUTBOUND_PRIVATE_ALLOWLIST`](../configuration.md#project-settings).
 - **Se respeta robots.txt** para sitemaps y páginas, incluido `Crawl-delay` de
-  hasta diez segundos. El crawler se identifica como `AgenticOS-Crawler`. Espera
+  hasta diez segundos. El crawler se identifica como `Inerwork-Crawler`. Espera
   al menos medio segundo entre peticiones, y se respeta una página que diga
   `noindex` o `nofollow`. Una página que un sitemap sigue listando después de
   decir `noindex`, o de desaparecer, se elimina de la colección.
@@ -542,7 +542,7 @@ Entra que un administrador de tu tenant crea una sola vez.
 ### 1. Registra una app en Microsoft Entra { #1-register-an-app-in-microsoft-entra }
 
 En el [Microsoft Entra admin center](https://entra.microsoft.com), abre
-**App registrations → New registration**. Dale un nombre como *AgenticOS
+**App registrations → New registration**. Dale un nombre como *Inerwork
 sync*, deja **Accounts in this organizational directory only** y deja vacío el
 redirect URI. La fuente inicia sesión como la propia app, no como una persona.
 
@@ -570,7 +570,7 @@ Content-Type: application/json
 {
   "roles": ["read"],
   "grantedToIdentities": [
-    {"application": {"id": "<client-id>", "displayName": "AgenticOS sync"}}
+    {"application": {"id": "<client-id>", "displayName": "Inerwork sync"}}
   ]
 }
 ```
@@ -1152,7 +1152,7 @@ dirección en la que acaba.
 
 El sitio pide a los crawlers que no entren en esa ruta. Elige una URL de inicio
 que el sitio permita, o pide al propietario del sitio que permita
-`AgenticOS-Crawler`.
+`Inerwork-Crawler`.
 
 ### Sitio web: "… answered HTTP 403" o "… could not be reached" { #website-answered-http-403-or-could-not-be-reached }
 

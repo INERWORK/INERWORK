@@ -94,12 +94,12 @@ async def test_redeeming_opens_the_phones_own_session_once() -> None:
     service, sessions = _service(user)
     issued = await service.issue(user, issuer_session_id=uuid4())
 
-    paired = await service.redeem(issued.code, ip_address="10.0.0.9", user_agent="AgenticOS iOS")
+    paired = await service.redeem(issued.code, ip_address="10.0.0.9", user_agent="Inerwork iOS")
 
     sessions.create_session.assert_awaited_once()
     call = sessions.create_session.await_args.kwargs
     assert call["user_id"] == user.id
-    assert call["user_agent"] == "AgenticOS iOS"
+    assert call["user_agent"] == "Inerwork iOS"
     assert call["ip_address"] == "10.0.0.9"
     claims = verify_token(paired.access_token)
     assert claims is not None and claims["sub"] == str(user.id)
@@ -152,7 +152,7 @@ async def test_the_routes_issue_for_the_caller_and_redeem_for_the_phone(
 
     issued = await client.post(_ISSUE)
     redeemed = await client.post(
-        _REDEEM, json={"code": "c0de"}, headers={"User-Agent": "AgenticOS iOS"}
+        _REDEEM, json={"code": "c0de"}, headers={"User-Agent": "Inerwork iOS"}
     )
 
     assert issued.status_code == 201
@@ -160,7 +160,7 @@ async def test_the_routes_issue_for_the_caller_and_redeem_for_the_phone(
     pairing.issue.assert_awaited_once_with(caller, issuer_session_id=None, mfa_method=None)
     assert redeemed.status_code == 200
     assert redeemed.json()["access_token"] == "acc"
-    assert pairing.redeem.await_args.kwargs["user_agent"] == "AgenticOS iOS"
+    assert pairing.redeem.await_args.kwargs["user_agent"] == "Inerwork iOS"
 
 
 async def test_issuing_needs_a_signed_in_caller_and_a_bad_code_answers_401(

@@ -1,5 +1,5 @@
 ---
-source_sha: "744de5f597a3"
+source_sha: "f80f804d5ab2"
 ---
 
 # El catálogo de permisos { #the-permission-catalog }
@@ -25,5 +25,5 @@ peor que una que dice dónde mirar.
 
 La fórmula y cada rechazo que produce están documentados en
 [Permisos](../permissions.md#how-the-layers-combine). El código fuente es
-[`app/services/access.py`](https://github.com/vstorm-co/agenticos/blob/main/backend/app/services/access.py),
+[`app/services/access.py`](https://github.com/Forks-inc/agenticos/blob/main/backend/app/services/access.py),
 que lleva el razonamiento en sus docstrings.

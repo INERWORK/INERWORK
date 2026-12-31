@@ -1,6 +1,6 @@
 ---
 name: platform-skills
-description: "Create and improve reusable AgenticOS skills from a procedure or successful chat. Write accurate triggers, progressive references, acceptance cases and tool boundaries; save and bind the skill without confusing it with memory or permissions."
+description: "Create and improve reusable Inerwork skills from a procedure or successful chat. Write accurate triggers, progressive references, acceptance cases and tool boundaries; save and bind the skill without confusing it with memory or permissions."
 category: engineering
 ---
 

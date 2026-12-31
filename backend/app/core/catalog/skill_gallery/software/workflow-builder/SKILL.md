@@ -1,6 +1,6 @@
 ---
 name: workflow-builder
-description: Build and verify AgenticOS automations and API integrations, including tools unavailable in the MCP gallery.
+description: Build and verify Inerwork automations and API integrations, including tools unavailable in the MCP gallery.
 category: automation
 ---
 
@@ -32,7 +32,7 @@ Avoid creating all three when one solves the request.
 6. Present the trigger and effects before publication. Publication freezes a
    version and activates its unattended triggers. A key cannot supply a retained
    human principal: if refused, direct the person to Publish in the console.
-7. To make it an agent's tool, bind the AgenticOS platform MCP server
+7. To make it an agent's tool, bind the Inerwork platform MCP server
    (`account: platform`) and allow the workflow discovery, `run_workflow` and
    execution-reading tools it needs. Read its declared input first. MCP writes
    retain approval and run as the requesting member. Existing `workflows`

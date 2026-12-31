@@ -61,7 +61,7 @@ it("shows each agent's state and offers only what applies", async () => {
   expect(screen.getByRole("button", { name: "Sign out of Claude Code" })).toBeInTheDocument();
   expect(screen.getByText("Not installed")).toBeInTheDocument();
   expect(
-    screen.getByText("AgenticOS can prepare Codex for you. No developer tools are needed."),
+    screen.getByText("Inerwork can prepare Codex for you. No developer tools are needed."),
   ).toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Sign in to Codex" })).toBeNull();
 });

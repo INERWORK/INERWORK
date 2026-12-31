@@ -1,4 +1,4 @@
-<!-- source_sha: 05c8f5741f87 -->
+<!-- source_sha: 1f42648a4d99 -->
 
 # Seguridad
 
@@ -11,7 +11,7 @@
 
 ## Informar de una vulnerabilidad
 
-Informe de vulnerabilidades mediante un [aviso de seguridad privado](https://github.com/vstorm-co/agenticos/security/advisories/new). No publique detalles del exploit en issues públicos. Incluya:
+Informe de vulnerabilidades mediante un [aviso de seguridad privado](https://github.com/Forks-inc/agenticos/security/advisories/new). No publique detalles del exploit en issues públicos. Incluya:
 
 - La versión / el commit afectados
 - Los pasos para reproducirlo
@@ -27,7 +27,7 @@ El modelo de amenazas, la declaración de flujo de datos (qué sale del deployme
 y hacia quién), qué se cifra y dónde, y la matriz de controles — cada control
 mapeado al mecanismo que lo satisface y al test que lo sostiene — viven en una
 sola copia en la página
-[Seguridad](https://vstorm-co.github.io/agenticos/es/security/) (`docs/security.md`).
+[Seguridad](https://inerwork-docs.vercel.app/es/security/) (`docs/security.md`).
 Este archivo conserva solo las dos cosas para las que se lee el `SECURITY.md` de
 un repositorio: cómo informar de una vulnerabilidad, arriba, y la lista de
 endurecimiento para producción, abajo. Dónde viven los datos personales y qué

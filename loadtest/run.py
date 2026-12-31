@@ -197,7 +197,7 @@ def parse(argv: list[str] | None = None) -> argparse.Namespace:
         help="Who the run signs in as. The fixture holds no credential.",
     )
     parser.add_argument("--password", default="admin123")
-    parser.add_argument("--title", default="AgenticOS load and resilience run")
+    parser.add_argument("--title", default="Inerwork load and resilience run")
     parser.add_argument(
         "--fail-on-breach",
         action="store_true",

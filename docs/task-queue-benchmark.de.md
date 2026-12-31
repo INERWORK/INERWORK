@@ -1,10 +1,10 @@
 ---
-source_sha: "2d65da37dcb6"
+source_sha: "d2ed5e0fb731"
 ---
 
 # Der Benchmark der Hintergrund-Jobs { #the-background-job-benchmark }
 
-Bis 1.9.0 lief jeder Hintergrund-Job in AgenticOS auf Prefect, das für jeden Run
+Bis 1.9.0 lief jeder Hintergrund-Job in Inerwork auf Prefect, das für jeden Run
 einen neuen Python-Prozess startete. Am 18. Oktober 2026 stauten sich rund 1.650
 verspätete Runs auf einem Host, der ohnehin CPU durch Steal verlor, und die
 Website fiel aus. Bevor wir Prefect ersetzten, haben wir zehn Engines in siebzehn
@@ -18,7 +18,7 @@ Rohereignisse jedes Laufs.
 
 | Variante | Engine | Wie sie Arbeit ausführt |
 |---|---|---|
-| `prefect-serve` | Prefect 3 `serve`, Limit 5; auch mit Limit 20 und mit Prefects Datenbank auf Postgres getestet | Ein neuer Python-Prozess pro Run: AgenticOS vor 1.9.0 |
+| `prefect-serve` | Prefect 3 `serve`, Limit 5; auch mit Limit 20 und mit Prefects Datenbank auf Postgres getestet | Ein neuer Python-Prozess pro Run: Inerwork vor 1.9.0 |
 | `prefect-tasks` | Prefects Hintergrund-Tasks | Ein langlebiger Task-Worker |
 | `celery-prefork`, `celery-threads` | Celery 5.6 und Beat, auf Redis | Ein Pool aus Prozessen oder aus Threads |
 | `taskiq` | Taskiq auf Redis Streams, mit eigenem Scheduler | Asynchron, eine Event-Loop pro Prozess |
@@ -30,7 +30,7 @@ Rohereignisse jedes Laufs.
 | `hatchet`, `hatchet-fair` | Hatchet Lite auf Postgres; `-fair` wechselt zwischen Organisationen | Asynchrone Worker-Slots |
 | `pgqueue`, `pgqueue-fair` | Eine einfache Warteschlange in Postgres: `SKIP LOCKED`, `LISTEN/NOTIFY`, Leases | Asynchrone Slots; `-fair` holt der Reihe nach aus jeder Organisation |
 
-Jeder Task-Prozess importiert zuerst die echte AgenticOS-Anwendung. Diesen Import
+Jeder Task-Prozess importiert zuerst die echte Inerwork-Anwendung. Diesen Import
 bezahlte Prefect bei jedem Run, ein Benchmark ohne ihn würde also genau die
 untersuchten Kosten verstecken. Die Worker bekamen 3 CPUs und 4 GB, den Anteil
 des Produktions-Hosts für Hintergrundarbeit. Ein Dienst, den eine Engine
@@ -205,5 +205,5 @@ python3 -m bench.report results > results/TABLES.md
 ```
 
 Die [Lasttests](load-testing.md) beantworten eine andere Frage: wie viel ein
-Deployment von AgenticOS bedienen kann, nicht welche Engine seine Jobs ausführen
+Deployment von Inerwork bedienen kann, nicht welche Engine seine Jobs ausführen
 sollte.

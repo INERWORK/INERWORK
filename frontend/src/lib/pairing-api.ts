@@ -3,6 +3,7 @@
  * QR, and the redemption the phone makes with it.
  */
 
+import { DEEP_LINK_SCHEME } from "@/lib/brand";
 import { apiClient } from "./api-client";
 import type { User } from "@/types";
 
@@ -44,5 +45,5 @@ export async function redeemPairingCode(code: string): Promise<Paired> {
  */
 export function pairingLink(origin: string, code: string): string {
   const params = new URLSearchParams({ server: origin, code });
-  return `agenticos://pair?${params.toString()}`;
+  return `${DEEP_LINK_SCHEME}://pair?${params.toString()}`;
 }

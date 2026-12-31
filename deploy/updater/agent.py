@@ -1,7 +1,7 @@
 """Host-owned Compose updater. Python 3.12+, Unix socket only, no third-party deps.
 
 Installed outside the application checkout so recreating the API cannot interrupt
-an update. Only published stable AgenticOS tags on main are accepted; requests
+an update. Only published stable Inerwork tags on main are accepted; requests
 cannot supply paths, image references, repository URLs or shell commands.
 """
 
@@ -49,8 +49,8 @@ PHASES: tuple[Phase, ...] = (
     "cancelled",
 )
 FINAL = {"succeeded", "failed", "cancelled"}
-REPO = "https://github.com/vstorm-co/agenticos.git"
-RELEASES = "/repos/vstorm-co/agenticos/releases/tags/"
+REPO = "https://github.com/Forks-inc/agenticos.git"
+RELEASES = "/repos/Forks-inc/agenticos/releases/tags/"
 VERSION = re.compile(r"^1\.(0|[1-9][0-9]{0,3})\.(0|[1-9][0-9]{0,3})$")
 ID = re.compile(r"^[a-f0-9]{32}$")
 # Releases version sandboxd together with the backend's sandbox client.
@@ -581,7 +581,7 @@ class Updater:
                 RELEASES + "v" + operation.version,
                 headers={
                     "Accept": "application/vnd.github+json",
-                    "User-Agent": "AgenticOS-Updater",
+                    "User-Agent": "Inerwork-Updater",
                 },
             )
             response = with_release.getresponse()
@@ -642,7 +642,7 @@ class Updater:
                     raise Refused("unsupported_configuration")
                 image = text(service.get("image", ""))
                 sandbox = not frontend and name == "sandboxd"
-                if sandbox or not image.startswith("ghcr.io/vstorm-co/agenticos-"):
+                if sandbox or not image.startswith("ghcr.io/forks-inc/agenticos-"):
                     previous = before.get(name)
                     if not isinstance(previous, dict):
                         raise Refused("infrastructure_change_requires_pipeline")
@@ -657,7 +657,7 @@ class Updater:
                     raise Refused("unsupported_configuration")
                 image = text(service.get("image", ""))
                 sandbox = not frontend and name == "sandboxd"
-                if sandbox or image.startswith("ghcr.io/vstorm-co/agenticos-"):
+                if sandbox or image.startswith("ghcr.io/forks-inc/agenticos-"):
                     digest = self.commands.run(
                         [
                             "docker",
@@ -671,7 +671,7 @@ class Updater:
                     )
                     repository = image.rsplit(":", 1)[0]
                     if not re.fullmatch(
-                        r"ghcr\.io/vstorm-co/(?:agenticos-[a-z]+|sandboxd)", repository
+                        r"ghcr\.io/(?:forks-inc/agenticos-[a-z]+|vstorm-co/sandboxd)", repository
                     ) or not re.fullmatch(re.escape(repository) + r"@sha256:[a-f0-9]{64}", digest):
                         raise Refused("invalid_image")
                     operation.images[name] = digest

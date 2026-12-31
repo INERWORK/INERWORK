@@ -1,5 +1,5 @@
 ---
-source_sha: "de4dfe04fef7"
+source_sha: "9a05cbef6451"
 ---
 
 # El catálogo de capabilities { #the-capability-catalog }
@@ -24,13 +24,13 @@ capabilities cubren además cosas que no son herramientas en absoluto, y por eso
 
 El Builder explica las capabilities en el idioma de la consola y las agrupa por tareas: trabajo diario, conocimiento y memoria, investigación web, resultados, delegación, automatización y canales. En cada grupo aparecen primero las capabilities activadas y después las recomendadas. Los ajustes avanzados del run quedan plegados al final y se abren al buscar. Estos grupos de la interfaz no cambian las categorías del registro ni los identificadores guardados.
 
-**Delegate to agents** contiene subagentes, **Claude Code & Codex** (`coding_agent`) y **Other installed agents** (`external_acp`). Delegan tareas a otro harness; elegir un modelo de suscripción conserva el runtime de Pydantic AI y las herramientas de AgenticOS. Coding Agent sigue activado en la plantilla predeterminada de AgenticOS.
+**Delegate to agents** contiene subagentes, **Claude Code & Codex** (`coding_agent`) y **Other installed agents** (`external_acp`). Delegan tareas a otro harness; elegir un modelo de suscripción conserva el runtime de Pydantic AI y las herramientas de Inerwork. Coding Agent sigue activado en la plantilla predeterminada de Inerwork.
 
 En los ajustes de una capability, los límites, la vida de la caché, los prompts y
 el resto del ajuste fino quedan plegados en **Ajustes avanzados**, que se abren
 solos donde alguno se haya establecido.
 
-Las capabilities que tiene el agente inicial - la plantilla **AgenticOS**, que una
+Las capabilities que tiene el agente inicial - la plantilla **Inerwork**, que una
 organización nueva recibe en su primer arranque - llevan la insignia
 **Recommended**, y un agente creado con **New agent** empieza con exactamente esas
 activadas, configuradas como las configura la plantilla, junto con sus
@@ -890,7 +890,7 @@ Trabajo explícito en un tema nuevo que dura más que la respuesta de origen. El
 
 `search_conversations`, `read_conversation`
 
-El agente predeterminado de AgenticOS usa `recall` para los hechos registrados
+El agente predeterminado de Inerwork usa `recall` para los hechos registrados
 y busca en las conversaciones el texto original, los motivos, los detalles que
 faltan o una afirmación disputada. En un chat interactivo privado, `recall`
 puede enlazar al mensaje exacto si la persona aún puede leerlo. La búsqueda y
@@ -1771,7 +1771,7 @@ de correo similares sobrescriban otras cuentas.
 Qdrant y Langfuse están disponibles con el extra. Qdrant permite listar y leer
 archivos y usar grep de texto; la búsqueda semántica con modelos no está habilitada.
 El consentimiento debe terminar en el mismo navegador y con la misma cuenta
-iniciadora de AgenticOS.
+iniciadora de Inerwork.
 
 Los secretos del vault deben corresponder al propósito del backend; `custom` permite una integración propia de forma explícita. OneDrive y SharePoint aceptan una aplicación Entra con propósito `sharepoint`, y los servicios de Hugging Face aceptan `huggingface`. La publicación y la ejecución aplican la misma regla. Cada host de una lista de servidores PostgreSQL debe figurar en la lista permitida del despliegue. MongoDB y GridFS requieren un único host `mongodb://`: la plataforma fuerza `directConnection=true` y rechaza el descubrimiento SRV. Las ejecuciones en canales usan los ajustes habituales de aprobación del autor para el vínculo Mirage y cada herramienta, también para remitentes sin cuenta vinculada.
 
@@ -2554,7 +2554,7 @@ publicación, la exportación a YAML y el modelo de permisos.
 
 `allow_any_agent` resuelve opcionalmente otros agentes publicados de esta organización que la persona puede ejecutar, al inicio de cada ejecución, con nombres `agent-<slug>`. Conserva las fijaciones explícitas, excluye ancestros y respeta permisos use y límites de claves API. Las rutinas y vigilancias usan los delegados incluidos en su revisión de acceso. Las ejecuciones anónimas y en nombre del publicador no reciben catálogo. Está desactivado por defecto; los catálogos grandes aumentan preparación y contexto.
 
-`delegate_without_asking` permite al agente pasar trabajo rutinario a un delegado adecuado sin preguntar antes a la persona; su respuesta dice quién hizo qué. Las decisiones que corresponden a la persona siguen volviendo a ella, y una acción que necesita aprobación sigue esperándola. El agente AgenticOS integrado viene con esta opción activada, lo que lo convierte en un jefe de gabinete; desactívala en su tarjeta de Delegación para que pregunte antes de cada traspaso.
+`delegate_without_asking` permite al agente pasar trabajo rutinario a un delegado adecuado sin preguntar antes a la persona; su respuesta dice quién hizo qué. Las decisiones que corresponden a la persona siguen volviendo a ella, y una acción que necesita aprobación sigue esperándola. El agente Inerwork integrado viene con esta opción activada, lo que lo convierte en un jefe de gabinete; desactívala en su tarjeta de Delegación para que pregunte antes de cada traspaso.
 
 **El modo es decisión del autor, no del modelo.**
 
@@ -3082,7 +3082,7 @@ línea de reanclaje del objetivo. Una generación fallida nunca bloquea el run.
 
 ## Tablas { #tables }
 
-Las operaciones de tablas son herramientas de **AgenticOS MCP**, no una capacidad separada. Conecte el MCP de la plataforma en los servicios del agente y busque sus herramientas de tablas. Las lecturas usan los permisos actuales del miembro; las escrituras siguen la política de aprobación MCP.
+Las operaciones de tablas son herramientas de **Inerwork MCP**, no una capacidad separada. Conecte el MCP de la plataforma en los servicios del agente y busque sus herramientas de tablas. Las lecturas usan los permisos actuales del miembro; las escrituras siguen la política de aprobación MCP.
 
 La versión 14 de la especificación elimina las conexiones `virtual_tables` guardadas al cargarlas. Los permisos existentes de las aplicaciones publicadas pasan a `table_bindings`; este campo no expone herramientas. Los permisos desactivados siguen desactivados. Las conexiones MCP, herramientas permitidas y aprobaciones no se amplían automáticamente. Un agente antiguo sin MCP de la plataforma necesita conectarlo explícitamente antes de operar con tablas.
 
@@ -3802,7 +3802,7 @@ una única puerta.
 `read_channel_history` — _Lee los mensajes más recientes de este canal, el más nuevo al final._
 `send_channel_file` — _Enviar un fichero solicitado del workspace._
 
-Para conectar la cuenta, envíe al bot un mensaje directo con solo `link`, sin barra. Abra el enlace privado tras iniciar sesión en AgenticOS y vuelva al canal. Si los ficheros anteriores del hilo requieren conexión, el bot lo explica sin descargarlos y vuelve a intentarlo tras conectar. Las imágenes del canal usan el doble de resolución CSS; los diagramas Mermaid horizontales muy anchos reciben una disposición vertical solo en el PNG.
+Para conectar la cuenta, envíe al bot un mensaje directo con solo `link`, sin barra. Abra el enlace privado tras iniciar sesión en Inerwork y vuelva al canal. Si los ficheros anteriores del hilo requieren conexión, el bot lo explica sin descargarlos y vuelve a intentarlo tras conectar. Las imágenes del canal usan el doble de resolución CSS; los diagramas Mermaid horizontales muy anchos reciben una disposición vertical solo en el PNG.
 
 La única capability que el spec de un agent no puede vincular. Se concede **por
 vinculación**, en el Builder bajo _Where this agent is available_, porque una
@@ -4001,7 +4001,7 @@ relleno, en el agent que la propuso; un agent es una pregunta al Architect.
 Una conexión que nombra su servidor por clave del catálogo es la tarjeta de ese
 servicio - su logo y su botón Conectar, que lleva directo al inicio de sesión del
 proveedor y de vuelta a la conversación - y una sin clave abre la página de
-servidores MCP en su botón de añadir. El agent AgenticOS termina con ellas su
+servidores MCP en su botón de añadir. El agent Inerwork termina con ellas su
 entrevista de bienvenida, y ofrece una tarjeta de conexión siempre que una
 petición necesita un servicio que la persona no ha conectado. Las tarjetas son de la
 consola; una app de chat no las dibuja.
@@ -4075,7 +4075,7 @@ comprobados cuando se ensambla el agent:
 
     `DEFAULT_GRANTED_SCOPES` en `app/services/agent_registry.py`. La gestión de
     scopes por organización es trabajo de la
-    [hoja de ruta](https://github.com/vstorm-co/agenticos/blob/main/docs/ROADMAP.md);
+    [hoja de ruta](https://github.com/Forks-inc/agenticos/blob/main/docs/ROADMAP.md);
     mientras tanto la comprobación está viva y es honesta, en lugar de estar
     deshabilitada y olvidada.
 
@@ -4248,4 +4248,4 @@ Cline ofrece plantillas separadas para cuenta y clave API heredada, ambas fijada
 
 Mistral Vibe usa su configuración de navegador y claves; catálogo e informes indican el origen saneado. La [configuración Vibe](../desktop.md#mistral-vibe-acp) explica facturación y verificación de cuenta.
 
-Mistral Vibe indica `configuration_policy=cli`: deja vacío ID del modelo externo y elige el modelo en Vibe. AgenticOS rechaza cambios antes de iniciar el protocolo porque el runtime puede guardarlos como valores predeterminados del usuario.
+Mistral Vibe indica `configuration_policy=cli`: deja vacío ID del modelo externo y elige el modelo en Vibe. Inerwork rechaza cambios antes de iniciar el protocolo porque el runtime puede guardarlos como valores predeterminados del usuario.

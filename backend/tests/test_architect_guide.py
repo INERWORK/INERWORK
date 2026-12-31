@@ -52,7 +52,7 @@ def test_every_copied_page_matches_its_source(gen: GuideGenerator) -> None:
 def test_a_link_the_copy_cannot_resolve_points_at_the_published_page(gen: GuideGenerator) -> None:
     """The skill carries a subset flat under `docs/`, so some links must leave."""
     rendered = gen.render("features.md")
-    assert "](https://vstorm-co.github.io/agenticos/resources/" in rendered
+    assert "](https://inerwork-docs.vercel.app/resources/" in rendered
     # A page the copy does carry stays a relative link.
     assert "](desktop.md" in rendered
 
@@ -83,12 +83,12 @@ def test_fresh_generation_is_the_same_as_regeneration(
         (
             "reference/glossary.md",
             "[Capabilities](capabilities.md#budget)",
-            "[Capabilities](https://vstorm-co.github.io/agenticos/reference/capabilities/#budget)",
+            "[Capabilities](https://inerwork-docs.vercel.app/reference/capabilities/#budget)",
         ),
         (
             "features.md",
             "[Resources](resources/index.md#help)",
-            "[Resources](https://vstorm-co.github.io/agenticos/resources/#help)",
+            "[Resources](https://inerwork-docs.vercel.app/resources/#help)",
         ),
         (
             "features.md",

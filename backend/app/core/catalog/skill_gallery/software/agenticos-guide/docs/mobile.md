@@ -5,7 +5,7 @@ Native privacy covers hide account content before iOS and Android capture app-sw
 Native OAuth uses S256 PKCE. The app retains a private verifier; the callback carries only its public challenge. The verifier is sent in the exchange request body, never a URL. Signing out clears native phone notification previews.
 
 The console works in a phone's browser, and it can be added to a home screen as an
-app. The AgenticOS phone app, for iOS and Android, adds what only an app can do:
+app. The Inerwork phone app, for iOS and Android, adds what only an app can do:
 the lock screen, the Dynamic Island, widgets, the Share sheet, push while it is
 closed, and a lock of its own. Like the [desktop app](desktop.md) it is a shell
 around the deployment's own console, so the sign-in, the permissions and the
@@ -18,11 +18,11 @@ Swift for iOS, Kotlin for Android - under `mobile/src-tauri/`.
 
 ## Availability and self-installation
 
-!!! info "iPhone on the App Store, Android for development"
+!!! info "No store listing yet"
 
-    The iPhone app is on the [App Store](https://apps.apple.com/app/agenticos-by-vstorm/id6841941462). It connects to an AgenticOS
+    The app is not on the App Store yet. It connects to an Inerwork
     deployment operated by you or your organization; we do not provide a hosted
-    AgenticOS server. Android is not on Google Play and has no supported release
+    Inerwork server. Android is not on Google Play and has no supported release
     download: build and install it yourself, as described below.
 
 The **Apps** workflow builds an Android debug APK and an unsigned iOS simulator
@@ -47,10 +47,10 @@ computer. The [browser/home-screen version](#installing-the-console-instead)
 remains an option without building the native app.
 
 The welcome screen offers **Scan a code** and **Enter the address**, and below
-them **I don't have a server**. That screen explains that AgenticOS runs on a
+them **I don't have a server**. That screen explains that Inerwork runs on a
 server the phone connects to, that a company may already run one, and that the
-desktop app runs AgenticOS on a computer. **Get the desktop app** opens the
-[GitHub release](https://github.com/vstorm-co/agenticos/releases/latest) in the
+desktop app runs Inerwork on a computer. **Get the desktop app** opens the
+[GitHub release](https://github.com/Forks-inc/agenticos/releases/latest) in the
 system browser. A desktop app's local workspace answers on that computer's
 loopback only, so the screen says plainly that the phone needs a server it can
 reach; the phone cannot connect to the local workspace.
@@ -75,7 +75,7 @@ address and signing in works too. The session survives restarts, and the app
 locks behind Face ID, Touch ID or the fingerprint after five minutes away.
 
 **Active sessions**, under Settings → Account & security, lists every signed-in device:
-"AgenticOS for iOS 0.2.0" for the app, the browser otherwise, and which of them
+"Inerwork for iOS 0.2.0" for the app, the browser otherwise, and which of them
 receive push. Revoking one there signs that app out at once.
 
 To erase a regular account, open **Settings → Account & security → Delete account**. Confirm that it is you if you signed in a while ago.
@@ -177,7 +177,7 @@ marks it sent rather than retrying devices already notified.
 notification on Android - show what is live for you:
 
 - your runs in progress, with a clock, but not
-  [platform work](https://vstorm-co.github.io/agenticos/governance/#what-the-dashboards-aggregates-show);
+  [platform work](https://inerwork-docs.vercel.app/governance/#what-the-dashboards-aggregates-show);
 - an approval waiting for you, with Review approval;
 - a question an agent is waiting on you to answer, which opens its conversation;
 - a voice call in progress, with its clock, saying when the agent asks something.
@@ -204,7 +204,7 @@ previews also hides the list. Open the app to refresh it.
 Button and Control Center on iOS, and a Quick Settings tile on Android start a
 voice call, dictation, a new chat or the approvals.
 
-**Share to AgenticOS.** Any app's Share sheet offers AgenticOS: text, links,
+**Share to Inerwork.** Any app's Share sheet offers Inerwork: text, links,
 photos and files (up to 20 MB each) land in a new message. Nothing is attached
 while the app is locked.
 
@@ -245,9 +245,9 @@ while the app is locked.
   models configured in your organization. The composer opens after you agree,
   and the agreement is stored with the account, so a reinstall or a second
   phone does not ask again. See
-  [data protection](https://vstorm-co.github.io/agenticos/data-protection/#what-leaves-the-deployment).
+  [data protection](https://inerwork-docs.vercel.app/data-protection/#what-leaves-the-deployment).
 - **Report and block.** The flag under a message
-  [reports it](https://vstorm-co.github.io/agenticos/governance/#reported-messages) and can block a teammate.
+  [reports it](https://inerwork-docs.vercel.app/governance/#reported-messages) and can block a teammate.
 - **Round buttons and sheets.** The top bar's buttons are round and float over
   the page, and its edge shows only once the page runs under it. A sheet has its
   close button on the right and its title centred. Tap the line above an answer,

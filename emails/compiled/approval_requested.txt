@@ -17,4 +17,4 @@ The run is held, not failed. It resumes from where it stopped once the call is a
 
 --
 You received this because you can decide this approval. Approval emails can be turned off in your [[app_name]] notification settings.
-AgenticOS is open source: https://github.com/vstorm-co/agenticos
+Inerwork is open source: https://github.com/Forks-inc/agenticos

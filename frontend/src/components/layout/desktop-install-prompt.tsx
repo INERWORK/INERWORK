@@ -5,8 +5,7 @@ import { ArrowUpRight, MonitorDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button, IconTooltip, Popover, PopoverContent, PopoverTrigger } from "@/components/ui";
-
-const RELEASES = "https://github.com/vstorm-co/agenticos/releases/latest";
+import { RELEASES_URL } from "@/lib/brand";
 
 /**
  * The desktop app offer as an icon beside the bell: a row of its own in the
@@ -50,7 +49,7 @@ export function DesktopInstallButton({
             and wrapped into two buttons of different widths. */}
         <div className="mt-3 grid gap-1.5">
           <Button asChild size="sm" className="w-full">
-            <a href={RELEASES} target="_blank" rel="noopener noreferrer">
+            <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">
               {t("download")}
               <ArrowUpRight className="size-3.5" aria-hidden />
             </a>

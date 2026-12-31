@@ -184,8 +184,8 @@
     "retrieved": "Recuperato {time}"
   },
   "sharedAttribution": {
-    "madeWith": "Creato con <name>AgenticOS</name>",
-    "cta": "Avvia il tuo AgenticOS",
+    "madeWith": "Creato con <name>Inerwork</name>",
+    "cta": "Avvia il tuo Inerwork",
     "description": "Il tuo workspace AI. Open source.",
     "ctaShort": "GitHub",
     "dismiss": "Chiudi"
@@ -1295,7 +1295,7 @@
     "backendComputerLabel": "Computer",
     "backendComputerDetail": "Usa il computer della persona, approvato una sola volta per ogni agent nell'app desktop.",
     "backendComputerConsent": "Ogni persona sceglie una cartella o tutto il computer la prima volta che scrive a questo agent nell'app desktop; la scelta viene ricordata per l'agent. Questa impostazione non concede alcun accesso e non salva percorsi personali. Per questo workspace una chat ospitata deve usare l'app desktop.",
-    "workflowTablesViaMcp": "Workflow e Tabelle sono strumenti del server MCP di AgenticOS. Aggiungilo in Server MCP e seleziona gli strumenti che servono a questo agent. Le associazioni di capability esistenti mantengono i permessi salvati.",
+    "workflowTablesViaMcp": "Workflow e Tabelle sono strumenti del server MCP di Inerwork. Aggiungilo in Server MCP e seleziona gli strumenti che servono a questo agent. Le associazioni di capability esistenti mantengono i permessi salvati.",
     "newKindLabel": "Cosa creare",
     "systemKindLabel": "Tipo di agent di sistema",
     "systemKind": {
@@ -1806,11 +1806,11 @@
         "computerUseLocal": "Computer locale",
         "skills": {
           "title": "Le mie skill e istruzioni",
-          "help": "Scegli le fonti locali di skill per AgenticOS in questa chat. I file restano sul tuo computer; il testo di skill e istruzioni caricate raggiunge il modello configurato dell'agent tramite il tuo server. Disattivato per le nuove chat. Gli agent di coding locali mantengono la propria configurazione.",
+          "help": "Scegli le fonti locali di skill per Inerwork in questa chat. I file restano sul tuo computer; il testo di skill e istruzioni caricate raggiunge il modello configurato dell'agent tramite il tuo server. Disattivato per le nuove chat. Gli agent di coding locali mantengono la propria configurazione.",
           "count": "{count, plural, one {# skill} other {# skill}}",
           "hidden": "{count, plural, one {# skill è nascosta da un'altra con lo stesso nome in una cartella precedente} other {# skill sono nascoste da altre con lo stesso nome in una cartella precedente}}.",
           "on": "Questa chat può caricare le skill locali attivate e segue le tue istruzioni globali, poi la gerarchia di AGENTS.md e CLAUDE.md del progetto.",
-          "off": "Disattivato: AgenticOS non carica le tue skill o istruzioni locali."
+          "off": "Disattivato: Inerwork non carica le tue skill o istruzioni locali."
         },
         "coding": {
           "title": "Agent di coding",
@@ -1841,7 +1841,7 @@
         "primaryRuntime": "Runtime della conversazione",
         "nativeClaude": "Claude Agent · questo computer",
         "nativeCodex": "Codex · questo computer",
-        "primaryRuntimeHelp": "Il runtime selezionato risponde usando il proprio accesso CLI e le proprie impostazioni del modello. Valgono i permessi e le approvazioni degli strumenti di AgenticOS. Solo testo; disattiva le eccezioni alle impostazioni del modello, Code Mode, i revisori e la compattazione della piattaforma. L'utilizzo nativo resta senza prezzo.",
+        "primaryRuntimeHelp": "Il runtime selezionato risponde usando il proprio accesso CLI e le proprie impostazioni del modello. Valgono i permessi e le approvazioni degli strumenti di Inerwork. Solo testo; disattiva le eccezioni alle impostazioni del modello, Code Mode, i revisori e la compattazione della piattaforma. L'utilizzo nativo resta senza prezzo.",
         "primaryRuntimeAccess": "Accesso del runtime agli strumenti",
         "primaryRuntimeEdit": "Consenti modifiche secondo le regole dell'agent",
         "primaryRuntimeModel": "ID del modello nativo (opzionale)",
@@ -2933,7 +2933,7 @@
       "savedUnchanged": "L'app ha già esattamente questa versione",
       "savedBadge": "Salvato · v{version}",
       "openApp": "Apri",
-      "openInConsole": "Visibile in AgenticOS",
+      "openInConsole": "Visibile in Inerwork",
       "followUpLabel": "Un seguito proposto dal disegno",
       "followUpAsks": "Il disegno chiede di inviare questo come tuo messaggio:",
       "followUpSend": "Invia",
@@ -3175,7 +3175,7 @@
       "setup": {
         "agentAsk": "Creami un agent che faccia questo: {request}",
         "take": {
-          "agent": "Crealo con AgenticOS",
+          "agent": "Crealo con Inerwork",
           "routine": "Configuralo",
           "connection": "Collegalo",
           "watch": "Configura il monitoraggio"
@@ -3193,7 +3193,7 @@
       "notNow": "Non ora",
       "take": {
         "routine": "Configuralo",
-        "agent": "Crealo con AgenticOS",
+        "agent": "Crealo con Inerwork",
         "profile": "Salva nel mio profilo",
         "role_pack": "Aggiungi queste routine",
         "finding": "Fatto",
@@ -3206,7 +3206,7 @@
     },
     "turnLost": "L'agent si è interrotto prima di rispondere: il server che lo eseguiva non è più disponibile.",
     "turnLostAskAgain": "Ripeti la domanda",
-    "waitingForComputer": "In attesa del tuo computer. Apri l'app AgenticOS sul computer e il run proseguirà…",
+    "waitingForComputer": "In attesa del tuo computer. Apri l'app Inerwork sul computer e il run proseguirà…",
     "browserShownInPanel": "{host} è aperto nel pannello del browser",
     "browserOpenPanel": "Apri accanto alla chat",
     "browserResize": "Ridimensiona il pannello laterale",
@@ -4696,10 +4696,10 @@
       "agentAsk": "Aiutami a creare il mio primo agent. Chiedimi cosa voglio che faccia.",
       "hints": {
         "profile": "Il tuo ruolo e il tuo lavoro, così le risposte sono adatte a te.",
-        "chat": "Chiedi ad AgenticOS qualsiasi cosa sul tuo lavoro.",
+        "chat": "Chiedi a Inerwork qualsiasi cosa sul tuo lavoro.",
         "routine": "Fai svolgere un compito a un agent a orari pianificati.",
         "connection": "Posta, calendario o file, con il tuo account.",
-        "agent": "AgenticOS ne crea uno insieme a te.",
+        "agent": "Inerwork ne crea uno insieme a te.",
         "publish": "Così le persone possono usarlo in chat e nei canali.",
         "knowledge": "I documenti da cui ricava le risposte.",
         "channel": "Slack, Teams, Telegram, Mattermost, Discord, Matrix o WhatsApp."
@@ -4755,7 +4755,7 @@
       "help": "La tua giornata in sintesi: cosa hanno fatto i tuoi agent, cosa ti aspetta e cosa resta da configurare. Con le schede passi dal tuo lavoro all'organizzazione e all'installazione."
     },
     "discover": {
-      "title": "Scopri AgenticOS",
+      "title": "Scopri Inerwork",
       "subtitle": "Usa i tuoi modelli, collega i tuoi strumenti e trasforma una chat in lavoro concreto.",
       "previous": "Consigli precedenti",
       "next": "Consigli successivi",
@@ -4774,7 +4774,7 @@
         },
         "mcp": {
           "title": "Usalo da Claude Code o Cursor",
-          "body": "AgenticOS è anche un server MCP: collega Claude Code, Codex o Cursor per creare agent, eseguirli e leggere i risultati senza cambiare ambiente.",
+          "body": "Inerwork è anche un server MCP: collega Claude Code, Codex o Cursor per creare agent, eseguirli e leggere i risultati senza cambiare ambiente.",
           "cta": "Collega un'app"
         },
         "subagents": {
@@ -4851,7 +4851,7 @@
       "openGroup": "Apri il gruppo",
       "widen": "Mostra gli ultimi 90 giorni"
     },
-    "appSession": "AgenticOS per {platform} {version}",
+    "appSession": "Inerwork per {platform} {version}",
     "pushOn": "Push",
     "pushOnHint": "Questo dispositivo riceve le notifiche push",
     "finishSetup": {
@@ -5272,7 +5272,7 @@
     "whoseAccountEachParse": "L'account su cui viene fatturata ogni analisi.",
     "checkingEndpointModels": "Verifica dei modelli di embedding disponibili su questo endpoint…",
     "endpointModelsUnconfirmed": "Impossibile verificare quali modelli serve questo endpoint, quindi sono elencati tutti i modelli OpenRouter. Un modello non supportato darà errore al primo caricamento.",
-    "endpointServesNoModel": "Questo endpoint non serve nessuno dei modelli di embedding offerti da AgenticOS. Lascia vuoto l'endpoint o scegli un altro provider.",
+    "endpointServesNoModel": "Questo endpoint non serve nessuno dei modelli di embedding offerti da Inerwork. Lascia vuoto l'endpoint o scegli un altro provider.",
     "endpointLacksCollectionModel": "Questo endpoint non serve {model}, il modello con cui sono stati creati i vettori di questa raccolta. Lascia vuoto l'endpoint o scegline uno che lo supporti.",
     "connectionActive": "Attiva",
     "serviceConnectionsHint": "Endpoint registrati una volta e selezionabili per ogni raccolta: un server Ollama per gli embedding, un gateway compatibile con OpenAI con la sua chiave nel vault, un sidecar OCR per LiteParse.",
@@ -5566,8 +5566,8 @@
     },
     "staleRead": "Una parte di questa pagina non si aggiorna più e potrebbe non essere attuale. {reason}",
     "install": {
-      "offer": "Installa AgenticOS come app: finestra dedicata, notifiche e icona nella schermata Home.",
-      "iosHint": "Per installare AgenticOS, tocca Condividi, poi Aggiungi alla schermata Home.",
+      "offer": "Installa Inerwork come app: finestra dedicata, notifiche e icona nella schermata Home.",
+      "iosHint": "Per installare Inerwork, tocca Condividi, poi Aggiungi alla schermata Home.",
       "install": "Installa",
       "dismiss": "Non mostrare più"
     },
@@ -5575,7 +5575,7 @@
     "sessionUnavailableHint": "Il server non è al momento disponibile. La tua sessione salvata è stata conservata. Riprova quando torna la connessione.",
     "retrySession": "Riprova",
     "desktopInstall": {
-      "title": "AgenticOS sul tuo desktop",
+      "title": "Inerwork sul tuo desktop",
       "description": "Quick Ask, voce e strumenti locali, a portata di scorciatoia.",
       "download": "Scarica l'app per desktop",
       "dismiss": "Ricordamelo tra 14 giorni"
@@ -5607,6 +5607,7 @@
     "requiredKeepYouSigned": "Necessario per mantenere attiva la sessione. Non può essere disattivato.",
     "savePreferences": "Salva preferenze",
     "seeAlso": "Vedi anche",
+    "sourceAndLicences": "Codice sorgente e licenze",
     "terms": {
       "summary": "L'accordo legale tra te e {appName}. Linguaggio chiaro dove possibile; preciso dove necessario.",
       "title": "Termini di servizio"
@@ -5948,14 +5949,14 @@
     "unreadChats": "{count, plural, =1 {1 chat con una nuova risposta} other {# chat con nuove risposte}}",
     "unreadRooms": "{count, plural, =1 {1 messaggio non letto} other {# messaggi non letti}}",
     "inboxCount": "{count, plural, =1 {1 in attesa} other {# in attesa}}",
-    "blobby": "Blobby",
+    "blobby": "Iner",
     "desktopApp": "App desktop",
     "shortcuts": "Scorciatoie",
     "mobileApp": "App mobile",
     "consoleVersion": "Versione console {version}",
     "updateAvailable": "La versione {version} è disponibile",
     "updateTitle": "Aggiornamento disponibile",
-    "updateDescription": "Stai usando {current}. AgenticOS {latest} è disponibile.",
+    "updateDescription": "Stai usando {current}. Inerwork {latest} è disponibile.",
     "viewRelease": "Vedi la versione",
     "whatsNewTitle": "Novità della versione {version}",
     "whatsNewDescription": "Cambiamenti recenti nella versione che stai usando.",
@@ -6571,7 +6572,7 @@
         "body": "Chiavi API e altre credenziali sono custodite qui, cifrate a riposo. Gli agent le usano per accedere agli strumenti necessari e nessuno può visualizzare di nuovo un segreto salvato."
       },
       "welcome": {
-        "title": "Ti diamo il benvenuto in AgenticOS",
+        "title": "Ti diamo il benvenuto in Inerwork",
         "body": "Qui il tuo team crea, esegue e gestisce i propri agent AI. Ti mostreremo ogni sezione segnalando ciò che conta: serve circa un minuto e puoi chiudere quando vuoi."
       },
       "workspaces-browser": {
@@ -6960,8 +6961,8 @@
         "body": "Regole che avvisano quando questo log supera una soglia: quante righe corrispondenti, in quanto tempo e chi riceve la notifica. Chiunque possa modificare il workflow può aggiungerle, cambiarle o eliminarle."
       },
       "org-public-attribution": {
-        "title": "AgenticOS sulle pagine condivise",
-        "body": "Mostra un piccolo badge AgenticOS in sovrimpressione con un link a GitHub su app, dashboard e report pubblici, e sotto le conversazioni condivise."
+        "title": "Inerwork sulle pagine condivise",
+        "body": "Mostra un piccolo badge Inerwork in sovrimpressione con un link a GitHub su app, dashboard e report pubblici, e sotto le conversazioni condivise."
       },
       "org-rooms": {
         "title": "Canali",
@@ -7097,7 +7098,7 @@
       },
       "org-proactivity-model": {
         "title": "Scegli il modello di proattività",
-        "body": "Scegli un provider, un modello e una chiave del vault, poi aggiungi il profilo del modello. Creando un profilo lo salvi subito; Salva lo applica ai suggerimenti notturni. Questi usano il modello indipendentemente dall'agent iniziale di AgenticOS. Il monitoraggio usa il modello di ciascun agent selezionato."
+        "body": "Scegli un provider, un modello e una chiave del vault, poi aggiungi il profilo del modello. Creando un profilo lo salvi subito; Salva lo applica ai suggerimenti notturni. Questi usano il modello indipendentemente dall'agent iniziale di Inerwork. Il monitoraggio usa il modello di ciascun agent selezionato."
       },
       "org-proactivity": {
         "title": "Suggerimenti dell'assistente e monitoraggio",
@@ -7425,7 +7426,7 @@
       },
       "agent-model-credentials": {
         "title": "Chi fornisce la chiave del modello",
-        "body": "Scegli il tuo abbonamento e collegalo qui, oppure usa una chiave API dell'organizzazione. Gateway ed endpoint personalizzati si trovano nelle connessioni avanzate. I modelli in abbonamento mantengono le istruzioni e gli strumenti di AgenticOS; gli agent installati si configurano a parte, nella sezione sulla delega."
+        "body": "Scegli il tuo abbonamento e collegalo qui, oppure usa una chiave API dell'organizzazione. Gateway ed endpoint personalizzati si trovano nelle connessioni avanzate. I modelli in abbonamento mantengono le istruzioni e gli strumenti di Inerwork; gli agent installati si configurano a parte, nella sezione sulla delega."
       },
       "start-subscriptions": {
         "title": "Collega i tuoi abbonamenti",
@@ -8838,7 +8839,7 @@
       "tagsHint": "Qualsiasi etichetta più specifica utile per cercare in seguito.",
       "labelCount": "{used} di {max}",
       "evals": "Valutazioni",
-      "thisPlatformMcp": "AgenticOS (questa piattaforma)",
+      "thisPlatformMcp": "Inerwork (questa piattaforma)",
       "testPanelOpen": "Test",
       "testPanelShortcut": "Test accanto al Builder (T)",
       "firstPublishNext": "Imposta una baseline: testa questa versione su alcune domande e confronta le modifiche future con questo riferimento.",
@@ -9020,10 +9021,10 @@
       "stepDisplayHint": "Una cronologia elenca ogni passaggio man mano che avviene; un piano li raggruppa sotto la domanda.",
       "stepDisplayTimeline": "Cronologia",
       "stepDisplayPlan": "Piano",
-      "slackTransport": "Come Slack raggiunge AgenticOS",
+      "slackTransport": "Come Slack raggiunge Inerwork",
       "slackCallsUs": "Slack chiama questa installazione",
       "slackCallsUsHint": "Slack invia ogni messaggio all'indirizzo pubblico di questa installazione. Richiede il signing secret.",
-      "weConnectToSlack": "AgenticOS si connette a Slack",
+      "weConnectToSlack": "Inerwork si connette a Slack",
       "weConnectToSlackHint": "Questa installazione apre direttamente la connessione (Socket Mode), quindi non richiede un indirizzo pubblico: è la scelta giusta se si trova dietro un firewall. Richiede il token a livello di app.",
       "mattermostCommandWhy": "Per fare domande con /agent, crea un comando slash in Mattermost (Integrations - Slash Commands) con la parola di attivazione agent e questo URL di richiesta, poi incolla qui sotto il token mostrato da Mattermost.",
       "mattermostCommandUrlCopy": "Copia URL",
@@ -9053,7 +9054,7 @@
       "imessageServerUrlHint": "L'endpoint HTTP di BlueBubbles sul Mac aziendale. Accedi a Messaggi su quel Mac e abilita la sua REST API. Usa la password del server come token del bot; dopo il salvataggio, registra il webhook. La Private API è facoltativa per le reazioni.",
       "botTokenHintImessage": "La password del server BlueBubbles. Viene salvata nel vault; non inserirla nell'URL del server.",
       "imessageRegisterWebhook": "Registra webhook iMessage",
-      "imessageWebhookHint": "Salva prima eventuali modifiche all'endpoint o alla password. Questa operazione registra un callback autenticato sul server BlueBubbles salvato. Per un indirizzo AgenticOS su rete privata, l'amministratore di BlueBubbles deve consentire ai webhook API di raggiungere indirizzi locali.",
+      "imessageWebhookHint": "Salva prima eventuali modifiche all'endpoint o alla password. Questa operazione registra un callback autenticato sul server BlueBubbles salvato. Per un indirizzo Inerwork su rete privata, l'amministratore di BlueBubbles deve consentire ai webhook API di raggiungere indirizzi locali.",
       "imessageReactionHint": "Facoltativo. I tapback di iMessage richiedono la Private API di BlueBubbles; lascia disattivato se usi solo AppleScript.",
       "botTokenHintDiscord": "Il token nella sezione Bot del Discord Developer Portal. Attiva Message Content Intent e disattiva Public Bot, poi invita il bot con gli scope bot e applications.commands.",
       "botTokenHintMatrix": "Il token di accesso dell'account Matrix del bot: un token di compatibilità ottenuto da `mas-cli manage issue-compatibility-token` su un homeserver con MAS, oppure il token di un accesso con password in assenza di MAS. Poi invita il bot in ogni canale Matrix in cui deve rispondere.",
@@ -9223,13 +9224,13 @@
       "mattermostSetupManualHint": "Inserisci un token bot esistente e l'URL del server.",
       "mattermostSetupPlugin": "Usa il plugin",
       "mattermostSetupPluginHint": "Crea e collega il bot da Mattermost.",
-      "mattermostPluginIntro": "Installa il plugin AgenticOS sul tuo server Mattermost. Non serve alcun account AgenticOS Bridge.",
+      "mattermostPluginIntro": "Installa il plugin Inerwork sul tuo server Mattermost. Non serve alcun account Inerwork Bridge.",
       "mattermostPluginInstall": "Scarica o compila il pacchetto del plugin, caricalo in Mattermost → System Console → Plugin Management e abilitalo.",
-      "mattermostPluginConfigure": "Imposta l'URL HTTPS di questa istanza di AgenticOS, l'ID della tua organizzazione e l'ID di un agent pubblicato nelle impostazioni del plugin.",
+      "mattermostPluginConfigure": "Imposta l'URL HTTPS di questa istanza di Inerwork, l'ID della tua organizzazione e l'ID di un agent pubblicato nelle impostazioni del plugin.",
       "mattermostPluginConnect": "Esegui <command>/agenticos connect</command> nel canale Mattermost che vuoi collegare e completa la finestra di autorizzazione privata.",
       "mattermostPluginOrganization": "ID organizzazione: <code>{id}</code>",
       "mattermostPluginInstructions": "Plugin e istruzioni di installazione",
-      "mattermostPluginFinishHint": "Dopo il collegamento in Mattermost, aggiorna i canali qui. Ogni persona deve collegare il proprio account AgenticOS prima di chattare.",
+      "mattermostPluginFinishHint": "Dopo il collegamento in Mattermost, aggiorna i canali qui. Ogni persona deve collegare il proprio account Inerwork prima di chattare.",
       "mattermostPluginRefresh": "Aggiorna canali",
       "botTokenHintZalo": "Il token che Zalo Bot Creator ti invia su Zalo quando crei un bot. Dopo il salvataggio, apri le impostazioni del bot e registra il webhook.",
       "zaloWebhookHint": "Zalo consegna i messaggi all'indirizzo pubblico di questa installazione. Registra il webhook una volta salvato il bot, e di nuovo dopo averne cambiato il token. Zalo verifica subito l'indirizzo: firewall e CDN devono lasciar passare le sue richieste.",
@@ -10028,7 +10029,7 @@
       "tabRunning": "In esecuzione",
       "deleteFailed": "Impossibile eliminare la connessione",
       "strandedTitle": "{count, plural, one {Una sandbox è} other {# sandbox sono}} ancora sul provider",
-      "strandedBody": "AgenticOS non è riuscito a rimuovere {count, plural, one {una sandbox} other {# sandbox}} dal provider dietro {name}, che potrebbe continuare a fatturare per {count, plural, one {questa} other {queste}}. Elimina prima {count, plural, one {la sandbox} other {le sandbox}} nella console del provider, poi conferma qui per scollegare e rimuovere la connessione.",
+      "strandedBody": "Inerwork non è riuscito a rimuovere {count, plural, one {una sandbox} other {# sandbox}} dal provider dietro {name}, che potrebbe continuare a fatturare per {count, plural, one {questa} other {queste}}. Elimina prima {count, plural, one {la sandbox} other {le sandbox}} nella console del provider, poi conferma qui per scollegare e rimuovere la connessione.",
       "strandedConfirm": "Le ho eliminate, elimina la connessione"
     },
     "settings": {
@@ -10171,7 +10172,7 @@
         "noTimeZone": "Non impostato"
       },
       "prefSuggestion": "Suggerimenti per te",
-      "prefSuggestionTrigger": "AgenticOS ha individuato qualcosa che vale la pena configurare, per esempio una routine per una richiesta che ripeti spesso. Al massimo una volta al giorno, solo a te.",
+      "prefSuggestionTrigger": "Inerwork ha individuato qualcosa che vale la pena configurare, per esempio una routine per una richiesta che ripeti spesso. Al massimo una volta al giorno, solo a te.",
       "prefCapabilityRequested": "Capability richiesta",
       "prefCapabilityRequestedTrigger": "Qualcuno ha richiesto una capability che manca a uno dei tuoi agent. Inviato al proprietario dell'agent, una volta per persona e capability.",
       "prefFinding": "Risultati dei tuoi monitoraggi",
@@ -10180,9 +10181,9 @@
       "push": {
         "title": "Notifiche push in questo browser",
         "state": {
-          "unsupported": "Questo browser non può ricevere notifiche push. Su iPhone, aggiungi prima AgenticOS alla schermata Home e aprilo da lì.",
-          "blocked": "Questo browser blocca le notifiche di AgenticOS. Consentile nelle impostazioni del sito, poi torna qui.",
-          "off": "Ricevi qui una notifica quando un agent ha bisogno di te, anche con AgenticOS chiuso. Scegli qui sotto quali eventi ricevere.",
+          "unsupported": "Questo browser non può ricevere notifiche push. Su iPhone, aggiungi prima Inerwork alla schermata Home e aprilo da lì.",
+          "blocked": "Questo browser blocca le notifiche di Inerwork. Consentile nelle impostazioni del sito, poi torna qui.",
+          "off": "Ricevi qui una notifica quando un agent ha bisogno di te, anche con Inerwork chiuso. Scegli qui sotto quali eventi ricevere.",
           "on": "Attive in questo browser. Scegli qui sotto, alla voce Push, quali eventi ricevere."
         },
         "turnOn": "Attiva",
@@ -10193,19 +10194,19 @@
         "failed": "Impossibile modificare le notifiche push in questo browser.",
         "phone": {
           "title": "Notifiche ad app chiusa",
-          "noDistributor": "AgenticOS le invia tramite ntfy, senza usare i server di Google. Installa ntfy dal Play Store o da F-Droid, aprilo una volta e poi torna qui.",
-          "off": "Ricevi una notifica quando un agent ha bisogno di te, anche con AgenticOS chiuso. Arrivano tramite {distributor}.",
+          "noDistributor": "Inerwork le invia tramite ntfy, senza usare i server di Google. Installa ntfy dal Play Store o da F-Droid, aprilo una volta e poi torna qui.",
+          "off": "Ricevi una notifica quando un agent ha bisogno di te, anche con Inerwork chiuso. Arrivano tramite {distributor}.",
           "failed": "{distributor} non ha accettato la registrazione. Aprilo, verifica che raggiunga il suo server e riprova.",
           "on": "Attive tramite {distributor}. Scegli qui sotto, alla voce Push, quali eventi ricevere.",
           "turnOff": "Disattiva su questo telefono",
           "notRegistered": "ntfy non ha restituito un indirizzo. Aprilo e riprova.",
-          "denied": "Le notifiche sono disattivate nelle impostazioni di Android. Consentile per AgenticOS e poi ricontrolla."
+          "denied": "Le notifiche sono disattivate nelle impostazioni di Android. Consentile per Inerwork e poi ricontrolla."
         },
         "iphone": {
           "title": "Notifiche ad app chiusa",
           "notConfigured": "La tua organizzazione non ha ancora configurato le notifiche per iPhone. Un amministratore può aggiungere la chiave APNs aziendale in Amministrazione > Impostazioni.",
-          "denied": "Le notifiche per AgenticOS sono disattivate su questo iPhone. Attivale in Impostazioni > Notifiche > AgenticOS, poi torna qui.",
-          "off": "Ricevi una notifica quando un agent ha bisogno di te, anche con AgenticOS chiuso.",
+          "denied": "Le notifiche per Inerwork sono disattivate su questo iPhone. Attivale in Impostazioni > Notifiche > Inerwork, poi torna qui.",
+          "off": "Ricevi una notifica quando un agent ha bisogno di te, anche con Inerwork chiuso.",
           "on": "Attive su questo iPhone. Scegli qui sotto, alla voce Push, quali eventi ricevere.",
           "turnOff": "Disattiva su questo iPhone"
         }
@@ -10247,7 +10248,7 @@
       "channelTurnedOff": "{channel, select, in_app {In-app} email {Email} push {Push} other {{platform}}} disattivato per {count, plural, =1 {1 evento} other {# eventi}}",
       "channelAlwaysNote": "Gli avvisi di sicurezza, le modifiche alla configurazione e le attività in background in pausa arrivano sempre su ogni canale. Le email su budget, approvazioni e utilizzo si impostano nella scheda qui sopra.",
       "undo": "Annulla",
-      "mobileAccountHint": "Usa AgenticOS sul telefono con lo stesso account.",
+      "mobileAccountHint": "Usa Inerwork sul telefono con lo stesso account.",
       "openMobileApp": "Configura app mobile",
       "help": "Impostazioni personali valide solo per te: profilo e accesso, abbonamenti, memoria, notifiche, chiavi API e comportamento di console e app. Nessun altro nell'organizzazione può vederle.",
       "prefChannelBindingRequested": "Richieste di collegamento",
@@ -10388,9 +10389,9 @@
           "accountOptions": "Opzioni account",
           "manageIntegrations": "Integrazioni",
           "credentialsSource": "Metodo di connessione",
-          "continueAgenticos": "Continua con AgenticOS",
+          "continueAgenticos": "Continua con Inerwork",
           "ownCredentials": "Usa le tue credenziali",
-          "bridgePrivacy": "Usa l'app OAuth di AgenticOS. I token vengono scambiati tramite il nostro bridge e salvati nel Vault di questa installazione. I tuoi dati di lavoro vanno direttamente al provider.",
+          "bridgePrivacy": "Usa l'app OAuth di Inerwork. I token vengono scambiati tramite il nostro bridge e salvati nel Vault di questa installazione. I tuoi dati di lavoro vanno direttamente al provider.",
           "bridgeUnavailable": "Non ancora disponibile su questa installazione.",
           "bridgeRequestAccess": "Per richiedere un codice di accesso, scrivi a <contact></contact>.",
           "ownCredentialsHelp": "Usa l'app OAuth della tua organizzazione.",
@@ -10936,7 +10937,7 @@
       "latestInstalled": "Nessuna versione stabile più recente segnalata.",
       "refresh": "Ricontrolla lo stato degli aggiornamenti",
       "changelog": "Leggi le note di rilascio",
-      "requirements": "Richiede l'updater locale dell'host, Docker Compose, un checkout di produzione pulito e l'archiviazione locale dei file. Le modifiche a infrastruttura o immagini esterne ad AgenticOS richiedono la tua pipeline di deploy.",
+      "requirements": "Richiede l'updater locale dell'host, Docker Compose, un checkout di produzione pulito e l'archiviazione locale dei file. Le modifiche a infrastruttura o immagini esterne a Inerwork richiedono la tua pipeline di deploy.",
       "downtime": "Prevedi almeno cinque minuti di manutenzione; la durata della migrazione dipende dal database. La preparazione mantiene attiva la versione corrente.",
       "reconnecting": "L'API potrebbe essere in riavvio. L'updater dell'host prosegue in autonomia; riconnessione…",
       "statusUnavailable": "Impossibile leggere lo stato dell'aggiornamento. Riprova prima di avviare un'altra operazione.",
@@ -10976,7 +10977,7 @@
       "connected": "Collegato",
       "notResponding": "Non risponde",
       "notConnected": "Non collegato",
-      "setupInstall": "Per aggiornare da questa pagina, installa una sola volta l'updater dell'host sul server dal checkout di AgenticOS. Usa il tuo percorso, il nome del progetto Compose e il proxy (nginx o traefik, come PROXY in backend/.env):",
+      "setupInstall": "Per aggiornare da questa pagina, installa una sola volta l'updater dell'host sul server dal checkout di Inerwork. Usa il tuo percorso, il nome del progetto Compose e il proxy (nginx o traefik, come PROXY in backend/.env):",
       "setupConnect": "Poi aggiungi questa riga a backend/.env e riavvia API e worker. I deploy con make prod o scripts/deploy.sh manterranno la connessione da quel momento in poi:",
       "scheduledFor": "Inizio {time}",
       "refused": "L'updater ha rifiutato: {reason}",
@@ -10991,7 +10992,7 @@
         },
         "desktop": {
           "title": "App desktop",
-          "hint": "Questo workspace è in esecuzione su questo computer, configurato dall'app desktop di AgenticOS. Aggiorna prima l'app desktop, poi scegli Aggiorna workspace locale… dal suo menu. Esegue il backup di database, file e chiavi prima del riavvio."
+          "hint": "Questo workspace è in esecuzione su questo computer, configurato dall'app desktop di Inerwork. Aggiorna prima l'app desktop, poi scegli Aggiorna workspace locale… dal suo menu. Esegue il backup di database, file e chiavi prima del riavvio."
         },
         "pipeline": {
           "title": "Pipeline di deploy",
@@ -11241,7 +11242,7 @@
       "network": "Rete",
       "notKept": "Rimosso",
       "perOrganization": "Sandbox per organizzazione",
-      "readFromServiceItself": "Letti dall'host sandbox selezionato e modificabili solo lì, nella configurazione dell'operatore. Può trattarsi di un altro server. Per scelta, non esiste alcun endpoint per modificare queste impostazioni da AgenticOS.",
+      "readFromServiceItself": "Letti dall'host sandbox selezionato e modificabili solo lì, nella configurazione dell'operatore. Può trattarsi di un altro server. Per scelta, non esiste alcun endpoint per modificare queste impostazioni da Inerwork.",
       "runtimesHeading": "Runtime che un agent può richiedere",
       "sandboxdIdleTimeout": "SANDBOXD_IDLE_TIMEOUT",
       "sandboxdMaxSessionsPer": "SANDBOXD_MAX_SESSIONS_PER_TENANT",
@@ -12170,9 +12171,9 @@
         "catalogUnavailable": "Impossibile caricare i modelli vocali. Riprova prima di cambiare il provider."
       }
     },
-    "publicAttribution": "AgenticOS sulle pagine condivise",
-    "publicAttributionDescription": "Mostra un piccolo badge AgenticOS in sovrimpressione con un link a GitHub su app, dashboard e report pubblici, e sotto le conversazioni condivise.",
-    "publicAttributionHint": "Attivo per impostazione predefinita. Disattivalo per nascondere il brand AgenticOS sui link pubblici di questa organizzazione.",
+    "publicAttribution": "Inerwork sulle pagine condivise",
+    "publicAttributionDescription": "Mostra un piccolo badge Inerwork in sovrimpressione con un link a GitHub su app, dashboard e report pubblici, e sotto le conversazioni condivise.",
+    "publicAttributionHint": "Attivo per impostazione predefinita. Disattivalo per nascondere il brand Inerwork sui link pubblici di questa organizzazione.",
     "publicAttributionSaved": "Branding delle pagine condivise salvato",
     "publicAttributionFailed": "Impossibile aggiornare il branding delle pagine condivise",
     "publicLiveData": "Pagine pubbliche con dati in tempo reale",
@@ -12254,7 +12255,7 @@
           "what": "Legge una volta una chat conclusa e registra i fatti, le preferenze e le decisioni persistenti nell'ambito della conversazione stessa. Non esegue nulla finché è disattivo o privo di modello."
         }
       },
-      "starterAgentMissing": "Per ora questo ruolo non fa nulla: l'agent iniziale di AgenticOS a cui è associato manca, non è pubblicato o ha cambiato nome. Pubblicalo di nuovo con l'handle agenticos."
+      "starterAgentMissing": "Per ora questo ruolo non fa nulla: l'agent iniziale di Inerwork a cui è associato manca, non è pubblicato o ha cambiato nome. Pubblicalo di nuovo con l'handle agenticos."
     },
     "agentsPerChat": "Agent in una chat",
     "agentsPerChatDescription": "Quanti agent è possibile coinvolgere in una chat con @, incluso quello con cui è iniziata. Ciascuno risponde per sé e legge ciò che hanno detto gli altri.",
@@ -12506,13 +12507,13 @@
     "dropboxRedirectUri": "Redirect URI",
     "dropboxRedirectUriCopy": "Copia redirect URI",
     "dropboxRedirectUriHelp": "Aggiungi questo indirizzo esattamente come mostrato sotto OAuth 2, Redirect URIs nella Dropbox App Console. Dropbox reindirizza solo verso indirizzi registrati lì.",
-    "dropboxRedirectUriHttp": "Dropbox accetta un indirizzo http solo per localhost. Rendi AgenticOS raggiungibile in https oppure incolla un refresh token.",
+    "dropboxRedirectUriHttp": "Dropbox accetta un indirizzo http solo per localhost. Rendi Inerwork raggiungibile in https oppure incolla un refresh token.",
     "dropboxRefused": "Dropbox ha rifiutato l'app key, l'app secret o l'autorizzazione. Verifica i valori nella scheda Settings dell'app nella Dropbox App Console.",
     "dropboxRefusedRetype": "Dropbox ha rifiutato l'app key, l'app secret o l'autorizzazione. Verifica l'app key e reinserisci l'app secret.",
     "dropboxUnreachable": "Impossibile raggiungere Dropbox per completare l'autorizzazione. Ricomincia da capo.",
     "dropboxPreviousKept": "La precedente autorizzazione Dropbox resta valida perché qui la usa anche un'altra credenziale.",
-    "dropboxPreviousRevoking": "AgenticOS sta chiedendo a Dropbox di revocare l'autorizzazione precedente. Se Dropbox non conferma la revoca, gli amministratori di questa organizzazione verranno avvisati di revocarla manualmente su Dropbox.",
-    "secretDeletedDropbox": "Segreto eliminato. Gli agent che lo usano andranno in errore al prossimo run. AgenticOS chiede a Dropbox di revocare questa autorizzazione, a meno che non sia usata da un'altra credenziale qui."
+    "dropboxPreviousRevoking": "Inerwork sta chiedendo a Dropbox di revocare l'autorizzazione precedente. Se Dropbox non conferma la revoca, gli amministratori di questa organizzazione verranno avvisati di revocarla manualmente su Dropbox.",
+    "secretDeletedDropbox": "Segreto eliminato. Gli agent che lo usano andranno in errore al prossimo run. Inerwork chiede a Dropbox di revocare questa autorizzazione, a meno che non sia usata da un'altra credenziale qui."
   },
   "context": {
     "created": "Creato {name}",
@@ -13167,7 +13168,7 @@
     },
     "changeFailed": "L'app desktop non ha applicato questa modifica.",
     "blobby": {
-      "label": "Blobby. Trascina per spostarlo, clicca per salutarlo, fai doppio clic per aprire la console, clic destro per il menu.",
+      "label": "Iner. Trascina per spostarlo, clicca per salutarlo, fai doppio clic per aprire la console, clic destro per il menu.",
       "newChat": "Nuova chat",
       "signedOut": "Accedi dalla console e ti farò sapere le novità.",
       "approvals": "{count, plural, =1 {Hai un'approvazione in attesa} other {Hai # approvazioni in attesa}}",
@@ -13220,14 +13221,14 @@
       "dropHere": "Rilascialo qui e ci avvio una chat."
     },
     "settings": {
-      "onlyInApp": "Queste impostazioni riguardano l'app desktop AgenticOS.",
-      "onlyInAppHint": "Apri la console nell'app desktop per configurare blobby, la finestra e le scorciatoie globali.",
+      "onlyInApp": "Queste impostazioni riguardano l'app desktop Inerwork.",
+      "onlyInAppHint": "Apri la console nell'app desktop per configurare Iner, la finestra e le scorciatoie globali.",
       "aboutTheApp": "Informazioni sull'app desktop",
       "unreadable": "L'app desktop non ha comunicato le sue impostazioni. Riavviala, oppure aggiornala se è precedente a questa console.",
       "blobby": {
         "title": "Sul desktop",
         "description": "Trascinalo ovunque. Clicca per salutarlo, fai doppio clic per aprire la console, clic destro per il menu.",
-        "shown": "Mostra blobby",
+        "shown": "Mostra Iner",
         "shownHint": "Resta sempre in primo piano sopra ogni finestra e su ogni desktop.",
         "who": "Chi è",
         "whoHint": "Uno dei personaggi, il volto di uno dei tuoi agent o un volto creato da te.",
@@ -13260,11 +13261,11 @@
         "description": "Lo stile e il tema della console si trovano in Profilo, Aspetto.",
         "launch_at_login": {
           "label": "Apri all'accesso",
-          "hint": "Avvia AgenticOS quando accedi a questo computer."
+          "hint": "Avvia Inerwork quando accedi a questo computer."
         },
         "keep_running": {
           "label": "Mantieni in esecuzione quando la finestra è chiusa",
-          "hint": "Blobby, richiesta rapida e notifiche continuano a funzionare; l'app resta nella barra dei menu o nell'area di notifica."
+          "hint": "Iner, richiesta rapida e notifiche continuano a funzionare; l'app resta nella barra dei menu o nell'area di notifica."
         },
         "badge": {
           "label": "Mostra il conteggio degli elementi in attesa",
@@ -13276,8 +13277,8 @@
         "title": "Scorciatoie globali",
         "description": "Clicca su un campo, poi tieni premuti i tasti modificatori e premi un tasto. Esc annulla; serve almeno un tasto modificatore.",
         "open_console": {
-          "label": "Apri AgenticOS",
-          "hint": "Porta in primo piano la finestra principale di AgenticOS."
+          "label": "Apri Inerwork",
+          "hint": "Porta in primo piano la finestra principale di Inerwork."
         },
         "quick_ask": {
           "label": "Richiesta rapida",
@@ -13347,8 +13348,8 @@
       },
       "agents": {
         "title": "Agent di coding su questo computer",
-        "description": "Claude Code e Codex installati qui. L'accesso appartiene a ciascun agent: AgenticOS apre il relativo comando nel Terminale e non legge né copia mai le sue credenziali.",
-        "installHint": "AgenticOS può preparare {name} per te. Non servono strumenti di sviluppo.",
+        "description": "Claude Code e Codex installati qui. L'accesso appartiene a ciascun agent: Inerwork apre il relativo comando nel Terminale e non legge né copia mai le sue credenziali.",
+        "installHint": "Inerwork può preparare {name} per te. Non servono strumenti di sviluppo.",
         "notInstalled": "Non installato",
         "signedIn": "Accesso effettuato",
         "signedOut": "Disconnesso",
@@ -13357,7 +13358,7 @@
         "signInNamed": "Accedi a {name}",
         "signOut": "Esci",
         "signOutNamed": "Esci da {name}",
-        "terminalNote": "Si apre una finestra del browser per l'accesso. AgenticOS non legge né memorizza mai le credenziali del tuo agent di coding.",
+        "terminalNote": "Si apre una finestra del browser per l'accesso. Inerwork non legge né memorizza mai le credenziali del tuo agent di coding.",
         "prepare": "Configura",
         "prepareNamed": "Configura {name}",
         "preparing": "Preparazione…",
@@ -13365,7 +13366,7 @@
       },
       "externalAgents": {
         "title": "Agent ACP esterni",
-        "description": "Registra un programma ACP installato per eseguire attività su questo computer. Usa il proprio accesso e modello, può modificare file ed eseguire comandi e può comportare costi al di fuori di AgenticOS.",
+        "description": "Registra un programma ACP installato per eseguire attività su questo computer. Usa il proprio accesso e modello, può modificare file ed eseguire comandi e può comportare costi al di fuori di Inerwork.",
         "id": "ID agent",
         "name": "Nome visualizzato",
         "program": "Percorso assoluto dell'eseguibile",
@@ -13379,11 +13380,11 @@
         "custom": "Programma ACP personalizzato",
         "antigravityHelp": "Usa il percorso assoluto di agy e l'argomento acp. L'accesso personale Google è obbligatorio; le chiavi API Gemini ereditate dall'ambiente dell'app vengono rimosse. Esegui prima agy acp --login. Nel Builder, usa questo ID in Agent ACP esterno; inspect_acp_agent legge i modelli disponibili per questo account. Si tratta di esecuzione delegata: l'idoneità dell'account reale e i limiti del piano vanno comunque verificati.",
         "antigravityApi": "Antigravity - chiave API Gemini",
-        "antigravityKeyHelp": "Usa il percorso assoluto di agy e l'argomento acp. Ogni run usa la chiave Gemini scelta dal vault oppure la GEMINI_API_KEY ereditata da Desktop, con accesso gemini-api-key; se manca la chiave, l'avvio viene rifiutato senza ripiegare sull'accesso Google salvato. Si applicano prezzi e condizioni dell'API Gemini, non di un abbonamento Google AI; i costi d'uso non sono calcolati in AgenticOS.",
-        "antigravityRisk": "I Termini aggiuntivi di Google (sezione 6) limitano l'uso dell'accesso consumer tramite strumenti di terze parti e Google può limitare o sospendere gli account ritenuti in violazione. Usare questo template con gli agent AgenticOS è a tuo rischio; il template con chiave API Gemini evita questo rischio.",
+        "antigravityKeyHelp": "Usa il percorso assoluto di agy e l'argomento acp. Ogni run usa la chiave Gemini scelta dal vault oppure la GEMINI_API_KEY ereditata da Desktop, con accesso gemini-api-key; se manca la chiave, l'avvio viene rifiutato senza ripiegare sull'accesso Google salvato. Si applicano prezzi e condizioni dell'API Gemini, non di un abbonamento Google AI; i costi d'uso non sono calcolati in Inerwork.",
+        "antigravityRisk": "I Termini aggiuntivi di Google (sezione 6) limitano l'uso dell'accesso consumer tramite strumenti di terze parti e Google può limitare o sospendere gli account ritenuti in violazione. Usare questo template con gli agent Inerwork è a tuo rischio; il template con chiave API Gemini evita questo rischio.",
         "antigravityRiskAccept": "Comprendo che il mio account Google può essere limitato o sospeso e accetto questo rischio.",
-        "opencodeHelp": "Registra l'eseguibile opencode installato con acp. Collega i provider con opencode auth login o /connect nella TUI. inspect_acp_agent legge l'istantanea attuale dei modelli, inclusi gli aggiornamenti differiti. Configura gli endpoint personalizzati direttamente in OpenCode; AgenticOS non copia le chiavi dal vault né sovrascrive i suoi file. I modelli possono usare accesso gratuito, abbonamento o credito API.",
-        "opencodeGoHelp": "Solo per attività di coding. Collega la chiave Go specificamente come opencode-go in OpenCode, poi seleziona un ID opencode-go/model esatto da inspect_acp_agent. Altri namespace di modello primario vengono rifiutati. Go Extra Usage può consumare crediti della Console e le impostazioni dei modelli ausiliari di OpenCode possono comportare altri costi. Verifica queste impostazioni separatamente; i costi d'uso non sono calcolati in AgenticOS.",
+        "opencodeHelp": "Registra l'eseguibile opencode installato con acp. Collega i provider con opencode auth login o /connect nella TUI. inspect_acp_agent legge l'istantanea attuale dei modelli, inclusi gli aggiornamenti differiti. Configura gli endpoint personalizzati direttamente in OpenCode; Inerwork non copia le chiavi dal vault né sovrascrive i suoi file. I modelli possono usare accesso gratuito, abbonamento o credito API.",
+        "opencodeGoHelp": "Solo per attività di coding. Collega la chiave Go specificamente come opencode-go in OpenCode, poi seleziona un ID opencode-go/model esatto da inspect_acp_agent. Altri namespace di modello primario vengono rifiutati. Go Extra Usage può consumare crediti della Console e le impostazioni dei modelli ausiliari di OpenCode possono comportare altri costi. Verifica queste impostazioni separatamente; i costi d'uso non sono calcolati in Inerwork.",
         "cursorHelp": "Installa Cursor CLI, poi per prima cosa esegui agent login e controlla agent status. Scegli il percorso assoluto dell'eseguibile agent. Questo template usa l'account della CLI e rimuove le variabili ereditate CURSOR_API_KEY e CURSOR_AUTH_TOKEN; non supporta la registrazione tramite chiave API. Modelli e costi dipendono dal tuo account Cursor. Le domande per l'utente e le approvazioni del piano fermano l'attività per la revisione nella CLI. Registra di nuovo dopo aver cambiato account.",
         "clineApi": "Chiave API Cline",
         "clineHelp": "Installa una Cline CLI compatibile con ACP e scegli il percorso assoluto. Per il template con account, completa prima cline auth; le chiavi ereditate vengono rimosse. Il template con chiave API richiede CLINE_API_KEY nell'ambiente del processo Desktop e rifiuta l'avvio se la chiave manca, senza usare l'accesso salvato. Entrambi impostano Cline come provider e avviano direttamente --acp. Crediti, modelli gratuiti e costi dipendono dal tuo account. Registra di nuovo dopo aver cambiato credenziali.",
@@ -13393,7 +13394,7 @@
         "qwenHelp": "Installa Qwen Code e usa /auth in qwen per scegliere Qwen Account con Subscription. Seleziona il percorso assoluto di qwen. Questo template seleziona esplicitamente qwen-subscription senza chiamare l'autenticazione ACP né importare token, e rimuove le sostituzioni ereditate di chiave, endpoint e modello OpenAI. Lascia vuoto ID modello esterno; scegli un modello dell'abbonamento in Qwen. Le CLI meno recenti potrebbero non supportare questa modalità. Accesso e quote dipendono dal tuo account. Ripeti la registrazione dopo aver cambiato account.",
         "qwenSubscription": "Abbonamento Qwen",
         "museApi": "Chiave API Muse",
-        "hermesHelp": "Seleziona l'eseguibile Python nell'ambiente Hermes documentato, senza argomenti. Desktop gestisce l'host ACP in primo piano e non si collega mai al tuo gateway condiviso. Ogni conversazione privata ha una home Hermes separata. Il primo avvio mostra le istruzioni di configurazione native per quella home. Completa lì la configurazione di modello e provider e l'accesso a Nous Portal; non copiare un'altra home né i file dei token. Strumenti nativi, scelta tra API e abbonamento e costi restano gestiti da Hermes: AgenticOS non calcola i costi.",
+        "hermesHelp": "Seleziona l'eseguibile Python nell'ambiente Hermes documentato, senza argomenti. Desktop gestisce l'host ACP in primo piano e non si collega mai al tuo gateway condiviso. Ogni conversazione privata ha una home Hermes separata. Il primo avvio mostra le istruzioni di configurazione native per quella home. Completa lì la configurazione di modello e provider e l'accesso a Nous Portal; non copiare un'altra home né i file dei token. Strumenti nativi, scelta tra API e abbonamento e costi restano gestiti da Hermes: Inerwork non calcola i costi.",
         "museHelp": "Muse richiede la CLI 1.4.23 e usa l'SDK ufficiale, in una versione fissa, tramite un host MSP dedicato. Esegui prima muse per configurare l'account. Le chiavi API d'ambiente e quelle salvate hanno la priorità sull'accesso via browser; lo stato delle credenziali mostra l'origine effettiva. La modalità con chiave API richiede META_API_KEY in Desktop. Strumenti nativi ed estensioni mantengono l'accesso locale; i costi non vengono calcolati.",
         "piHelp": "Pi usa RPC nativo con i propri account, estensioni e modello configurati. Esegui prima pi, accedi e seleziona provider e modello. Lascia vuoto ID modello esterno. Strumenti nativi ed estensioni hanno accesso locale completo. Le finestre di dialogo supportate appaiono nella chat dal vivo; non vengono inoltrati strumenti della piattaforma né credenziali del vault. I costi non vengono calcolati.",
         "devinHelp": "Installa Devin CLI, esegui devin auth login e controlla devin auth status. Scegli il percorso assoluto di devin. Questo template avvia l'agent ACP locale con permessi normali e richiede che sia dichiarato il metodo devin-browser. Fatturazione e permessi CLI aziendali dipendono dal tuo account. Non avvia --cloud né chiama l'API cloud delle attività. Lascia vuoto ID modello esterno e scegli il modello in Devin. Ripeti la registrazione dopo aver cambiato account.",
@@ -13449,7 +13450,7 @@
         "selection": "Selezione da {app}",
         "files": "{count, plural, one {# file} other {# file}} dal Finder",
         "clipboard": "Appunti",
-        "allow": "Consenti ad AgenticOS di leggere ciò che selezioni",
+        "allow": "Consenti a Inerwork di leggere ciò che selezioni",
         "attaching": "Allego i file selezionati",
         "attachFailed": "Impossibile allegare i file selezionati, quindi la richiesta non è stata inviata. Rimuovili per inviare la richiesta senza."
       },
@@ -13485,21 +13486,21 @@
       "anAgent": "Un agent",
       "approve": "Approva",
       "reject": "Rifiuta",
-      "inboxTitle": "AgenticOS",
+      "inboxTitle": "Inerwork",
       "questionBody": "Apri la conversazione per rispondere all'agent."
     },
     "welcome": {
       "skip": "Salta per ora",
       "next": "Continua",
-      "open": "Apri AgenticOS",
+      "open": "Apri Inerwork",
       "blobby": {
-        "title": "Ecco blobby",
+        "title": "Ecco Iner",
         "body": "Resta sul desktop e ti avvisa quando un agent ha bisogno di te. Scegli chi è: potrai associarlo a uno dei tuoi agent più avanti."
       },
       "shortcuts": {
         "title": "Scorciatoie valide ovunque",
         "body": "Funzionano qualunque sia l'applicazione in primo piano.",
-        "open_console": "Apri AgenticOS",
+        "open_console": "Apri Inerwork",
         "quick_ask": "Chiedi a qualsiasi agent",
         "screenshot_chat": "Screenshot in una nuova chat",
         "off": "Disattivata",
@@ -13510,20 +13511,20 @@
       "loop": {
         "title": "Resta al corrente",
         "body": "Le richieste di approvazione arrivano come notifiche. Per rispondere alla maggior parte direttamente da lì, attiva le anteprime in Impostazioni → App desktop.",
-        "login": "Apri AgenticOS all'accesso",
+        "login": "Apri Inerwork all'accesso",
         "keepRunning": "Mantieni in esecuzione quando la finestra è chiusa",
         "test": "Notifiche",
-        "testHint": "Il computer ti chiederà una sola volta se AgenticOS può inviarti notifiche.",
+        "testHint": "Il computer ti chiederà una sola volta se Inerwork può inviarti notifiche.",
         "send": "Invia un test",
         "sent": "Inviata",
-        "testTitle": "AgenticOS",
+        "testTitle": "Inerwork",
         "testBody": "È qui che i tuoi agent ti contatteranno."
       },
       "done": {
         "title": "È tutto pronto",
         "body": "Trovi tutte queste opzioni in Impostazioni se vorrai modificarle."
       },
-      "onlyInApp": "Questa schermata di benvenuto fa parte dell'app desktop di AgenticOS."
+      "onlyInApp": "Questa schermata di benvenuto fa parte dell'app desktop di Inerwork."
     },
     "readiness": {
       "title": "Stato dell'app",
@@ -13533,7 +13534,7 @@
       "askAdmin": "Chiedi a un amministratore dell'organizzazione di configurare un modello per questa organizzazione.",
       "askAgentAdmin": "Chiedi a un amministratore dell'organizzazione di pubblicare o condividere un agent che puoi usare.",
       "permissionNote": "Questi controlli non acquisiscono schermo, audio o appunti. I permessi sono facoltativi e vengono richiesti solo al clic.",
-      "screenCaptureDenied": "macOS non ha concesso l'accesso allo schermo a questa app in esecuzione. Se AgenticOS è già abilitato nelle Impostazioni di Sistema, esci e riapri questa copia dell'app, poi aggiorna. Un'altra copia installata potrebbe avere permessi diversi.",
+      "screenCaptureDenied": "macOS non ha concesso l'accesso allo schermo a questa app in esecuzione. Se Inerwork è già abilitato nelle Impostazioni di Sistema, esci e riapri questa copia dell'app, poi aggiorna. Un'altra copia installata potrebbe avere permessi diversi.",
       "retryScreenshot": "Riprova lo screenshot",
       "welcome": "Completa il collegamento di questo computer",
       "welcomeHint": "Attiva le funzioni desktop che vuoi usare. Puoi completare i passaggi facoltativi più tardi.",
@@ -13586,7 +13587,7 @@
       "unmuteAll": "{count, plural, one {Riattiva notifiche per # conversazione} other {Riattiva notifiche per # conversazioni}}",
       "mute": "Disattiva notifiche per questa conversazione",
       "unmute": "Riattiva notifiche per questa conversazione",
-      "privateTitle": "Attività AgenticOS",
+      "privateTitle": "Attività Inerwork",
       "privateApproval": "Un agent richiede approvazione. Apri l'app per esaminarla.",
       "privateQuestion": "Un agent ha bisogno della tua risposta.",
       "privateFailed": "Un'attività non è riuscita. Apri l'app per i dettagli.",
@@ -13599,15 +13600,15 @@
       "agent": "Agent"
     },
     "onlyInApp": {
-      "title": "Si apre nell'app desktop AgenticOS.",
+      "title": "Si apre nell'app desktop Inerwork.",
       "hint": "Apri l'app desktop sul computer per usarla; il browser non ha nulla da mostrare qui."
     }
   },
   "mobile": {
     "addPhone": {
       "title": "Aggiungi un telefono",
-      "description": "Accedi all'app AgenticOS con il tuo account scansionando un codice. Il codice è valido una sola volta, per un minuto.",
-      "step1": "Installa AgenticOS sul tuo telefono e aprilo.",
+      "description": "Accedi all'app Inerwork con il tuo account scansionando un codice. Il codice è valido una sola volta, per un minuto.",
+      "step1": "Installa Inerwork sul tuo telefono e aprilo.",
       "step2": "Scegli Scansiona un codice oppure inquadra qui con la fotocamera del telefono.",
       "step3": "Scansiona il codice e conferma il tuo account sul telefono.",
       "show": "Mostra un codice",
@@ -13615,7 +13616,7 @@
       "expiresIn": "{seconds, plural, =1 {Valido ancora per 1 secondo} other {Valido ancora per # secondi}}",
       "expired": "Questo codice è scaduto.",
       "failed": "Impossibile generare il codice. Riprova.",
-      "qrLabel": "Codice per accedere all'app AgenticOS con il tuo account"
+      "qrLabel": "Codice per accedere all'app Inerwork con il tuo account"
     },
     "pair": {
       "failed": "Questo codice non è più valido",
@@ -13632,9 +13633,9 @@
       "approve": "Approva",
       "reject": "Rifiuta",
       "runTitle": "{agent} sta lavorando",
-      "runBody": "Tocca per seguirlo in AgenticOS.",
+      "runBody": "Tocca per seguirlo in Inerwork.",
       "questionTitle": "{agent} ha una domanda per te",
-      "questionBody": "Tocca per rispondere in AgenticOS.",
+      "questionBody": "Tocca per rispondere in Inerwork.",
       "callTitle": "In chiamata con {agent}",
       "callBody": "Tocca per tornare alla chiamata.",
       "callAsking": "Ti sta chiedendo qualcosa: tocca per rispondere.",
@@ -13647,7 +13648,7 @@
     },
     "setup": {
       "title": "Completa la configurazione di questo telefono",
-      "welcome": "Verifica questo collegamento, anche se usi già AgenticOS altrove. Puoi completare le impostazioni facoltative più tardi.",
+      "welcome": "Verifica questo collegamento, anche se usi già Inerwork altrove. Puoi completare le impostazioni facoltative più tardi.",
       "hint": "Il tuo account e le impostazioni di questo telefono su questo server.",
       "account": "Account collegato",
       "agent": "Un agent utilizzabile",
@@ -13688,14 +13689,14 @@
     "toDock": "Fissa nel Dock",
     "toTray": "Fissa nell'area di notifica",
     "unpin": "Non fissare più",
-    "dockHint": "Fai clic con il tasto destro sull'icona di AgenticOS nel Dock per aprire una nuova chat con questo agent.",
-    "trayHint": "Una nuova chat con questo agent dal menu di AgenticOS nell'area di notifica.",
+    "dockHint": "Fai clic con il tasto destro sull'icona di Inerwork nel Dock per aprire una nuova chat con questo agent.",
+    "trayHint": "Una nuova chat con questo agent dal menu di Inerwork nell'area di notifica.",
     "toHomeScreen": "Aggiungi alla schermata Home",
     "onHomeScreen": "È nella tua schermata Home. Toccalo per aprire una nuova chat.",
-    "inLongPress": "Il tuo launcher non può fissarlo: lo trovi nel menu che appare tenendo premuta l'icona di AgenticOS.",
+    "inLongPress": "Il tuo launcher non può fissarlo: lo trovi nel menu che appare tenendo premuta l'icona di Inerwork.",
     "failed": "Impossibile aggiungere l'agent alla schermata Home.",
     "toWidget": "Fissa nel widget",
-    "inWidget": "Fissato. Aggiungi il widget Agent fissati alla tua schermata Home; trovi l'agent anche nel menu dell'icona di AgenticOS e in Shortcuts."
+    "inWidget": "Fissato. Aggiungi il widget Agent fissati alla tua schermata Home; trovi l'agent anche nel menu dell'icona di Inerwork e in Shortcuts."
   },
   "capabilityChoices": {
     "computer_use": {
@@ -13879,7 +13880,7 @@
         "watch_auto_stopped": "In pausa automaticamente dopo {failures, plural, one {# controllo non riuscito} other {# controlli non riusciti}}. Controlla Attività e riprendi quando vuoi."
       },
       "capabilityRequested": "{requester} ha richiesto {capability} in {agent}: {reason}",
-      "suggestionsReady": "AgenticOS ha {count, plural, one {un nuovo suggerimento} other {# nuovi suggerimenti}} per te.",
+      "suggestionsReady": "Inerwork ha {count, plural, one {un nuovo suggerimento} other {# nuovi suggerimenti}} per te.",
       "briefing": "I tuoi monitoraggi hanno trovato {count, plural, one {# novità} other {# novità}}.",
       "morning": "Briefing del mattino: {parts}.",
       "morningFindings": "trovati dai monitoraggi: {count}",
@@ -13937,7 +13938,7 @@
         "sandbox_connection_created": "È stata creata una connessione sandbox.",
         "sandbox_connection_deleted": "È stata eliminata una connessione sandbox.",
         "admin_user_email_confirmation": "Un amministratore ha modificato lo stato di conferma dell'indirizzo email di un utente.",
-        "secret_dropbox_revocation_failed": "Dropbox non ha revocato un'autorizzazione che AgenticOS non usa più. Scollega l'app in Connected apps nelle impostazioni di quell'account Dropbox."
+        "secret_dropbox_revocation_failed": "Dropbox non ha revocato un'autorizzazione che Inerwork non usa più. Scollega l'app in Connected apps nelle impostazioni di quell'account Dropbox."
       },
       "securityEventOther": "È stata registrata un'azione privilegiata: {action}",
       "backgroundTaskPaused": "I processi in background di tipo {kind} sono in pausa{scoped, select, yes { per {organization}} other {}}: {reason}. Riprendili dalla pagina Processi in background dopo aver risolto la causa.",
@@ -16485,7 +16486,7 @@
     "disconnected": "Applicazione scollegata",
     "couldNotLoad": "Impossibile caricare le applicazioni collegate",
     "emptyTitle": "Nessuna applicazione collegata",
-    "emptyWhy": "Aggiungi AgenticOS a Claude Code o a un altro client MCP ed effettua l'accesso: apparirà qui.",
+    "emptyWhy": "Aggiungi Inerwork a Claude Code o a un altro client MCP ed effettua l'accesso: apparirà qui.",
     "deploymentAdminTitle": "Amministra l'intera installazione",
     "deploymentAdminHint": "Consente di gestire impostazioni e aggiornamenti dell'installazione, oltre l'organizzazione selezionata. Solo un amministratore dell'installazione può concedere deployment:admin. I preset dell'organizzazione non includono questo permesso.",
     "loadFailed": "Impossibile leggere la richiesta di accesso."
@@ -16651,7 +16652,7 @@
     "openBuilder": "Apri nell'Agent Builder",
     "suggestions": {
       "title": "Suggerimenti automatici",
-      "description": "Scegli se AgenticOS deve preparare suggerimenti automatici per te. Esamina i suggerimenti e ripristina quelli ignorati nella sezione In arrivo.",
+      "description": "Scegli se Inerwork deve preparare suggerimenti automatici per te. Esamina i suggerimenti e ripristina quelli ignorati nella sezione In arrivo.",
       "forMe": "Suggerimenti notturni per me",
       "orgOff": "La tua organizzazione ha disattivato i suggerimenti notturni, quindi al momento non ne viene generato nessuno.",
       "turnedOn": "I suggerimenti notturni sono attivi per te",
@@ -17897,7 +17898,7 @@
       },
       "model_id": {
         "title": "ID modello esterno",
-        "description": "ID esatto facoltativo ottenuto da inspect_acp_agent su questo account. Se vuoto, mantiene il modello del programma. Seleziona un modello di runtime, non un profilo modello di AgenticOS."
+        "description": "ID esatto facoltativo ottenuto da inspect_acp_agent su questo account. Se vuoto, mantiene il modello del programma. Seleziona un modello di runtime, non un profilo modello di Inerwork."
       },
       "api_provider": {
         "title": "Provider chiavi del vault",
@@ -17905,7 +17906,7 @@
       },
       "platform_tools": {
         "title": "Inoltra strumenti della piattaforma",
-        "description": "Consenti a questo runtime nativo di chiamare gli strumenti già ammessi in questo run di AgenticOS. Continuano ad applicarsi autorizzazioni, budget, approvazioni e controlli dei risultati della piattaforma. Richiede il computer privato approvato del membro che avvia l'operazione."
+        "description": "Consenti a questo runtime nativo di chiamare gli strumenti già ammessi in questo run di Inerwork. Continuano ad applicarsi autorizzazioni, budget, approvazioni e controlli dei risultati della piattaforma. Richiede il computer privato approvato del membro che avvia l'operazione."
       }
     },
     "run_limits": {
@@ -18525,7 +18526,7 @@
   },
   "mcpConnect": {
     "title": "Collega un client MCP",
-    "why": "Usa AgenticOS da Claude Code, Codex, Cursor o qualsiasi client MCP.",
+    "why": "Usa Inerwork da Claude Code, Codex, Cursor o qualsiasi client MCP.",
     "docs": "Cosa può fare il server MCP",
     "serverUrl": "URL del server",
     "client": "Client MCP",
@@ -18535,7 +18536,7 @@
     "keyHint": "Per un client che non può aprire un browser. Crea una chiave qui sopra e impostala come AGENTICOS_API_KEY nell'ambiente del client.",
     "note": {
       "claude-code": {
-        "browser": "Esegui questo comando, poi digita /mcp in Claude Code e scegli agenticos per accedere.",
+        "browser": "Esegui questo comando, poi digita /mcp in Claude Code e scegli inerwork per accedere.",
         "key": "Esegui questo comando con AGENTICOS_API_KEY impostata nella shell."
       },
       "codex": {
@@ -18543,7 +18544,7 @@
         "key": "Codex legge la chiave da AGENTICOS_API_KEY nel proprio ambiente."
       },
       "claude-desktop": {
-        "browser": "In Claude (desktop o claude.ai), apri Impostazioni → Connettori → Aggiungi connettore personalizzato, chiamalo AgenticOS e incolla l'URL del server. Claude accede tramite questa console. L'URL deve essere raggiungibile da internet via HTTPS.",
+        "browser": "In Claude (desktop o claude.ai), apri Impostazioni → Connettori → Aggiungi connettore personalizzato, chiamalo Inerwork e incolla l'URL del server. Claude accede tramite questa console. L'URL deve essere raggiungibile da internet via HTTPS.",
         "key": "I connettori di Claude accedono sempre tramite browser, quindi qui non si usa una chiave API. Passa a “Tramite browser”."
       },
       "cursor": {
@@ -22115,7 +22116,7 @@
     "loadFailed": "Impossibile caricare i tuoi account di sviluppo",
     "retry": "Riprova",
     "localHelp": "Nello strumento \"Agent di coding\", scegli \"Attività cloud privata con il mio account\" per usare questo profilo. \"Su questo computer\" usa invece l'accesso CLI locale e la tua cartella approvata; le credenziali locali restano sul tuo computer.",
-    "disconnectHelp": "\"Scollega\" rimuove la copia conservata da AgenticOS e ferma le relative attività. Per revocare l'autorizzazione di ChatGPT presso OpenAI, vai nelle impostazioni di ChatGPT. I lavori pianificati e dei canali non usano questi account.",
+    "disconnectHelp": "\"Scollega\" rimuove la copia conservata da Inerwork e ferma le relative attività. Per revocare l'autorizzazione di ChatGPT presso OpenAI, vai nelle impostazioni di ChatGPT. I lavori pianificati e dei canali non usano questi account.",
     "personalAccount": "Account personale: {label}",
     "continuedSession": "Sessione: {name} - ripresa",
     "newSession": "Sessione: {name} - nuova",
@@ -22158,7 +22159,7 @@
       "devin": "Devin",
       "meta": "Meta AI"
     },
-    "localReturnHelp": "Questo accesso reindirizza a localhost sul tuo computer, non al sito web di AgenticOS. Un sito web non può leggere quella scheda né mostrare una pagina su quella porta locale. La barra degli indirizzi contiene comunque il risultato necessario per completare il collegamento.",
+    "localReturnHelp": "Questo accesso reindirizza a localhost sul tuo computer, non al sito web di Inerwork. Un sito web non può leggere quella scheda né mostrare una pagina su quella porta locale. La barra degli indirizzi contiene comunque il risultato necessario per completare il collegamento.",
     "tableProvider": "Provider",
     "tableStatus": "Stato",
     "tableActions": "Azioni",
@@ -22371,7 +22372,7 @@
     "back": "Torna alla guida iniziale",
     "connectTitle": "Collega l'AI e prepara la tua prima attività",
     "connectHint": "Scegli un modello di chat condiviso o aggiungi un provider disponibile. Un abbonamento consumer non include automaticamente l'uso delle API. Il prezzo è stabilito dal tuo provider.",
-    "localPrivacy": "Con AgenticOS su questo computer, i dati della tua organizzazione restano in locale. Un modello AI remoto riceve comunque il materiale che invii. I modelli locali richiedono un server di modelli compatibile, avviato separatamente.",
+    "localPrivacy": "Con Inerwork su questo computer, i dati della tua organizzazione restano in locale. Un modello AI remoto riceve comunque il materiale che invii. I modelli locali richiedono un server di modelli compatibile, avviato separatamente.",
     "prepare": "Prepara un assistente testuale",
     "preparing": "Preparazione…",
     "prepareHint": "Crea un assistente testuale condiviso con un limite mensile di 5 $ per agent, entro il budget dell'organizzazione. Per prepararlo non servono chiamate al modello, sandbox, permessi di sistema o account esterni. La tua prima attività verifica la risposta.",
@@ -22454,7 +22455,7 @@
       "announcementTitle": "Un primo saluto per il tuo team?",
       "announcementGuide": "È facoltativo. Un breve messaggio di benvenuto o un link utile apparirà in cima all'app. Puoi vedere l'anteprima qui sotto prima di salvare.",
       "welcomeMessage": "Annuncio per il team",
-      "announcementPlaceholder": "Ti diamo il benvenuto! Avvia una conversazione con AgenticOS o chiedi aiuto al tuo team.",
+      "announcementPlaceholder": "Ti diamo il benvenuto! Avvia una conversazione con Inerwork o chiedi aiuto al tuo team.",
       "livePreview": "Anteprima in tempo reale",
       "announcementEmpty": "Non verrà mostrato alcun annuncio.",
       "info": "Informazioni",
@@ -22491,7 +22492,7 @@
         "task": "Prima attività",
         "subscriptions": "I tuoi abbonamenti"
       },
-      "guideName": "AgenticOS",
+      "guideName": "Inerwork",
       "advancedAccess": "Domini email, ruoli iniziali e limiti degli account ↗",
       "announcementTone": "Tipo di annuncio",
       "advancedSafetyHint": "Scegli quando è richiesta l'approvazione e come i link pubblici usano i dati in tempo reale.",
@@ -22510,7 +22511,7 @@
       "personalHint": "I tuoi account sono personali e restano tuoi. Non sostituiscono il modello condiviso dell'organizzazione."
     },
     "experience": {
-      "configureAgent": "Configura AgenticOS",
+      "configureAgent": "Configura Inerwork",
       "designs": "Stile di onboarding",
       "variants": {
         "conversation": "Conversazione",
@@ -22524,22 +22525,22 @@
         "launchpad": "Porta i tuoi modelli. Collega il tuo mondo. Crea qualcosa di concreto."
       },
       "agenticosAside": "Lavora con te per portare a termine le attività e crea gli agent e i workflow di cui il tuo team ha bisogno.",
-      "agenticosName": "AgenticOS",
+      "agenticosName": "Inerwork",
       "modelsTitle": "Scegli il motore del tuo lavoro",
       "modelsGuide": "Hai già un modello o una chiave API? Usali qui. Puoi anche scegliere un modello già disponibile nel tuo workspace.",
       "modelsScope": "La tua scelta viene ricordata per le tue nuove chat. Gli abbonamenti personali restano tuoi; i valori predefiniti degli agent condivisi si configurano nel Builder.",
       "toolsTitle": "Dai ai tuoi agent connessioni utili",
       "toolsGuide": "Collega i servizi con cui lavori o usa il tuo server MCP. Scegli tu quali account e strumenti può usare ogni agent.",
       "toolsHint": "Usa lo stesso catalogo di connessioni dell'app: accedi a un servizio o aggiungi un server personalizzato. Tutto qui è facoltativo.",
-      "toolsScope": "Collegare un account non dà accesso a tutti gli agent. Associa i suoi strumenti nel Builder oppure chiedi aiuto ad AgenticOS.",
+      "toolsScope": "Collegare un account non dà accesso a tutti gli agent. Associa i suoi strumenti nel Builder oppure chiedi aiuto a Inerwork.",
       "launchTitle": "Incontra i tuoi primi compagni di lavoro",
-      "launchGuide": "AgenticOS ti aiuta a svolgere il lavoro e crea agent e workflow su misura per il tuo team.",
+      "launchGuide": "Inerwork ti aiuta a svolgere il lavoro e crea agent e workflow su misura per il tuo team.",
       "dailyPartner": "Il tuo agent quotidiano",
       "builderPartner": "Il tuo costruttore di agent",
       "agenticosBody": "Fai ricerche, scrivi, lavora con documenti e codice. Parti da un'attività reale, poi aggiungi gli strumenti e le conoscenze necessarie.",
       "architectBody": "Descrivi un processo che vuoi migliorare. L'Architect ti aiuta a progettare un agent o un workflow, con istruzioni, strumenti e connessioni.",
-      "openAgent": "Inizia con AgenticOS",
-      "setupAgent": "Configura AgenticOS",
+      "openAgent": "Inizia con Inerwork",
+      "setupAgent": "Configura Inerwork",
       "openArchitect": "Crea con l'Architect",
       "agentUnavailable": "Il tuo workspace non ha ancora reso disponibile questo agent. Chiedi a un amministratore di configurarlo.",
       "architectUnavailable": "L'Architect è disattivato, richiede un modello o non è disponibile per il tuo account. L'amministratore può configurarlo nelle impostazioni del workspace.",
@@ -22642,15 +22643,15 @@
         "hours": "Orario di lavoro"
       },
       "chat": {
-        "agent": "AgenticOS",
+        "agent": "Inerwork",
         "company": "Ora la tua azienda: come si chiama?",
         "language": "Per prima cosa: quale lingua usiamo?",
         "role": "Ultima domanda: cosa farai principalmente qui?",
         "ai": "Ora la parte importante: come devono accedere a un modello i tuoi agent?",
         "tools": "I tuoi agent devono accedere a qualche strumento, come GitHub, Linear o Notion? Questo passaggio è facoltativo.",
-        "task": "È tutto, grazie. AgenticOS ti aspetta nella chat.",
+        "task": "È tutto, grazie. Inerwork ti aspetta nella chat.",
         "skipped": "Saltato per ora",
-        "typing": "AgenticOS sta scrivendo",
+        "typing": "Inerwork sta scrivendo",
         "access": "Grazie. Chi deve poter creare un account qui?",
         "mfa": "Tutti devono accedere con un secondo passaggio, ad esempio un'app di autenticazione?",
         "landing": "Dove devono iniziare i nuovi utenti quando si uniscono?",
@@ -22665,7 +22666,7 @@
       },
       "composer": {
         "choose": "Scegli una risposta qui sopra",
-        "waiting": "AgenticOS sta scrivendo…"
+        "waiting": "Inerwork sta scrivendo…"
       },
       "usage": {
         "hint": "Con \"Solo io\" si saltano il nome dell'azienda, le regole di registrazione e gli inviti. Potrai aggiungere un'azienda più tardi.",
@@ -22739,8 +22740,8 @@
         "later": "Chi può unirsi, la verifica in due passaggi, il budget e il branding ti aspettano nell'elenco \"Completa la configurazione\" della dashboard.",
         "laterTeam": "La verifica in due passaggi e il budget ti aspettano nell'elenco \"Completa la configurazione\" della dashboard.",
         "invitationOnly": "I nuovi account si uniscono su invito finché non modifichi l'impostazione lì.",
-        "preparing": "Preparazione di AgenticOS…",
-        "noModel": "Manca una cosa: nessun modello AI è ancora collegato, quindi AgenticOS non può rispondere. La chat mostra come collegarne uno: il tuo abbonamento, una chiave del provider o un modello locale.",
+        "preparing": "Preparazione di Inerwork…",
+        "noModel": "Manca una cosa: nessun modello AI è ancora collegato, quindi Inerwork non può rispondere. La chat mostra come collegarne uno: il tuo abbonamento, una chiave del provider o un modello locale.",
         "ownModel": "Il tuo abbonamento {model} risponde alle tue chat. Gli agent dei colleghi hanno bisogno di un modello condiviso; aggiungine uno da \"Completa la configurazione\" nella dashboard.",
         "failed": "Qualcosa è andato storto: {reason}",
         "openChat": "Vai alla chat"
@@ -32368,7 +32369,7 @@
       "title": "Collega il tuo account Copilot",
       "destination": "Usa il tuo account per {model} su GitHub.com Copilot.",
       "privacy": "Solo le tue chat web autenticate possono usare questa connessione. Rimuovila nelle tue connessioni personali dei modelli; revoca separatamente l'autorizzazione OAuth nelle impostazioni di GitHub.",
-      "approveOwnCode": "Approva solo il codice mostrato in questa finestra di AgenticOS.",
+      "approveOwnCode": "Approva solo il codice mostrato in questa finestra di Inerwork.",
       "code": "Codice dispositivo GitHub",
       "openGitHub": "Apri l'autorizzazione del dispositivo su GitHub",
       "pending": "Non ancora approvato. Attendi {seconds} secondi prima di ricontrollare.",
@@ -32413,7 +32414,7 @@
       "hideModels": "Nascondi Modelli",
       "hideFirstTask": "Nascondi Prima attività",
       "defaultModel": "Modello di chat predefinito",
-      "defaultModelHint": "Usato per l'agent iniziale di AgenticOS quando non ha un modello pubblicato.",
+      "defaultModelHint": "Usato per l'agent iniziale di Inerwork quando non ha un modello pubblicato.",
       "useAgentModel": "Usa il modello dell'agent iniziale",
       "startAgent": "Apri la chat con",
       "startAgentHint": "I membri aprono questo agent se vi hanno accesso.",
@@ -32547,7 +32548,7 @@
     "organization": "Modelli dell'organizzazione / chiavi API",
     "custom": "Avanzate / endpoint personalizzato",
     "gateway": "Gateway abbonamento (endpoint personalizzato)",
-    "subscriptionHint": "I modelli di questo account usano le istruzioni e gli strumenti di AgenticOS nelle tue chat.",
+    "subscriptionHint": "I modelli di questo account usano le istruzioni e gli strumenti di Inerwork nelle tue chat.",
     "unavailable": "L'accesso tramite abbonamento non è abilitato in questa installazione. Chiedi a un amministratore dell'installazione di abilitarlo.",
     "loading": "Caricamento dei tuoi account…",
     "connected": "Collegato",
@@ -32577,7 +32578,7 @@
   "agentDelegation": {
     "coding_agent": {
       "name": "Claude Code e Codex",
-      "description": "Delega attività di programmazione a Claude Code o Codex in un workspace. Il tuo agent principale AgenticOS mantiene la conversazione."
+      "description": "Delega attività di programmazione a Claude Code o Codex in un workspace. Il tuo agent principale Inerwork mantiene la conversazione."
     },
     "external_acp": {
       "name": "Altri agent installati",
@@ -32651,7 +32652,7 @@
     "importCompleteHint": "Le tue bozze private sono pronte per la verifica. Nulla è stato pubblicato o eseguito.",
     "importTitle": "Importa agent",
     "mappingHint": "Scegli cosa creare, riutilizzare o escludere. Le risorse esistenti non vengono mai sovrascritte.",
-    "importDescription": "Carica un pacchetto ZIP di AgenticOS o una configurazione YAML o JSON, oppure incolla una configurazione qui sotto.",
+    "importDescription": "Carica un pacchetto ZIP di Inerwork o una configurazione YAML o JSON, oppure incolla una configurazione qui sotto.",
     "fileTooLarge": "I file di configurazione non devono superare 4 MiB.",
     "readError": "Impossibile leggere il file. Selezionalo di nuovo.",
     "importCounts": "Create: {created}, riutilizzate: {reused}, saltate: {skipped}",

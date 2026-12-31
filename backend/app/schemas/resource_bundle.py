@@ -224,7 +224,7 @@ class BundleResource(BaseSchema):
 
 
 class ResourceBundle(BaseSchema):
-    """The manifest of an AgenticOS bundle; cycles are legal, dangling pins are not."""
+    """The manifest of an Inerwork bundle; cycles are legal, dangling pins are not."""
 
     model_config = ConfigDict(extra="forbid", frozen=True, str_strip_whitespace=False)
 

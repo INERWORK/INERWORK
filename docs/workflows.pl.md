@@ -1,5 +1,5 @@
 ---
-source_sha: "05dacfb995cc"
+source_sha: "67233a0e5eef"
 ---
 
 # Workflows { #workflows }
@@ -101,7 +101,7 @@ HTTP request, upload i download mają wspólny panel **Uwierzytelnianie**: brak,
 
 Wyszukiwanie aplikacji obejmuje też lustrzany rejestr MCP, także niepodłączone usługi. Podłączony serwer bez listy narzędzi udostępnia administratorom połączeń **Odśwież narzędzia** (Refresh tools). Kroki kanałów pozwalają utworzyć i wybrać konto bota bez opuszczania workflow; przycisk widzą tylko osoby z prawem zarządzania kanałami.
 
-Architect potrafi poznać katalog kroków, tworzyć i zmieniać prywatne szkice workflows, testować je oraz sprawdzać wyniki runów. Tworzy też typowane Virtual Tables oraz wyszukuje i aktualizuje rekordy. Skille workflow-builder i virtual-tables wyjaśniają, kiedy używać tych funkcji. Jeśli usługi nie ma w galerii MCP, Architect może opakować jej udokumentowane API krokiem HTTP request i udostępnić opublikowany workflow jako narzędzie agenta przez narzędzia AgenticOS MCP. Poświadczenia pozostają w sejfie. Testy mogą wykonywać rzeczywiste działania; publikacja zachowująca uprawnienia człowieka nadal wymaga jego sesji.
+Architect potrafi poznać katalog kroków, tworzyć i zmieniać prywatne szkice workflows, testować je oraz sprawdzać wyniki runów. Tworzy też typowane Virtual Tables oraz wyszukuje i aktualizuje rekordy. Skille workflow-builder i virtual-tables wyjaśniają, kiedy używać tych funkcji. Jeśli usługi nie ma w galerii MCP, Architect może opakować jej udokumentowane API krokiem HTTP request i udostępnić opublikowany workflow jako narzędzie agenta przez narzędzia Inerwork MCP. Poświadczenia pozostają w sejfie. Testy mogą wykonywać rzeczywiste działania; publikacja zachowująca uprawnienia człowieka nadal wymaga jego sesji.
 
 Pod nazwą edytor mówi, na czym stoi workflow: **Szkic, nieopublikowany** (Draft, not published) albo
 **Live · version 3**, z **Nieopublikowane zmiany** (Unpublished changes) obok, gdy szkic różni się od tej
@@ -121,7 +121,7 @@ Kroki agentów przechowują prywatne rozmowy dla historii modelu i przestrzeni r
 
 Krok agenta może wywołać `ask_user_question`, aby wstrzymać się ze stanem **Oczekiwanie na użytkownika**. Odpowiedz na karcie pytania w czacie źródłowym lub na stronie runa. Odpowiedź kończy oczekujące wywołanie narzędzia, a worker workflow wznawia tę samą rozmowę agenta. Agent może zadać kolejne pytanie, zanim zwróci końcowy wynik. Niezależne gałęzie mogą działać dalej, gdy ten krok czeka.
 
-Agenci wywoływani z workflow mogą używać narzędzi AgenticOS MCP w workerze w tle, tak samo jak w czacie internetowym.
+Agenci wywoływani z workflow mogą używać narzędzi Inerwork MCP w workerze w tle, tak samo jak w czacie internetowym.
 
 ## Kanwa i dodawanie kroków { #the-canvas-and-the-palette }
 
@@ -1004,7 +1004,7 @@ zachowuje wynik.
 
 Jeśli zatrzymanie przerwało wywołanie, które mogło coś zmienić, nikt nie może potwierdzić
 jego skutku. Krok ma wtedy wynik niepewny, a nie błąd: wymaga uwagi, a w anulowanym runie
-pozostaje na liście. AgenticOS sam nie powtarza takiego wywołania. Sprawdź jego skutek,
+pozostaje na liście. Inerwork sam nie powtarza takiego wywołania. Sprawdź jego skutek,
 zanim ponowisz run.
 
 W sekcji **Pliki** pobierzesz to, co zapisał run, na przykład wyrenderowaną stronę albo wynik skryptu.
@@ -1509,7 +1509,7 @@ uprawnień także pozostają błędami, których gałąź obsługi błędów nie
 
 ### Z agenta { #from-an-agent }
 
-Nowe narzędzia agenta konfiguruj przez serwer AgenticOS MCP, wybierając potrzebne narzędzia odkrywania workflow, `run_workflow` i odczytu wykonania. Zadeklarowane wejście opublikowanego workflow przekaż jako `fields`; odczytuj zwrócony run do zakończenia. MCP używa uprawnień pytającej osoby i zachowuje zatwierdzanie zapisów. Agent działający wewnątrz workflow wywołuje inny workflow przez krok `workflow.run`. Istniejące bindings Workflows pozostają zgodne: zachowują jawne identyfikatory workflow, limit oczekiwania i granty akcji opublikowanych stron.
+Nowe narzędzia agenta konfiguruj przez serwer Inerwork MCP, wybierając potrzebne narzędzia odkrywania workflow, `run_workflow` i odczytu wykonania. Zadeklarowane wejście opublikowanego workflow przekaż jako `fields`; odczytuj zwrócony run do zakończenia. MCP używa uprawnień pytającej osoby i zachowuje zatwierdzanie zapisów. Agent działający wewnątrz workflow wywołuje inny workflow przez krok `workflow.run`. Istniejące bindings Workflows pozostają zgodne: zachowują jawne identyfikatory workflow, limit oczekiwania i granty akcji opublikowanych stron.
 
 Run, za którym nie stoi żaden członek (odwiedzający widget, embed albo hostowaną
 stronę, niepowiązany nadawca z kanału, dostarczenie triggera zdarzeniowego agenta),

@@ -204,3 +204,14 @@ it("opens the custom status from the account menu, outside the menu that closes"
   // the accessibility tree; the dialog being mounted is what this asserts.
   expect(await screen.findByText("custom status")).toBeInTheDocument();
 });
+
+it("leads everyone signed in to the source and its licences", async () => {
+  currentUser.mockReturnValue(OWNER);
+  render(<SidebarUser />);
+  await userEvent.click(screen.getByRole("button"));
+
+  expect(screen.getByRole("menuitem", { name: "sourceAndLicences" })).toHaveAttribute(
+    "href",
+    "https://github.com/Forks-inc/agenticos",
+  );
+});

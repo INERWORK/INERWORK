@@ -5,6 +5,9 @@ Licensed under the Apache License, Version 2.0. The full LICENSE and NOTICE of
 the project are at https://github.com/vstorm-co/agenticos; this file is the part
 of the NOTICE that concerns what this image ships.
 
+This image is Inerwork, a modified version of AgenticOS. Its source is
+https://github.com/Forks-inc/agenticos.
+
 Third-party brand marks
 
 src/lib/brand-glyphs.generated.ts contains SVG path data for the brand marks the

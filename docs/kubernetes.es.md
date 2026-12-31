@@ -1,5 +1,5 @@
 ---
-source_sha: "51712be94fdc"
+source_sha: "ac85ee1850df"
 ---
 
 # Desplegar en Kubernetes { #deploy-on-kubernetes }
@@ -314,7 +314,7 @@ post-renderer ejecutable requiere Helm 3 (probado 3.22.1); Helm 4 requiere un
 plugin de post-renderer. La plantilla del workload montó `emptyDir` privados en
 `/workspace` y `/tmp`, dejando UID/grupos a SCC. Secure Access usó el gateway
 privado y un Secret separado para el keyring. Son ajustes del proveedor, no
-valores del chart AgenticOS.
+valores del chart Inerwork.
 
 **La limpieza requiere la corrección del borrado de conversaciones de este cambio.**
 La versión publicada 1.80.0 eliminaba referencias al workspace antes de encolar

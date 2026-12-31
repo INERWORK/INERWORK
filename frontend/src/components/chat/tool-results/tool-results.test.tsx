@@ -1140,11 +1140,11 @@ it("renders Keenable search output as source cards", () => {
     JSON.stringify({
       kind: "web_search",
       provider: "keenable",
-      query: "AgenticOS",
+      query: "Inerwork",
       results: [
         {
-          title: "AgenticOS source",
-          url: "https://github.com/vstorm-co/agenticos",
+          title: "Inerwork source",
+          url: "https://github.com/Forks-inc/agenticos",
           content: "An open-source agent platform.",
         },
       ],
@@ -1152,9 +1152,9 @@ it("renders Keenable search output as source cards", () => {
   );
   if (data === null) throw new Error("Expected a structured Keenable search result");
   render(<WebSearchResults data={data} />);
-  expect(screen.getByRole("link", { name: /AgenticOS source/ })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: /Inerwork source/ })).toHaveAttribute(
     "href",
-    "https://github.com/vstorm-co/agenticos",
+    "https://github.com/Forks-inc/agenticos",
   );
   expect(screen.getByText("An open-source agent platform.")).toBeInTheDocument();
 });

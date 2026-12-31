@@ -11,6 +11,7 @@ import { TableCallReadout } from "@/components/chat/tool-results/table-call";
 import { BrandIcon, isBrandName } from "@/components/icons/brand-icon";
 import { Monogram } from "@/components/icons/monogram";
 import { destinationArgs, quotedPrice, serviceAction, spokenArgs } from "@/lib/approval-view";
+import { APP_NAME } from "@/lib/brand";
 import { writtenOut } from "@/lib/hidden-characters";
 import { Badge } from "@/components/ui/badge";
 import { MCP_LOGOS } from "@/lib/mcp-logos.generated";
@@ -37,7 +38,7 @@ export function ToolMark({ toolName, className }: { toolName: string; className?
     "bg-muted/35 border-border/70 flex size-8 shrink-0 items-center justify-center rounded-lg border",
     className,
   );
-  if (service !== null && service !== "AgenticOS") {
+  if (service !== null && service !== APP_NAME) {
     const logo = serviceLogo(service);
     return (
       <span className={tile} aria-hidden>

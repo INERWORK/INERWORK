@@ -1,12 +1,12 @@
 ---
-source_sha: "40b5934ed4c8"
+source_sha: "6f6022425968"
 ---
 
 # Verzeichnisanmeldung und Gruppen { #directory-sign-in-and-groups }
 
 Ein Unternehmen, das Active Directory, OpenLDAP oder FreeIPA betreibt, weiß
 bereits, wer dort arbeitet und zu welchen Teams diese Menschen gehören. Diese
-Seite beschreibt die drei Wege, auf denen AgenticOS dieses Wissen nutzen kann.
+Seite beschreibt die drei Wege, auf denen Inerwork dieses Wissen nutzen kann.
 Menschen können sich mit ihrem Verzeichniskonto anmelden. Ein Browser auf einem
 Rechner in der Domäne kann sie mit seinem Kerberos-Ticket anmelden. Und
 Verzeichnisgruppen können entscheiden, welchen Organisationen Menschen beitreten,
@@ -175,7 +175,7 @@ dieser Gruppe dazugehört. Ein `closed`-Deployment weist sie trotzdem ab. Siehe
 
 Ist `LDAP_URL` gesetzt, bietet die Anmeldeseite ein Verzeichnisformular an.
 Menschen geben den Benutzernamen ein, den sie überall sonst verwenden, und ihr
-Verzeichnispasswort. AgenticOS prüft das Passwort mit dem üblichen zweistufigen
+Verzeichnispasswort. Inerwork prüft das Passwort mit dem üblichen zweistufigen
 Bind:
 
 1. Es durchsucht `LDAP_USER_BASE_DN` mit `LDAP_USER_FILTER`, unter Verwendung des
@@ -251,7 +251,7 @@ LDAP_GROUP_FILTER=(member:1.2.840.113556.1.4.1941:={dn})
 
 Um überhaupt nur eine Gruppe anmelden zu lassen, setzen Sie sie in
 `LDAP_USER_FILTER`:
-`(&(objectClass=user)(sAMAccountName={username})(memberOf=CN=AgenticOS Users,OU=Groups,DC=corp,DC=example,DC=com))`.
+`(&(objectClass=user)(sAMAccountName={username})(memberOf=CN=Inerwork Users,OU=Groups,DC=corp,DC=example,DC=com))`.
 
 ## Integrierte Windows-Anmeldung (Kerberos) { #integrated-windows-sign-in-kerberos }
 
@@ -260,7 +260,7 @@ zeigt, dem seine Richtlinie vertraut, `WWW-Authenticate: Negotiate` mit einem
 Kerberos-Ticket. Mit `KERBEROS_ENABLED=true` bietet die Anmeldeseite eine
 Schaltfläche an, die die Person mit diesem Ticket anmeldet, und niemand tippt ein Passwort.
 
-Das Ticket benennt einen Principal, `jane@CORP.EXAMPLE.COM`. AgenticOS löst ihn
+Das Ticket benennt einen Principal, `jane@CORP.EXAMPLE.COM`. Inerwork löst ihn
 über das Verzeichnis oben auf, mit `LDAP_KERBEROS_FILTER`
 (standardmäßig `(userPrincipalName={principal})`), zu **demselben Konto**, das die
 LDAP-Passwortanmeldung erreicht. Kerberos braucht also ebenfalls `LDAP_URL`, und
@@ -304,7 +304,7 @@ NTLM wird nicht angeboten.
 ## Stattdessen über einen Identitätsanbieter { #through-an-identity-provider-instead }
 
 Stellt Ihr Unternehmen bereits einen Identitätsanbieter vor sein Verzeichnis,
-richten Sie AgenticOS stattdessen auf diesen, über
+richten Sie Inerwork stattdessen auf diesen, über
 [OIDC](configuration.md#single-sign-on-generic-oidc). Nutzen Sie seinen
 Gruppen-Claim für die Zuordnungen. Die native LDAP- und Kerberos-Anmeldung wird
 dann nicht gebraucht. Das ist auch die Antwort auf Multi-Faktor-Authentifizierung,
@@ -314,7 +314,7 @@ die die native Anmeldung nicht leistet.
 **LDAP**-Provider für Ihr Verzeichnis hinzu, und schalten Sie dort **Allow
 Kerberos authentication** ein, wenn Sie die integrierte Anmeldung wollen. Sein
 **group-ldap-mapper** bringt die Gruppen des Verzeichnisses herüber. Geben Sie
-dann dem AgenticOS-Client einen **Group Membership**-Mapper, dessen Token-Claim
+dann dem Inerwork-Client einen **Group Membership**-Mapper, dessen Token-Claim
 `groups` ist, und setzen Sie:
 
 ```bash
@@ -377,5 +377,5 @@ entfernen, die das andere angelegt hat, daher startet der Prozess mit beiden nic
   Sie gehen an die Adresse des Kontos, wie bei jedem anderen Konto. Soll das
   Verzeichnis der einzige Weg hinein sein, halten Sie diese Adressen unter der
   eigenen Kontrolle des Unternehmens, wie Sie es für OIDC-Konten täten.
-- **Kein SAML.** Ein Identitätsanbieter, der nur SAML spricht, kann AgenticOS über
-  Keycloak erreichen, das mit ihm SAML und mit AgenticOS OIDC spricht.
+- **Kein SAML.** Ein Identitätsanbieter, der nur SAML spricht, kann Inerwork über
+  Keycloak erreichen, das mit ihm SAML und mit Inerwork OIDC spricht.

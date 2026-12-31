@@ -12,7 +12,7 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(address.search),
 }));
 vi.mock("@/components/branding/branding-provider", () => ({
-  useBranding: () => ({ appName: "AgenticOS" }),
+  useBranding: () => ({ appName: "Inerwork" }),
 }));
 
 beforeEach(() => {

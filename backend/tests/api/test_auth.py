@@ -517,7 +517,7 @@ async def test_confirming_an_email_change_needs_no_session(
     emails = MagicMock()
     emails.send_email_change_completed = AsyncMock(side_effect=RuntimeError("smtp is down"))
     branding = MagicMock()
-    branding.effective_app_name = AsyncMock(return_value="AgenticOS")
+    branding.effective_app_name = AsyncMock(return_value="Inerwork")
     app.dependency_overrides[get_user_service] = lambda: mock_user_service
     app.dependency_overrides[get_redis] = lambda: mock_redis
     app.dependency_overrides[get_db_session] = lambda: mock_db_session

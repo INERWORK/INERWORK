@@ -58,7 +58,7 @@ For Outlook, the creation form can also name a shared mailbox the connected acco
 
 The notification defaults to in-app. Its **Notify members** step can select the
 other supported notification channels, subject to each recipient's preferences
-and private-channel consent. The [awaited-reply step](https://vstorm-co.github.io/agenticos/reference/workflow-nodes/#flow-await-reply)
+and private-channel consent. The [awaited-reply step](https://inerwork-docs.vercel.app/reference/workflow-nodes/#flow-await-reply)
 keeps matching, pause/correction, cancellation and deadline semantics.
 
 Run history fills the available page area by default, without an expansion control. The catalog fills the available page area. Pagination appears only when there is another page. File import has a labelled upload area that accepts a file picker or a dropped JSON file.
@@ -99,7 +99,7 @@ HTTP request, upload and download share an **Authentication** panel: no authenti
 
 Searching apps also searches the mirrored MCP registry, including services not yet connected. A connected server without a tool inventory offers **Refresh tools** to connection managers. Channel steps can create and select a bot account inline; only members allowed to manage channels see that action.
 
-The Architect can discover the node catalog, create and revise private workflow drafts, test them and inspect run results. It also creates typed Virtual Tables and queries or updates records. Its workflow-builder and virtual-tables skills explain when to use these features. If a service is absent from the MCP gallery, the Architect can wrap its documented API using an HTTP request step and expose a published callable workflow through the AgenticOS MCP server. Credentials stay in the vault. Tests can perform real actions; publishing unattended authority still requires a human session.
+The Architect can discover the node catalog, create and revise private workflow drafts, test them and inspect run results. It also creates typed Virtual Tables and queries or updates records. Its workflow-builder and virtual-tables skills explain when to use these features. If a service is absent from the MCP gallery, the Architect can wrap its documented API using an HTTP request step and expose a published callable workflow through the Inerwork MCP server. Credentials stay in the vault. Tests can perform real actions; publishing unattended authority still requires a human session.
 
 Under its name the editor says where the workflow stands: **Draft, not published**,
 or **Live · version 3**, with **Unpublished changes** beside it once the draft
@@ -118,7 +118,7 @@ Agent steps keep private conversations for their model history and conversation-
 
 An agent step can call `ask_user_question` to pause with **Waiting for user**. Answer its question card in the originating chat or on the run page. Your answer completes the pending tool call, and the workflow worker resumes the same agent conversation. The agent can ask again before returning its final result. Other independent branches may continue while this step waits.
 
-Agents called from workflows can use their AgenticOS MCP tools in the background worker as well as in the web chat.
+Agents called from workflows can use their Inerwork MCP tools in the background worker as well as in the web chat.
 
 ## The canvas and adding steps { #the-canvas-and-the-palette }
 
@@ -184,7 +184,7 @@ Workspace**, **Microsoft 365**), which is also where **Connect** and an untested
 connection are shown. The sign-in tools (`start_google_auth`, `login`,
 `verify-login`) are not offered.
 
-Picking an entry adds an [MCP call](https://vstorm-co.github.io/agenticos/reference/workflow-nodes/#mcp-call) already
+Picking an entry adds an [MCP call](https://inerwork-docs.vercel.app/reference/workflow-nodes/#mcp-call) already
 set to that connection and tool, so stored workflows and the node's contract do not
 change. The entry never hides what it is: it carries an **MCP** badge and the
 connection's name, and the tool's own name stands on its own line under it, with the
@@ -315,7 +315,7 @@ published version, a run and a comparison show the saved size without handles.
 ## Configuring a node { #configuring-a-node }
 
 What each node does, what it is configured with and what its failures mean is in
-the [node reference](https://vstorm-co.github.io/agenticos/reference/workflow-nodes/). The console names each step, its ports and
+the [node reference](https://inerwork-docs.vercel.app/reference/workflow-nodes/). The console names each step, its ports and
 its settings in the reader's language; the reference, the API and an exported workflow keep
 the English names.
 
@@ -490,7 +490,7 @@ step names a real thing your organization has:
 |---|---|
 | **Agent** and **Version** | An agent, by its face and description, then one of its published versions, with the live one marked and each one's date and release note, or **Always the live version**. Changing the agent clears the pinned version, because a version belongs to one agent. The step's card then shows the agent's face and "name · v3", or "name · live" |
 | **Table** and **Columns** | A [virtual table](virtual-tables.md), then the columns the step reads — scoped to that table's current schema |
-| **Secret** | A [vault](https://vstorm-co.github.io/agenticos/secrets/) secret, by reference. A step stores the secret's id, never its value |
+| **Secret** | A [vault](https://inerwork-docs.vercel.app/secrets/) secret, by reference. A step stores the secret's id, never its value |
 | **MCP server** and **Tool** | One of the organization's [MCP servers](mcp.md), with its service's mark, then one of the tools it listed when last tested. Choosing it needs the right to edit the workflow - by role or by a grant on it, as publishing the step does - not `mcp:manage`; only a member who manages servers can test one or add another |
 
 Each picker disambiguates same-named rows with context and marks a reference
@@ -548,7 +548,7 @@ of failing the run. **Tries** is how often the step is attempted in all, and **W
 between tries** and **First wait** set the pause between attempts. A step whose call
 is not safe to repeat, such as running an agent, says so and is never retried.
 **Time limit** cuts a call off after that many seconds. What each setting does at
-run time is in the [node reference](https://vstorm-co.github.io/agenticos/reference/workflow-nodes/#error-handling).
+run time is in the [node reference](https://inerwork-docs.vercel.app/reference/workflow-nodes/#error-handling).
 
 A binding to a value with no declared shape - a loop's current item, a trigger's
 payload - offers a **Field inside it** box under the source, where you type the path
@@ -651,7 +651,7 @@ their loop: deleting the loop deletes its whole body, and copying it copies the 
 
 The step picker and the binding sources follow the scope you are in, and a step in a body may read
 anything that ran before the loop. What the loop does is in the
-[node reference](https://vstorm-co.github.io/agenticos/reference/workflow-nodes/#loops).
+[node reference](https://inerwork-docs.vercel.app/reference/workflow-nodes/#loops).
 
 ### Parallel branches { #parallel-branches }
 
@@ -675,7 +675,7 @@ by name as `branches`, so later steps read `branches.<name>`; each wire has a
 **Branch name**. Publishing refuses it when an input may not run, naming it, or
 when only one input ever can. Connecting a second leg to a merge picks the setting
 the graph needs, and renaming a branch name carries the steps that read it, in one
-undo. The details are in the [node reference](https://vstorm-co.github.io/agenticos/reference/workflow-nodes/#logic-if-and-logic-merge).
+undo. The details are in the [node reference](https://inerwork-docs.vercel.app/reference/workflow-nodes/#logic-if-and-logic-merge).
 
 Publishing also refuses a graph with two **Output** steps, or two **Respond to
 webhook** steps, that can both run in one run, and an **Error handler** that two
@@ -702,7 +702,7 @@ settles.
 How many branches run at once is set by the worker, not by the run. There is no
 per-run limit, so the branches of one run may take every workflow slot of a worker,
 `WORKER_WORKFLOW_CONCURRENCY` (five by default, see
-[Configuration](https://vstorm-co.github.io/agenticos/configuration/)), and the rest queue. A run someone is waiting on
+[Configuration](https://inerwork-docs.vercel.app/configuration/)), and the rest queue. A run someone is waiting on
 goes ahead of one that started itself. A fan-out of many branches in one run
 therefore slows other runs on that worker; keep it as wide as the work needs.
 
@@ -788,7 +788,7 @@ nothing is published until you publish the draft again. Undo starts over from th
 restored graph. If someone changed the draft since you opened it, the restore is
 refused with the same conflict banner a save raises, rather than discarding their
 edit. Restoring needs `workflows:edit` on the workflow, and an archived workflow
-cannot be restored. Each restore is recorded in the [audit log](https://vstorm-co.github.io/agenticos/governance/) as
+cannot be restored. Each restore is recorded in the [audit log](https://inerwork-docs.vercel.app/governance/) as
 `workflow.version_restored`.
 
 **Compare with draft** in a version's preview draws the version and the draft on
@@ -934,7 +934,7 @@ Figures are per step and per day, not per kind of message. To compare categories
 each one to its own approval step.
 
 How much an edit changed is measured once, when the person decides, by the same scorer
-as [`text.compare`](https://vstorm-co.github.io/agenticos/reference/workflow-nodes/#text-compare), by character: `0` when
+as [`text.compare`](https://inerwork-docs.vercel.app/reference/workflow-nodes/#text-compare), by character: `0` when
 they approved the proposal unchanged on a step that can be edited, up to `1` when
 nothing of it is left. A step that cannot be edited, a rejection and an expiry have no
 such figure. An edit decided before approvals were measured has none either and is left
@@ -945,7 +945,7 @@ The same figures arrive over the API in the stats' `approvals` block. Across eve
 workflow you can see, over the dates you choose, `GET
 /api/v1/workflow-approvals/stats?from=2026-10-01&to=2026-10-31` gives the totals and the
 five workflows with the most requests, and the dashboard's [**Approval
-outcomes**](https://vstorm-co.github.io/agenticos/console/#the-dashboard) card shows them.
+outcomes**](https://inerwork-docs.vercel.app/console/#the-dashboard) card shows them.
 
 The dashboard's **Workflows** card adds the same up across every workflow you can
 see, over the period the dashboard is set to: runs, failures, cost and the five
@@ -980,19 +980,19 @@ An agent that finished before the stop reached it keeps its result.
 
 If the stop cut off a call that may have changed something, nobody can confirm its effect.
 The step then ends as uncertain rather than failed: it needs attention, or, in a cancelled
-run, stays listed. AgenticOS does not repeat the call by itself. Check its effect before you
+run, stays listed. Inerwork does not repeat the call by itself. Check its effect before you
 retry.
 
 Use **Files** to download what the run stored, such as a rendered page or a script's output.
 
 When a workflow agent asks you a question, open **Answer** from
-[Inbox](https://vstorm-co.github.io/agenticos/console/#the-inbox) under **All** or **Urgent**. The link opens the run
+[Inbox](https://inerwork-docs.vercel.app/console/#the-inbox) under **All** or **Urgent**. The link opens the run
 and focuses the waiting step's answer form. If several steps are waiting, each
 has its own entry. You are also notified: the person a question is put to gets a
 **Workflow approvals and questions** notification that names the agent and the
 workflow and opens the run.
 
-A run waiting on an [**Ask for approval**](https://vstorm-co.github.io/agenticos/reference/workflow-nodes/#human-approval)
+A run waiting on an [**Ask for approval**](https://inerwork-docs.vercel.app/reference/workflow-nodes/#human-approval)
 step shows in **Inbox** for its approver and in the **Approvals** tab of Activity.
 Select **Review proposal** to open the document and decide from the review dialog.
 Markdown opens as formatted text. When the step allows editing, select **Edit**
@@ -1003,7 +1003,7 @@ While a run waits on a person, its page says so. In the step list a waiting step
 reads **Waiting for a decision** or **Waiting for an answer** under its time.
 **Waiting on your decision**, above the canvas, lists what you may decide there:
 the request of an **Ask for approval** step or of a write through
-[**Call an MCP tool**](https://vstorm-co.github.io/agenticos/reference/workflow-nodes/#mcp-call), and a tool call that an
+[**Call an MCP tool**](https://inerwork-docs.vercel.app/reference/workflow-nodes/#mcp-call), and a tool call that an
 agent step's agent stopped on. That last one is the agent's own approval, decided
 by the people the agent's approval settings allow, so it is also in the
 **Approvals** tab. Questions keep their answer form below.
@@ -1103,7 +1103,7 @@ holds up to 25 rules, and a switch on each pauses one.
 **Who is told** is the workflow's **owner**, which a new rule starts with, the
 organization's **admins**, or **specific people** you pick; a person who has left the
 organization is skipped. Each of them gets a notification in the bell and an email, as
-their own [notification preferences](https://vstorm-co.github.io/agenticos/governance/#alerts) allow, and one who can no
+their own [notification preferences](https://inerwork-docs.vercel.app/governance/#alerts) allow, and one who can no
 longer view the workflow no longer sees it. The notification says how many lines
 matched, and its link opens the Logs page filtered to the rule's step and outcomes. A
 rule with an outcome that the live version's step does not have is flagged in the list.
@@ -1126,7 +1126,7 @@ other trigger has a door of its own. A test run of the draft takes any trigger, 
 
 **Manual** is the trigger a person starts with **Test draft**; **API request** is the one a system calls, and **Trigger** shows its endpoint and a sample request. Give either its **Input fields** and a run asks for what it needs: **Test draft** and **Start a run** show a form with one box per field instead of the JSON, typed as the
 field is, and an API call whose input does not fit is refused with the fields that
-are wrong. See [core.input](https://vstorm-co.github.io/agenticos/reference/workflow-nodes/#core-input).
+are wrong. See [core.input](https://inerwork-docs.vercel.app/reference/workflow-nodes/#core-input).
 
 Where there are no input fields, the dialog asks for JSON. A mistake names its line, its
 column and how to fix it, and **Format JSON** tidies what you typed. With fields, each
@@ -1140,7 +1140,7 @@ For nested objects and arrays, configure an optional JSON Schema Draft 2020-12
 of simple fields. The schema is saved with the published version, and every run
 must satisfy that version's contract before it starts. API and MCP callers can
 inspect the same contract before sending input. See
-[JSON Schema input contracts](https://vstorm-co.github.io/agenticos/reference/workflow-nodes/#json-schema-input-contracts)
+[JSON Schema input contracts](https://inerwork-docs.vercel.app/reference/workflow-nodes/#json-schema-input-contracts)
 for configuration, references and validation errors. Existing simple-field inputs
 and workflows without a contract keep their behavior.
 
@@ -1180,7 +1180,7 @@ The source picker links to **Event sources**, which is also available in the sid
 
 New **Webhook** steps in the workflow editor start by asking you to choose or create an event source. Drafts can be saved and tested with pasted JSON before a source is selected, but publishing requires a source or an explicit choice of **Dedicated endpoint**. Choose a dedicated endpoint when the sender needs a synchronous response. Existing dedicated steps keep their settings and URLs.
 
-In a **Webhook** trigger, choose an existing **Event source** or create one. Publishing subscribes that specific workflow entry to the source; later publications keep the subscription when the source and entry are unchanged. Give senders the source's webhook URL, not a URL for the workflow entry. The source holds the credentials, outside the workflow definition. Its other routines and workflows receive the same authenticated events independently. [Event sources](https://vstorm-co.github.io/agenticos/triggers/#reusable-event-sources) explains the URL, providers, authentication, permissions, pause and retention.
+In a **Webhook** trigger, choose an existing **Event source** or create one. Publishing subscribes that specific workflow entry to the source; later publications keep the subscription when the source and entry are unchanged. Give senders the source's webhook URL, not a URL for the workflow entry. The source holds the credentials, outside the workflow definition. Its other routines and workflows receive the same authenticated events independently. [Event sources](https://inerwork-docs.vercel.app/triggers/#reusable-event-sources) explains the URL, providers, authentication, permissions, pause and retention.
 
 You can replace a source you can no longer use with one you can use; the live subscription changes on publish. Pinning a sample changes the workflow draft and requires edit access.
 
@@ -1277,7 +1277,7 @@ The link is the page's only credential and survives every publish of the same no
 pausing the trigger closes the page. Answers that do not fit are named on the page
 and start nothing, a hidden box catches scripts, and each form takes at most
 `RATE_LIMIT_FORM_SUBMISSIONS_PER_MINUTE` answers a minute. See
-[trigger.form](https://vstorm-co.github.io/agenticos/reference/workflow-nodes/#trigger-form).
+[trigger.form](https://inerwork-docs.vercel.app/reference/workflow-nodes/#trigger-form).
 
 On a Form trigger, use **From the form's link** to read the query parameter with
 the field's name. **Filled in from the link** lets the visitor edit the value.
@@ -1288,7 +1288,7 @@ For example, `/f/<link>?offer=review&utm_source=newsletter` passes an offer
 and a campaign tag. Anyone can edit a link. Treat these values like any other
 answer from a visitor.
 
-A [published page](https://vstorm-co.github.io/agenticos/artifacts/#public-form) can declare the form and send to it from its
+A [published page](https://inerwork-docs.vercel.app/artifacts/#public-form) can declare the form and send to it from its
 public link or an embed. Its values pass the same checks and count against the same
 allowance, the run starts as the same member, and its `source` names the page.
 
@@ -1309,7 +1309,7 @@ the member who published the workflow, with the `event`, `action`, `repository`,
 `sender` and the whole `payload`. A redelivery answers with its first run, and
 anything else - GitHub's `ping` included - is skipped. **New secret** replaces the
 secret and registers the hook again where the account set it up. See
-[trigger.github](https://vstorm-co.github.io/agenticos/reference/workflow-nodes/#trigger-github).
+[trigger.github](https://inerwork-docs.vercel.app/reference/workflow-nodes/#trigger-github).
 
 ### From an email { #from-an-email }
 
@@ -1341,9 +1341,9 @@ mailbox's `message_id`, and the thread the message belongs to: `thread_id`, the
 `received_at` and the `html` body. The sender writes the three header fields, so a
 reply can be threaded with them but they prove nothing about who sent it. A message
 read twice starts its run once, and one the organization had no room to run yet is read again a minute later. See
-[trigger.gmail](https://vstorm-co.github.io/agenticos/reference/workflow-nodes/#trigger-gmail). To read the `html` body
+[trigger.gmail](https://inerwork-docs.vercel.app/reference/workflow-nodes/#trigger-gmail). To read the `html` body
 as text, links or what a CSS selector picks, bind it to
-[`html.parse`](https://vstorm-co.github.io/agenticos/reference/workflow-nodes/#html-parse).
+[`html.parse`](https://inerwork-docs.vercel.app/reference/workflow-nodes/#html-parse).
 
 An **Outlook** trigger does the same for the organization's Microsoft 365 mailbox,
 connected through the **Outlook** portal. Microsoft Graph is read one folder at a
@@ -1390,7 +1390,7 @@ WHERE e.adapter = 'outlook'
 The run gets the same fields as a Gmail
 run, with `labels` holding the message's categories and `mailbox` the shared
 mailbox it came from. See
-[trigger.outlook](https://vstorm-co.github.io/agenticos/reference/workflow-nodes/#trigger-outlook).
+[trigger.outlook](https://inerwork-docs.vercel.app/reference/workflow-nodes/#trigger-outlook).
 
 Both mail triggers take outside input: anyone can send the mailbox a message, so
 bind what the run does with it as you would for a webhook.
@@ -1431,7 +1431,7 @@ trigger's bot, with `channel_id` and `thread_id` bound, when the two platforms m
 bot's messages start one workflow at most, and listening to a bot needs `channels:manage`, checked again
 at every message: once the publisher loses it, the bot's own agent answers instead.
 A voice note arrives as its transcript; other attachments are not handed on. See
-[trigger.channel_message](https://vstorm-co.github.io/agenticos/reference/workflow-nodes/#trigger-channel-message).
+[trigger.channel_message](https://inerwork-docs.vercel.app/reference/workflow-nodes/#trigger-channel-message).
 
 ### When another workflow calls it { #when-another-workflow-calls-it }
 
@@ -1476,14 +1476,14 @@ also remain failures that an error branch cannot hide.
 
 ### From an agent { #from-an-agent }
 
-For new agent tools, bind the AgenticOS platform MCP server and select the workflow discovery, `run_workflow` and execution-reading tools needed. The published workflow's declared input is passed as `fields`; the returned run must be read until it finishes. MCP calls use the requesting member's permissions and retain write approval. An agent executing inside a workflow must call another workflow through a `workflow.run` node. Existing Workflows capability bindings remain compatible: they keep their explicit workflow IDs, wait limit and page-action grants.
+For new agent tools, bind the Inerwork platform MCP server and select the workflow discovery, `run_workflow` and execution-reading tools needed. The published workflow's declared input is passed as `fields`; the returned run must be read until it finishes. MCP calls use the requesting member's permissions and retain write approval. An agent executing inside a workflow must call another workflow through a `workflow.run` node. Existing Workflows capability bindings remain compatible: they keep their explicit workflow IDs, wait limit and page-action grants.
 
 A run with no member behind it (a widget, embed or hosted-page visitor, an
 unlinked channel sender, an agent event trigger's delivery) starts none.
 
 ### From an app { #from-an-app }
 
-A [published page](https://vstorm-co.github.io/agenticos/artifacts/#actions) can start a workflow that its agent has bound
+A [published page](https://inerwork-docs.vercel.app/artifacts/#actions) can start a workflow that its agent has bound
 and that starts from **Manual** or **API request**. The page only asks. The member
 viewing it is shown a dialog with the workflow's own name and every input value, and
 the run starts only when they confirm. It is theirs: their access, their budget and
@@ -1500,7 +1500,7 @@ The steps read that page as `source`, beside `payload` in the trigger's output:
 `{"kind": "page", "page_id": "...", "version": 3}`, so a step names it as
 `{{Manual.source.page_id}}`. The server writes it from what the run recorded, never from
 the page's input, so a page cannot pass for another one. A run that no page started has
-no `source` (`null`). A run a [public page sent to its form](https://vstorm-co.github.io/agenticos/artifacts/#public-form)
+no `source` (`null`). A run a [public page sent to its form](https://inerwork-docs.vercel.app/artifacts/#public-form)
 records its page the same way.
 
 ### When another workflow fails { #when-another-workflow-fails }
@@ -1527,7 +1527,7 @@ deciding it.
 Nothing else is exactly once. An HTTP call, an upload or a file write may be made
 again after such a stop, so a receiving system that must not see a request twice
 needs an idempotency key of its own. Each step's retry promise is listed in the
-[node reference](https://vstorm-co.github.io/agenticos/reference/workflow-nodes/).
+[node reference](https://inerwork-docs.vercel.app/reference/workflow-nodes/).
 
 | What you see | Why | What to do |
 |---|---|---|

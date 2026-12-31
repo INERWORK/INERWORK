@@ -17,7 +17,7 @@ const SAMPLES: DraftCard[] = [
         label: null,
         fields: [
           { name: "To", format: "text", text: "customers@acme.example" },
-          { name: "Subject", format: "text", text: "AgenticOS 1.120 is live" },
+          { name: "Subject", format: "text", text: "Inerwork 1.120 is live" },
           {
             name: "Body",
             format: "markdown",

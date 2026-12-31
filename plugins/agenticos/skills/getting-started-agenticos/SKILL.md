@@ -1,6 +1,6 @@
 ---
 name: getting-started-agenticos
-description: Chooses an AgenticOS adoption path from a repository, a fork, a local installation or an existing deployment. Use when the user wants to get started, install AgenticOS, connect its MCP server or understand what is needed for their own use case.
+description: Chooses an Inerwork adoption path from a repository, a fork, a local installation or an existing deployment. Use when the user wants to get started, install Inerwork, connect its MCP server or understand what is needed for their own use case.
 ---
 
 # Start from the user's actual position
@@ -27,7 +27,7 @@ existing authorization; a missing optional preference does not block preparation
 For Claude Code, the console lists the command under Settings → MCP clients:
 
 ```bash
-claude mcp add --transport http agenticos https://<api-host>/mcp
+claude mcp add --transport http inerwork https://<api-host>/mcp
 ```
 
 Finish OAuth in the browser. The consenting member selects the organization and

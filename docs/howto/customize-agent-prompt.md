@@ -15,7 +15,7 @@
 |---|---|---|
 | One agent's instructions | `AgentSpec.instructions`, edited in the Builder | Whoever may edit the agent |
 | An inline specialist's instructions | `InlineSpecialistSpec.instructions`, in the same spec | Same |
-| The starting text a new agent gets | The AgenticOS template, `backend/app/core/catalog/agent_templates/general/agenticos/AGENT.md` | A deploy — it is this deployment's idea of an assistant |
+| The starting text a new agent gets | The Inerwork template, `backend/app/core/catalog/agent_templates/general/agenticos/AGENT.md` | A deploy — it is this deployment's idea of an assistant |
 | What the agent is told it can and cannot do | Assembled from its capabilities on every run, under **Your setup** | Nobody — switching a capability changes it |
 | What the agent is told about the person | Their language, time zone, role and work, from their account, after the instructions on every run | The person, in **Settings → Profile** |
 | A procedure many agents share | A [skill](../skills.md), a row in the database | A support lead, on a Tuesday afternoon, with no deploy |
@@ -26,7 +26,7 @@ almost nothing, because the model sees the names and loads only what it needs.
 
 ## What belongs in instructions
 
-Read the AgenticOS template's instructions before writing your own — a new agent
+Read the Inerwork template's instructions before writing your own — a new agent
 starts with them, so they are the worked example. They open with the agent's own
 `{{agent_name}}`, lead the person one step at a time, offer one next step after a
 task, and name no tool a capability does not bring. Two choices decide most of the

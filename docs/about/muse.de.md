@@ -1,11 +1,11 @@
 ---
-title: "AgenticOS vs Muse"
-source_sha: "b6cc1c8837e3"
+title: "Inerwork vs Muse"
+source_sha: "e196769c6513"
 ---
 
-# AgenticOS vs Muse { #agenticos-vs-muse }
+# Inerwork vs Muse { #inerwork-vs-muse }
 
-Quellen am 2. November 2026 geprüft; AgenticOS v1.35.0; Funktionsangaben am 27. November 2026 anhand von v1.95.0 aktualisiert.
+Quellen am 2. November 2026 geprüft; Inerwork v1.35.0; Funktionsangaben am 27. November 2026 anhand von v1.95.0 aktualisiert.
 
 ## Auf einen Blick { #at-a-glance }
 
@@ -13,9 +13,9 @@ Muse ist Metas persönlicher KI-Agent, angekündigt am 8. September 2026. Er nut
 
 ## Was passt zu Ihrer Aufgabe? { #which-fits-your-task }
 
-Wählen Sie Muse für einen verwalteten persönlichen Agent ohne Plattformbetrieb. AgenticOS passt, wenn Ihr Team Agents auf selbst gewählter Infrastruktur und mit selbst gewählten Modellen bauen und teilen möchte. Visuelle Workflows, gemeinsame Projects und Virtual Tables sind enthalten; Ihr Team betreibt die Plattform. Dies vergleicht Dokumentation, keine praktischen Benchmarks.
+Wählen Sie Muse für einen verwalteten persönlichen Agent ohne Plattformbetrieb. Inerwork passt, wenn Ihr Team Agents auf selbst gewählter Infrastruktur und mit selbst gewählten Modellen bauen und teilen möchte. Visuelle Workflows, gemeinsame Projects und Virtual Tables sind enthalten; Ihr Team betreibt die Plattform. Dies vergleicht Dokumentation, keine praktischen Benchmarks.
 
-[AgenticOS: Projects](../projects.md) · [Workflows](../workflows.md) · [MCP](../mcp.md) · [AgenticOS](https://vstorm-co.github.io/vstormos-landing/)
+[Inerwork: Projects](../projects.md) · [Workflows](../workflows.md) · [MCP](../mcp.md)
 
 ## Quellen { #sources }
 

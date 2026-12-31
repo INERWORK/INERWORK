@@ -1,5 +1,5 @@
 ---
-source_sha: "6cdeb95c4828"
+source_sha: "deea072f23bd"
 ---
 
 # Testowanie { #testing }
@@ -704,7 +704,7 @@ repozytorium i podaj identyfikator przebiegu oraz SHA commita w PR.
 
 ```bash
 reports=$(mktemp -d)
-gh run download "$RUN_ID" -R vstorm-co/agenticos --pattern 'backend-shard-*' --dir "$reports"
+gh run download "$RUN_ID" -R Forks-inc/agenticos --pattern 'backend-shard-*' --dir "$reports"
 (cd backend && uv run python ../scripts/ci_backend_shards.py refresh-timings --reports-dir "$reports")
 ```
 

@@ -1,6 +1,6 @@
 ---
 title: Projects
-seo_title: Projects - shared files and instructions for AgenticOS chats
+seo_title: Projects - shared files and instructions for Inerwork chats
 description: A project gives ongoing work one container of files and one set of instructions that every chat started in it shares, whichever agent answers.
 ---
 
@@ -26,7 +26,7 @@ chat begins.
 Creating a task board requires `tables:create` and `tables:edit`. To set up
 automatic tracking, you need to use the project, create and publish agents,
 create tables and edit the project board. An edit grant on that board can
-supply the last permission. AgenticOS checks it again when you publish.
+supply the last permission. Inerwork checks it again when you publish.
 
 ## Planning ongoing work with Architect
 
@@ -78,7 +78,7 @@ Two ways in:
 A chat stays in the project it was started in. In an existing chat the **+**
 menu names the project and opens it.
 
-AgenticOS and Architect use the built-in AgenticOS MCP connection to find a
+Inerwork and Architect use the built-in Inerwork MCP connection to find a
 project, select it for the current run and work with its files. If a custom
 agent used Projects, enable the project tools it needs in the MCP connection
 and review its approvals. Upgrading does not add a connection.
@@ -106,7 +106,7 @@ selected executor. Explicit project file tools always use the shared project.
 
 | Area | Default and effect |
 |---|---|
-| Project context | Shared project files and reference instructions, sent at `user` authority below the agent's and the platform's rules ([instruction authority](https://vstorm-co.github.io/agenticos/security/#instruction-authority)) |
+| Project context | Shared project files and reference instructions, sent at `user` authority below the agent's and the platform's rules ([instruction authority](https://inerwork-docs.vercel.app/security/#instruction-authority)) |
 | Agent workspace | Default for generic file tools and commands; keeps the agent's configured toolchain |
 | Project executor | An additional command target for work directly on service-backed project files |
 | Stored files only | Project file tools work without a shell; no project executor is available |
@@ -191,9 +191,9 @@ provider lifetime limits; cleanup does not promise they have stopped.
 
 New projects start with **Container → Automatic**. Choose a specific active connection to use a particular sandbox host, or **Files** to store files without a shell. **Computer** is for a personal folder in the desktop app. Shared projects keep their existing storage until an editor moves them.
 
-To upload a multi-gigabyte file, select a sandboxd connection with sufficient disk space. [Upload limits](https://vstorm-co.github.io/agenticos/file-processing/#size-limits) apply to the shared project. A different execution target does not move its files. The browser can continue uploading as you work in the tab.
+To upload a multi-gigabyte file, select a sandboxd connection with sufficient disk space. [Upload limits](https://inerwork-docs.vercel.app/file-processing/#size-limits) apply to the shared project. A different execution target does not move its files. The browser can continue uploading as you work in the tab.
 
-In a project chat, use `ensure_task_board` with `scope` set to `project`. AgenticOS supplies the active project ID when omitted. If that fails, resolve access or ask the user before choosing a private board.
+In a project chat, use `ensure_task_board` with `scope` set to `project`. Inerwork supplies the active project ID when omitted. If that fails, resolve access or ask the user before choosing a private board.
 
 Automatic selection pins the connection chosen at creation; if none is available, it uses stored files.
 Choosing a named connection requires `connections:view` and an active connection
@@ -246,7 +246,7 @@ that opens Markdown, PDFs, images, spreadsheets and code in place.
   confirm discarding them before closing. Saving refuses a revision that changed
   since the editor opened; reopen the file to review the newer version. The editor
   warns of text that matches a known attack pattern and blocks nothing; see
-  [pattern warnings](https://vstorm-co.github.io/agenticos/security/#pattern-warnings).
+  [pattern warnings](https://inerwork-docs.vercel.app/security/#pattern-warnings).
 
 The `.agenticos` directory and the platform's own folders are not writable from
 here; a path outside the project is refused before anything is written.
@@ -269,7 +269,7 @@ the project root. Blobby and the Dock keep their separate drop-to-chat behavior.
 
 Another member, an App or another run can change a project file while an agent
 works with it. A deployment that sets `PROJECT_STALE_FILE_NOTICES`
-([configuration](https://vstorm-co.github.io/agenticos/configuration/#agent-workspaces)) tells the agent about these
+([configuration](https://inerwork-docs.vercel.app/configuration/#agent-workspaces)) tells the agent about these
 changes:
 
 - Before each model request, the run checks the project files it read or wrote
@@ -313,7 +313,7 @@ Limits:
 
 The check runs before every model request, so its time adds to every step of a
 run. The table gives the p95 time per check, measured with the
-[`evals/stale_file_check`](https://github.com/vstorm-co/agenticos/tree/main/evals/stale_file_check)
+[`evals/stale_file_check`](https://github.com/Forks-inc/agenticos/tree/main/evals/stale_file_check)
 harness: 5 series of 200 checks on an Apple M1 Pro laptop. Postgres and
 sandboxd 0.3.0 ran in Docker Desktop's virtual machine on the same laptop, and
 the sandboxd checks themselves raised the load average above 6. Read the times
@@ -350,7 +350,7 @@ or less.
 ## Workflow runs { #workflow-runs }
 
 Work done through an App in a task kept in the project - an
-[App task](https://vstorm-co.github.io/agenticos/artifacts/#app-tasks) - is listed on **Workflow runs**, newest
+[App task](https://inerwork-docs.vercel.app/artifacts/#app-tasks) - is listed on **Workflow runs**, newest
 activity first, with the App, who started the task and its status. Narrow it by
 status, by workflow and by the days the task was active.
 
@@ -444,7 +444,7 @@ who can read that chat, so consider its audience before discussing private files
 ## Sharing and permissions
 
 A project is private to whoever created it until they share it, with the same
-**Share** dialog an agent or a skill uses: people, [departments](https://vstorm-co.github.io/agenticos/departments/)
+**Share** dialog an agent or a skill uses: people, [departments](https://inerwork-docs.vercel.app/departments/)
 or the whole organization, each at a level.
 
 | Grant level | Permission      | What it allows                                                 |
@@ -550,7 +550,7 @@ replace it before exporting records or copy only the schema.
 
 ## Generate a shared workbook with a private skill { #private-skill-workbook }
 
-The [workbook example](https://github.com/vstorm-co/agenticos/tree/main/examples/project-workbook)
+The [workbook example](https://github.com/Forks-inc/agenticos/tree/main/examples/project-workbook)
 contains an importable skill with instructions, a Python generator, references,
 a test and a real binary XLSX template. Import `quote-builder` into the skill
 library, keep it private, and bind its published version to an agent that users

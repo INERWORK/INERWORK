@@ -1,5 +1,5 @@
 ---
-source_sha: "a50b5e38d5aa"
+source_sha: "09523f4f96d4"
 ---
 
 # Słownik { #glossary }
@@ -40,7 +40,7 @@ skrypt napisany pod nie nie przestał działać po zmianie nazwy.
 | Sugestia | Jedna proponowana zmiana w drafcie, przyjmowana, edytowana albo odrzucana osobno | `spec_proposal_hunk` |
 | Zmiana ustawienia | Sugestia zmiany jednej części konfiguracji agenta, na przykład modelu albo capability | hunk `spec_field` |
 | Zmiana pliku kontekstowego | Nowa treść pliku kontekstowego zaproponowana przez asystenta, stosowana albo odrzucana na stronie Context | `context_proposal` |
-| AgenticOS | Agent ogólnego przeznaczenia, z którym nowa organizacja zaczyna w Chat, i to, od czego zaczyna nowy agent | `general/agenticos` |
+| Inerwork | Agent ogólnego przeznaczenia, z którym nowa organizacja zaczyna w Chat, i to, od czego zaczyna nowy agent | `general/agenticos` |
 
 ## Gdzie to działa { #where-it-runs }
 
@@ -197,5 +197,5 @@ w [Capabilities](capabilities.md).
 | Wizualizacje | `visuals` |
 | Czytanie stron | `web_fetch` |
 | Wyszukiwanie w internecie | `web_research` |
-| Tabele | AgenticOS MCP: `list_virtual_tables`, `query_virtual_table` |
+| Tabele | Inerwork MCP: `list_virtual_tables`, `query_virtual_table` |
 | Workflowy | `workflows` |

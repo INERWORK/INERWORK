@@ -1,6 +1,6 @@
 # The HIPAA deployment profile
 
-An opinionated configuration for running AgenticOS inside an environment that
+An opinionated configuration for running Inerwork inside an environment that
 has to satisfy HIPAA's **technical** safeguards, §164.312 — plus a command that
 proves a running deployment matches it.
 

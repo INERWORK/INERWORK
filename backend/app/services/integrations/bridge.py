@@ -52,7 +52,7 @@ class BridgeFailure(BaseModel):
 
 async def _request(path: str, data: Mapping[str, str | list[str]] | None = None) -> bytes:
     if not settings.OAUTH_BRIDGE_URL or not settings.OAUTH_BRIDGE_ACCESS_KEY.get_secret_value():
-        raise OAuthError("AgenticOS account connection is disabled on this deployment")
+        raise OAuthError("Inerwork account connection is disabled on this deployment")
     try:
         async with (
             PinnedAsyncClient(timeout=httpx2.Timeout(15 if data is not None else 3)) as client,
@@ -80,7 +80,7 @@ async def _request(path: str, data: Mapping[str, str | list[str]] | None = None)
                     "invalid_proof",
                     "provider_grant_revoked",
                 }:
-                    raise OAuthGrantRevoked("Reconnect this account through AgenticOS")
+                    raise OAuthGrantRevoked("Reconnect this account through Inerwork")
                 raise OAuthError("The account bridge could not complete this request")
             return bytes(body)
     except httpx2.HTTPError, UrlRefusedError:
@@ -171,7 +171,7 @@ async def token(payload: McpOAuthPayload, *, code: str | None = None) -> BridgeG
         }
     else:
         if not payload.refresh_token or not payload.bridge_receipt:
-            raise OAuthGrantRevoked("Reconnect this account through AgenticOS")
+            raise OAuthGrantRevoked("Reconnect this account through Inerwork")
         path = "/v1/oauth/refresh"
         data = {
             "provider": payload.provider or "",

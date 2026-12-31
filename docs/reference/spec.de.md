@@ -1,5 +1,5 @@
 ---
-source_sha: "f84c7a02189c"
+source_sha: "9d04f61018ac"
 ---
 
 # Der Agent-Spec { #the-agent-spec }
@@ -23,14 +23,14 @@ Kanal), oder mit einer der eigenen
 Die Veröffentlichung lehnt einen Namen ab, der keines von beiden ist.
 
 `{{platform_name}}` ist der unter Admin → Settings → Identity gesetzte Name oder
-`AgenticOS`, wenn keiner gesetzt ist, und `{{channel}}` nennt die Web-Konsole damit
-(„the AgenticOS console“). Siehe [was der Name des Deployments erreicht](../deployment.md#identity). Ein Agent, der
+`Inerwork`, wenn keiner gesetzt ist, und `{{channel}}` nennt die Web-Konsole damit
+(„the Inerwork console“). Siehe [was der Name des Deployments erreicht](../deployment.md#identity). Ein Agent, der
 eine eigene Variable `platform_name` definiert, behält ihren Wert: Der Name wurde
 erst zur Systemvariable, nachdem Agents ihn definieren konnten.
 
 `{{language}}` ist die gespeicherte Kontosprache der Person, für die der Run ausgeführt wird, als Sprachname (English, Polish, German, Turkish, French, Dutch, Brazilian Portuguese, Ukrainian oder Bulgarian). Ohne Person oder unterstützte Präferenz gilt English; unbeaufsichtigte Runs übernehmen nicht die Sprache der veröffentlichenden Person.
 
-Das Personenbriefing behandelt den Wert als Rückfall: Ausdrückliche Sprachvorgaben des Agenten und Benutzerwünsche behalten ihre Anweisungspriorität. Ansonsten folgt die Antwort der aktuellen Nachricht, bei Mehrdeutigkeit der bisherigen Gesprächssprache und erst danach der Kontopräferenz. Zitierte Quellen und Werkzeugausgaben legen die Antwortsprache nicht fest. Veröffentlichte Anweisungen bleiben unverändert: Prüfen und veröffentlichen Sie eine ältere AgenticOS-Kopie neu, die die Kontosprache ausdrücklich vorschreibt, wenn Sie diese gesprächsbezogene Vorgabe wünschen. Bewusste feste Sprachvorgaben anderer Agenten bleiben erhalten.
+Das Personenbriefing behandelt den Wert als Rückfall: Ausdrückliche Sprachvorgaben des Agenten und Benutzerwünsche behalten ihre Anweisungspriorität. Ansonsten folgt die Antwort der aktuellen Nachricht, bei Mehrdeutigkeit der bisherigen Gesprächssprache und erst danach der Kontopräferenz. Zitierte Quellen und Werkzeugausgaben legen die Antwortsprache nicht fest. Veröffentlichte Anweisungen bleiben unverändert: Prüfen und veröffentlichen Sie eine ältere Inerwork-Kopie neu, die die Kontosprache ausdrücklich vorschreibt, wenn Sie diese gesprächsbezogene Vorgabe wünschen. Bewusste feste Sprachvorgaben anderer Agenten bleiben erhalten.
 
 Vier Systemvariablen lesen den Zustand der Plattform statt der Anfrage, und ein Run liest
 jede nur, wenn die Instruktionen seines eigenen Agents sie nennen:

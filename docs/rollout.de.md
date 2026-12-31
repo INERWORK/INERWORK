@@ -1,12 +1,12 @@
 ---
-source_sha: "6ff659040810"
-title: "AgenticOS bereitstellen und betreiben"
+source_sha: "2b98b02fb8a2"
+title: "Inerwork bereitstellen und betreiben"
 description: "Verantwortung zuweisen, Betriebskosten verstehen und Implementierungshilfe vereinbaren."
 ---
 
-# AgenticOS bereitstellen und betreiben { #deploy-and-operate-agenticos }
+# Inerwork bereitstellen und betreiben { #deploy-and-operate-inerwork }
 
-AgenticOS ist eine Anwendung, die Ihre Organisation betreibt. Beginnen Sie mit [einer prüfbaren Aufgabe](howto/first-document-agent.md) und bestimmen Sie die Verantwortung für Deployment und Agent-Aufgabe.
+Inerwork ist eine Anwendung, die Ihre Organisation betreibt. Beginnen Sie mit [einer prüfbaren Aufgabe](howto/first-document-agent.md) und bestimmen Sie die Verantwortung für Deployment und Agent-Aufgabe.
 
 ## Wer was betreut { #who-maintains-what }
 
@@ -25,9 +25,9 @@ Details: [Installation](install.md), [Deployment](deployment.md), [Geheimnisse](
 
 Berücksichtigen Sie Modelle, Infrastruktur, externe Dienste, Implementierung und Betriebszeit. Aufgezeichnete Run-Kosten sind nur ein Teil. Prüfen Sie [Projekt- und Komponentenlizenzen](licenses.md).
 
-Sie können AgenticOS selbst betreiben. Vstorm kann separat bei Kundeninfrastruktur, Dokumentation, Prozessgestaltung und individueller Entwicklung helfen. Laufende Wartung erfordert einen vereinbarten Umfang. Installation beinhaltet keinen Standardpreis, Support oder SLA.
+Sie können Inerwork selbst betreiben. Das Inerwork-Team kann separat bei Kundeninfrastruktur, Dokumentation, Prozessgestaltung und individueller Entwicklung helfen. Laufende Wartung erfordert einen vereinbarten Umfang. Installation beinhaltet keinen Standardpreis, Support oder SLA.
 
-Kontaktieren Sie [Vstorm](https://vstorm.co/) oder Kacper mit Aufgabe, Quellentypen, Infrastrukturvorgaben und Betriebsverantwortung. Private Dokumente sind für das erste Gespräch nicht nötig.
+Kontaktieren Sie [das Inerwork-Team](https://github.com/Forks-inc/agenticos/issues) mit Aufgabe, Quellentypen, Infrastrukturvorgaben und Betriebsverantwortung. Private Dokumente sind für das erste Gespräch nicht nötig.
 
 <span id="what-your-security-review-will-ask"></span>
 

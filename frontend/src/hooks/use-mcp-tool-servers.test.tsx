@@ -79,7 +79,7 @@ describe("the MCP servers a step can be named after", () => {
     access.manage = false;
     access.mentionables = [
       { kind: "mcp", id: "c-1", name: "GitHub", detail: "github_*", host: "api.githubcopilot.com" },
-      { kind: "mcp", id: "platform", name: "AgenticOS", detail: "agenticos_*" },
+      { kind: "mcp", id: "platform", name: "Inerwork", detail: "agenticos_*" },
       { kind: "capability", id: "web_search", name: "Web search", detail: "Searches the web" },
     ];
 
@@ -89,7 +89,7 @@ describe("the MCP servers a step can be named after", () => {
     expect(orgApi.listOrgMcpConnections).not.toHaveBeenCalled();
     expect(result.current).toEqual([
       { name: "GitHub", url: "https://api.githubcopilot.com", prefix: "github" },
-      { name: "AgenticOS", url: "", prefix: "agenticos" },
+      { name: "Inerwork", url: "", prefix: "agenticos" },
     ]);
   });
 });

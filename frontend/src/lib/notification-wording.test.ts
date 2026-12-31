@@ -152,10 +152,10 @@ describe("wordedSummary", () => {
       }),
     ).toBe("Ann asked for Web search in Clerk: for prices");
     expect(say({ wording: "suggestions_ready", count: "1" })).toBe(
-      "AgenticOS has a new suggestion for you.",
+      "Inerwork has a new suggestion for you.",
     );
     expect(say({ wording: "suggestions_ready", count: "5" }, polish)).toBe(
-      "AgenticOS ma dla Ciebie 5 nowych sugestii.",
+      "Inerwork ma dla Ciebie 5 nowych sugestii.",
     );
     expect(say({ wording: "briefing", count: "2" })).toBe("Your watches found 2 new things.");
     expect(
@@ -328,7 +328,7 @@ describe("wordedSummary", () => {
       "Zrotowano sekret w vault.",
     );
     expect(say({ wording: "security_event", action: "secret.dropbox_revocation_failed" })).toBe(
-      "Dropbox did not revoke an authorization AgenticOS stopped using. Disconnect the app under Connected apps in that Dropbox account.",
+      "Dropbox did not revoke an authorization Inerwork stopped using. Disconnect the app under Connected apps in that Dropbox account.",
     );
     expect(say({ wording: "security_event", action: "admin.unknown" })).toBe(
       "A privileged action was recorded: admin.unknown",

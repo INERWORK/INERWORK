@@ -296,7 +296,7 @@ class TestASignInLink:
         deferred = MagicMock()
         monkeypatch.setattr(user_module, "spawn_after_commit", deferred)
 
-        await UserService(db).mail_magic_link(user.email, return_to=None, app_name="AgenticOS")
+        await UserService(db).mail_magic_link(user.email, return_to=None, app_name="Inerwork")
         await UserService(db).mail_magic_link("nobody@example.com", return_to=None, app_name="x")
 
         [call] = deferred.call_args_list

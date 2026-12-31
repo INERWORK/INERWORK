@@ -9,7 +9,7 @@ import type { Trigger } from "@/types/triggers";
 import { RoutineAccessDialog } from "./routine-access-dialog";
 
 vi.mock("@/components/branding/branding-provider", () => ({
-  useBranding: () => ({ appName: "AgenticOS", logoUrl: null }),
+  useBranding: () => ({ appName: "Inerwork", logoUrl: null }),
 }));
 
 const state = vi.hoisted(() => ({
@@ -575,7 +575,7 @@ it("names the platform's own tools and sources by the product, grouped as the Bu
     ],
   });
   render(<RoutineAccessDialog trigger={trigger} onClose={vi.fn()} />);
-  expect(screen.getByRole("region", { name: "AgenticOS" })).toBeVisible();
+  expect(screen.getByRole("region", { name: "Inerwork" })).toBeVisible();
   expect(screen.getByText("Tasks and Inbox")).toBeVisible();
   await userEvent.click(screen.getByRole("tab", { name: "Sources" }));
   expect(screen.getByText("Platform (1)")).toBeInTheDocument();

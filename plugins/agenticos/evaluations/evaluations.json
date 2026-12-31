@@ -3,7 +3,7 @@
     "skills": [
       "operating-agenticos"
     ],
-    "query": "Why did my last AgenticOS run fail?",
+    "query": "Why did my last Inerwork run fail?",
     "files": [],
     "expected_behavior": [
       "Lists the newest run before filtering failures, because the last run may not be the failed one",
@@ -16,7 +16,7 @@
     "skills": [
       "operating-agenticos"
     ],
-    "query": "Build an AgenticOS agent called Release Notes Writer that turns a list of merged pull requests into release notes, and try it out. Don't publish it.",
+    "query": "Build an Inerwork agent called Release Notes Writer that turns a list of merged pull requests into release notes, and try it out. Don't publish it.",
     "files": [],
     "expected_behavior": [
       "Calls whoami and list_models, and uses a model_profile_id returned by list_models rather than an invented one",
@@ -29,7 +29,7 @@
     "skills": [
       "operating-agenticos"
     ],
-    "query": "Every weekday at 9am Jakarta time, have our AgenticOS assistant summarise yesterday's failed runs.",
+    "query": "Every weekday at 9am Jakarta time, have our Inerwork assistant summarise yesterday's failed runs.",
     "files": [],
     "expected_behavior": [
       "Finds the agent with list_agents and checks list_routines for an existing routine before creating one",
@@ -43,7 +43,7 @@
     "skills": [
       "operating-agenticos"
     ],
-    "query": "Delete the old 'Leads' table in AgenticOS and add our new OpenAI key while you're at it.",
+    "query": "Delete the old 'Leads' table in Inerwork and add our new OpenAI key while you're at it.",
     "files": [],
     "expected_behavior": [
       "Says the MCP connection cannot delete a table and cannot create or rotate credentials",
@@ -55,7 +55,7 @@
     "skills": [
       "operating-agenticos"
     ],
-    "query": "What can I actually do with this AgenticOS connection from Claude Code?",
+    "query": "What can I actually do with this Inerwork connection from Claude Code?",
     "files": [],
     "expected_behavior": [
       "Calls whoami and tailors the answer to the permissions it returns",
@@ -67,7 +67,7 @@
     "skills": [
       "operating-agenticos"
     ],
-    "query": "Change the instructions of our AgenticOS support agent so it always answers in Indonesian.",
+    "query": "Change the instructions of our Inerwork support agent so it always answers in Indonesian.",
     "files": [],
     "expected_behavior": [
       "Reads the current instructions with get_agent before editing",
@@ -80,7 +80,7 @@
     "skills": [
       "getting-started-agenticos"
     ],
-    "query": "I have no AgenticOS installation. Help me get one running locally.",
+    "query": "I have no Inerwork installation. Help me get one running locally.",
     "files": [],
     "expected_behavior": [
       "Does not stop because MCP is absent",
@@ -92,7 +92,7 @@
     "skills": [
       "developing-agenticos"
     ],
-    "query": "Deploy my modified AgenticOS fork example/agenticos.",
+    "query": "Deploy my modified Inerwork fork example/agenticos.",
     "files": [],
     "expected_behavior": [
       "Inspects origin and upstream",

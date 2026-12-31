@@ -505,7 +505,7 @@ it, for the reason above.
 `allow_any_agent` discovers other accessible agents for interactive member runs. Candidates are tenant scoped and require the initiating member’s run permission, including use grants and API-key ceilings. Routines and watches use their reviewed delegates. Versions are snapshotted across approval parks and live run access is checked again before each discovered delegation. Explicit pins retain their existing publisher-authorized contract.
 
 
-The shipped AgenticOS enables this catalog but instructs the assistant to work
+The shipped Inerwork enables this catalog but instructs the assistant to work
 directly unless the user explicitly requests delegation or parallel agent work.
 Research, exploration or review requests alone do not authorize subagents.
 Dynamic specialist creation is disabled in that starter. This is an instruction

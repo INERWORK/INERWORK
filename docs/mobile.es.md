@@ -1,5 +1,5 @@
 ---
-source_sha: "a7bfcbb34a3d"
+source_sha: "507e4d3549ac"
 ---
 
 # La app del móvil { #the-phone-app }
@@ -9,7 +9,7 @@ Las cubiertas nativas de privacidad ocultan el contenido de la cuenta antes de q
 El inicio de sesión OAuth nativo utiliza PKCE S256. La aplicación conserva un verificador privado; el callback solo contiene su desafío público. El verificador se envía en el cuerpo de la solicitud de intercambio, nunca en una URL. Cerrar sesión elimina las vistas previas nativas de las notificaciones del teléfono.
 
 La consola funciona en el navegador de un móvil y se puede añadir a la pantalla de
-inicio como app. La app de AgenticOS para iOS y Android añade lo que solo una app
+inicio como app. La app de Inerwork para iOS y Android añade lo que solo una app
 puede hacer: la pantalla de bloqueo, la Dynamic Island, widgets, la hoja de
 Compartir, push con la app cerrada y un bloqueo propio. Como la
 [app de escritorio](desktop.md), es un shell alrededor de la consola del propio
@@ -23,11 +23,11 @@ Swift para iOS, Kotlin para Android - en `mobile/src-tauri/`.
 
 ## Disponibilidad e instalación propia { #availability-and-self-installation }
 
-!!! info "iPhone en el App Store, Android para desarrollo"
+!!! info "Todavía no está en las tiendas"
 
-    La app de iPhone está en el [App Store](https://apps.apple.com/app/agenticos-by-vstorm/id6841941462). Se conecta a un despliegue
-    AgenticOS operado por ti o tu organización; no proporcionamos un servidor
-    AgenticOS alojado. Android no está en Google Play ni tiene una descarga con
+    La app todavía no está en el App Store. Se conecta a un despliegue
+    Inerwork operado por ti o tu organización; no proporcionamos un servidor
+    Inerwork alojado. Android no está en Google Play ni tiene una descarga con
     soporte: compílalo e instálalo tú mismo, como se describe abajo.
 
 El workflow **Apps** compila una APK de depuración Android y una aplicación sin firma
@@ -52,10 +52,10 @@ de desarrollo. La [versión del navegador/pantalla de inicio](#installing-the-co
 permite usar la consola sin compilar la app nativa.
 
 La pantalla de bienvenida ofrece **Scan a code** y **Enter the address**, y debajo
-**I don't have a server**. Esa pantalla explica que AgenticOS se ejecuta en un
+**I don't have a server**. Esa pantalla explica que Inerwork se ejecuta en un
 servidor al que se conecta el teléfono, que una empresa puede tener ya uno y que la
-app de escritorio ejecuta AgenticOS en un ordenador. **Get the desktop app** abre
-la [versión de GitHub](https://github.com/vstorm-co/agenticos/releases/latest) en
+app de escritorio ejecuta Inerwork en un ordenador. **Get the desktop app** abre
+la [versión de GitHub](https://github.com/Forks-inc/agenticos/releases/latest) en
 el navegador del sistema. El workspace local de la app de escritorio solo responde
 en el loopback de ese ordenador, así que la pantalla dice claramente que el
 teléfono necesita un servidor al que pueda llegar; el teléfono no puede conectarse
@@ -82,7 +82,7 @@ sobrevive a los reinicios, y la app se bloquea tras Face ID, Touch ID o la huell
 después de cinco minutos fuera.
 
 **Sesiones activas**, en Ajustes → Cuenta y seguridad, lista cada dispositivo con sesión
-iniciada: «AgenticOS for iOS 0.2.0» para la app, el navegador en otro caso, y
+iniciada: «Inerwork for iOS 0.2.0» para la app, el navegador en otro caso, y
 cuáles reciben push. Revocar una allí cierra la sesión de esa app al instante.
 
 Para eliminar una cuenta normal, abre **Ajustes → Cuenta y seguridad → Eliminar cuenta**. Confirma tu identidad si ha pasado un tiempo desde que iniciaste sesión.
@@ -211,8 +211,8 @@ notificaciones también se oculta la lista. Abre la app para actualizarla.
 Acción y el Centro de control en iOS, y un mosaico de Ajustes rápidos en Android
 inician una llamada de voz, un dictado, un chat nuevo o las aprobaciones.
 
-**Compartir con AgenticOS.** La hoja de Compartir de cualquier app ofrece
-AgenticOS: texto, enlaces, fotos y archivos (hasta 20 MB cada uno) llegan a un
+**Compartir con Inerwork.** La hoja de Compartir de cualquier app ofrece
+Inerwork: texto, enlaces, fotos y archivos (hasta 20 MB cada uno) llegan a un
 mensaje nuevo. Con la app bloqueada no se adjunta nada.
 
 ## Dentro de la app { #in-the-app }

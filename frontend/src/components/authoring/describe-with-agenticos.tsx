@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui";
 import { useAskAgenticOS } from "@/hooks/use-ask-agenticos";
 import { usePermissions } from "@/hooks/use-permissions";
+import { APP_NAME } from "@/lib/brand";
 import { Perm } from "@/types/permissions";
 
 /** Describe the agent to AgenticOS in a new chat, rather than filling the form. */
@@ -25,7 +26,7 @@ export function DescribeWithAgenticOS({ onAsked }: { onAsked: () => void }) {
       }}
     >
       <Sparkles aria-hidden />
-      {t("open", { name: "AgenticOS" })}
+      {t("open", { name: APP_NAME })}
     </Button>
   );
 }

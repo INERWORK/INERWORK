@@ -192,7 +192,7 @@ class TestAddressing:
 
     @pytest.mark.parametrize(
         "body",
-        ["@AgenticOS (dev) what can you do?", "hey @agent, a question", f"{BOT}: hi"],
+        ["@Inerwork (dev) what can you do?", "hey @agent, a question", f"{BOT}: hi"],
         ids=["display-name", "localpart", "user-id"],
     )
     def test_a_typed_handle_addresses_the_bot_without_a_pill(self, body: str):
@@ -202,12 +202,12 @@ class TestAddressing:
         somebody addressing the bot, pill or not.
         """
         message = read_message(_event({"body": body, "m.mentions": {}}))
-        assert message is not None and names(message, BOT, "AgenticOS (dev)") is True
+        assert message is not None and names(message, BOT, "Inerwork (dev)") is True
 
     @pytest.mark.parametrize(
         "body",
         [
-            "AgenticOS (dev) without the at",
+            "Inerwork (dev) without the at",
             "ping @agent-ops please",
             "mail agent@example.org",
             "a robot",
@@ -215,7 +215,7 @@ class TestAddressing:
     )
     def test_a_name_without_its_handle_or_another_handle_does_not(self, body: str):
         message = read_message(_event({"body": body, "m.mentions": {}}))
-        assert message is not None and names(message, BOT, "AgenticOS (dev)") is False
+        assert message is not None and names(message, BOT, "Inerwork (dev)") is False
 
     def test_a_handle_inside_code_is_not_a_mention(self):
         message = read_message(_event({"body": "run `@agent help`", "m.mentions": {}}))
@@ -244,7 +244,7 @@ class TestAddressing:
         assert without_mention(f"{BOT}: hi", BOT, None) == "hi"
 
     def test_a_typed_handle_leaves_the_question(self):
-        assert without_mention("@AgenticOS (dev) what can you do?", BOT, "AgenticOS (dev)") == (
+        assert without_mention("@Inerwork (dev) what can you do?", BOT, "Inerwork (dev)") == (
             "what can you do?"
         )
         assert without_mention("thanks @agent, that works", BOT, None) == "thanks , that works"

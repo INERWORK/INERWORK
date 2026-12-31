@@ -699,7 +699,7 @@ async def _capability_destinations(db: AsyncSession) -> Section:
                     [
                         f"agent {slug}",
                         f"{where} v{version}",
-                        "AgenticOS MCP (project tools)",
+                        "Inerwork MCP (project tools)",
                         "Project file operations can send paths and contents to the project's "
                         "configured workspace service. Stored files stay in deployment storage.",
                     ]

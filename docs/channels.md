@@ -1091,7 +1091,7 @@ channel identity. The link lapses after `SMS_LINK_MAX_AGE_DAYS` (90 by default, 
 **What comes back.** The webhook answers at once and the agent replies through Twilio's
 API when it has an answer. A reply is plain text - markdown markers are removed and a link
 is written out in full - and is cut at about 1,500 characters with a note that the rest is
-in AgenticOS, so one question costs a few segments, not a dozen. SMS cannot stream, edit a
+in Inerwork, so one question costs a few segments, not a dozen. SMS cannot stream, edit a
 message or press a button, so an approval or a question arrives as numbered lines and is
 answered by texting the number. A lone number that names a choice
 of a prompt sent to that number is the answer. Prompts waiting at once never share numbers - the second carries on where the first stopped, so 3 and 4 follow 1 and 2 - and deciding one leaves the other open. A prompt stays open for a day, so a multi-select takes several numbers; any other text is an ordinary message. Numbers run to 999 and then start again at 1, skipping any still open and any handed out in the last week, so a reply to an old text cannot decide a newer request unless it is more than a week late.
@@ -1135,7 +1135,7 @@ uv run agenticos cmd email-relay-send --config /private/path/relay.json --messag
 ```
 
 The file is created exclusively with mode `0600`; it holds the relay's HMAC key,
-while AgenticOS stores its copy through Vault. Do not commit the file or put it
+while Inerwork stores its copy through Vault. Do not commit the file or put it
 in the shared bridge. Keep it private when installing it on your own mail receiver.
 Creation refuses the `log` mail provider and defaults to linked identities.
 It does not poll IMAP, configure SMTP credentials, register a domain or send mail.
@@ -1332,12 +1332,12 @@ what Slack needs to stream it under Grid.
 
 ### Which way the connection runs
 
-The bot's settings ask **how Slack reaches AgenticOS**:
+The bot's settings ask **how Slack reaches Inerwork**:
 
 - **Slack calls this deployment.** Slack sends every message to this
   deployment's public address, verified with the signing secret. The manifest
   names the URLs.
-- **AgenticOS connects to Slack.** The deployment opens the connection itself
+- **Inerwork connects to Slack.** The deployment opens the connection itself
   (Socket Mode) with the app-level `xapp-` token, so it needs no public address -
   the choice for a deployment behind a firewall or on premises. The manifest
   turns Socket Mode on and names no URL, since nothing would answer at one.
@@ -1521,19 +1521,19 @@ in Mattermost, **Refresh channels** reloads the channel and agent-binding lists.
 Download the ready-made [release bundle and checksums](https://github.com/vstorm-co/agenticos-mattermost/releases/latest), or build from source.
 
 The [Mattermost server plugin](https://github.com/vstorm-co/agenticos-mattermost)
-creates the local bot and pairs it with an agent in your own AgenticOS instance.
+creates the local bot and pairs it with an agent in your own Inerwork instance.
 Build its Linux amd64/arm64 bundle, upload it in Mattermost's Plugin Management,
-and set the AgenticOS HTTPS URL, organization ID and published agent ID.
+and set the Inerwork HTTPS URL, organization ID and published agent ID.
 Run `/agenticos connect` as a Mattermost system administrator in the target team
-channel. Its private dialog uses a short-lived AgenticOS access token once; the
+channel. Its private dialog uses a short-lived Inerwork access token once; the
 plugin does not save that token. Setup requires `channels:manage` and permission
 to publish the agent. Bot credentials go directly to your instance's Vault.
 
 `/agenticos invite` adds the bot to another selected team/channel.
-`/agenticos disconnect` revokes its bot token and removes the AgenticOS channel;
+`/agenticos disconnect` revokes its bot token and removes the Inerwork channel;
 disabling the plugin alone does not revoke access. `/agenticos status` reports
 registration state, not live agent health. Every person must still link their own
-AgenticOS identity. No AgenticOS Bridge or provider app registration is required.
+Inerwork identity. No Inerwork Bridge or provider app registration is required.
 The first bundle has local automated tests; live Mattermost acceptance testing
 is still pending. The plugin README describes installation, cleanup and recovery.
 
@@ -1615,7 +1615,7 @@ channel filter says nothing about who a post was for.
    bot's **Webhook token** field here.
 
 The token is the one thing people get wrong twice, so it is worth being exact:
-**Mattermost generates it, and you paste it into AgenticOS** — the opposite
+**Mattermost generates it, and you paste it into Inerwork** — the opposite
 direction from Telegram, where this deployment generates the secret and hands it
 over when the webhook is registered. Nothing is generated locally for Mattermost,
 because a locally generated value is one Mattermost will never send.
@@ -1774,8 +1774,8 @@ Topics in an older grouped space also have separate conversations. A reply for
 a thread that is no longer available stays in the console.
 
 **Who is speaking** is the sender's Chat user ID. To use the bot as an
-AgenticOS member, send `/link` in a direct message and confirm in the console
-using your own account. This also applies when you sign in to AgenticOS with Google.
+Inerwork member, send `/link` in a direct message and confirm in the console
+using your own account. This also applies when you sign in to Inerwork with Google.
 
 **Approvals and questions are cards.** A press is decided as the member who
 pressed it, and the card is replaced with what was chosen. Answers are streamed
@@ -1979,7 +1979,7 @@ exempts the bot with
 
 A mention is the bot named in the message's `m.mentions`, a pill linking to it,
 or a typed handle: `@` and the bot's user ID, localpart or display name, as in
-`@AgenticOS what can you do?`. Some clients send a typed handle as plain text,
+`@Inerwork what can you do?`. Some clients send a typed handle as plain text,
 so it counts without a pill. The name without the `@`, a handle inside code and
 a longer handle such as `@agent-ops` do not.
 
@@ -1997,8 +1997,8 @@ HTML in the model's output is escaped, never sent as markup.
 
 Bot replies and edits use the Matrix `m.notice` message type so other bots can
 ignore them. Attached images and files retain their standard display in Matrix
-clients and carry a marker that other AgenticOS bots ignore in live threads.
-Notices and bot attachments are still included when AgenticOS reads history.
+clients and carry a marker that other Inerwork bots ignore in live threads.
+Notices and bot attachments are still included when Inerwork reads history.
 
 **Approvals and questions are numbered.** Matrix has no buttons, and polls are
 not in the specification, so a prompt lists its choices as numbered lines in the
@@ -2044,7 +2044,7 @@ through the new server. A conversation from a room is shown in the console to
 those still joined to that room.
 
 **Linked without `link`, where your homeserver is your sign-in.** If the
-homeserver's accounts come only from the identity provider AgenticOS signs in
+homeserver's accounts come only from the identity provider Inerwork signs in
 with - the Matrix Authentication Service with passwords and registration off,
 and the localpart imported from `preferred_username` as sent (the template
 `{{ user.preferred_username }}`, with no `| lower`) and `action: require` - map its server name to its client URL in
@@ -2064,7 +2064,7 @@ valid localpart exactly as sent - `Ada`, ` ada` - is recorded as no name.
 
 Members with a second factor of their own still use `link`. So does everybody
 when every sign-in needs a second factor (the deployment's MFA policy or
-`OIDC_REQUIRED_ACR_VALUES`). The homeserver's sign-in never showed AgenticOS
+`OIDC_REQUIRED_ACR_VALUES`). The homeserver's sign-in never showed Inerwork
 that factor. Organizations that require MFA also require a manual link.
 An automatic link remains usable in organizations that allow it.
 
@@ -2074,7 +2074,7 @@ An automatic link remains usable in organizations that allow it.
     assumes that is the person the homeserver gave the same localpart. That holds
     only while the provider never gives a username to a second person, never lets
     people change their own, and sends the Matrix Authentication Service the same
-    `preferred_username` it sends AgenticOS. A name the provider renamed or reused
+    `preferred_username` it sends Inerwork. A name the provider renamed or reused
     before the setting was on, or before its first owner signs in here again, can
     link `@ada` to the wrong member.
 
@@ -2102,7 +2102,7 @@ them.
 
 ## WhatsApp { #whatsapp }
 
-Verified inbound messages and closed-window delivery statuses are admitted to durable PostgreSQL jobs in the webhook transaction. Run the `agent` and `system` worker pools. A worker checks that the bot is still active in the same organization before processing. Jobs serialize each customer’s batches and retry failures; this is at-least-once processing, not an exactly-once guarantee for external sends. Queued payloads contain message text and sender metadata in the local deployment, never in AgenticOS Bridge. Job retention applies; Forget this customer removes non-running delivery jobs, while running work may finish.
+Verified inbound messages and closed-window delivery statuses are admitted to durable PostgreSQL jobs in the webhook transaction. Run the `agent` and `system` worker pools. A worker checks that the bot is still active in the same organization before processing. Jobs serialize each customer’s batches and retry failures; this is at-least-once processing, not an exactly-once guarantee for external sends. Queued payloads contain message text and sender metadata in the local deployment, never in Inerwork Bridge. Job retention applies; Forget this customer removes non-running delivery jobs, while running work may finish.
 
 Replacing the access token, app secret, phone number ID or WhatsApp Business
 account ID invalidates queued messages and delivery statuses for the old
@@ -2144,7 +2144,7 @@ duplicate and rate-limit checks as any other.
 8. For production, put the app in **Live** mode and use your registered business number.
 
 **Check delivery in both directions.** Send a message from the test handset to
-the bot and check that AgenticOS processes it. To verify the reply, check the
+the bot and check that Inerwork processes it. To verify the reply, check the
 handset or Meta's [status webhook](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/status)
 for `delivered` or `read`. A successful send request means Meta accepted the
 request. If the status is `failed`, use its error code and the
@@ -2152,11 +2152,11 @@ request. If the status is `failed`, use its error code and the
 check for account, profile or payment restrictions.
 
 **Several numbers on one Meta app.** To share a callback URL, register all its
-bots in the same AgenticOS organization. Each message reaches the bot for its
+bots in the same Inerwork organization. Each message reaches the bot for its
 number only if that bot's app secret verifies the delivery. Keep the bot that
 owns the callback URL active. If one bot's customer records cannot be saved,
 Meta retries the entire delivery. Use a separate Meta app with its own app
-secret for each AgenticOS organization. For a dedicated callback within one
+secret for each Inerwork organization. For a dedicated callback within one
 organization, you can use Meta's per-number callback override.
 
 **Every POST is checked before it is read.** Meta signs each delivery; the
@@ -2165,7 +2165,7 @@ is parsed or stored, and a request that fails is a 401. A bot with no app secret
 refuses every POST, so it never answers an unsigned request.
 
 **Who is speaking** is the sender's WhatsApp **business-scoped user ID**, not their
-phone number. AgenticOS stores that ID, the profile name the sender chose and, as
+phone number. Inerwork stores that ID, the profile name the sender chose and, as
 the label shown for them, the WhatsApp username when they have one and otherwise the
 phone number masked as `•••• 1234`; it never logs a message ID or a phone number.
 
@@ -2216,7 +2216,7 @@ from another chat is ignored, and a tap Meta delivers twice acts once.
 
 Meta lets a business send free-form messages only within 24 hours of the customer's
 last message. An answer that is ready later, because an approval was decided the next
-day, say, cannot go out as ordinary text. AgenticOS keeps when each customer last
+day, say, cannot go out as ordinary text. Inerwork keeps when each customer last
 wrote, using the time on Meta's own message, and treats the window as closed five
 minutes early so a slow send does not land after Meta's cutoff. A customer it has no
 record of is sent to as before, and Meta's refusal of a message as outside the window
@@ -2243,7 +2243,7 @@ message.
 - A notice that a request expired, was stopped or could not continue goes in the
   template too. Without one, it waits and goes out when the customer next writes.
 
-Before sending a preview or a held answer, AgenticOS checks that the original
+Before sending a preview or a held answer, Inerwork checks that the original
 sender still has access to the chat and that the agent's channel binding is active.
 
 **With no template, or one Meta refuses,** nothing is sent. The run still waits for
@@ -2635,7 +2635,7 @@ settings:
   In a shared conversation, the card stays available to every participant.
   Telegram takes the thumbs without the question.
 
-**Mattermost does not require an AgenticOS account to rate.** The server-signed
+**Mattermost does not require an Inerwork account to rate.** The server-signed
 participant identity owns the vote. Each participant can change their vote;
 buttons stay available to everybody, and confirmation is private. A thumbs-down
 comment belongs to the same participant. Slack, Telegram and Teams require a
@@ -3568,7 +3568,7 @@ Five tools change that, and each is granted **per binding**, under
 | `read_channel_history` | Recent messages in this channel, or `scope="thread"` for this thread | ✅ | — | ✅ | — |
 | `send_channel_file` | Send a requested workspace file | ✅ | ✅ | ✅ | ✅ |
 
-Use a direct message containing plain `link` (without a slash) to connect an account. Open the private connection link while signed in to AgenticOS, then return to the channel. When earlier thread files require linking, the bot explains this without downloading them and retries after connection. Channel pictures use twice the CSS resolution; very wide horizontal Mermaid flowcharts receive a vertical layout for the PNG only.
+Use a direct message containing plain `link` (without a slash) to connect an account. Open the private connection link while signed in to Inerwork, then return to the channel. When earlier thread files require linking, the bot explains this without downloading them and retries after connection. Channel pictures use twice the CSS resolution; very wide horizontal Mermaid flowcharts receive a vertical layout for the PNG only.
 
 Images requested through `generate_image` are attached to replies on all four chat platforms, alongside the existing chart and diagram support. Stored images are read within the run's organization, limited to 8 MiB and 16 megapixels, and converted to PNG; missing, invalid or oversized images produce a delivery notice. Teams additionally fits inline pictures to its own limits. Creating an ordinary workspace file still does not send it: that requires `send_channel_file`. Thread context preserves the original message timestamps; relative times refer to those timestamps, not to when the agent joins the thread.
 
@@ -3686,7 +3686,7 @@ and migration details.
 
 A company-owned Mac running Messages and [BlueBubbles](https://docs.bluebubbles.app/server/developer-guides/rest-api-and-webhooks) provides this transport. Keep it signed in and online, grant BlueBubbles the macOS permissions it requests, and enable its REST API. In **Channels**, register **iMessage** with the bridge's HTTP URL and its server password as the bot token. The password is sealed in the organization's vault; the URL must contain no credentials, query or fragment.
 
-Bind the published agent, then edit the channel and choose **Register iMessage webhook** after saving any changes. Replacing the endpoint or password revokes the previous callback credential; register again. AgenticOS registers only `new-message` at `/api/v1/imessage/{bot_id}/webhook`. It generates a separate callback credential and registers it as HTTP Basic authentication. Configure HTTPS for traffic crossing an untrusted network. If AgenticOS has a private address, the BlueBubbles administrator must explicitly allow API webhooks to reach local addresses. Removing the webhook removes only callbacks naming this bot on this deployment.
+Bind the published agent, then edit the channel and choose **Register iMessage webhook** after saving any changes. Replacing the endpoint or password revokes the previous callback credential; register again. Inerwork registers only `new-message` at `/api/v1/imessage/{bot_id}/webhook`. It generates a separate callback credential and registers it as HTTP Basic authentication. Configure HTTPS for traffic crossing an untrusted network. If Inerwork has a private address, the BlueBubbles administrator must explicitly allow API webhooks to reach local addresses. Removing the webhook removes only callbacks naming this bot on this deployment.
 
 Text and files use BlueBubbles' AppleScript transport. Optional tapback acknowledgements need its Private API. Linked private senders get a separate channel conversation; linking an identity does not grant a bot or bridge access to existing private console history; groups retain their separate conversation and require the usual agent mention. Approvals use the existing numbered prompts: answer with the displayed number. Self echoes, tapbacks and system events do not start another turn. Incoming attachments are fetched only by GUID from the configured bridge and remain subject to the upload limit.
 
@@ -3732,7 +3732,7 @@ A Zalo bot runs on the official [Zalo Bot Platform](https://bot.zapps.me/docs/) 
 
 Zalo tests the address as soon as it is registered, and the console shows the reason when it fails. Zalo calls `/api/v1/zalo/{bot_id}/webhook` at the origin in `PUBLIC_BASE_URL` with a `Java/<version>` user agent: a firewall or CDN that blocks it (`webhook.http.403`) has to let it through. Every request carries the bot's own secret in `X-Bot-Api-Secret-Token`, which is checked before the body is read.
 
-**Who is speaking** is the sender's Zalo user ID. To use the bot as an AgenticOS member, send `/link` and confirm in the console.
+**Who is speaking** is the sender's Zalo user ID. To use the bot as an Inerwork member, send `/link` and confirm in the console.
 
 **How answers look.** Zalo cannot edit a sent message, so the bot shows that it is typing and then answers whole. An answer over 2,000 characters is split. Bold, italic, headings, lists and quotes are drawn; a table becomes plain lines, and a link is written out in full.
 

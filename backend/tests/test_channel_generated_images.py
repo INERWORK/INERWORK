@@ -594,7 +594,7 @@ async def test_a_missing_generated_photo_names_the_console_only_to_a_member(
         notices=notices,
         stranger=stranger,
     )
-    assert ("AgenticOS" not in notices[0] and "operator" not in notices[0]) is stranger
+    assert ("Inerwork" not in notices[0] and "operator" not in notices[0]) is stranger
     assert notices[0].startswith("The generated image could not be attached to this reply.")
 
 
@@ -629,4 +629,4 @@ async def test_a_delivery_that_could_not_be_confirmed_names_no_conversation_to_a
     )
     for sender in (adapter, resumed):
         sent = sender.send_message.await_args_list[-1].args[1].text
-        assert ("AgenticOS" not in sent) is stranger
+        assert ("Inerwork" not in sent) is stranger

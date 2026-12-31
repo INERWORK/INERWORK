@@ -1,5 +1,5 @@
 ---
-source_sha: "df2fb5b3f319"
+source_sha: "532e2893b74b"
 ---
 
 # Koncepcje { #concepts }
@@ -705,7 +705,7 @@ dowiedzieć się, kto komu może delegować.
 
 ## Pomocnicy ewaluacji { #system-agents }
 
-Ocenianie, generowanie przypadków i proponowanie ulepszeń korzystają z pomocników zdefiniowanych w kodzie. Konfiguruje się ich na datasecie; nie występują w katalogu jako agenci do tworzenia i edycji. Architect i asystenci AgenticOS pozostają zwykłymi agentami produktu.
+Ocenianie, generowanie przypadków i proponowanie ulepszeń korzystają z pomocników zdefiniowanych w kodzie. Konfiguruje się ich na datasecie; nie występują w katalogu jako agenci do tworzenia i edycji. Architect i asystenci Inerwork pozostają zwykłymi agentami produktu.
 
 Zakładka **Ocenianie** datasetu wybiera model oceniający, instrukcje, kryteria i próg. **Ustawienia** wybierają model i instrukcje generowania przypadków oraz ulepszania agenta, używając tego samego selektora modeli i edytora Markdown co Agent Builder. Początkowe instrukcje pochodzą z kodu. Zmiany wymagają `datasets:edit`, a dodanie modelu także `models:manage`.
 

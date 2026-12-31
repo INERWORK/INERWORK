@@ -1,5 +1,5 @@
 ---
-source_sha: "d1599ab21791"
+source_sha: "62ea1481a0bb"
 title: "Responde una pregunta sobre el manual en Slack"
 description: "Pon el agent con documentos en un canal de prueba de Slack, haz las mismas preguntas y comprueba a quién pertenecía cada run."
 ---
@@ -60,7 +60,7 @@ Un remitente que no ha vinculado una cuenta de Slack a un miembro sigue recibien
 
 !!! info "Los miembros del canal son el público del documento"
 
-    El agent busca en las colecciones que vincula su spec, pregunte quien pregunte. Los permisos propios de un usuario de Slack en AgenticOS no lo restringen. Elige el canal y la colección a la vez, y nunca pruebes reglas de acceso con un documento privado.
+    El agent busca en las colecciones que vincula su spec, pregunte quien pregunte. Los permisos propios de un usuario de Slack en Inerwork no lo restringen. Elige el canal y la colección a la vez, y nunca pruebes reglas de acceso con un documento privado.
 
 Para vincular tu propia cuenta, envía un mensaje directo al bot. Te responde con un enlace. Ábrelo en el navegador en el que tienes la sesión iniciada en la consola y confirma **Connect this account**. A partir de entonces tus mensajes se ejecutan como tú, con tus permisos y tu nombre en el registro de auditoría. Los budgets siguen siendo los del agent y de la organización: vincular la cuenta no te da un límite de gasto propio. El enlace dura quince minutos y funciona una sola vez. Las cuentas vinculadas aparecen en **Settings → Profile → Chat accounts**.
 
@@ -82,7 +82,7 @@ Si el bot responde pero la respuesta es incorrecta, el recorrido de Slack funcio
 
 Conserva juntos estos elementos, para que otra persona pueda repetir la prueba y comparar:
 
-- la versión de AgenticOS, la versión del agent, el perfil de modelo y la colección con el estado de sus documentos;
+- la versión de Inerwork, la versión del agent, el perfil de modelo y la colección con el estado de sus documentos;
 - el manifiesto de Slack que pegaste, sin tokens, y el transporte;
 - cada pregunta, la respuesta tal como se publicó en Slack y el run correspondiente en Activity;
 - cada fallo, incluido un bot en silencio, y lo que lo solucionó;
@@ -92,4 +92,4 @@ Aquí una persona hace tres cosas que ningún ajuste sustituye: instala la app, 
 
 ## Siguientes pasos { #next-steps }
 
-Antes de sustituir el manual sintético por uno real, decide quién debe poder llegar a ese documento y elige el canal en consecuencia. Nombra quién actualiza el documento, quién cambia el agent y quién hace el seguimiento de las preguntas que el manual no puede responder. [Despliega y opera AgenticOS](../rollout.md) cubre esos roles.
+Antes de sustituir el manual sintético por uno real, decide quién debe poder llegar a ese documento y elige el canal en consecuencia. Nombra quién actualiza el documento, quién cambia el agent y quién hace el seguimiento de las preguntas que el manual no puede responder. [Despliega y opera Inerwork](../rollout.md) cubre esos roles.

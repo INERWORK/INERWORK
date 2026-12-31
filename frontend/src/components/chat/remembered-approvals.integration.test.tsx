@@ -17,7 +17,7 @@ vi.mock("@/stores/org-store", () => ({
 const choice = {
   id: "choice",
   agent_id: "agent",
-  agent_name: "AgenticOS",
+  agent_name: "Inerwork",
   tool_id: "agenticos_upsert_virtual_table_record",
   account: null,
   remember_scope: "conversation",

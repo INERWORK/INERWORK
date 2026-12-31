@@ -1,5 +1,5 @@
 ---
-source_sha: "f3bfbd97d90e"
+source_sha: "515869728f7c"
 ---
 
 # Die Anweisungen eines Agents schreiben { #write-an-agents-instructions }
@@ -20,7 +20,7 @@ source_sha: "f3bfbd97d90e"
 |---|---|---|
 | Die Anweisungen eines Agents | `AgentSpec.instructions`, im Builder bearbeitet | Wer den Agent bearbeiten darf |
 | Die Anweisungen eines Inline-Spezialisten | `InlineSpecialistSpec.instructions`, im selben Spec | Dieselben |
-| Der Starttext, den ein neuer Agent bekommt | Die Vorlage AgenticOS, `backend/app/core/catalog/agent_templates/general/agenticos/AGENT.md` | Ein Deploy — es ist die Vorstellung dieses Deployments von einem Assistenten |
+| Der Starttext, den ein neuer Agent bekommt | Die Vorlage Inerwork, `backend/app/core/catalog/agent_templates/general/agenticos/AGENT.md` | Ein Deploy — es ist die Vorstellung dieses Deployments von einem Assistenten |
 | Was dem Agent über sein Können und seine Lücken gesagt wird | Bei jedem Run aus seinen Capabilities zusammengesetzt, unter **Your setup** | Niemand — eine Capability umzuschalten ändert es |
 | Was dem Agent über die Person gesagt wird | Ihre Sprache, Zeitzone, Rolle und Arbeit aus ihrem Konto, bei jedem Run nach den Instruktionen | Die Person selbst, unter **Einstellungen → Profil (Settings → Profile)** |
 | Ein Ablauf, den viele Agents teilen | Ein [Skill](../skills.md), eine Zeile in der Datenbank | Eine Support-Leitung, an einem Dienstagnachmittag, ohne Deploy |
@@ -32,7 +32,7 @@ was es braucht.
 
 ## Was in die Anweisungen gehört { #what-belongs-in-instructions }
 
-Lesen Sie die Instruktionen der Vorlage AgenticOS, bevor Sie eigene schreiben —
+Lesen Sie die Instruktionen der Vorlage Inerwork, bevor Sie eigene schreiben —
 ein neuer Agent beginnt mit ihnen, also sind sie das durchgearbeitete Beispiel.
 Sie beginnen mit dem eigenen `{{agent_name}}` des Agents, führen den Menschen
 Schritt für Schritt, bieten nach einer Aufgabe einen nächsten Schritt an und

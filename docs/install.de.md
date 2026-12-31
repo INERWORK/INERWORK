@@ -1,5 +1,5 @@
 ---
-source_sha: "2453a3b306af"
+source_sha: "831f6128ad12"
 ---
 
 # Installation { #install }
@@ -16,7 +16,7 @@ nicht sicher sind, ob er gegriffen hat.
 ## Ein Kommando { #one-command }
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/vstorm-co/agenticos/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash
 ```
 
 `scripts/quickstart.sh` braucht Docker und sonst nichts - das Compose-Plugin ab
@@ -72,16 +72,16 @@ Quickstart unterstützt Docker; `podman-compose` 1.6.0 wird nicht unterstützt.
 
 ## Aus den veröffentlichten Images betreiben { #run-it-from-the-published-images }
 
-Das Produkt sind zwei Images, `ghcr.io/vstorm-co/agenticos-backend` und
-`ghcr.io/vstorm-co/agenticos-frontend`, von
-[jedem Release](https://github.com/vstorm-co/agenticos/releases) für amd64 und
+Das Produkt sind zwei Images, `ghcr.io/forks-inc/agenticos-backend` und
+`ghcr.io/forks-inc/agenticos-frontend`, von
+[jedem Release](https://github.com/Forks-inc/agenticos/releases) für amd64 und
 arm64 veröffentlicht. Die `docker-compose.yml` im Wurzelverzeichnis des
 Repositorys holt sie und startet alles darum herum, und sie funktioniert für
 sich allein:
 
 ```bash
 mkdir agenticos && cd agenticos
-curl -fsSLO https://raw.githubusercontent.com/vstorm-co/agenticos/main/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/Forks-inc/agenticos/main/docker-compose.yml
 docker compose up -d
 ```
 
@@ -106,7 +106,7 @@ flowchart LR
 
     | | |
     |---|---|
-    | `AGENTICOS_VERSION` | Welches Release laufen soll. `latest`, wenn nicht gesetzt; eine Version wie `0.0.380`, um eine zu pinnen, `edge` für das, was `main` zuletzt veröffentlicht hat. Gepinnt wird mit der `docker-compose.yml` dieses Releases daneben (`https://raw.githubusercontent.com/vstorm-co/agenticos/v<version>/docker-compose.yml`): die Datei pinnt das `sandboxd`, das das Backend dieses Releases spricht |
+    | `AGENTICOS_VERSION` | Welches Release laufen soll. `latest`, wenn nicht gesetzt; eine Version wie `0.0.380`, um eine zu pinnen, `edge` für das, was `main` zuletzt veröffentlicht hat. Gepinnt wird mit der `docker-compose.yml` dieses Releases daneben (`https://raw.githubusercontent.com/Forks-inc/agenticos/v<version>/docker-compose.yml`): die Datei pinnt das `sandboxd`, das das Backend dieses Releases spricht |
     | `PUBLIC_API_URL`, `PUBLIC_WS_URL`, `PUBLIC_SITE_URL` | Was dem *Browser* als aufzurufende Adresse genannt wird, wenn der Host unter einem anderen Namen als `localhost` erreicht wird. `FRONTEND_URL` und `CORS_ORIGINS` des Backends sind derselbe Sachverhalt von seiner Seite aus |
     | `OAUTH_PROVIDERS`, `CHAT_MAX_UPLOAD_SIZE_MB` | Welche Anmelde-Schaltflächen die Konsole anbietet, und was der Composer vor dem Hochladen ablehnt |
     | `SECRET_KEY`, `VAULT_MASTER_KEY` | Auf einem Laptop optional, wo die Standardwerte eine Konstante aus dem Repository sind und ein darunter versiegelter Vault. `scripts/quickstart.sh` erzeugt beide; von Hand je ein `openssl rand -hex 32` - und sichern Sie den Vault-Key zusammen mit der Datenbank, denn ein Dump, der neben einem anderen Key wiederhergestellt wird, ist unlesbar |
@@ -132,7 +132,7 @@ beides für Sie.)
 ## Oder aus einem Klon bauen { #or-build-it-from-a-clone }
 
 ```bash
-git clone https://github.com/vstorm-co/agenticos
+git clone https://github.com/Forks-inc/agenticos
 cd agenticos
 make dev
 ```
@@ -193,7 +193,7 @@ docker compose exec -T -e BOOTSTRAP_API_KEY=sk-... app \
 
 Das ist der Schritt, der aus einer leeren Datenbank etwas Benutzbares macht.
 
-Ein leeres AgenticOS ist ein Henne-Ei-Problem — ein Agent braucht ein Modell, ein
+Ein leeres Inerwork ist ein Henne-Ei-Problem — ein Agent braucht ein Modell, ein
 Modell braucht einen Key, ein Key braucht eine Organisation — und dies läuft
 diese Kette einmal ab:
 
@@ -203,13 +203,13 @@ diese Kette einmal ab:
 | Einen Owner | `admin@example.com` / `admin123`, oder `--email` / `--password` |
 | Einen Vault-Eintrag | Ihren Provider-Key, für diese Organisation versiegelt |
 | Ein Model Profile | `gpt-4.1`, `claude-sonnet-4-6`, `gemini-2.5-pro` oder `openai/gpt-4.1`, je nachdem, für welchen Provider der Key ist |
-| Einen Agent | **AgenticOS**, veröffentlicht, wenn es einen Key gibt. Der **Architect** ist standardmäßig aus; **Organisation → KI und Dienste** schaltet ihn ein |
+| Einen Agent | **Inerwork**, veröffentlicht, wenn es einen Key gibt. Der **Architect** ist standardmäßig aus; **Organisation → KI und Dienste** schaltet ihn ein |
 
 Öffnen Sie jetzt <http://localhost:3000>, melden Sie sich als
-`admin@example.com` / `admin123` an und fragen Sie **AgenticOS** im **Chat**
+`admin@example.com` / `admin123` an und fragen Sie **Inerwork** im **Chat**
 etwas.
 
-AgenticOS ist ein Allzweck-Agent: Er liest, bevor er handelt, plant eine Arbeit in
+Inerwork ist ein Allzweck-Agent: Er liest, bevor er handelt, plant eine Arbeit in
 mehreren Schritten, bearbeitet Dateien und führt Befehle in seiner Sandbox aus,
 recherchiert im Web, delegiert an seine Spezialisten und prüft, was er getan hat.
 Unterwegs zeigt er auch, was die Plattform kann - er bietet eine Routine an, wenn
@@ -224,19 +224,19 @@ ein Run gescheitert ist und was er gekostet hat. Der **Architect**, ein Assisten
 in der Ecke jeder Seite, der dasselbe tut, ist standardmäßig aus;
 **Organisation → KI und Dienste** schaltet ihn ein.
 
-Öffnen Sie AgenticOS im Builder, um zu sehen wie: Jedes davon ist eine
+Öffnen Sie Inerwork im Builder, um zu sehen wie: Jedes davon ist eine
 Capability, die eingeschaltet wurde, und die Instruktionen des Agents sind ein
 Textfeld, das Sie ändern können.
 
 !!! tip "Noch kein Provider-Key?"
 
     Lassen Sie `BOOTSTRAP_API_KEY` weg. Es wird trotzdem alles angelegt, und
-    AgenticOS wird als **Entwurf** gespeichert statt veröffentlicht — ein Agent ohne
+    Inerwork wird als **Entwurf** gespeichert statt veröffentlicht — ein Agent ohne
     Modell kann nicht antworten, und einen zu veröffentlichen, der bei seiner ersten
     Nachricht scheitert, ist schlimmer, als ihn nicht zu veröffentlichen.
 
     Hinterlegen Sie einen Key unter **Settings → AI providers** und veröffentlichen
-    Sie dann AgenticOS.
+    Sie dann Inerwork.
 
 !!! note "`make seed` ist etwas anderes"
 
@@ -265,7 +265,7 @@ fehlgeschlagen ist.
 
 ```bash
 mkdir agenticos && cd agenticos
-curl -fsSLO https://raw.githubusercontent.com/vstorm-co/agenticos/main/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/Forks-inc/agenticos/main/docker-compose.yml
 docker compose up -d                                             # everything, from the published images
 docker compose exec -T -e BOOTSTRAP_API_KEY=sk-... app \
   agenticos cmd bootstrap                                       # an org, an owner, a model, an agent
@@ -282,11 +282,11 @@ Code zu arbeiten: `git clone`, `make dev`, `make dev-frontend`,
 | Die Ingestion antwortet mit 500 und `extension "vector" is not available` | Standard-Postgres statt `pgvector/pgvector:pg16`. Siehe unten |
 | `uv run` meldet ein anderes Python als 3.15 | `backend/.venv` hat sich über den Pin hinweg aufgelöst. Löschen Sie es und führen Sie `uv sync` erneut aus |
 | Das Frontend lädt, aber jede Anfrage schlägt fehl | Die API startet noch - sie wartet auf den `migrate`-Dienst - oder dem Browser wurde der falsche Host genannt: `PUBLIC_API_URL` und `PUBLIC_WS_URL` müssen von dort erreichbar sein, wo der Browser läuft. `docker compose logs migrate app` |
-| `docker compose up` scheitert mit `unauthorized` an `ghcr.io/vstorm-co/...` | Das Paket ist privat, oder ein veraltetes `docker login` bei GHCR steht im Weg. Die Images lassen sich anonym holen; `docker logout ghcr.io` und erneut versuchen, und wenn es sich weiter verweigert, ist die Sichtbarkeit des Pakets das Problem, nicht Ihre Maschine |
+| `docker compose up` scheitert mit `unauthorized` an `ghcr.io/forks-inc/...` | Das Paket ist privat, oder ein veraltetes `docker login` bei GHCR steht im Weg. Die Images lassen sich anonym holen; `docker logout ghcr.io` und erneut versuchen, und wenn es sich weiter verweigert, ist die Sichtbarkeit des Pakets das Problem, nicht Ihre Maschine |
 | Der Dienst `app` ist `Up` und `unhealthy`, und jede Anfrage hängt | Eine festgefahrene Event Loop. Der Worker legt sich nach 15 s selbst still und etwas ersetzt ihn, in allen drei Stacks — hängt es eine Minute später also immer noch, ist `EVENT_LOOP_WEDGED_AFTER` irgendwo auf `0` gesetzt, was ein Debugger braucht und sonst nichts sollte. `docker inspect` zeigt `137` mit `OOMKilled=false`, und die Logzeile darüber sagt, welcher |
 | Der Dienst `sandboxd` beendet sich sofort | Kein `SANDBOXD_TOKEN` in `.env` oder `backend/.env`. `make sandbox-token` in einem Klon, oder eines schreiben, dann erneut `up -d` |
 | Files meldet `This host's files could not be read` und nennt `workspace_root` | Ein Sandbox-Dienst wurde gestartet, bevor er einen hatte. Erstellen Sie ihn neu — `docker compose --profile sandbox up -d sandboxd` — und entfernen Sie die übrig gebliebenen `sandboxd-*`-Container mit `docker rm`: ein persistierter Container wird mit den Mounts wieder angebunden, mit denen er erstellt wurde, eine alte Sitzung schreibt also weiter dorthin, wo nichts lesen kann |
-| `Stopped: another AgenticOS stack named 'agenticos' runs on this machine` | Compose benennt ein Projekt nach seinem Verzeichnis, ein Klon unter `~/agenticos` und eine Installation unter `./agenticos` sind für Docker also ein Projekt, und das zweite zu starten würde die Container und die Datenbank des ersten übernehmen - unter einem frisch erzeugten `VAULT_MASTER_KEY`, der nicht lesen kann, was das erste versiegelt hat. Der Installer lehnt stattdessen ab; stoppen Sie den anderen Stack (`docker compose down` behält seine Volumes) oder installieren Sie mit `--dir` unter einem anderen Namen |
+| `Stopped: another Inerwork stack named 'agenticos' runs on this machine` | Compose benennt ein Projekt nach seinem Verzeichnis, ein Klon unter `~/agenticos` und eine Installation unter `./agenticos` sind für Docker also ein Projekt, und das zweite zu starten würde die Container und die Datenbank des ersten übernehmen - unter einem frisch erzeugten `VAULT_MASTER_KEY`, der nicht lesen kann, was das erste versiegelt hat. Der Installer lehnt stattdessen ab; stoppen Sie den anderen Stack (`docker compose down` behält seine Volumes) oder installieren Sie mit `--dir` unter einem anderen Namen |
 | Ein Port ist schon belegt (3000, 5432, 6379, 8000, 4200) | Etwas anderes liegt darauf. `make dev-down`, den anderen Prozess stoppen, erneut starten |
 | Irgendetwas Merkwürdigeres | `make docker-clean` löscht Container, Netzwerke **und Volumes** — alle lokalen Daten — dann `make dev` von vorn |
 

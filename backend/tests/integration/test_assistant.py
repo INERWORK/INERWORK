@@ -411,7 +411,7 @@ async def test_an_agent_already_called_that_does_not_stop_it_existing(db: AsyncS
     state = await AssistantService(db).install(ctx)
 
     # The handle had to differ; the console still calls it the Architect.
-    assert state.name == "Architect (AgenticOS)"
+    assert state.name == "Architect (Inerwork)"
     assert state.named_by_default
 
 
@@ -455,7 +455,7 @@ async def test_it_is_off_until_an_administrator_switches_it_on(db: AsyncSession)
         .scalars()
         .all()
     )
-    assert names == {"AgenticOS"}
+    assert names == {"Inerwork"}
 
     with pytest.raises(NotFoundError, match="switch it on"):
         await service.update(admin, AssistantUpdate(greeting="Hi"))
@@ -933,7 +933,7 @@ async def test_an_unexpected_install_failure_keeps_its_traceback(
 async def test_a_new_organization_opens_with_agenticos_alone(
     db: AsyncSession,
 ) -> None:
-    """Created with AgenticOS as a draft until a model arrives; the Architect is off
+    """Created with Inerwork as a draft until a model arrives; the Architect is off
     by default, so it is neither installed nor set up as the assistant."""
     from app.schemas.organization import OrganizationCreate
     from app.services.agent_defaults import STARTER

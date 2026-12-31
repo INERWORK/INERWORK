@@ -55,7 +55,7 @@ vi.mock("@/hooks/use-organizations", () => ({
   }),
 }));
 vi.mock("@/components/branding/branding-provider", () => ({
-  useBranding: () => ({ appName: "AgenticOS" }),
+  useBranding: () => ({ appName: "Inerwork" }),
 }));
 vi.mock("@/components/branding/brand-mark", () => ({ BrandMark: () => null }));
 vi.mock("@/components/chat/you-face", () => ({ YouFace: () => null }));
@@ -396,7 +396,7 @@ it("sets the sidebar from the role picked by its number", async () => {
     console: { navigation: ["dashboard", "chat", "inbox"] },
   });
   expect(
-    await question("That's everything, thank you. AgenticOS is waiting for you in the chat."),
+    await question("That's everything, thank you. Inerwork is waiting for you in the chat."),
   ).toBeVisible();
   expect(within(thread()).getByText("Use agents")).toBeVisible();
 });
@@ -528,7 +528,7 @@ it("opens the chat on a person's own subscription when it is the only model", as
   await user.click(screen.getByRole("button", { name: "Go to the chat" }));
   await waitFor(() => expect(env.push).toHaveBeenCalledTimes(1));
   expect(env.saveControls).toHaveBeenCalledWith({ modelProfileId: "mine" });
-  // AgenticOS by its slug: a turn bringing this model publishes it for it.
+  // Inerwork by its slug: a turn bringing this model publishes it for it.
   const [[href]] = env.push.mock.calls as [[string]];
   const opened = new URL(href, "http://console");
   expect(opened.pathname).toBe("/chat");
@@ -557,7 +557,7 @@ it("opens the chat on the subscription model the person picked", async () => {
   expect(env.saveControls).toHaveBeenCalledWith({ modelProfileId: "sonnet" });
 });
 
-it("keeps the chat on an agent that can answer instead of a draft AgenticOS", async () => {
+it("keeps the chat on an agent that can answer instead of a draft Inerwork", async () => {
   env.personal = false;
   env.search = "start-step=quick.task";
   env.profiles = [{ id: "shared", label: "GPT-5", fallback_profile_ids: [] }];
@@ -574,7 +574,7 @@ it("keeps the chat on an agent that can answer instead of a draft AgenticOS", as
   expect(env.prepare).not.toHaveBeenCalled();
 });
 
-it("ends on one way on, the chat with AgenticOS, even with no model connected", async () => {
+it("ends on one way on, the chat with Inerwork, even with no model connected", async () => {
   env.personal = false;
   env.search = "start-step=quick.task";
   const user = userEvent.setup();
@@ -625,13 +625,13 @@ it("names only an organization's own leftovers to its administrator, and none in
   expect(screen.queryByText(/Finish setup/)).toBeNull();
 });
 
-it("waits for AgenticOS to be prepared before offering the chat", async () => {
+it("waits for Inerwork to be prepared before offering the chat", async () => {
   env.personal = false;
   env.search = "start-step=quick.task";
   env.profiles = [{ id: "shared", label: "GPT-5", fallback_profile_ids: [] }];
   env.prepare.mockReturnValue(new Promise(() => {}));
   render(<StartQuickSetup data={taskData} />, { wrapper });
-  expect(await screen.findByRole("button", { name: "Preparing AgenticOS…" })).toBeDisabled();
+  expect(await screen.findByRole("button", { name: "Preparing Inerwork…" })).toBeDisabled();
 });
 
 it("asks who the owner is, what they work on and when, before the sidebar", async () => {

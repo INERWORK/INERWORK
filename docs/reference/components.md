@@ -1,6 +1,6 @@
 # The component inventory
 
-What a deployment of AgenticOS is made of: the parts this project writes, the
+What a deployment of Inerwork is made of: the parts this project writes, the
 third-party packages those parts depend on, the images they run in, the assets
 they ship, and the models and services an operator connects afterwards. It is
 the readable half of the release SBOM, and the answer to "what is in it" when
@@ -20,7 +20,7 @@ The machine-readable inventory is attached to every release as six
 architecture**, because a published tag is a manifest list and the two variants
 do not contain the same packages. Licence evidence for every
 component is in
-[`THIRD_PARTY_NOTICES.md`](https://github.com/vstorm-co/agenticos/blob/main/THIRD_PARTY_NOTICES.md),
+[`THIRD_PARTY_NOTICES.md`](https://github.com/Forks-inc/agenticos/blob/main/THIRD_PARTY_NOTICES.md),
 and the review of what those licences oblige is [Licences and third-party
 notices](../licenses.md).
 
@@ -37,9 +37,9 @@ both from the same tag rather than from `main`.
 | `sbom-api-amd64.cdx.json`, `sbom-api-arm64.cdx.json` | the GitHub release assets | the `v*` tag they are attached to |
 | `sbom-frontend-amd64.cdx.json`, `sbom-frontend-arm64.cdx.json` | the GitHub release assets | the same |
 | `sbom-browser-amd64.cdx.json`, `sbom-browser-arm64.cdx.json` | the GitHub release assets | the same |
-| `ghcr.io/vstorm-co/agenticos-backend` | GHCR | `<version>`, `latest`, `edge`, `sha-<short>` |
-| `ghcr.io/vstorm-co/agenticos-frontend` | GHCR | the same |
-| `ghcr.io/vstorm-co/agenticos-browser` | GHCR | the same |
+| `ghcr.io/forks-inc/agenticos-backend` | GHCR | `<version>`, `latest`, `edge`, `sha-<short>` |
+| `ghcr.io/forks-inc/agenticos-frontend` | GHCR | the same |
+| `ghcr.io/forks-inc/agenticos-browser` | GHCR | the same |
 | `THIRD_PARTY_NOTICES.md` | the repository, at that tag | the lockfiles at that commit |
 
 ## Components this project writes

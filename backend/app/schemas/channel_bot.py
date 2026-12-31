@@ -405,7 +405,7 @@ class ChannelBotCreate(BaseSchema):
         """Zalo is told the address and a secret minted here when the webhook is registered."""
         if self.platform == "zalo":
             if self.webhook_url is not None or self.webhook_secret is not None:
-                raise ValueError("A Zalo bot's webhook address and secret are set by AgenticOS")
+                raise ValueError("A Zalo bot's webhook address and secret are set by Inerwork")
             self.webhook_mode = True
         return self
 

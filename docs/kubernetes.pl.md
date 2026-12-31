@@ -1,5 +1,5 @@
 ---
-source_sha: "51712be94fdc"
+source_sha: "ac85ee1850df"
 ---
 
 # Wdrożenie na Kubernetes { #deploy-on-kubernetes }
@@ -300,7 +300,7 @@ Chart serwera dostawcy 1.2.1 deklaruje port kontenera 80. W tym restrykcyjnym te
 Helm 3 (przetestowano 3.22.1); Helm 4 wymaga pluginu post-renderera. Szablon workloadu
 montował prywatne `emptyDir` w `/workspace` i `/tmp`, pozostawiając UID i grupy SCC.
 Secure Access używał prywatnego gateway i osobnego Secretu z keyringiem. To ustawienia
-dostawcy, nie wartości charta AgenticOS.
+dostawcy, nie wartości charta Inerwork.
 
 **Sprzątanie wymaga poprawki usuwania rozmowy z tej zmiany.** Wydana wersja 1.80.0
 usuwała referencje workspace przed zakolejkowaniem zdalnego usunięcia. Test kandydującego

@@ -1,5 +1,5 @@
 ---
-source_sha: "af33ebf1a1e5"
+source_sha: "60a31f9dfaff"
 ---
 
 # Comandos { #commands }
@@ -484,7 +484,7 @@ Un ahorro negativo significa que empaquetar habría costado más de lo que ahorr
 
 ```bash
 # Docker, one downloaded compose file, four questions, and a running agent.
-curl -fsSL https://raw.githubusercontent.com/vstorm-co/agenticos/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash
 # Only report what this machine is missing.
 ./scripts/quickstart.sh --check
 # Print every command it would run, run none of them.
@@ -759,7 +759,7 @@ Para más detalles, mira `docs/adding_features.md`.
 
 ## Actualizar Architect {#refreshing-the-architect}
 
-Después de una actualización, revisa las instrucciones instaladas de Architect y su guía de AgenticOS. Actualiza después las copias sin cambios propios:
+Después de una actualización, revisa las instrucciones instaladas de Architect y su guía de Inerwork. Actualiza después las copias sin cambios propios:
 
 ```bash
 uv run agenticos cmd refresh-assistant --dry-run
@@ -771,7 +771,7 @@ Sin `--org`, se procesan todas las organizaciones. El informe distingue `current
 
 Los cambios de instrucciones crean y publican una nueva versión del agente, conservando el historial, modelo, presupuesto, capacidades, skills y ajustes del asistente. Si otros campos del borrador difieren de la versión publicada, toda la actualización queda bloqueada hasta publicar o descartar esos cambios; la opción de sustitución no evita esta comprobación. Un asistente nunca publicado recibe instrucciones actualizadas en su borrador y aún necesita un modelo y publicación en el Builder. Se omiten asistentes ausentes o archivados. Una guía ausente o desvinculada se informa sin cambiar los vínculos de skills.
 
-La guía es un skill compartido: actualizar su contenido y recursos incrementa su versión y afecta a todos los agentes que usan esa copia. Sus modificaciones tienen la misma protección que las instrucciones. Las copias de origen desconocido siguen como `untracked`; la migración reconoce solo instrucciones exactas distribuidas anteriormente por AgenticOS. Una actualización del despliegue no sobrescribe automáticamente Architect: ejecuta este comando para adoptar la nueva plantilla.
+La guía es un skill compartido: actualizar su contenido y recursos incrementa su versión y afecta a todos los agentes que usan esa copia. Sus modificaciones tienen la misma protección que las instrucciones. Las copias de origen desconocido siguen como `untracked`; la migración reconoce solo instrucciones exactas distribuidas anteriormente por Inerwork. Una actualización del despliegue no sobrescribe automáticamente Architect: ejecuta este comando para adoptar la nueva plantilla.
 
 Las ejecuciones globales informan de las organizaciones sin propietario como omitidas y continúan con las demás. Una ejecución con `--org` falla explícitamente si la organización indicada no tiene propietario.
 

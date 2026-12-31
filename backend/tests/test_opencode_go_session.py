@@ -1,7 +1,7 @@
 """OpenCode Go refuses a request without a session id (`MissingSessionID`).
 
 Every model built for an `opencode_go` profile must carry a stable
-`x-opencode-session` and an AgenticOS user agent, whoever builds it - the agent,
+`x-opencode-session` and an Inerwork user agent, whoever builds it - the agent,
 a reviewer, a subagent - while an operator's own `extra_headers` still win and
 no other provider sends either.
 """

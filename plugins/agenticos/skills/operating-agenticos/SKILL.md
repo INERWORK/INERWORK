@@ -1,11 +1,11 @@
 ---
 name: operating-agenticos
-description: Operates an AgenticOS organization through its platform MCP server - builds, tests and publishes agents, diagnoses failed runs and spend, fills and searches knowledge bases, sets up routines, watches, workflows, Virtual Tables and tasks, and runs Improve sessions on agents and skills. Use when the user mentions AgenticOS or its agents, runs, routines, workflows, knowledge bases, skills, context files or tables, when AgenticOS MCP tools such as whoami, list_agents, create_agent_draft or run_workflow are connected and the task touches them, or when the user asks what the AgenticOS MCP can do.
+description: Operates an Inerwork organization through its platform MCP server - builds, tests and publishes agents, diagnoses failed runs and spend, fills and searches knowledge bases, sets up routines, watches, workflows, Virtual Tables and tasks, and runs Improve sessions on agents and skills. Use when the user mentions Inerwork or its agents, runs, routines, workflows, knowledge bases, skills, context files or tables, when Inerwork MCP tools such as whoami, list_agents, create_agent_draft or run_workflow are connected and the task touches them, or when the user asks what the Inerwork MCP can do.
 ---
 
-# Operating AgenticOS over MCP
+# Operating Inerwork over MCP
 
-The AgenticOS MCP server (`/mcp` on a deployment) acts as the member who connected it, inside one organization, with that member's permissions. Every tool is a call to the public API: refused, rate limited and audited like the same HTTP request.
+The Inerwork MCP server (`/mcp` on a deployment) acts as the member who connected it, inside one organization, with that member's permissions. Every tool is a call to the public API: refused, rate limited and audited like the same HTTP request.
 
 ## Tool names
 
@@ -25,7 +25,7 @@ This skill writes tools as `agenticos:<tool>`. The server name is whatever the c
 - **Follow pagination.** Continue while `next_skip` is set, `has_more` is true, or fewer items than `total` have been read (some listings return only `items` and `total`; page those with `skip`). One page is not the whole set.
 - **An `error` envelope is a refusal, not a result.** It carries `status`, `code`, `message` and `details`. Fix the input or report the missing permission. Do not retry a failed write unchanged and do not route around a permission refusal. A call that times out or loses its connection has an unknown outcome: the server may still be working. Look for the result (`agenticos:list_runs`, the relevant `list_*`) before sending it again.
 - **Say what will change before a write.** Writes land in a live organization. Publishing, inviting, starting runs and creating automations are the user's decisions: name the effect, then call.
-- **"Waits for approval"** in a tool description is about agents inside AgenticOS. From an MCP client, this client's own permission prompt is the approval, so the statement to the user before the call is what makes it informed.
+- **"Waits for approval"** in a tool description is about agents inside Inerwork. From an MCP client, this client's own permission prompt is the approval, so the statement to the user before the call is what makes it informed.
 - **Quote the price before spending.** Improve sessions, skill checks and knowledge drafts each have an `estimate_*` tool. Run it and tell the user the price and the limit. Then give the spending step what its schema asks for: session steps take `budget_usd` (the session's limit), the estimate's `total_usd` as `estimate_usd`, and its `candidate_hash`; a skill update check takes neither, and a catch-up takes only `budget_usd`.
 - **Read back consequential writes** before claiming success: `agenticos:get_agent` and environment pointers after a publish, `agenticos:get_workflow_execution_steps` after a workflow test, `agenticos:list_routines` after creating a routine.
 - **Draft, test, then publish.** A draft changes nothing live. Testing still makes real model calls and, for workflows, real external calls.
