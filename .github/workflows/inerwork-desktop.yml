@@ -1,0 +1,92 @@
+name: Inerwork desktop installers
+
+# Release-mode installers without credentials: no Apple or Windows certificate,
+# no updater key, nothing published. `app-release.yml` is the signed route.
+on:
+  workflow_dispatch:
+  push:
+    branches: [inerwork/desktop, inerwork/main]
+    paths: ["desktop/**", ".github/workflows/inerwork-desktop.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: inerwork-desktop-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  installers:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-latest, target: aarch64-apple-darwin}
+          - {os: macos-15-intel, target: x86_64-apple-darwin}
+          - {os: windows-latest, target: x86_64-pc-windows-msvc}
+          - {os: ubuntu-latest, target: x86_64-unknown-linux-gnu}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - name: Linux libraries
+        if: runner.os == 'Linux'
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libxdo-dev libxcb-randr0-dev libxcb-shape0-dev libxcb-xfixes0-dev libpipewire-0.3-dev libgbm-dev clang
+      - name: Identify the Rust compiler for the cache
+        id: rust-cache-key
+        shell: bash
+        run: echo "version=$(rustc --version)" >> "$GITHUB_OUTPUT"
+      - name: Cache Cargo downloads
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: cargo-registry-${{ runner.os }}-${{ runner.arch }}-${{ steps.rust-cache-key.outputs.version }}-${{ hashFiles('desktop/**/Cargo.lock', 'mobile/**/Cargo.lock') }}
+          restore-keys: cargo-registry-${{ runner.os }}-${{ runner.arch }}-${{ steps.rust-cache-key.outputs.version }}-
+      - name: Take the platform's version
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(sed -n 's/^version = "\(.*\)"$/\1/p' backend/pyproject.toml | head -n 1 | tr -d '\r')"
+          python3 scripts/prepare_app_release.py "v$version"
+          rustup target add "$TARGET"
+          cd desktop && bun install --frozen-lockfile
+      - name: Build the installers
+        shell: bash
+        working-directory: desktop
+        env:
+          TAURI_BUNDLER_DMG_IGNORE_CI: "true"
+        run: |
+          set -euo pipefail
+          case "$RUNNER_OS" in
+            Linux) bash ../scripts/build_linux_desktop_release.sh build --ci --target "$TARGET" -- --locked ;;
+            macOS) bunx tauri build --ci --target "$TARGET" --config '{"bundle":{"macOS":{"signingIdentity":"-"}}}' -- --locked ;;
+            *) bunx tauri build --ci --target "$TARGET" -- --locked ;;
+          esac
+      - name: Install and remove the packages
+        shell: bash
+        run: python3 scripts/check_desktop_installation.py "desktop/src-tauri/target/$TARGET/release/bundle"
+      - name: Collect the installers and their checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir installers
+          find "desktop/src-tauri/target/$TARGET/release/bundle" -type f \
+            \( -name '*.dmg' -o -name '*-setup.exe' -o -name '*.msi' -o -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' \) \
+            -exec cp {} installers/ \;
+          cd installers
+          if command -v sha256sum > /dev/null; then sha256sum -- *; else shasum -a 256 -- *; fi > "$RUNNER_TEMP/sums"
+          mv "$RUNNER_TEMP/sums" "SHA256SUMS-$TARGET.txt"
+          cat "SHA256SUMS-$TARGET.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: inerwork-desktop-${{ matrix.target }}
+          path: installers/*
+          if-no-files-found: error
