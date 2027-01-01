@@ -110,6 +110,11 @@ Two things are versioned separately from this file and worth knowing about:
 
 ### Changed
 
+- **Settings → Subscriptions** on a deployment without a subscription gateway no
+  longer tells you to ask an administrator. It says that bots run on provider API
+  keys from the vault, links to it, and gives the steps for using a Claude or
+  ChatGPT plan through Claude Code or Codex in the desktop app.
+
 - The product is called **Inerwork**, and the desktop companion **Iner**. The
   starter agent is still `@agenticos`, and environment variables, headers and the
   `agenticos` command keep their names. **Source code & licences** in the account

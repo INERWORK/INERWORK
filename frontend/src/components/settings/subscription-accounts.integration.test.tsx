@@ -6,6 +6,9 @@ import { SubscriptionAccounts } from "./subscription-accounts";
 import { apiClient } from "@/lib/api-client";
 import { toast } from "sonner";
 
+/** The disabled state, which points to the desktop app instead of an administrator. */
+const DISABLED_TITLE = "Use your Claude or ChatGPT plan in the desktop app";
+
 vi.mock("@/lib/api-client", () => ({
   apiClient: { get: vi.fn(), post: vi.fn(), delete: vi.fn() },
 }));
@@ -83,10 +86,12 @@ it("lists each sign-in with the accounts filed under it, and the risk", async ()
 it("explains a deployment without a gateway instead of rendering a blank page", async () => {
   vi.mocked(apiClient.get).mockResolvedValue({ enabled: false, items: [] });
   mount();
-  expect(
-    await screen.findByRole("heading", { name: "Subscriptions are not enabled here" }),
-  ).toBeInTheDocument();
-  expect(screen.getByText(/no subscription gateway configured/)).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: DISABLED_TITLE })).toBeInTheDocument();
+  expect(screen.getByText(/Bots here run on provider API keys/)).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Open the Vault" })).toHaveAttribute(
+    "href",
+    expect.stringContaining("/vault"),
+  );
   expect(screen.getByRole("heading", { name: "Subscription accounts" })).toBeInTheDocument();
   expect(
     screen.queryByRole("textbox", { name: "Search subscriptions..." }),
@@ -349,9 +354,9 @@ it("keeps the loading table visible until gateway availability is known", async 
   mount();
   expect(screen.getByRole("heading", { name: "Subscription accounts" })).toBeInTheDocument();
   expect(screen.getByRole("table")).toHaveAttribute("aria-busy", "true");
-  expect(screen.queryByText("Subscriptions are not enabled here")).not.toBeInTheDocument();
+  expect(screen.queryByText(DISABLED_TITLE)).not.toBeInTheDocument();
   held.resolve({ enabled: false, items: [] });
-  expect(await screen.findByText("Subscriptions are not enabled here")).toBeInTheDocument();
+  expect(await screen.findByText(DISABLED_TITLE)).toBeInTheDocument();
   expect(screen.queryByRole("table")).not.toBeInTheDocument();
 });
 
@@ -362,7 +367,7 @@ it("refreshes disabled availability into connectable provider rows without signi
   mount();
   await userEvent.click(await screen.findByRole("button", { name: "Retry" }));
   expect(await screen.findAllByRole("button", { name: "Connect" })).toHaveLength(8);
-  expect(screen.queryByText("Subscriptions are not enabled here")).not.toBeInTheDocument();
+  expect(screen.queryByText(DISABLED_TITLE)).not.toBeInTheDocument();
   expect(apiClient.post).not.toHaveBeenCalled();
 });
 
@@ -375,7 +380,7 @@ it("shows a failed availability refresh instead of retaining a disabled success 
   expect(
     await screen.findByText("Your subscription accounts could not be loaded"),
   ).toBeInTheDocument();
-  expect(screen.queryByText("Subscriptions are not enabled here")).not.toBeInTheDocument();
+  expect(screen.queryByText(DISABLED_TITLE)).not.toBeInTheDocument();
   expect(apiClient.post).not.toHaveBeenCalled();
 });
 

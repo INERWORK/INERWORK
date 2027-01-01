@@ -35,6 +35,7 @@ import {
   useSubscriptionSignInStatus,
 } from "@/hooks/use-subscription-accounts";
 import { getErrorMessage } from "@/lib/api-error";
+import { ROUTES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import {
   SUBSCRIPTION_PROVIDERS,
@@ -55,6 +56,7 @@ interface SubscriptionRow {
 /** One account per row, using the same table and pagination as the vault. */
 export function SubscriptionAccounts() {
   const t = useTranslations("subscriptionAccounts");
+  const vault = useTranslations("vault");
   const models = useTranslations("modelSources");
   const errors = useTranslations("errors");
   const actions = useSubscriptionAccounts();
@@ -200,7 +202,8 @@ export function SubscriptionAccounts() {
           fill
           title={t("disabledTitle")}
           description={t("disabledDescription")}
-          cta={{ label: t("retry"), onClick: () => void actions.accounts.refetch() }}
+          cta={{ label: vault("openVault"), href: ROUTES.VAULT }}
+          secondaryCta={{ label: t("retry"), onClick: () => void actions.accounts.refetch() }}
           className="flex-1 border-0 bg-transparent"
         />
       ) : (
