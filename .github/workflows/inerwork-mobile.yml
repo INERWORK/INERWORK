@@ -98,8 +98,10 @@ jobs:
             ~/.cargo/registry/cache
             ~/.cargo/git/db
             mobile/src-tauri/target
-          key: inerwork-ios-${{ steps.rust-cache-key.outputs.version }}-${{ hashFiles('mobile/**/Cargo.lock', 'mobile/**/Cargo.toml', 'desktop/core/Cargo.toml') }}
-          restore-keys: inerwork-ios-${{ steps.rust-cache-key.outputs.version }}-
+          # Swift's module cache records the checkout path, which carries the
+          # repository name, so a cache from before a rename fails the build.
+          key: inerwork-ios-${{ github.repository }}-${{ steps.rust-cache-key.outputs.version }}-${{ hashFiles('mobile/**/Cargo.lock', 'mobile/**/Cargo.toml', 'desktop/core/Cargo.toml') }}
+          restore-keys: inerwork-ios-${{ github.repository }}-${{ steps.rust-cache-key.outputs.version }}-
       - name: Build iOS simulator with extensions
         working-directory: mobile
         run: bun install --frozen-lockfile && bunx tauri ios build --target aarch64-sim --no-sign --archive-only --ci -- --locked
