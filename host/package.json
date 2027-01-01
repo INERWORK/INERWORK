@@ -1,0 +1,17 @@
+{
+  "name": "inerwork-host",
+  "version": "0.1.0",
+  "description": "Inerwork Host: lets your own server, VPS or computer run your agents' files, commands, Claude Code and Codex for an Inerwork deployment.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "inerwork-host": "bin/inerwork-host.mjs"
+  },
+  "engines": {
+    "node": ">=22.4"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
