@@ -4,7 +4,7 @@
 #
 #   docker compose -f host/docker-compose.yml -f host/docker-compose.same-server.yml up -d --build
 #   docker compose -f host/docker-compose.yml -f host/docker-compose.same-server.yml exec host \
-#     inerwork-host pair https://inerwork.example.com --api-url http://app:8000 --allow-plain-http
+#     inerwork-host start https://inerwork.example.com --api-url http://app:8000 --allow-plain-http
 #
 # `--allow-plain-http` is only for this: a Docker network on one machine.
 services:

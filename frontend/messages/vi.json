@@ -1751,7 +1751,11 @@
         "serverTitle": "Làm việc trên máy chủ",
         "serverFolderOption": "{server} · {folder}",
         "serverOffline": "Máy chủ đó hiện chưa kết nối. Một lượt chạy sẽ chờ tối đa mười phút để nó kết nối lại.",
-        "serverHelp": "Các thư mục được chia sẻ trên máy chủ của bạn bằng inerwork-host. Tác tử làm việc ở đó với quyền máy chủ cho phép.",
+        "serverHelp": "Tệp vẫn nằm trên máy chủ của bạn. Tác tử chỉ làm việc ở đó trong các thư mục bạn đã chia sẻ.",
+        "serverAdd": "Thêm máy chủ",
+        "serverClaude": "Claude Agent · {server}",
+        "serverCodex": "Codex · {server}",
+        "serverSignIn": "Chưa có ai đăng nhập Claude Code hoặc Codex trên máy chủ đó. Trong terminal của máy, hãy chạy inerwork-host login claude, hoặc giữ mô hình riêng của tác tử.",
         "notLinked": "Hãy chọn một thư mục hoặc Toàn bộ máy tính để liên kết desktop này và phê duyệt quyền truy cập.",
         "linking": "Đang liên kết…",
         "offline": "Máy tính này hiện chưa kết nối; run sẽ chờ cho đến khi nó kết nối lại.",
@@ -6163,7 +6167,8 @@
     "subscriptions": "Thuê bao",
     "eventSources": "Nguồn sự kiện",
     "more": "Thêm",
-    "reports": "Báo cáo"
+    "reports": "Báo cáo",
+    "servers": "Máy chủ"
   },
   "navigation": {
     "dashboard": "Bảng điều khiển",
@@ -7776,6 +7781,10 @@
       "skill-github": {
         "title": "Skill theo gì trên GitHub",
         "body": "Skill đã liên kết lấy nội dung từ một repository công khai. Hãy kiểm tra ngay, đọc xem bản cập nhật thay đổi gì rồi phê duyệt - hoặc huỷ liên kết skill để chỉnh sửa tại đây."
+      },
+      "settings-servers": {
+        "title": "Thêm máy chủ",
+        "body": "Sao chép một lệnh, dán vào terminal của máy chủ, và tác tử của bạn có thể làm việc ở đó từ web hoặc điện thoại."
       }
     },
     "chooseLanguage": "Ngôn ngữ",
@@ -33607,5 +33616,30 @@
     },
     "addRoom": "Thêm phòng",
     "resizeList": "Đổi độ rộng danh sách phòng"
+  },
+  "servers": {
+    "title": "Máy chủ của bạn",
+    "description": "Tác tử của bạn làm việc trên các máy này, bằng tài khoản Claude Code hoặc Codex của chính bạn.",
+    "empty": "Bạn chưa kết nối máy chủ nào. Mọi VPS, máy chủ Linux hoặc Mac đều dùng được.",
+    "connected": "Đã kết nối",
+    "signInNeeded": "Đăng nhập Claude Code hoặc Codex trên máy đó: inerwork-host login claude",
+    "listFailed": "Không đọc được danh sách máy chủ của bạn. Hãy thử lại.",
+    "add": "Thêm máy chủ",
+    "step1": "Mở terminal trên máy chủ của bạn.",
+    "step2": "Dán lệnh này và trả lời các câu hỏi.",
+    "copy": "Sao chép lệnh",
+    "copied": "Đã sao chép",
+    "expiresIn": "{minutes, plural, =1 {Dùng được một lần, trong 1 phút nữa} other {Dùng được một lần, trong # phút nữa}}",
+    "expired": "Lệnh đó đã hết hạn.",
+    "again": "Tạo lệnh mới",
+    "failed": "Không tạo được lệnh. Hãy thử lại.",
+    "waiting": "Đang chờ máy chủ của bạn…",
+    "arrived": "{name} đã kết nối.",
+    "openChat": "Mở cuộc trò chuyện",
+    "done": "Xong",
+    "disconnect": "Ngắt kết nối",
+    "disconnectTitle": "Ngắt kết nối {name}?",
+    "disconnectBody": "Tác tử của bạn sẽ ngừng làm việc ở đó và các tệp vẫn ở lại trên máy. Để kết nối lại, hãy tạo lệnh mới.",
+    "cancel": "Huỷ"
   }
 }

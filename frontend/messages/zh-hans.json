@@ -1594,7 +1594,11 @@
         "serverTitle": "在服务器上工作",
         "serverFolderOption": "{server} · {folder}",
         "serverOffline": "该服务器当前未连接。运行会最多等待十分钟让它重新连接。",
-        "serverHelp": "通过 inerwork-host 在你的服务器上共享的文件夹。智能体在那里以服务器允许的权限工作。",
+        "serverHelp": "文件保留在你的服务器上。智能体只在你共享的文件夹中工作。",
+        "serverAdd": "添加服务器",
+        "serverClaude": "Claude Agent · {server}",
+        "serverCodex": "Codex · {server}",
+        "serverSignIn": "该服务器上还没有人登录 Claude Code 或 Codex。请在它的终端中运行 inerwork-host login claude，或继续使用智能体自己的模型。",
         "notLinked": "请选择文件夹或“整台计算机”，以关联此桌面并批准访问。",
         "linking": "正在关联…",
         "offline": "此计算机当前未连接；run 会等待它恢复连接。",
@@ -5787,7 +5791,8 @@
     "more": "更多",
     "reports": "报表",
     "developer": "开发者",
-    "drawerMode": "导航模式"
+    "drawerMode": "导航模式",
+    "servers": "服务器"
   },
   "navigation": {
     "dashboard": "仪表盘",
@@ -7400,6 +7405,10 @@
       "skill-github": {
         "title": "它在 GitHub 上跟随什么",
         "body": "已关联的 skill 从公开仓库获取内容。可以立即检查，查看更新改了什么并批准，也可以取消关联，然后在此编辑。"
+      },
+      "settings-servers": {
+        "title": "添加服务器",
+        "body": "复制一条命令，粘贴到服务器的终端，你的智能体就能在那里工作，网页和手机都可以使用。"
       }
     },
     "chooseLanguage": "语言",
@@ -33375,5 +33384,30 @@
     "passagesHint": "搜索返回多少个段落，从 1 到 {most}。如果没有另行设置，agent 会请求 5 个。",
     "enabled": "文档版本",
     "enabledHint": "将同一文档的各个版本文件分到一组，让搜索和 agent 读取当前版本。关闭后会搜索每个文件；您的分组会保留，重新打开后即可使用。"
+  },
+  "servers": {
+    "title": "你的服务器",
+    "description": "你的智能体在这些机器上工作，使用你自己的 Claude Code 或 Codex 账号。",
+    "empty": "你还没有连接服务器。任何 VPS、Linux 服务器或 Mac 都可以。",
+    "connected": "已连接",
+    "signInNeeded": "请在该机器上登录 Claude Code 或 Codex：inerwork-host login claude",
+    "listFailed": "无法读取你的服务器。请重试。",
+    "add": "添加服务器",
+    "step1": "在你的服务器上打开终端。",
+    "step2": "粘贴这条命令，并回答它的问题。",
+    "copy": "复制命令",
+    "copied": "已复制",
+    "expiresIn": "{minutes, plural, =1 {仅可使用一次，还剩 1 分钟} other {仅可使用一次，还剩 # 分钟}}",
+    "expired": "这条命令已过期。",
+    "again": "生成新命令",
+    "failed": "无法生成命令。请重试。",
+    "waiting": "正在等待你的服务器…",
+    "arrived": "{name} 已连接。",
+    "openChat": "打开聊天",
+    "done": "完成",
+    "disconnect": "断开连接",
+    "disconnectTitle": "断开 {name} 的连接？",
+    "disconnectBody": "你的智能体将停止在那里工作，文件会保留在服务器上。若要重新连接，请生成新命令。",
+    "cancel": "取消"
   }
 }

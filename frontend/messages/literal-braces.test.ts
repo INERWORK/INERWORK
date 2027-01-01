@@ -25,6 +25,7 @@ const protectedUkrainianCopy: Record<string, readonly string[]> = {
   "agents.modelIdOtariHint": ["provider:model"],
   "chat.controls.workOn.skills.on": ["AGENTS.md"],
   "chat.controls.workOn.nativeClaude": ["Claude Agent"],
+  "chat.controls.workOn.serverClaude": ["Claude Agent"],
   "dashboard.widgets.top-people.disclosure": ["runs:view"],
   "mcp.googleOAuthClientHint": ["Use this client for an AI-powered agent"],
   "onboarding.steps.chat-local-skills.body": [".agents", "AGENTS.md"],

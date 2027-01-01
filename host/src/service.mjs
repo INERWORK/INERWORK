@@ -17,7 +17,9 @@ function xmlEscape(value) {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
 
-export function systemdUnit({ node, script, env }) {
+// `--wait`: a host signed out from the console waits for a new link instead of
+// being restarted over and over by its supervisor.
+export function systemdUnit({ node, script, env, user }) {
   const lines = [
     "[Unit]",
     "Description=Inerwork Host - runs your agents' work on this machine",
@@ -25,13 +27,14 @@ export function systemdUnit({ node, script, env }) {
     "Wants=network-online.target",
     "",
     "[Service]",
-    `ExecStart=${[node, script, "serve"].map(systemdQuote).join(" ")}`,
+    ...(user ? [`User=${user}`] : []),
+    `ExecStart=${[node, script, "serve", "--wait"].map(systemdQuote).join(" ")}`,
     ...Object.entries(env).map(([key, value]) => `Environment=${systemdQuote(`${key}=${value}`)}`),
     "Restart=on-failure",
     "RestartSec=10",
     "",
     "[Install]",
-    "WantedBy=default.target",
+    `WantedBy=${user ? "multi-user.target" : "default.target"}`,
     "",
   ];
   return lines.join("\n");
@@ -51,6 +54,7 @@ export function launchAgent({ node, script, env, log }) {
       <string>${xmlEscape(node)}</string>
       <string>${xmlEscape(script)}</string>
       <string>serve</string>
+      <string>--wait</string>
     </array>
     <key>EnvironmentVariables</key>
     <dict>
@@ -87,7 +91,11 @@ export function install(script) {
     run("systemctl", ["--user", "daemon-reload"]);
     const ok = run("systemctl", ["--user", "enable", "--now", UNIT]);
     console.log(`Installed ${join(dir, UNIT)}.`);
-    console.log(`To keep it running after you log out: sudo loginctl enable-linger ${userInfo().username}`);
+    // Without lingering, a systemd user unit ends when its owner logs out.
+    const name = userInfo().username;
+    if (spawnSync("loginctl", ["enable-linger", name], { stdio: "ignore" }).status !== 0) {
+      console.log(`To keep it running after you log out: sudo loginctl enable-linger ${name}`);
+    }
     return ok;
   }
   if (process.platform === "darwin") {
@@ -104,6 +112,24 @@ export function install(script) {
   }
   console.log("Running as a service is not available on Windows yet. Keep `inerwork-host serve` open, or use Docker.");
   return false;
+}
+
+/**
+ * A system unit that runs the host as a dedicated account, for a server whose
+ * owner works as root: agents then never run as root.
+ */
+export function installForUser(script, user) {
+  if (process.platform !== "linux" || process.getuid() !== 0) throw new Error("--user needs root on Linux");
+  if (!/^[a-z_][a-z0-9_-]{0,31}$/.test(user) || user === "root") throw new Error("Name an account that is not root");
+  const env = {};
+  for (const key of ["INERWORK_HOST_HOME", "INERWORK_HOST_RUNTIME"]) if (process.env[key]) env[key] = process.env[key];
+  const path = join("/etc/systemd/system", UNIT);
+  writeFileSync(path, systemdUnit({ node: process.execPath, script, env, user }));
+  run("systemctl", ["daemon-reload"]);
+  const ok = run("systemctl", ["enable", "--now", UNIT]) && run("systemctl", ["restart", UNIT]);
+  if (!ok) throw new Error("systemd could not start the host. See: journalctl -u inerwork-host");
+  console.log(`Installed ${path}.`);
+  return ok;
 }
 
 export function uninstall() {

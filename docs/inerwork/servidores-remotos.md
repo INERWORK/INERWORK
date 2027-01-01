@@ -1,6 +1,6 @@
 # Servidores remotos: Inerwork como Orca
 
-Modelo práctico y estado. Rama `feat/servidor-remoto`, desde `inerwork/main` (`a5fb066`).
+Modelo práctico y estado.
 
 ## La idea en una línea
 
@@ -12,14 +12,14 @@ Tres piezas, igual que en Orca: **el servidor** guarda todo, **el host** hace el
 | Host | `inerwork-host` (nuevo) o la app de escritorio | El VPS del cliente, su Mac, su PC o un equipo en su sitio | Carpetas compartidas, Claude Code y Codex con la sesión del cliente |
 | Clientes | Consola web, app de escritorio, app del celular | Donde esté el cliente | Nada del trabajo |
 
-Un servidor puede tener varios hosts. Cada host aparece en el chat bajo **Work on a server**. Ese es el "añadir más workers después": otro VPS, un Mac, una máquina con GPU, cada uno con `inerwork-host pair`.
+Un servidor puede tener varios hosts. Cada host aparece en el chat bajo **Work on a server**. Ese es el "añadir más workers después": otro VPS, un Mac, una máquina con GPU, cada uno con su propio comando de **Add a server**.
 
 ## Cómo lo vive el cliente
 
 1. Abre la app de escritorio o del celular. La app pide la dirección de su servidor (ya existe hoy) o, en el escritorio, ofrece crear el servidor en ese mismo equipo (ya existe hoy: "Runs on this computer").
 2. Entra con su cuenta.
-3. En su VPS (o su Mac), corre el host, inicia sesión él mismo en Claude Code o Codex y lo empareja con un código de un minuto: **Settings > Mobile app > Show a code**.
-4. En cualquier chat, desde la web o el celular: **Work on a server > vps-1 · work**, y en "Conversation runtime" elige **Claude Agent** o **Codex**. El chat lo contesta la CLI del cliente, en su VPS, con su suscripción.
+3. En la consola abre **Settings > Servers > Add a server** y copia el comando. Lo pega en la terminal de su VPS o su Mac. El comando instala lo que falta, enlaza la máquina, crea la carpeta `~/inerwork`, la deja encendida y le pide entrar a su propia cuenta de Claude Code o Codex. El código del comando sirve una vez, durante diez minutos.
+4. En cualquier chat, desde la web o el celular: **Work on a server > vps-1 · inerwork**. Si en esa máquina hay una cuenta iniciada, el chat queda listo con **Claude Agent** o **Codex** y lo contesta la CLI del cliente, en su VPS, con su suscripción. No hace falta que la organización tenga un modelo ni una llave de IA.
 5. Si el celular se desconecta, el trabajo sigue en el VPS. Si el VPS pierde la red, los agentes siguen 5 minutos esperando que vuelva.
 
 ## Los modos
@@ -48,7 +48,10 @@ Repositorio `stablyai/orca`, licencia MIT (Lovecast Inc.). No copié código; to
 - `host/Dockerfile`, `host/docker-compose.yml`, `host/docker-compose.same-server.yml`.
 - API: `GET /api/v1/devices/connected` y el campo `host` en lo que anuncia un equipo (nombre, carpetas, agentes).
 - Consola: **Work on a server** en la web y el celular, con la elección de Claude Agent o Codex como runtime del chat. 14 idiomas.
-- Pruebas: 8 del host, que pasan (incluye emparejar, atender llamadas y revocar contra un servidor de prueba). Las de backend y frontend están escritas pero **no corridas**: necesito instalar las dependencias del proyecto para eso.
+- `host/install.sh` y `host/scripts/bundle.mjs`: lo que la consola sirve en `/host/`. Después de cambiar algo en `host/` o los adaptadores de `desktop/runtime`, corre `node host/scripts/bundle.mjs`; una prueba avisa si se olvidó.
+- Consola: **Settings > Servers**, con el comando, la espera hasta que la máquina aparece y el botón para desconectarla.
+- El chat en un servidor no depende de un modelo de la organización, conserva la conversación entre mensajes y le da al agente las herramientas de Inerwork de ese chat.
+- Pruebas: host, API y consola. El recorrido completo (instalar, enlazar, chatear, crear un archivo) se probó con el Claude Code real contra un servicio de modelo simulado; con una cuenta real lo prueba su dueño.
 
 ## La regla de las suscripciones
 
@@ -59,47 +62,38 @@ Dos cuidados para la Nube Inerwork:
 - **Tú no inicias sesión por el cliente.** El cliente corre `inerwork-host login claude` él mismo.
 - **"El VPS es del cliente" tiene que ser cierto.** Como proveedor tienes root y podrías leer los archivos de sesión. Lo más limpio es que el VPS esté en la cuenta del cliente con el proveedor, o que tú no guardes acceso. Si es una empresa usando Claude Code para su negocio, conviene que use un plan Team o Enterprise, o llaves de API, según los términos de Anthropic. No es asesoría legal; vale la pena leer los términos vigentes antes de venderlo.
 
-## Pasos para un VPS (Ubuntu 24.04, con Docker)
+## Pasos para un VPS o una Mac
 
-Servidor e host en el mismo VPS:
+Con un servidor de Inerwork ya funcionando, el host es un comando. La consola lo muestra completo, con el código puesto:
 
 ```bash
-# 1. Servidor (ya existía)
-git clone --branch feat/servidor-remoto https://github.com/INERWORK/INERWORK.git /opt/inerwork
-cd /opt/inerwork && bash scripts/inerwork-vps-install.sh
-
-# 2. Host
-docker compose -f host/docker-compose.yml -f host/docker-compose.same-server.yml up -d --build
-
-# 3. El cliente inicia sesión en sus CLIs, él mismo
-docker compose -f host/docker-compose.yml exec -it host inerwork-host login claude
-docker compose -f host/docker-compose.yml exec -it host inerwork-host login codex
-
-# 4. Emparejar: el cliente entra a la consola, Settings > Mobile app > Show a code, y en menos de un minuto
-docker compose -f host/docker-compose.yml -f host/docker-compose.same-server.yml exec -it host \
-  inerwork-host pair https://SU-DOMINIO --api-url http://app:8000 --allow-plain-http
+curl -fsSL https://SU-DOMINIO/host/install.sh | bash -s -- https://SU-DOMINIO CODIGO
 ```
 
-Host en otra máquina (Mac, VPS aparte), sin Docker:
+- En Linux como `root` crea la cuenta `inerwork` y un servicio de systemd que corre como ella; los agentes nunca trabajan como root. Con otro usuario, o en una Mac, corre como ese usuario.
+- Si no hay Node 22 o posterior, baja una copia privada de nodejs.org y revisa su suma de verificación.
+- Nada escucha en la máquina: el host llama hacia afuera al servidor.
+- Se puede correr otra vez; hace solo lo que falte. Para cambiar de cuenta después: `inerwork-host login claude` o `inerwork-host login codex`.
+
+En Docker, con la imagen de `host/Dockerfile`, el mismo comando pegado dentro del contenedor solo enlaza y pide la cuenta, porque la imagen ya trae todo.
+
+Servidor y host en el mismo VPS, con Docker:
 
 ```bash
-git clone --branch feat/servidor-remoto https://github.com/INERWORK/INERWORK.git ~/inerwork
-cd ~/inerwork/host && alias inerwork-host="node $PWD/bin/inerwork-host.mjs"
-inerwork-host setup && inerwork-host login claude
-inerwork-host share add ~/trabajo --full-access
-inerwork-host pair https://SU-DOMINIO
-inerwork-host service install
+git clone --branch inerwork/main https://github.com/INERWORK/INERWORK.git /opt/inerwork
+cd /opt/inerwork && bash scripts/inerwork-vps-install.sh
+docker compose -f host/docker-compose.yml -f host/docker-compose.same-server.yml up -d --build
+docker compose -f host/docker-compose.yml -f host/docker-compose.same-server.yml exec -it host \
+  inerwork-host start https://SU-DOMINIO --no-service --api-url http://app:8000 --allow-plain-http
 ```
 
 Red: la dirección HTTPS pública del servidor funciona. Si el servidor solo es privado, Tailscale con `tailscale serve` da HTTPS dentro de la red privada.
 
 ## Lo que falta (en orden)
 
-1. **Correr las pruebas de backend y frontend** y revisar en un VPS real (necesita tu sí para instalar dependencias aquí).
-2. **Escritorio**: elegir un servidor además de "This computer" en la app de escritorio. Hoy solo web y celular muestran **Work on a server**.
-3. **Botón "Añadir un host"** en la consola que muestre el comando `pair` con el código ya puesto, para no copiar a mano en 60 segundos.
-4. **Mac o Windows como servidor para el celular**: que la instancia local escuche en la dirección de Tailscale, no solo en loopback.
-5. **Nube Inerwork**: script de aprovisionamiento (cloud-init) que instale servidor y host y deje listo el primer acceso del cliente. Crear VPS cuesta dinero, así que esto espera tu decisión de proveedor.
-6. **Carpeta con escritura limitada** (sandbox con bubblewrap en Linux) y **rutinas programadas** en el host.
-7. El texto del selector dice "Claude Agent · this computer"; en un servidor debería decir el nombre del servidor.
-8. Publicar la imagen `inerwork-host` en GHCR junto con las otras.
+1. **Escritorio**: elegir un servidor además de "This computer" en la app de escritorio. Hoy solo web y celular muestran **Work on a server**.
+2. **Mac o Windows como servidor para el celular**: que la instancia local escuche en la dirección de Tailscale, no solo en loopback.
+3. **Nube Inerwork**: aprovisionar servidor y host y dejar listo el primer acceso del cliente. Crear VPS cuesta dinero, así que espera la decisión de proveedor.
+4. **Rutinas programadas** en el host (hoy las rechaza) y **carpeta con escritura limitada** (sandbox con bubblewrap en Linux).
+5. Los skills de la organización que traen archivos no se copian a la carpeta del host.
+6. Publicar la imagen `inerwork-host` en GHCR junto con las otras.

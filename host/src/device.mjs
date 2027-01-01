@@ -13,6 +13,8 @@ import { dispatch } from "./dispatch.mjs";
 import { Refusal } from "./ops/refusal.mjs";
 
 const PING_SECONDS = 25;
+/** How often the host looks again at what it can offer, and says so when it changed. */
+const LOOK_AGAIN_SECONDS = 30;
 /** Agents keep running this long after the socket drops, so a short outage does not end a task. */
 export const AGENT_GRACE_SECONDS = 300;
 
@@ -38,15 +40,35 @@ function answer(id, outcome) {
  * Serve one socket until it ends. Resolves with "revoked" when the server refused
  * the session, otherwise with the reason it ended.
  */
-export function serveSocket(socket, context, hello, log = () => {}) {
+export function serveSocket(socket, context, hello, log = () => {}, lookAgainMs = LOOK_AGAIN_SECONDS * 1000) {
   return new Promise((resolve) => {
     const running = new Map();
     let ping;
+    let look;
+    let looking = false;
+    let said = "";
+    const announce = async () => {
+      if (looking) return;
+      looking = true;
+      try {
+        const frame = await hello();
+        const text = JSON.stringify(frame);
+        if (text !== said) {
+          said = text;
+          send(frame);
+        }
+      } catch (error) {
+        log(`Could not read what this host offers: ${error.message}`);
+      } finally {
+        looking = false;
+      }
+    };
     const send = (frame) => {
       if (socket.readyState === 1) socket.send(JSON.stringify(frame));
     };
     socket.addEventListener("open", () => {
-      send(hello);
+      void announce();
+      look = setInterval(() => void announce(), lookAgainMs);
       ping = setInterval(() => send({ type: "ping" }), PING_SECONDS * 1000);
       log("connected");
     });
@@ -76,6 +98,7 @@ export function serveSocket(socket, context, hello, log = () => {}) {
     });
     const finish = (reason) => {
       clearInterval(ping);
+      clearInterval(look);
       for (const controller of running.values()) controller.abort();
       running.clear();
       resolve(reason);
@@ -115,13 +138,14 @@ export async function run({ store, context, hello, fetchImpl = fetch, WebSocketI
     try {
       const endpoints = await discover(host, fetchImpl);
       const pair = await refresh(fetchImpl, endpoints, session.refresh_token, host.name);
+      if (store.session()?.paired_at !== session.paired_at) continue;
       // Saved before it is used: a refresh token works once, and a crash must not lose the new one.
       store.saveSession({ ...session, refresh_token: pair.refresh_token, refreshed_at: new Date().toISOString() });
       await labelSession(fetchImpl, endpoints, pair.access_token, host.name);
       const socket = new WebSocketImpl(deviceSocket(endpoints).href, ["device", `access_token.${pair.access_token}`]);
       const closing = () => socket.close(1000);
       stop?.addEventListener("abort", closing, { once: true });
-      const serving = serveSocket(socket, context, hello(), log);
+      const serving = serveSocket(socket, context, hello, log);
       socket.addEventListener("open", () => {
         failures = 0;
         if (grace) {
@@ -133,6 +157,13 @@ export async function run({ store, context, hello, fetchImpl = fetch, WebSocketI
       stop?.removeEventListener("abort", closing);
     } catch (error) {
       ended = error instanceof Revoked ? "revoked" : `failed: ${error.message}`;
+    }
+    // Linked again meanwhile, perhaps to another account: that session is the one to
+    // serve now, and the end of the old one must not forget it.
+    if (store.session() && store.session().paired_at !== session.paired_at) {
+      context.agents.closeAll();
+      failures = 0;
+      continue;
     }
     if (ended === "revoked") {
       context.agents.closeAll();

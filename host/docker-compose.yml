@@ -2,8 +2,7 @@
 # far from the Inerwork server it pairs with. From the repository root:
 #
 #   docker compose -f host/docker-compose.yml up -d --build
-#   docker compose -f host/docker-compose.yml exec host inerwork-host login claude
-#   docker compose -f host/docker-compose.yml exec host inerwork-host pair https://inerwork.example.com
+#   docker compose -f host/docker-compose.yml exec host inerwork-host start https://inerwork.example.com
 #
 # Nothing here listens on a port: the host dials out to its server.
 name: inerwork-host

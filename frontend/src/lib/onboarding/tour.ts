@@ -1972,6 +1972,7 @@ export const TOUR_STEPS: readonly TourStep[] = [
     target: "personal-subscription-accounts",
     optional: true,
   },
+  { id: "settings-servers", page: SETTINGS_DETAIL, target: "servers", optional: true },
   {
     id: "desktop-local-agents",
     page: SETTINGS_DETAIL,

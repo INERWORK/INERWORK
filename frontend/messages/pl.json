@@ -395,7 +395,8 @@
     "subscriptions": "Subskrypcje",
     "eventSources": "Źródła zdarzeń",
     "more": "Więcej",
-    "reports": "Zgłoszenia"
+    "reports": "Zgłoszenia",
+    "servers": "Serwery"
   },
   "auth": {
     "mfa": {
@@ -700,7 +701,11 @@
         "serverTitle": "Pracuj na serwerze",
         "serverFolderOption": "{server} · {folder}",
         "serverOffline": "Ten serwer nie jest teraz połączony. Przebieg czeka do dziesięciu minut, aż wróci.",
-        "serverHelp": "Foldery udostępnione na twoim serwerze przez inerwork-host. Agenci pracują tam z dostępem, na jaki pozwala serwer.",
+        "serverHelp": "Pliki zostają na twoim serwerze. Agenci pracują tam tylko w folderach, które udostępniasz.",
+        "serverAdd": "Dodaj serwer",
+        "serverClaude": "Claude Agent · {server}",
+        "serverCodex": "Codex · {server}",
+        "serverSignIn": "Na tym serwerze nikt nie jest zalogowany do Claude Code ani Codex. W jego terminalu uruchom inerwork-host login claude albo zostaw własny model agenta.",
         "notLinked": "Wybierz folder lub Cały komputer, aby połączyć aplikację i zatwierdzić dostęp.",
         "linking": "Łączenie…",
         "offline": "Ten komputer nie jest teraz połączony; run poczeka, aż wróci.",
@@ -10200,6 +10205,10 @@
       "skill-github": {
         "title": "Za czym podąża na GitHubie",
         "body": "Połączony skill bierze treść z publicznego repozytorium. Sprawdź teraz, przeczytaj, co zmienia aktualizacja, i ją zatwierdź - albo odłącz skill, aby edytować go tutaj."
+      },
+      "settings-servers": {
+        "title": "Dodaj serwer",
+        "body": "Skopiuj jedno polecenie, wklej je w terminalu serwera, a twoi agenci będą mogli tam pracować z przeglądarki lub telefonu."
       }
     },
     "chooseLanguage": "Język",
@@ -33374,5 +33383,30 @@
     },
     "addRoom": "Dodaj pokój",
     "resizeList": "Zmień szerokość listy pokoi"
+  },
+  "servers": {
+    "title": "Twoje serwery",
+    "description": "Twoi agenci pracują na tych maszynach, na twoim własnym koncie Claude Code lub Codex.",
+    "empty": "Nie masz jeszcze połączonego serwera. Wystarczy dowolny VPS, serwer z Linuksem albo Mac.",
+    "connected": "Połączono",
+    "signInNeeded": "Zaloguj się tam do Claude Code lub Codex: inerwork-host login claude",
+    "listFailed": "Nie udało się odczytać twoich serwerów. Spróbuj ponownie.",
+    "add": "Dodaj serwer",
+    "step1": "Otwórz terminal na swoim serwerze.",
+    "step2": "Wklej to polecenie i odpowiedz na pytania.",
+    "copy": "Kopiuj polecenie",
+    "copied": "Skopiowano",
+    "expiresIn": "{minutes, plural, =1 {Działa raz, jeszcze przez 1 minutę} one {Działa raz, jeszcze przez # minutę} few {Działa raz, jeszcze przez # minuty} many {Działa raz, jeszcze przez # minut} other {Działa raz, jeszcze przez # minuty}}",
+    "expired": "To polecenie wygasło.",
+    "again": "Utwórz nowe polecenie",
+    "failed": "Nie udało się utworzyć polecenia. Spróbuj ponownie.",
+    "waiting": "Czekamy na twój serwer…",
+    "arrived": "Połączono: {name}.",
+    "openChat": "Otwórz czat",
+    "done": "Gotowe",
+    "disconnect": "Rozłącz",
+    "disconnectTitle": "Rozłączyć {name}?",
+    "disconnectBody": "Twoi agenci przestaną tam pracować, a pliki zostaną na serwerze. Aby połączyć go ponownie, utwórz nowe polecenie.",
+    "cancel": "Anuluj"
   }
 }

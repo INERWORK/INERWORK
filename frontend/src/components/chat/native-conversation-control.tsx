@@ -45,6 +45,7 @@ export function NativeConversationControl({
   claudeEnabled,
   externalEnabled = false,
   registrations = [],
+  server,
 }: {
   target: LocalTarget;
   codexEnabled: boolean;
@@ -52,6 +53,8 @@ export function NativeConversationControl({
   externalEnabled?: boolean;
   /** ACP registrations on this Desktop that can answer a conversation. */
   registrations?: ExternalAgent[];
+  /** The remote server's name, when the folder is on one rather than on this computer. */
+  server?: string;
   onChange: (target: LocalTarget) => void;
 }) {
   const t = useTranslations("chat.controls.workOn");
@@ -85,17 +88,22 @@ export function NativeConversationControl({
         >
           <option value="agent">{t("agentModel")}</option>
           <option value="codex" disabled={!codexEnabled}>
-            {t("nativeCodex")}
+            {server ? t("serverCodex", { server }) : t("nativeCodex")}
           </option>
           <option value="claude_code" disabled={!claudeEnabled}>
-            {t("nativeClaude")}
+            {server ? t("serverClaude", { server }) : t("nativeClaude")}
           </option>
-          <option value="external" disabled={!externalEnabled || firstRegistration === undefined}>
-            {t("nativeExternal")}
-          </option>
+          {!server && (
+            <option value="external" disabled={!externalEnabled || firstRegistration === undefined}>
+              {t("nativeExternal")}
+            </option>
+          )}
         </NativeSelect>
       </label>
-      {(!codexEnabled || !claudeEnabled || !externalEnabled) && (
+      {server && !codexEnabled && !claudeEnabled && (
+        <p className="text-muted-foreground text-xs">{t("serverSignIn")}</p>
+      )}
+      {!server && (!codexEnabled || !claudeEnabled || !externalEnabled) && (
         <p className="text-muted-foreground text-xs">{t("primaryRuntimeDisabled")}</p>
       )}
       {externalEnabled && firstRegistration === undefined && (

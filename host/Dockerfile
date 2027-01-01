@@ -9,7 +9,7 @@
 FROM node:24-bookworm-slim
 
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends ca-certificates git openssh-client ripgrep procps tini \
+  && apt-get install -y --no-install-recommends ca-certificates curl git openssh-client ripgrep procps tini \
   && rm -rf /var/lib/apt/lists/* \
   && useradd --create-home --uid 10001 --shell /bin/bash inerwork
 
@@ -17,6 +17,7 @@ COPY desktop/runtime/package.json desktop/runtime/package-lock.json /opt/inerwor
 RUN cd /opt/inerwork-host/runtime \
   && npm ci --ignore-scripts --include=optional --no-audit --no-fund \
   && npm cache clean --force
+COPY desktop/runtime/platform-bridge.mts desktop/runtime/platform-http.mjs /opt/inerwork-host/runtime/
 
 COPY host/package.json /opt/inerwork-host/package.json
 COPY host/bin /opt/inerwork-host/bin
@@ -28,6 +29,7 @@ RUN ln -s /opt/inerwork-host/bin/inerwork-host.mjs /usr/local/bin/inerwork-host 
 ENV INERWORK_HOST_RUNTIME=/opt/inerwork-host/runtime \
     INERWORK_HOST_HOME=/home/inerwork/.config/inerwork-host \
     INERWORK_HOST_SHARES=/work:full_access \
+    INERWORK_HOST_MANAGED=1 \
     PATH=/opt/inerwork-host/runtime/node_modules/.bin:$PATH
 
 USER inerwork

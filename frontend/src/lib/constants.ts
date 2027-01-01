@@ -22,6 +22,7 @@ export const ROUTES = {
   SETTINGS_SUBSCRIPTIONS: "/settings/subscriptions",
   SETTINGS_PROFILE: "/settings/profile",
   SETTINGS_MOBILE: "/settings/mobile",
+  SETTINGS_SERVERS: "/settings/servers",
   SETTINGS_BLOBBY: "/settings/blobby",
   SETTINGS_DESKTOP: "/settings/desktop",
   SETTINGS_SHORTCUTS: "/settings/shortcuts",

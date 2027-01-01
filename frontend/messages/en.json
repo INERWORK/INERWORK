@@ -1778,7 +1778,11 @@
         "serverTitle": "Work on a server",
         "serverFolderOption": "{server} · {folder}",
         "serverOffline": "That server is not connected right now. A run waits up to ten minutes for it to come back.",
-        "serverHelp": "Folders shared on your server with inerwork-host. Agents work there with the access the server allows.",
+        "serverHelp": "Files stay on your server. Agents work there only in the folders you shared.",
+        "serverAdd": "Add a server",
+        "serverClaude": "Claude Agent · {server}",
+        "serverCodex": "Codex · {server}",
+        "serverSignIn": "Nobody is signed in to Claude Code or Codex on that server. In its terminal run inerwork-host login claude, or keep the agent's own model.",
         "notLinked": "Choose a folder or Whole computer to link this desktop and approve access.",
         "linking": "Linking…",
         "offline": "This computer is not connected right now; a run waits for it to come back.",
@@ -6202,7 +6206,8 @@
     "subscriptions": "Subscriptions",
     "eventSources": "Event sources",
     "more": "More",
-    "reports": "Reports"
+    "reports": "Reports",
+    "servers": "Servers"
   },
   "navigation": {
     "dashboard": "Dashboard",
@@ -7815,6 +7820,10 @@
       "skill-github": {
         "title": "What it follows on GitHub",
         "body": "A linked skill takes its text from a public repository. Check now, read what an update changes, and approve it - or unlink the skill to edit it here."
+      },
+      "settings-servers": {
+        "title": "Add a server",
+        "body": "Copy one command, paste it in your server's terminal, and your agents can work there from the web or your phone."
       }
     },
     "chooseLanguage": "Language",
@@ -33607,5 +33616,30 @@
     },
     "addRoom": "Add a room",
     "resizeList": "Resize the room list"
+  },
+  "servers": {
+    "title": "Your servers",
+    "description": "Your agents work on these machines, with your own Claude Code or Codex account.",
+    "empty": "You have not connected a server yet. Any VPS, Linux server or Mac works.",
+    "connected": "Connected",
+    "signInNeeded": "Sign in to Claude Code or Codex there: inerwork-host login claude",
+    "listFailed": "Your servers could not be read. Try again.",
+    "add": "Add a server",
+    "step1": "Open a terminal on your server.",
+    "step2": "Paste this command and answer what it asks.",
+    "copy": "Copy command",
+    "copied": "Copied",
+    "expiresIn": "{minutes, plural, =1 {Works once, for 1 more minute} other {Works once, for # more minutes}}",
+    "expired": "That command has expired.",
+    "again": "Make a new command",
+    "failed": "A command could not be made. Try again.",
+    "waiting": "Waiting for your server…",
+    "arrived": "{name} is connected.",
+    "openChat": "Open a chat",
+    "done": "Done",
+    "disconnect": "Disconnect",
+    "disconnectTitle": "Disconnect {name}?",
+    "disconnectBody": "Your agents stop working there and its files stay on it. To connect it again, make a new command.",
+    "cancel": "Cancel"
   }
 }

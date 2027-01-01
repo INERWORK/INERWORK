@@ -35,6 +35,8 @@ jobs:
         run: python3 -m unittest discover -s desktop/runtime -p 'test_*.py' -q
       - name: Exercise the SDK boundary
         run: node --test desktop/runtime/muse.test.mts desktop/runtime/pi-key.test.mjs desktop/runtime/platform-bridge.test.mts
+      - name: Exercise Inerwork Host and what a console serves of it
+        run: node --test host/test/*.test.mjs
 
   desktop:
     # Smoke packages exercise installation, not debugger symbols. The Linux RPM

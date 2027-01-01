@@ -606,7 +606,8 @@
     "developerAccess": "API ve MCP",
     "eventSources": "Olay kaynakları",
     "more": "Daha fazla",
-    "reports": "Bildirimler"
+    "reports": "Bildirimler",
+    "servers": "Sunucular"
   },
   "layout": {
     "breadcrumb": "Gezinme yolu",
@@ -12111,6 +12112,10 @@
       "skill-github": {
         "title": "GitHub'da neyi izliyor",
         "body": "Bağlı bir skill metnini herkese açık bir depodan alır. Şimdi denetleyin, güncellemenin neyi değiştirdiğini okuyup onaylayın - ya da burada düzenlemek için skill'in bağlantısını kesin."
+      },
+      "settings-servers": {
+        "title": "Sunucu ekle",
+        "body": "Tek bir komutu kopyala, sunucunun terminaline yapıştır; ajanların orada webden veya telefonundan çalışabilir."
       }
     }
   },
@@ -12228,7 +12233,11 @@
         "serverTitle": "Bir sunucuda çalış",
         "serverFolderOption": "{server} · {folder}",
         "serverOffline": "Bu sunucu şu anda bağlı değil. Bir çalışma geri gelmesi için on dakikaya kadar bekler.",
-        "serverHelp": "Sunucunda inerwork-host ile paylaşılan klasörler. Ajanlar orada sunucunun izin verdiği erişimle çalışır.",
+        "serverHelp": "Dosyalar sunucunda kalır. Ajanlar orada yalnızca paylaştığın klasörlerde çalışır.",
+        "serverAdd": "Sunucu ekle",
+        "serverClaude": "Claude Agent · {server}",
+        "serverCodex": "Codex · {server}",
+        "serverSignIn": "O sunucuda kimse Claude Code veya Codex hesabına giriş yapmamış. Terminalinde inerwork-host login claude komutunu çalıştır ya da ajanın kendi modeliyle devam et.",
         "notLinked": "Bu desktop'ı bağlayıp erişime izin vermek için bir klasör veya Tüm bilgisayar seçin.",
         "linking": "Bağlanıyor…",
         "offline": "Bu bilgisayar şu anda bağlı değil; run yeniden bağlanmasını bekler.",
@@ -30391,5 +30400,30 @@
     },
     "addRoom": "Oda ekle",
     "resizeList": "Oda listesini yeniden boyutlandır"
+  },
+  "servers": {
+    "title": "Sunucuların",
+    "description": "Ajanların bu makinelerde, kendi Claude Code veya Codex hesabınla çalışır.",
+    "empty": "Henüz bir sunucu bağlamadın. Herhangi bir VPS, Linux sunucusu veya Mac olur.",
+    "connected": "Bağlı",
+    "signInNeeded": "Orada Claude Code veya Codex hesabına giriş yap: inerwork-host login claude",
+    "listFailed": "Sunucuların okunamadı. Tekrar dene.",
+    "add": "Sunucu ekle",
+    "step1": "Sunucunda bir terminal aç.",
+    "step2": "Bu komutu yapıştır ve sorularını yanıtla.",
+    "copy": "Komutu kopyala",
+    "copied": "Kopyalandı",
+    "expiresIn": "{minutes, plural, =1 {Bir kez çalışır, 1 dakika daha geçerli} other {Bir kez çalışır, # dakika daha geçerli}}",
+    "expired": "Bu komutun süresi doldu.",
+    "again": "Yeni komut oluştur",
+    "failed": "Komut oluşturulamadı. Tekrar dene.",
+    "waiting": "Sunucun bekleniyor…",
+    "arrived": "{name} bağlandı.",
+    "openChat": "Sohbet aç",
+    "done": "Bitti",
+    "disconnect": "Bağlantıyı kes",
+    "disconnectTitle": "{name} bağlantısı kesilsin mi?",
+    "disconnectBody": "Ajanların orada çalışmayı bırakır, dosyaları sunucuda kalır. Yeniden bağlamak için yeni bir komut oluştur.",
+    "cancel": "İptal"
   }
 }

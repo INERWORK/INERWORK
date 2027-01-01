@@ -1778,7 +1778,11 @@
         "serverTitle": "Op een server werken",
         "serverFolderOption": "{server} · {folder}",
         "serverOffline": "Die server is nu niet verbonden. Een run wacht tot tien minuten tot hij terug is.",
-        "serverHelp": "Mappen die op je server met inerwork-host zijn gedeeld. Agents werken daar met de toegang die de server toestaat.",
+        "serverHelp": "Bestanden blijven op je server. Agents werken daar alleen in de mappen die je hebt gedeeld.",
+        "serverAdd": "Server toevoegen",
+        "serverClaude": "Claude Agent · {server}",
+        "serverCodex": "Codex · {server}",
+        "serverSignIn": "Niemand is op die server aangemeld bij Claude Code of Codex. Voer in de terminal inerwork-host login claude uit, of houd het eigen model van de agent.",
         "notLinked": "Kies een map of Hele computer om deze desktop te koppelen en toegang goed te keuren.",
         "linking": "Koppelen…",
         "offline": "Deze computer is nu niet verbonden; een run wacht tot hij terug is.",
@@ -6086,7 +6090,8 @@
     "subscriptions": "Abonnementen",
     "eventSources": "Gebeurtenisbronnen",
     "more": "Meer",
-    "reports": "Meldingen"
+    "reports": "Meldingen",
+    "servers": "Servers"
   },
   "navigation": {
     "dashboard": "Dashboard",
@@ -7699,6 +7704,10 @@
       "skill-github": {
         "title": "Wat hij op GitHub volgt",
         "body": "Een gekoppelde skill haalt zijn tekst uit een openbare repository. Controleer nu, lees wat een update verandert en keur haar goed - of ontkoppel de skill om hem hier te bewerken."
+      },
+      "settings-servers": {
+        "title": "Een server toevoegen",
+        "body": "Kopieer één opdracht, plak die in de terminal van je server, en je agents kunnen daar werken vanaf het web of je telefoon."
       }
     },
     "chooseLanguage": "Taal",
@@ -33491,5 +33500,30 @@
     },
     "addRoom": "Ruimte toevoegen",
     "resizeList": "Breedte van de ruimtelijst aanpassen"
+  },
+  "servers": {
+    "title": "Je servers",
+    "description": "Je agents werken op deze machines, met je eigen account van Claude Code of Codex.",
+    "empty": "Je hebt nog geen server verbonden. Elke VPS, Linux-server of Mac werkt.",
+    "connected": "Verbonden",
+    "signInNeeded": "Meld je daar aan bij Claude Code of Codex: inerwork-host login claude",
+    "listFailed": "Je servers konden niet worden gelezen. Probeer het opnieuw.",
+    "add": "Server toevoegen",
+    "step1": "Open een terminal op je server.",
+    "step2": "Plak deze opdracht en beantwoord de vragen.",
+    "copy": "Opdracht kopiëren",
+    "copied": "Gekopieerd",
+    "expiresIn": "{minutes, plural, =1 {Werkt één keer, nog 1 minuut} other {Werkt één keer, nog # minuten}}",
+    "expired": "Die opdracht is verlopen.",
+    "again": "Nieuwe opdracht maken",
+    "failed": "De opdracht kon niet worden gemaakt. Probeer het opnieuw.",
+    "waiting": "Wachten op je server…",
+    "arrived": "{name} is verbonden.",
+    "openChat": "Chat openen",
+    "done": "Klaar",
+    "disconnect": "Verbinding verbreken",
+    "disconnectTitle": "Verbinding met {name} verbreken?",
+    "disconnectBody": "Je agents stoppen daar met werken en de bestanden blijven erop staan. Maak een nieuwe opdracht om hem weer te verbinden.",
+    "cancel": "Annuleren"
   }
 }

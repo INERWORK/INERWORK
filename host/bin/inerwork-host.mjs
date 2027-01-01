@@ -18,17 +18,25 @@ import { discover, normalizeServer } from "../src/endpoints.mjs";
 import { Agents, availableAgents, runtimeDir } from "../src/ops/agents.mjs";
 import { resolveShares } from "../src/ops/paths.mjs";
 import * as service from "../src/service.mjs";
+import { readyAgents, rememberingYes, runCli } from "../src/signin.mjs";
+import { start } from "../src/start.mjs";
 
 const SCRIPT = realpathSync(fileURLToPath(import.meta.url));
-const REPO_RUNTIME = join(dirname(SCRIPT), "..", "..", "desktop", "runtime");
+// The pinned adapters' lockfile: beside the script where the console's installer
+// put it, or the desktop app's own in a checkout.
+const BESIDE = join(dirname(SCRIPT), "runtime-lock");
+const RUNTIME_LOCK = existsSync(BESIDE) ? BESIDE : join(dirname(SCRIPT), "..", "..", "desktop", "runtime");
 
 const HELP = `Inerwork Host ${VERSION}
 
 Usage: inerwork-host <command> [options]
 
+  start [server] [--code CODE] [--name NAME] [--yes] [--no-service] [--no-login]
+        Everything below in one go: link this machine, share ~/inerwork, set up and
+        sign in to Claude Code or Codex, and keep it running. Safe to run again.
   pair <server> [--code CODE] [--name NAME] [--yes]
         Link this machine to your account on an Inerwork server. Create the code in
-        the console: Settings > Mobile app > Show a code (valid for one minute).
+        the console: Settings > Servers > Add a server (valid for ten minutes).
         --api-url URL        talk to the API at URL instead of asking the console
         --allow-plain-http   accept http:// on a network you control (same Docker network)
   share add <folder> [--full-access | --read-only]
@@ -43,6 +51,7 @@ Usage: inerwork-host <command> [options]
   status                    The server, account, shared folders and agents.
   service install|uninstall|status
                             Keep \`serve\` running (systemd user unit or LaunchAgent).
+                            As root, install --user NAME makes a system unit that runs as NAME.
   unpair                    End this host's session on the server and forget it.
 `;
 
@@ -71,15 +80,8 @@ async function ask(question) {
   }
 }
 
-async function pair(store, args) {
-  const code = option(args, "--code");
-  const name = option(args, "--name");
-  const apiUrl = option(args, "--api-url");
-  const wsUrl = option(args, "--ws-url");
-  const allowPlain = flag(args, "--allow-plain-http");
-  const yes = flag(args, "--yes");
-  const [address] = args;
-  if (!address) throw new Error("Name the server: inerwork-host pair https://inerwork.example.com");
+/** Link this machine; `confirm` is asked with the account the code signs in as, before the code is spent. */
+async function link(store, { address, code, name, apiUrl, wsUrl, allowPlain = false, confirm }) {
   const server = normalizeServer(address);
   const host = store.host();
   const next = {
@@ -91,18 +93,12 @@ async function pair(store, args) {
     name: (name ?? host.name).slice(0, 64),
   };
   const endpoints = await discover(next);
-  const typed = code ?? (await ask("Pairing code (Settings > Mobile app > Show a code): "));
-  const account = await previewCode(fetch, endpoints, typed, next.name);
-  console.log(`\nThis code signs in as ${account.full_name ? `${account.full_name} <${account.email}>` : account.email} on ${server}.`);
-  console.log("Agents of that account will be able to work in the folders you share on this machine.");
-  if (!yes) {
-    const answer = (await ask("Allow? [y/N] ")).toLowerCase();
-    if (!["y", "yes", "s", "si", "sí"].includes(answer)) throw new Error("Not paired.");
-  }
+  const account = await previewCode(fetch, endpoints, code, next.name);
+  if (!(await confirm(account, server))) throw new Error("Not paired.");
   const previous = store.session();
   if (previous?.refresh_token) await logout(fetch, endpoints, previous.refresh_token, next.name);
   store.forgetSession();
-  const tokens = await redeemCode(fetch, endpoints, typed, next.name);
+  const tokens = await redeemCode(fetch, endpoints, code, next.name);
   await labelSession(fetch, endpoints, tokens.access_token, next.name);
   store.saveHost({ ...next, connection: randomUUID() });
   store.saveSession({
@@ -111,7 +107,56 @@ async function pair(store, args) {
     server,
     paired_at: new Date().toISOString(),
   });
-  console.log(`\nPaired as "${next.name}". Next: inerwork-host share add <folder> --full-access, then inerwork-host serve`);
+  return { account, name: next.name };
+}
+
+async function pair(store, args) {
+  const code = option(args, "--code");
+  const name = option(args, "--name");
+  const apiUrl = option(args, "--api-url");
+  const wsUrl = option(args, "--ws-url");
+  const allowPlain = flag(args, "--allow-plain-http");
+  const yes = flag(args, "--yes");
+  const [address] = args;
+  if (!address) throw new Error("Name the server: inerwork-host pair https://inerwork.example.com");
+  const typed = code ?? (await ask("Pairing code (console: Settings > Servers > Add a server): "));
+  const linked = await link(store, {
+    address,
+    code: typed,
+    name,
+    apiUrl,
+    wsUrl,
+    allowPlain,
+    confirm: async (account, server) => {
+      console.log(`\nThis code signs in as ${account.full_name ? `${account.full_name} <${account.email}>` : account.email} on ${server}.`);
+      console.log("Agents of that account will be able to work in the folders you share on this machine.");
+      return yes || ["y", "yes", "s", "si", "sí"].includes((await ask("Allow? [y/N] ")).toLowerCase());
+    },
+  });
+  console.log(`\nPaired as "${linked.name}". Next: inerwork-host share add <folder> --full-access, then inerwork-host serve`);
+}
+
+async function begin(store, args) {
+  const options = {
+    code: option(args, "--code"),
+    name: option(args, "--name"),
+    apiUrl: option(args, "--api-url"),
+    allowPlain: flag(args, "--allow-plain-http"),
+    yes: flag(args, "--yes"),
+    // An image or a supervisor that already runs `serve` says so.
+    service: flag(args, "--no-service") || process.env.INERWORK_HOST_MANAGED === "1" ? false : undefined,
+    login: flag(args, "--no-login") ? false : undefined,
+  };
+  return start(store, { ...options, server: args[0] }, {
+    ask,
+    say: (message) => console.log(message),
+    link,
+    isSetUp: () => availableAgents(store.host().adapters).length > 0,
+    setup: () => setup([], () => {}),
+    ready: () => readyAgents(store.host().adapters),
+    login: (agent) => runCli(agent, "login").status === 0,
+    installService: () => service.install(SCRIPT),
+  });
 }
 
 function share(store, args) {
@@ -135,7 +180,7 @@ function share(store, args) {
       ...host,
       shares: [...host.shares.filter((item) => item.path !== path), { path, mode }],
     }));
-    console.log(`Shared ${path} (${mode}). A running \`serve\` picks it up after a restart.`);
+    console.log(`Shared ${path} (${mode}). A running \`serve\` picks it up within a minute.`);
     if (mode === "full_access") {
       console.log("Commands and coding agents there run as this user, without asking each time.");
     }
@@ -149,48 +194,26 @@ function share(store, args) {
   throw new Error(`Unknown share action: ${action}`);
 }
 
-function setup(args) {
-  const from = option(args, "--from") ?? REPO_RUNTIME;
+function setup(args, say = console.log) {
+  const from = option(args, "--from") ?? RUNTIME_LOCK;
   const target = runtimeDir();
   for (const file of ["package.json", "package-lock.json"]) {
     if (!existsSync(join(from, file))) throw new Error(`No ${file} in ${from}. Use --from <inerwork>/desktop/runtime`);
   }
   mkdirSync(target, { recursive: true });
   for (const file of ["package.json", "package-lock.json"]) copyFileSync(join(from, file), join(target, file));
-  console.log(`Installing the pinned adapters into ${target} ...`);
+  for (const file of ["platform-bridge.mjs", "platform-bridge.mts", "platform-http.mjs"]) {
+    if (existsSync(join(from, file))) copyFileSync(join(from, file), join(target, file));
+  }
+  say(`Installing the pinned adapters into ${target} ...`);
   const npm = process.platform === "win32" ? "npm.cmd" : "npm";
-  const result = spawnSync(npm, ["ci", "--ignore-scripts", "--include=optional", "--no-audit", "--no-fund"], {
+  const result = spawnSync(npm, ["ci", "--ignore-scripts", "--include=optional", "--no-audit", "--no-fund", "--loglevel=error"], {
     cwd: target,
     stdio: "inherit",
-    env: { ...process.env, NPM_CONFIG_REGISTRY: "https://registry.npmjs.org/" },
+    env: { ...process.env, NPM_CONFIG_UPDATE_NOTIFIER: "false", NPM_CONFIG_REGISTRY: "https://registry.npmjs.org/" },
   });
   if (result.status !== 0) throw new Error("npm could not install the adapters.");
-  console.log(`Ready: ${availableAgents().join(", ") || "none"}. Sign in with: inerwork-host login claude (or codex)`);
-}
-
-function cli(agent) {
-  const runtime = runtimeDir();
-  if (agent === "claude") {
-    const os = process.platform === "darwin" ? "darwin" : process.platform === "win32" ? "win32" : "linux";
-    const arch = process.arch === "arm64" ? "arm64" : "x64";
-    const binary = join(runtime, "node_modules", `@anthropic-ai/claude-agent-sdk-${os}-${arch}`, process.platform === "win32" ? "claude.exe" : "claude");
-    return { command: binary, login: ["auth", "login"], status: ["auth", "status"] };
-  }
-  if (agent === "codex") {
-    return {
-      command: process.execPath,
-      prefix: [join(runtime, "node_modules", "@openai", "codex", "bin", "codex.js")],
-      login: ["login", "--device-auth"],
-      status: ["login", "status"],
-    };
-  }
-  throw new Error("Choose claude or codex");
-}
-
-function runCli(agent, which, stdio = "inherit") {
-  const tool = cli(agent);
-  if (!existsSync(tool.prefix?.[0] ?? tool.command)) throw new Error(`${agent} is not set up here. Run: inerwork-host setup`);
-  return spawnSync(tool.command, [...(tool.prefix ?? []), ...tool[which]], { stdio, encoding: "utf8" });
+  say(`Ready: ${availableAgents().join(", ") || "none"}. Sign in with: inerwork-host login claude (or codex)`);
 }
 
 function status(store) {
@@ -205,9 +228,8 @@ function status(store) {
   console.log(`Agents:  ${agents.length === 0 ? "not set up (inerwork-host setup)" : agents.join(", ")}`);
   for (const [agent, label] of [["claude", "Claude Code"], ["codex", "Codex"]]) {
     try {
-      const result = runCli(agent, "status", "pipe");
-      const text = `${result.stdout ?? ""}${result.stderr ?? ""}`.trim().split("\n")[0];
-      console.log(`  ${label}: ${text || `exit ${result.status}`}`);
+      const signedIn = runCli(agent, "status", "ignore").status === 0;
+      console.log(`  ${label}: ${signedIn ? "signed in" : `not signed in (inerwork-host login ${agent})`}`);
     } catch {
       // Not set up: said above.
     }
@@ -243,28 +265,33 @@ async function serve(store, args) {
   while (!stop.signal.aborted) {
     if (!store.session()) {
       if (!wait) throw new Error("Pair this host first: inerwork-host pair <server>");
-      if (!told) log("Not paired yet. Pair it with: inerwork-host pair <server> --code <code>");
+      if (!told) log("Not linked yet. In Inerwork: Settings > Servers > Add a server, and paste the command here.");
       told = true;
       await new Promise((resolve) => setTimeout(resolve, 5000));
       continue;
     }
     told = false;
     const host = store.host();
-    const shares = resolveShares(host.shares);
-    if (shares.length === 0) log("No folder is shared yet; agents can do nothing here until you share one.");
     const agents = new Agents({
       configured: host.adapters,
       connection: host.connection ?? "unpaired",
       resume: () => store.resume(),
       saveResume: (entries) => store.saveResume(entries),
     });
-    const context = { shares, agents };
-    const hello = () => ({
-      type: "hello",
-      version: VERSION,
-      capabilities: capabilities(host.name, shares, availableAgents(host.adapters)),
-    });
-    log(`Serving ${shares.length} folder(s) for ${host.server} as "${host.name}".`);
+    const context = { shares: [], agents };
+    // Read again on every heartbeat: a folder shared or an account signed in while
+    // this runs is offered in the console without a restart.
+    const signedIn = rememberingYes();
+    const hello = async () => {
+      const now = store.host();
+      context.shares = resolveShares(now.shares);
+      const ready = await readyAgents(now.adapters, signedIn);
+      return { type: "hello", version: VERSION, capabilities: capabilities(now.name, context.shares, ready) };
+    };
+    const first = await hello();
+    if (context.shares.length === 0) log("No folder is shared yet; agents can do nothing here until you share one.");
+    if (first.capabilities.host.agents.length === 0) log("Nobody is signed in to Claude Code or Codex here yet: inerwork-host login claude");
+    log(`Serving ${context.shares.length} folder(s) for ${host.server} as "${host.name}".`);
     const ended = await run({ store, context, hello, log, stop: stop.signal });
     if (ended !== "revoked" || !wait) {
       process.exitCode = ended === "revoked" ? 3 : 0;
@@ -291,6 +318,8 @@ async function main(argv) {
   const [command, ...args] = argv;
   const store = new Store();
   switch (command) {
+    case "start":
+      return begin(store, args);
     case "pair":
       return pair(store, args);
     case "share":
@@ -308,6 +337,8 @@ async function main(argv) {
       return status(store);
     case "service": {
       const action = args[0];
+      const user = option(args, "--user");
+      if (action === "install" && user) return void service.installForUser(SCRIPT, user);
       if (action === "install") return void service.install(SCRIPT);
       if (action === "uninstall") return void service.uninstall();
       if (action === "status") return void service.status();

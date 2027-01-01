@@ -14,6 +14,18 @@ export function platform() {
 
 export class Revoked extends Error {}
 
+/** A pairing code that is spent, wrong or too old: another one may be tried. */
+class CodeExpired extends Error {
+  expired = true;
+}
+
+function refuseCode(response) {
+  if (response.ok) return;
+  if (response.status === 429) throw new Error("Too many attempts. Wait a minute and try again.");
+  if (response.status >= 500) throw new Error(`The server answered ${response.status}.`);
+  throw new CodeExpired("That code has expired or was already used. Create a new one.");
+}
+
 function userAgent(name) {
   // Not a browser name, so the Active sessions list does not call it one.
   return `InerworkHost/${VERSION} (${platform()}; ${name.replace(/[^\w .-]/g, "").slice(0, 64)})`;
@@ -37,7 +49,7 @@ export async function previewCode(fetchImpl, endpoints, code, name) {
     body: { code },
     name,
   });
-  if (!response.ok) throw new Error("That code has expired or was already used. Create a new one.");
+  refuseCode(response);
   return response.json();
 }
 
@@ -46,7 +58,7 @@ export async function redeemCode(fetchImpl, endpoints, code, name) {
     body: { code },
     name,
   });
-  if (!response.ok) throw new Error("That code has expired or was already used. Create a new one.");
+  refuseCode(response);
   return response.json();
 }
 

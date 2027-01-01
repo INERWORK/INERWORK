@@ -425,6 +425,7 @@ describe("stepsForPage", () => {
       "phone-dial",
       "settings-tabs",
       "personal-coding-accounts",
+      "settings-servers",
       "desktop-local-agents",
       "settings-appearance",
       "memory-views",

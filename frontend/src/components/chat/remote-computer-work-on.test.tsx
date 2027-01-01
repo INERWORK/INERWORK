@@ -28,7 +28,12 @@ const host: ConnectedComputer = {
     agents: ["claude_code"],
   },
 };
-const desktop: ConnectedComputer = { ...host, id: "22222222-2222-4222-8222-222222222222", platform: "macos", host: null };
+const desktop: ConnectedComputer = {
+  ...host,
+  id: "22222222-2222-4222-8222-222222222222",
+  platform: "macos",
+  host: null,
+};
 
 beforeEach(() => {
   env.computers = [host, desktop];
@@ -47,28 +52,54 @@ it("offers only the folders a host shared and works there with the host's own mo
   ]);
 
   await user.selectOptions(select, JSON.stringify([host.id, "/srv/work"]));
-  expect(useWorkOnStore.getState().targetFor("server-chat")).toEqual({
+  // One choice is enough: the owner's own Claude Code answers there, allowed to work.
+  expect(useWorkOnStore.getState().targetFor("server-chat")).toMatchObject({
     device_id: host.id,
     folder: "/srv/work",
     mode: "full_access",
+    conversation_runtime: { harness: "claude_code", access: "edit" },
   });
-  // A full-access folder can hand the conversation to the host's own Claude Code; Codex is not set up there.
-  const runtime = screen.getByRole("combobox", { name: "Conversation runtime" });
-  expect(screen.getByRole("option", { name: "Codex · this computer" })).toBeDisabled();
-  await user.selectOptions(runtime, "claude_code");
-  expect(useWorkOnStore.getState().targetFor("server-chat")?.conversation_runtime?.harness).toBe("claude_code");
+  expect(screen.getByRole("option", { name: "Codex · vps-1" })).toBeDisabled();
+  expect(screen.queryByText(/Your operator must enable/)).toBeNull();
+  expect(screen.queryByRole("option", { name: /External agent/ })).toBeNull();
+
+  // A read-only folder has no coding agent to start with.
+  await user.selectOptions(select, JSON.stringify([host.id, "/srv/docs"]));
+  expect(useWorkOnStore.getState().targetFor("server-chat")).toEqual({
+    device_id: host.id,
+    folder: "/srv/docs",
+    mode: "read_only",
+  });
 
   await user.selectOptions(select, "");
   expect(useWorkOnStore.getState().targetFor("server-chat")).toBeNull();
 });
 
-it("shows nothing without a host, and says so when the chosen host went away", () => {
+it("says how to sign in on a server where nobody has", async () => {
+  env.computers = [{ ...host, host: { ...host.host!, agents: [] } }];
+  render(<RemoteComputerWorkOn />);
+  await userEvent.selectOptions(
+    screen.getByRole("combobox", { name: "Work on a server" }),
+    JSON.stringify([host.id, "/srv/work"]),
+  );
+  expect(useWorkOnStore.getState().targetFor("server-chat")).not.toHaveProperty(
+    "conversation_runtime",
+  );
+  expect(screen.getByText(/inerwork-host login claude/)).toBeInTheDocument();
+});
+
+it("leads to adding a server without one, and says so when the chosen host went away", () => {
   env.computers = [desktop];
-  const { container, rerender } = render(<RemoteComputerWorkOn />);
-  expect(container).toBeEmptyDOMElement();
+  const { rerender } = render(<RemoteComputerWorkOn />);
+  expect(screen.getByRole("link", { name: /Add a server/ })).toHaveAttribute(
+    "href",
+    "/settings/servers",
+  );
 
   useWorkOnStore.setState({
-    byConversation: { "server-chat": { device_id: host.id, folder: "/srv/work", mode: "full_access" } },
+    byConversation: {
+      "server-chat": { device_id: host.id, folder: "/srv/work", mode: "full_access" },
+    },
   });
   rerender(<RemoteComputerWorkOn />);
   expect(screen.getByText(/not connected right now/)).toBeInTheDocument();

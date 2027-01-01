@@ -1778,7 +1778,11 @@
         "serverTitle": "Lucrează pe un server",
         "serverFolderOption": "{server} · {folder}",
         "serverOffline": "Serverul acesta nu este conectat acum. O rulare așteaptă până la zece minute să revină.",
-        "serverHelp": "Foldere partajate pe serverul tău cu inerwork-host. Agenții lucrează acolo cu accesul pe care îl permite serverul.",
+        "serverHelp": "Fișierele rămân pe serverul tău. Agenții lucrează acolo doar în folderele pe care le-ai partajat.",
+        "serverAdd": "Adaugă un server",
+        "serverClaude": "Claude Agent · {server}",
+        "serverCodex": "Codex · {server}",
+        "serverSignIn": "Nimeni nu este conectat la Claude Code sau Codex pe acel server. În terminalul lui rulează inerwork-host login claude sau păstrează modelul propriu al agentului.",
         "notLinked": "Alege un dosar sau Întregul computer pentru a conecta acest desktop și a aproba accesul.",
         "linking": "Se conectează…",
         "offline": "Acest computer nu este conectat acum; un run așteaptă reconectarea lui.",
@@ -5971,7 +5975,8 @@
     "subscriptions": "Abonamente",
     "eventSources": "Surse de evenimente",
     "more": "Mai mult",
-    "reports": "Rapoarte"
+    "reports": "Rapoarte",
+    "servers": "Servere"
   },
   "navigation": {
     "dashboard": "Prezentare generală",
@@ -7584,6 +7589,10 @@
       "skill-github": {
         "title": "Ce urmărește pe GitHub",
         "body": "Un skill conectat își preia textul dintr-un depozit public. Verifică acum, citește ce modifică o actualizare și aprob-o — sau deconectează acest skill pentru a-l edita aici."
+      },
+      "settings-servers": {
+        "title": "Adaugă un server",
+        "body": "Copiază o comandă, lipește-o în terminalul serverului tău, iar agenții tăi pot lucra acolo de pe web sau de pe telefon."
       }
     },
     "chooseLanguage": "Limbă",
@@ -33375,5 +33384,30 @@
     },
     "addRoom": "Adaugă un canal",
     "resizeList": "Redimensionează lista de canale"
+  },
+  "servers": {
+    "title": "Serverele tale",
+    "description": "Agenții tăi lucrează pe aceste mașini, cu propriul tău cont Claude Code sau Codex.",
+    "empty": "Nu ai conectat încă niciun server. Merge orice VPS, server Linux sau Mac.",
+    "connected": "Conectat",
+    "signInNeeded": "Conectează-te acolo la Claude Code sau Codex: inerwork-host login claude",
+    "listFailed": "Serverele tale nu au putut fi citite. Încearcă din nou.",
+    "add": "Adaugă un server",
+    "step1": "Deschide un terminal pe serverul tău.",
+    "step2": "Lipește această comandă și răspunde la întrebări.",
+    "copy": "Copiază comanda",
+    "copied": "Copiat",
+    "expiresIn": "{minutes, plural, =1 {Funcționează o singură dată, încă 1 minut} one {Funcționează o singură dată, încă # minut} few {Funcționează o singură dată, încă # minute} other {Funcționează o singură dată, încă # de minute}}",
+    "expired": "Comanda a expirat.",
+    "again": "Creează o comandă nouă",
+    "failed": "Comanda nu a putut fi creată. Încearcă din nou.",
+    "waiting": "Așteptăm serverul tău…",
+    "arrived": "{name} este conectat.",
+    "openChat": "Deschide un chat",
+    "done": "Gata",
+    "disconnect": "Deconectează",
+    "disconnectTitle": "Deconectezi {name}?",
+    "disconnectBody": "Agenții tăi nu mai lucrează acolo, iar fișierele rămân pe server. Ca să îl conectezi din nou, creează o comandă nouă.",
+    "cancel": "Anulează"
   }
 }

@@ -17,6 +17,16 @@ export async function createPairingCode(): Promise<PairingCode> {
   return apiClient.post<PairingCode>("/auth/pairing-codes");
 }
 
+/** A code for the command that links a server: single-use too, but valid for ten minutes. */
+export async function createServerPairingCode(): Promise<PairingCode> {
+  return apiClient.post<PairingCode>("/auth/pairing-codes", { purpose: "server" });
+}
+
+/** What a person pastes in a terminal on their server; it installs, links and starts the host. */
+export function serverCommand(origin: string, code: string): string {
+  return `curl -fsSL ${origin}/host/install.sh | bash -s -- ${origin} ${code}`;
+}
+
 export type PairingIdentity = Pick<User, "id" | "email" | "full_name">;
 
 export function previewPairingCode(code: string): Promise<PairingIdentity> {

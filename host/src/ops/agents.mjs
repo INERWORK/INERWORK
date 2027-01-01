@@ -10,7 +10,7 @@
 
 import { spawn } from "node:child_process";
 import { randomUUID, createHash } from "node:crypto";
-import { existsSync } from "node:fs";
+import { existsSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
 import { delimiter, dirname, join } from "node:path";
 import { Refusal } from "./refusal.mjs";
@@ -47,6 +47,18 @@ export function launchFor(agent, configured = null, env = process.env) {
   if (!existsSync(entry)) return null;
   const path = [dirname(process.execPath), join(runtime, "node_modules", ".bin"), env.PATH ?? ""].join(delimiter);
   return { command: process.execPath, args: [entry], path };
+}
+
+/**
+ * The process that gives one run its Inerwork tools (the one the desktop app uses): it
+ * starts the adapter and offers it a loopback MCP server, whose calls travel back on
+ * the same lines as everything else. `.mjs` where a console serves it, `.mts` from a
+ * checkout, which Node runs by itself from 22.18.
+ */
+export function platformBridge(env = process.env) {
+  const found = ["platform-bridge.mjs", "platform-bridge.mts"].map((name) => join(runtimeDir(env), name)).find((path) => existsSync(path));
+  // The bridge runs only when it is the program Node was given, by its real path.
+  return found ? realpathSync(found) : null;
 }
 
 export function availableAgents(configured = null, env = process.env) {
@@ -177,9 +189,16 @@ export class Agents {
         throw new Refusal("denied", "Choose a model ID of at most 256 characters without control characters.");
       }
     }
+    const bridge = args.platform_tools === true ? platformBridge(this.env) : null;
+    if (args.platform_tools === true && !bridge) {
+      throw new Refusal("denied", "This host is missing a piece it needs to chat. Run: inerwork-host setup");
+    }
+    const [command, argv] = bridge
+      ? [process.execPath, [bridge, "acp", launch.command, ...launch.args]]
+      : [launch.command, launch.args];
     const key = typeof args.resume_key === "string" ? resumeKey(args.resume_key, root, this.connection, agent) : null;
     const remembered = key && !args.fresh_session ? this.readResume().find((item) => item.key === key) : null;
-    const child = this.spawn(launch.command, launch.args, {
+    const child = this.spawn(command, argv, {
       cwd: root,
       env,
       stdio: ["pipe", "pipe", "pipe"],
@@ -203,6 +222,8 @@ export class Agents {
         discarding = true;
       }
     });
+    // An agent that stopped is reported by `exit`; writing to it must not end the host with it.
+    child.stdin.on("error", () => {});
     child.stderr.on("data", (chunk) => output.keepStderr(chunk));
     child.on("error", (error) => {
       output.keepStderr(Buffer.from(`\n${error.message}`));
@@ -226,7 +247,7 @@ export class Agents {
       protocol: "acp",
       pi_provider: null,
       gemini_key: false,
-      platform_tools_version: 0,
+      platform_tools_version: bridge ? 1 : 0,
     };
   }
 

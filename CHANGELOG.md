@@ -24,8 +24,10 @@ Two things are versioned separately from this file and worth knowing about:
 
 - Work on your own server from a browser or the phone. **Inerwork Host**
   (`host/`, `inerwork-host`) makes a VPS, a server or another computer one of
-  your computers: pair it with a code from **Settings > Mobile app**, share
-  folders on it, and sign in to Claude Code or Codex there yourself. Chats then
+  your computers: **Settings > Servers > Add a server** shows one command that
+  installs it, links it, shares a folder, keeps it running and has you sign in to
+  Claude Code or Codex there yourself. No model or key of the organization's is
+  needed. Chats then
   offer **Work on a server**, and a full-access folder can hand the conversation
   to that machine's Claude Agent or Codex. The host checks every operation
   against its own shares, keeps agents running through a five-minute
@@ -216,6 +218,13 @@ Two things are versioned separately from this file and worth knowing about:
 
 ### Fixed
 
+- A conversation handed to Claude Code or Codex on your own computer or server
+  now answers. The tool bridge could wait for its own catalog forever, the
+  answer's stream failed when it ended, and a second message was refused because
+  the conversation seemed changed.
+- An agent with model settings or compaction, such as the one Inerwork ships, can
+  hand a conversation to your own Claude Code or Codex. What only a platform
+  model could follow is left out of that run.
 - An agent's automatic replies in a channel no longer use up the monthly **Limit
   per person** of the member who turned them on. Before, they could stop that
   member's watches and nightly suggestions. (#4383)

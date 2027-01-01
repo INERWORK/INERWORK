@@ -1594,7 +1594,11 @@
         "serverTitle": "在伺服器上工作",
         "serverFolderOption": "{server} · {folder}",
         "serverOffline": "該伺服器目前未連線。執行會最多等待十分鐘讓它重新連線。",
-        "serverHelp": "透過 inerwork-host 在你的伺服器上共享的資料夾。代理在那裡以伺服器允許的權限工作。",
+        "serverHelp": "檔案會留在你的伺服器上。代理只在你共享的資料夾中工作。",
+        "serverAdd": "新增伺服器",
+        "serverClaude": "Claude Agent · {server}",
+        "serverCodex": "Codex · {server}",
+        "serverSignIn": "該伺服器上還沒有人登入 Claude Code 或 Codex。請在它的終端機執行 inerwork-host login claude，或繼續使用代理自己的模型。",
         "notLinked": "請選擇資料夾或“整臺電腦”，以關聯此桌面並核准存取。",
         "linking": "正在關聯…",
         "offline": "此電腦目前未連線；run 會等待它恢復連線。",
@@ -5787,7 +5791,8 @@
     "more": "更多",
     "reports": "報表",
     "developer": "開發者",
-    "drawerMode": "導覽模式"
+    "drawerMode": "導覽模式",
+    "servers": "伺服器"
   },
   "navigation": {
     "dashboard": "儀表板",
@@ -7400,6 +7405,10 @@
       "skill-github": {
         "title": "它在 GitHub 上跟隨什麼",
         "body": "已關聯的 skill 從公開儲存庫取得內容。可以立即檢查，查看更新改了什麼並核准，也可以取消關聯，然後在此編輯。"
+      },
+      "settings-servers": {
+        "title": "新增伺服器",
+        "body": "複製一行指令，貼到伺服器的終端機，你的代理就能在那裡工作，網頁和手機都能使用。"
       }
     },
     "chooseLanguage": "語言",
@@ -33375,5 +33384,30 @@
     "passagesHint": "搜尋傳回多少個段落，從 1 到 {most}。如果沒有另行設定，agent 會要求 5 個。",
     "enabled": "文件版本",
     "enabledHint": "將同一份文件的各個版本檔案分到一組，讓搜尋和 agent 讀取目前版本。關閉後會搜尋每個檔案；您的分組會保留，重新開啟後即可使用。"
+  },
+  "servers": {
+    "title": "你的伺服器",
+    "description": "你的代理在這些機器上工作，使用你自己的 Claude Code 或 Codex 帳號。",
+    "empty": "你還沒有連線任何伺服器。任何 VPS、Linux 伺服器或 Mac 都可以。",
+    "connected": "已連線",
+    "signInNeeded": "請在該機器上登入 Claude Code 或 Codex：inerwork-host login claude",
+    "listFailed": "無法讀取你的伺服器。請再試一次。",
+    "add": "新增伺服器",
+    "step1": "在你的伺服器上開啟終端機。",
+    "step2": "貼上這行指令，並回答它的問題。",
+    "copy": "複製指令",
+    "copied": "已複製",
+    "expiresIn": "{minutes, plural, =1 {只能使用一次，還剩 1 分鐘} other {只能使用一次，還剩 # 分鐘}}",
+    "expired": "這行指令已過期。",
+    "again": "產生新指令",
+    "failed": "無法產生指令。請再試一次。",
+    "waiting": "正在等待你的伺服器…",
+    "arrived": "{name} 已連線。",
+    "openChat": "開啟聊天",
+    "done": "完成",
+    "disconnect": "中斷連線",
+    "disconnectTitle": "要中斷 {name} 的連線嗎？",
+    "disconnectBody": "你的代理會停止在那裡工作，檔案會留在伺服器上。若要重新連線，請產生新指令。",
+    "cancel": "取消"
   }
 }

@@ -202,11 +202,11 @@ describe("coding agents", () => {
 describe("services", () => {
   it("writes a systemd unit and a LaunchAgent that run serve", () => {
     const unit = systemdUnit({ node: "/usr/bin/node", script: "/opt/host/bin/inerwork-host.mjs", env: { INERWORK_HOST_HOME: "/home/a b/x" } });
-    assert.match(unit, /^ExecStart=\/usr\/bin\/node \/opt\/host\/bin\/inerwork-host.mjs serve$/m);
+    assert.match(unit, /^ExecStart=\/usr\/bin\/node \/opt\/host\/bin\/inerwork-host.mjs serve --wait$/m);
     assert.match(unit, /^Environment="INERWORK_HOST_HOME=\/home\/a b\/x"$/m);
     assert.match(unit, /^Restart=on-failure$/m);
     const plist = launchAgent({ node: "/usr/local/bin/node", script: "/x/host.mjs", env: {}, log: "/tmp/l&g" });
-    assert.match(plist, /<string>serve<\/string>/);
+    assert.match(plist, /<string>serve<\/string>\s+<string>--wait<\/string>/);
     assert.match(plist, /l&amp;g/);
   });
 });
