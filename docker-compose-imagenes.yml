@@ -1,0 +1,27 @@
+# Builds the two images a hosted or self-hosted installation runs, and leaves
+# nothing up. Build it from a checkout, never from a remote Git build context:
+# Docker ignores `.dockerignore` there, and the console's type check then reads
+# tests that import from outside `frontend/`.
+#
+#   VERSION=<commit> docker compose -f docker-compose-imagenes.yml up --build
+#
+# The console needs about 6 GB of memory while it builds.
+services:
+  imagen-backend:
+    image: inerwork-cliente-backend:${VERSION:?set VERSION to the image tag}
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    entrypoint: ["true"]
+    command: []
+    network_mode: none
+    restart: "no"
+
+  imagen-consola:
+    image: inerwork-cliente-consola:${VERSION:?set VERSION to the image tag}
+    build:
+      context: ./frontend
+    entrypoint: ["true"]
+    command: []
+    network_mode: none
+    restart: "no"
