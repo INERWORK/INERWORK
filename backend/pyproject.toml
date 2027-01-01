@@ -1868,6 +1868,12 @@ include = [
     "app/services/room_schedule.py",
     "app/services/room_tasks.py",
     "app/worker/tasks/room_tasks.py",
+    # The optional seat licence: who it refuses, and what it never says.
+    "app/schemas/seat_license.py",
+    "app/services/seat_license.py",
+    "app/api/routes/v1/admin_license.py",
+    "app/worker/tasks/seat_license_tasks.py",
+    "app/commands/provision_owner.py",
 ]
 # Mirrors `[tool.coverage.run] omit` - one definition of "ours", asserted equal
 # by tests/test_coverage_gate.py.
@@ -3172,6 +3178,12 @@ include = [
     "app/services/room_schedule.py",
     "app/services/room_tasks.py",
     "app/worker/tasks/room_tasks.py",
+    # The optional seat licence: who it refuses, and what it never says.
+    "app/schemas/seat_license.py",
+    "app/services/seat_license.py",
+    "app/api/routes/v1/admin_license.py",
+    "app/worker/tasks/seat_license_tasks.py",
+    "app/commands/provision_owner.py",
 ]
 branch = true
 omit = [

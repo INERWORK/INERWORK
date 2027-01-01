@@ -158,6 +158,11 @@ PLATFORM_MODULES = (
     "app/schemas/workflow_log_alert.py",
     "app/services/workflow_log_alerts.py",
     "app/api/routes/v1/workflow_log_alerts.py",
+    "app/schemas/seat_license.py",
+    "app/services/seat_license.py",
+    "app/api/routes/v1/admin_license.py",
+    "app/worker/tasks/seat_license_tasks.py",
+    "app/commands/provision_owner.py",
 )
 
 

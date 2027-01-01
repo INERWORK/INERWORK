@@ -45,7 +45,7 @@ La app de escritorio sí instala Inerwork, pero en la propia computadora y solo 
 | Imágenes de Inerwork publicadas | Falta. Después: `--imagenes ghcr.io/inerwork/inerwork --version sha-…` | S | `images.yml` solo publica desde `main` |
 | QR en la terminal con la dirección | Falta (fase 2) | S | Ninguno: no lleva secreto |
 | Actualizaciones | Falta. El actualizador incluido solo acepta versiones de Vstorm | M | Migraciones sin vuelta atrás automática |
-| Aviso de licencia | Falta (fase 3) | M | Privacidad y confianza |
+| Licencia por asiento | **Hecho** en la instalación: [licencia.md](licencia.md). El instalador aún no pide la clave | S | Privacidad y confianza |
 
 ## El instalador
 
@@ -83,9 +83,9 @@ Si el esquema `agenticos://` cambia de nombre, hay que cambiarlo a la vez en `pa
 
 ## Fase 3: aviso de licencia
 
-Un envío diario **del servidor del cliente hacia Inerwork**, nunca al revés: identificador de instalación, versión y número de miembros, firmado, sin contenido ni correos. Inerwork responde si la licencia está vigente y qué versión instalar. La base ya existe: `DIAGNOSTICS_COLLECTOR_URL` apunta los reportes firmados a otro receptor (`docs/configuration.md`, "Deployment diagnostics").
+Un envío cada 15 minutos **del servidor del cliente hacia Inerwork**, nunca al revés: identificador de instalación, versión y número de personas activas, sin contenido ni correos. Inerwork responde con la licencia firmada. Cómo funciona y cómo se activa: [licencia.md](licencia.md).
 
-Reglas: informarlo en el contrato; si Inerwork no responde, todo sigue funcionando; una licencia vencida detiene actualizaciones, no el servicio ni el acceso a los datos.
+Reglas: informarlo en el contrato; si Inerwork no responde, todo sigue funcionando; una licencia vencida impide agregar personas, no el servicio ni el acceso a los datos.
 
 ## Pruebas pendientes
 

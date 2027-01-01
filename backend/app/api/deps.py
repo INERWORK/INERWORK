@@ -3128,6 +3128,7 @@ def get_diagnostics_service(db: DBSession) -> DiagnosticsService:
 DiagnosticsSvc = Annotated[DiagnosticsService, Depends(get_diagnostics_service)]
 
 
+from app.services.seat_license import SeatLicenseService
 from app.services.updates import UpdateService
 
 
@@ -3136,6 +3137,13 @@ def get_update_service() -> UpdateService:
 
 
 UpdateSvc = Annotated[UpdateService, Depends(get_update_service)]
+
+
+def get_seat_license_service(db: DBSession) -> SeatLicenseService:
+    return SeatLicenseService(db)
+
+
+SeatLicenseSvc = Annotated[SeatLicenseService, Depends(get_seat_license_service)]
 
 
 from app.services.telephony.policy import PhonePolicyService

@@ -68,6 +68,7 @@ from app.services.channels import (
     register_lazy_adapter,
 )
 from app.services import rate_limit
+from app.services import seat_license
 from app.services import trigger_dedupe
 from app.services.channels import dedupe as channel_dedupe
 from app.services.channels import connection_state as channel_connection_state
@@ -306,6 +307,8 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[LifespanState]:
     # outside any request the limiter could read `request.state` from, and a
     # count kept in this process would be off by the worker count (#39).
     rate_limit.configure(redis_client)
+    # And the last confirmed seat licence, when the installation has one.
+    seat_license.configure(redis_client)
     # And the membership check behind the participant model, which the
     # conversation service consults from inside a request but caches in the
     # Redis every worker shares (#641).
@@ -542,6 +545,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[LifespanState]:
     channel_dedupe.configure(None)
     channel_matrix.configure(None)
     rate_limit.configure(None)
+    seat_license.configure(None)
     channel_membership.configure(None)
     channel_connection_state.configure(None)
     stream_lease.configure(None)

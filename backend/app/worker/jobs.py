@@ -1416,6 +1416,7 @@ WORKFLOW_LOG_ALERTS = _sweep("workflow-log-alerts", timeout=timedelta(minutes=5)
 RECONCILE_CONVERSATION_TASKS = _sweep("reconcile-conversation-tasks", timeout=timedelta(seconds=30))
 SWEEP_GENERATED_MEDIA = _sweep("sweep-generated-media")
 SEND_DIAGNOSTICS = _sweep("send-diagnostics", timeout=timedelta(seconds=60))
+SEAT_LICENSE_HEARTBEAT = _sweep("seat-license-heartbeat", timeout=timedelta(seconds=60))
 PROACTIVE_SWEEP = _sweep("proactive-sweep")
 CHANNEL_OBSERVATION_SWEEP = _sweep("channel-observation-sweep")
 ANALYZE_CHANNEL = Task(
@@ -1740,6 +1741,7 @@ TASKS: dict[str, TaskKind] = {
         WORKFLOW_LOG_ALERTS,
         SWEEP_GENERATED_MEDIA,
         SEND_DIAGNOSTICS,
+        SEAT_LICENSE_HEARTBEAT,
         PROACTIVE_SWEEP,
         CHANNEL_OBSERVATION_SWEEP,
         ANALYZE_CHANNEL,

@@ -107,6 +107,12 @@ Two things are versioned separately from this file and worth knowing about:
   say how many runs that was and what they cost. The name of the exported file
   says that platform work is missing. A run that waits for a person is still
   listed. (#4386)
+- An installation can carry an optional licence that says how many people may
+  have an active account. It is off unless `INERWORK_LICENSE_KEY` is set. At the
+  limit nobody is signed out: only adding or reactivating a person is refused,
+  with the page where seats are added. Administrators read it at
+  `GET /admin/license`. `agenticos cmd provision-owner` sets an empty
+  installation up for its owner without choosing their password.
 
 ### Changed
 

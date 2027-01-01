@@ -178,6 +178,9 @@ class LockScope(IntEnum):
     ARTIFACT_FILES_PER_ORG = 48
     #: Creation and autosave share one allowance for Apps with draft history.
     ARTIFACT_DRAFTS_PER_ORG = 49
+    #: The active accounts a seat licence counts. Far from the others, so a scope
+    #: added upstream never takes the same number.
+    LICENSED_SEATS = 1001
 
 
 def _key(subject: UUID) -> int:

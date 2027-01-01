@@ -34,6 +34,19 @@ async def claim_first_account(db: AsyncSession) -> bool:
     return not await has_accounts(db)
 
 
+async def count_active(db: AsyncSession) -> int:
+    """How many people can sign in to this installation."""
+    return await db.scalar(select(func.count()).where(User.is_active.is_(True))) or 0
+
+
+async def first_app_admin(db: AsyncSession) -> User | None:
+    """The deployment administrator whose account is the oldest: whoever set it up."""
+    result = await db.execute(
+        select(User).where(User.is_app_admin.is_(True)).order_by(User.created_at, User.id).limit(1)
+    )
+    return result.scalar_one_or_none()
+
+
 async def get_by_id(db: AsyncSession, user_id: UUID, *, refresh: bool = False) -> User | None:
     """Reload the account on a live authorization check even if it is in the identity map."""
     if refresh:

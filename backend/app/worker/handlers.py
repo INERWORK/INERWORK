@@ -82,6 +82,7 @@ def production() -> Handlers:
         report_tasks,
         room_tasks,
         run_tasks,
+        seat_license_tasks,
         session_tasks,
         skill_check_tasks,
         skill_github_tasks,
@@ -244,6 +245,10 @@ def production() -> Handlers:
                 _each_tick(generated_media_tasks.sweep_generated_media),
             ),
             Handler(jobs.SEND_DIAGNOSTICS, diagnostics_tasks.send_diagnostics),
+            Handler(
+                jobs.SEAT_LICENSE_HEARTBEAT,
+                _each_tick(seat_license_tasks.seat_license_heartbeat),
+            ),
             Handler(jobs.PROACTIVE_SWEEP, proactive_tasks.proactive_sweep),
             Handler(jobs.CHANNEL_OBSERVATION_SWEEP, channel_observation_tasks.sweep_channels),
             Handler(jobs.ANALYZE_CHANNEL, channel_observation_tasks.analyze_channel),

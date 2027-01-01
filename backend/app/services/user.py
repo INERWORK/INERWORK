@@ -89,6 +89,7 @@ from app.services.invitation_admission import admits
 from app.services.organization import OrganizationService
 from app.services.personal_data import PersonalDataService
 from app.services.room import RoomService
+from app.services.seat_license import SeatLicenseService
 from app.services.security_notice import queue_security_notice
 from app.services.session import SessionService
 from app.services.signup_policy import check_may_register
@@ -407,6 +408,8 @@ class UserService:
                 is_first_user=False,
                 invitation_token=user_in.invitation_token,
             )
+        if not is_first_user:
+            await SeatLicenseService(self.db).require_seat()
         pending_invite = (
             await invitation_repo.get_by_token(self.db, user_in.invitation_token)
             if user_in.invitation_token is not None
@@ -518,6 +521,8 @@ class UserService:
             invitation_token=invitation_token,
             admitted_by_directory=admitted_by_directory,
         )
+        if not is_first_user:
+            await SeatLicenseService(self.db).require_seat()
 
         user = await user_repo.create(
             self.db,
@@ -736,6 +741,8 @@ class UserService:
                     )
         else:
             user = await self.get_by_id(user_id)
+        if update_data.get("is_active") and not user.is_active:
+            await SeatLicenseService(self.db).require_seat()
 
         # `password` has no column (the row stores `hashed_password`), so writable
         # keeps an explicit null rather than dropping it. Popped unconditionally so
@@ -1612,6 +1619,14 @@ class UserService:
             raise AuthorizationError(
                 message="You cannot suspend your own account; ask another app admin to."
             )
+        if (
+            settings.INERWORK_LICENSE_KEY is not None
+            and user_in.is_active
+            and not (await self.get_by_id(user_id)).is_active
+        ):
+            # Before the administrators' rows: a registration holds the seats while
+            # it writes rows that reference them, so the other order is a deadlock.
+            await SeatLicenseService(self.db).require_seat()
         # The same set `admin_delete` locks, and first among the user rows for the
         # same reason. This route updates a `users` row and then audits; a
         # concurrent delete locks the app-admin set and its target and then

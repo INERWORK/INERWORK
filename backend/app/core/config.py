@@ -1,7 +1,9 @@
 """Application configuration using Pydantic BaseSettings."""
 # ruff: noqa: I001 - Imports structured for Jinja2 template conditionals
 
+import base64
 import ipaddress
+import re
 from decimal import Decimal
 from pathlib import Path
 from typing import Literal
@@ -73,6 +75,8 @@ class Settings(BaseSettings):
         env_file=find_env_file(),
         env_ignore_empty=True,
         extra="ignore",
+        # A rejected value is often a secret, and the startup error is logged.
+        hide_input_in_errors=True,
     )
 
     # Personal provider accounts and native conversation runtimes. Each person
@@ -181,6 +185,54 @@ class Settings(BaseSettings):
             and self.DIAGNOSTICS_COLLECTOR_URL
             and self.DIAGNOSTICS_PUBLIC_URL
         )
+
+    # The optional per-seat licence (`docs/inerwork/licencia.md`). Without the key
+    # nobody is counted and nothing is sent.
+    INERWORK_LICENSE_KEY: SecretStr | None = None
+    INERWORK_LICENSE_URL: str = ""
+    INERWORK_LICENSE_PUBLIC_KEY: str = ""
+    INERWORK_INSTALLATION_ID: UUID | None = None
+    INERWORK_MANAGED: bool = False
+
+    @model_validator(mode="after")
+    def validate_seat_license(self) -> Settings:
+        """A licence key with nowhere to check it would refuse every new person at run time."""
+        if self.INERWORK_LICENSE_KEY is None:
+            return self
+        if not re.fullmatch(
+            r"inw_lic_[A-Za-z0-9_-]{43}", self.INERWORK_LICENSE_KEY.get_secret_value()
+        ):
+            raise ValueError("INERWORK_LICENSE_KEY must be inw_lic_ followed by 43 characters")
+        missing = [
+            name
+            for name, value in (
+                ("INERWORK_LICENSE_URL", self.INERWORK_LICENSE_URL),
+                ("INERWORK_LICENSE_PUBLIC_KEY", self.INERWORK_LICENSE_PUBLIC_KEY),
+                ("INERWORK_INSTALLATION_ID", self.INERWORK_INSTALLATION_ID),
+            )
+            if not value
+        ]
+        if missing:
+            raise ValueError(f"INERWORK_LICENSE_KEY also needs {', '.join(missing)}")
+        url = urlsplit(self.INERWORK_LICENSE_URL)
+        local = url.scheme == "http" and url.hostname in {"localhost", "127.0.0.1"}
+        if not url.hostname or not (url.scheme == "https" or local):
+            raise ValueError("INERWORK_LICENSE_URL must use https, except on localhost")
+        if url.username or url.password or url.query or url.fragment:
+            raise ValueError(
+                "INERWORK_LICENSE_URL must not carry credentials, a query or a fragment"
+            )
+        try:
+            raw = base64.b64decode(
+                self.INERWORK_LICENSE_PUBLIC_KEY + "=", altchars=b"-_", validate=True
+            )
+        except ValueError:
+            raw = b""
+        if len(raw) != 32:
+            raise ValueError(
+                "INERWORK_LICENSE_PUBLIC_KEY must be a raw Ed25519 public key in unpadded base64url"
+            )
+        return self
 
     DEBUG: bool = False
     LOG_LEVEL: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"

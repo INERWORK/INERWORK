@@ -136,6 +136,8 @@ SCHEDULES: tuple[Schedule, ...] = (
     Schedule("sync-discord-roles", jobs.SYNC_DISCORD_ROLES, timedelta(minutes=15)),
     # A call whose browsers all crashed says "going on" until somebody ends it (#3902).
     Schedule("end-abandoned-calls", jobs.END_ABANDONED_CALLS, timedelta(minutes=5)),
+    # Confirm the optional seat licence; nothing happens without one.
+    Schedule("seat-license-heartbeat", jobs.SEAT_LICENSE_HEARTBEAT, timedelta(minutes=15)),
     # Every five minutes, because it also ends a web chat run whose continuation
     # was lost: STRANDED_WEB_AFTER is fifteen minutes, and an hourly sweep made
     # that up to seventy-five while the person watched a spinner. The queries

@@ -33,6 +33,7 @@ from app.services.mfa import require_organization_session
 from app.services.personal_policy import as_themselves
 from app.services.proactive import ProactiveService
 from app.services.room import RoomService
+from app.services.seat_license import SeatLicenseService
 from app.services.session import SessionService
 
 logger = logging.getLogger(__name__)
@@ -215,6 +216,11 @@ class InvitationService:
                 message="A pending invitation already exists for this email",
                 details={"email": normalized_email},
             )
+
+        if existing_user is None:
+            # Accepting needs an account, so the inviter hears now what the
+            # invited person would be refused with later.
+            await SeatLicenseService(self.db).require_free_seat()
 
         invite = await invitation_repo.create(
             self.db,
