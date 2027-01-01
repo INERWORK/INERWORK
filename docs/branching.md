@@ -11,7 +11,7 @@ Everything reaching it does so as a squashed commit from a short-lived branch,
 after CI has run on the pull request.
 
 A push to `main` and a `v*` tag each also publish the two container images -
-`ghcr.io/forks-inc/agenticos-backend` and `-frontend`, `edge` and `sha-<short>`
+`ghcr.io/inerwork/inerwork-backend` and `-frontend`, `edge` and `sha-<short>`
 from the branch, the version and `latest` from the tag - through
 `.github/workflows/images.yml`. It has no pull-request trigger, so a fork cannot
 publish under the organization's name, and it refuses a commit that is not on
@@ -153,7 +153,7 @@ that default setup has to be switched off — GitHub refuses an advanced upload 
 it is configured, so the two cannot coexist:
 
 ```bash
-gh api -X DELETE repos/Forks-inc/agenticos/code-scanning/default-setup
+gh api -X DELETE repos/INERWORK/INERWORK/code-scanning/default-setup
 ```
 
 The second is what actually refuses a merge. **A green `analyze` job means the
@@ -236,7 +236,7 @@ Telling them apart takes one look:
 | A newer push on the branch | yes — that is the cause | no |
 | The log's last line | `The operation was canceled.` | the same line, which is the trap |
 
-The duration is the tell. `gh api repos/Forks-inc/agenticos/actions/runs/<id>/attempts/<n>/jobs`
+The duration is the tell. `gh api repos/INERWORK/INERWORK/actions/runs/<id>/attempts/<n>/jobs`
 gives `started_at`, `completed_at` and per-step conclusions — **and it must be the
 `attempts/<n>` form**, because a re-run rewrites what the plain `runs/<id>/jobs`
 endpoint answers, so a job re-run into the green reports `success` there and the

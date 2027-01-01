@@ -56,7 +56,7 @@ import sys
 component, tag = sys.argv[1:]
 print(json.dumps({"apiVersion": "v1", "kind": "Pod", "metadata": {"name": f"warm-{component}"},
     "spec": {"restartPolicy": "Never", "securityContext": {"runAsNonRoot": True, "seccompProfile": {"type": "RuntimeDefault"}},
-        "containers": [{"name": f"warm-{component}", "image": f"ghcr.io/forks-inc/agenticos-{component}:{tag}",
+        "containers": [{"name": f"warm-{component}", "image": f"ghcr.io/inerwork/inerwork-{component}:{tag}",
             "command": ["sh", "-c", "exit 0"], "securityContext": {"allowPrivilegeEscalation": False,
                 "readOnlyRootFilesystem": True, "capabilities": {"drop": ["ALL"]}}}]}}))
 PYWARM

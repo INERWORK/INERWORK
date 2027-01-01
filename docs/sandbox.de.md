@@ -1,5 +1,5 @@
 ---
-source_sha: "873c986a3fd2"
+source_sha: "5092be1cd914"
 ---
 
 # Der Sandbox { #the-sandbox }
@@ -122,7 +122,7 @@ Der Host-Updater übernimmt eine neue Pinning-Version mit ihrem Release. Er
 verweigert ein Image, das vom Lock des Releases abweicht, ein Release, das
 Volumes, Ports oder Benutzer des Dienstes ändert, und einen Exporter für live
 eingebundene Projektdateien, der auf einer anderen Version bleibt
-([Betriebsanleitung](https://github.com/Forks-inc/agenticos/tree/main/deploy/updater#sandbox-service-versions)).
+([Betriebsanleitung](https://github.com/INERWORK/INERWORK/tree/main/deploy/updater#sandbox-service-versions)).
 
 Aufbewahrter Zustand bleibt auf dem Host: Der
 Wechsel zwischen 0.3.0 und 0.4.0 mit aufbewahrten Containern behielt die Dateien

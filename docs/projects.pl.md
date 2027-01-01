@@ -2,7 +2,7 @@
 title: Projekty
 seo_title: Projekty - wspólne pliki i instrukcje czatów
 description: Projekt daje bieżącej pracy jeden kontener plików i jeden zestaw instrukcji, wspólne dla każdego czatu w nim, niezależnie od tego, który agent odpowiada.
-source_sha: "baa14bbfdb50"
+source_sha: "39da978e8bc4"
 ---
 
 # Projekty { #projects }
@@ -320,7 +320,7 @@ Ograniczenia:
 Sprawdzenie odbywa się przed każdym żądaniem do modelu, więc jego czas dodaje
 się do każdego kroku runu. Tabela podaje czas p95 jednego sprawdzenia,
 zmierzony harnessem
-[`evals/stale_file_check`](https://github.com/Forks-inc/agenticos/tree/main/evals/stale_file_check):
+[`evals/stale_file_check`](https://github.com/INERWORK/INERWORK/tree/main/evals/stale_file_check):
 5 serii po 200 sprawdzeń na laptopie Apple M1 Pro. Postgres i sandboxd 0.3.0
 działały w maszynie wirtualnej Docker Desktop na tym samym laptopie, a same
 sprawdzenia sandboxd podnosiły średnie obciążenie powyżej 6. Traktuj te czasy
@@ -561,7 +561,7 @@ opcję, zastąp ją przed eksportem rekordów lub skopiuj sam schemat.
 
 ## Wspólny skoroszyt z prywatną umiejętnością { #private-skill-workbook }
 
-[Przykład skoroszytu](https://github.com/Forks-inc/agenticos/tree/main/examples/project-workbook)
+[Przykład skoroszytu](https://github.com/INERWORK/INERWORK/tree/main/examples/project-workbook)
 zawiera importowalną umiejętność: instrukcje, generator Python, materiały
 referencyjne, test i prawdziwy binarny szablon XLSX. Zaimportuj `quote-builder` do
 biblioteki, pozostaw go prywatnym i przypnij opublikowaną wersję do agenta, którego

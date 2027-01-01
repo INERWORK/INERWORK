@@ -1,5 +1,5 @@
 ---
-source_sha: "c11b9b500a69"
+source_sha: "8cb3ee06849d"
 ---
 
 # Branches und was sie schützt { #branches-and-what-protects-them }
@@ -15,7 +15,7 @@ geschnitten werden. Alles, was dorthin gelangt, tut das als gequetschter Commit
 aus einem kurzlebigen Branch, nachdem die CI am Pull Request gelaufen ist.
 
 Ein Push auf `main` und ein `v*`-Tag veröffentlichen außerdem jeweils die beiden
-Container-Images - `ghcr.io/forks-inc/agenticos-backend` und `-frontend`, `edge`
+Container-Images - `ghcr.io/inerwork/inerwork-backend` und `-frontend`, `edge`
 und `sha-<short>` aus dem Branch, die Version und `latest` aus dem Tag - über
 `.github/workflows/images.yml`. Der Workflow hat keinen Pull-Request-Trigger,
 also kann ein Fork nichts unter dem Namen der Organisation veröffentlichen, und
@@ -172,7 +172,7 @@ weist den Upload einer erweiterten Konfiguration ab, solange sie konfiguriert is
 die beiden können also nicht nebeneinander bestehen:
 
 ```bash
-gh api -X DELETE repos/Forks-inc/agenticos/code-scanning/default-setup
+gh api -X DELETE repos/INERWORK/INERWORK/code-scanning/default-setup
 ```
 
 Die zweite ist das, was einen Merge tatsächlich verweigert. **Ein grüner
@@ -266,7 +266,7 @@ Sie auseinanderzuhalten kostet einen Blick:
 | Die letzte Zeile des Logs | `The operation was canceled.` | dieselbe Zeile, und das ist die Falle |
 
 Die Dauer ist das Erkennungszeichen.
-`gh api repos/Forks-inc/agenticos/actions/runs/<id>/attempts/<n>/jobs` liefert
+`gh api repos/INERWORK/INERWORK/actions/runs/<id>/attempts/<n>/jobs` liefert
 `started_at`, `completed_at` und Schlüsse pro Schritt — **und es muss die Form
 `attempts/<n>` sein**, denn ein Re-Run schreibt um, was der schlichte Endpunkt
 `runs/<id>/jobs` antwortet, sodass ein ins Grüne wiederholter Job dort `success`

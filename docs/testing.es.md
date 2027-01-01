@@ -1,5 +1,5 @@
 ---
-source_sha: "deea072f23bd"
+source_sha: "9f7dc3bff35a"
 ---
 
 # Pruebas { #testing }
@@ -704,7 +704,7 @@ e indica el ID y el SHA del commit en el PR.
 
 ```bash
 reports=$(mktemp -d)
-gh run download "$RUN_ID" -R Forks-inc/agenticos --pattern 'backend-shard-*' --dir "$reports"
+gh run download "$RUN_ID" -R INERWORK/INERWORK --pattern 'backend-shard-*' --dir "$reports"
 (cd backend && uv run python ../scripts/ci_backend_shards.py refresh-timings --reports-dir "$reports")
 ```
 

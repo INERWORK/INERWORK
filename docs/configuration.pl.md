@@ -1,5 +1,5 @@
 ---
-source_sha: "b3c5364ffe04"
+source_sha: "89a256282629"
 ---
 
 # Konfiguracja { #configuration }
@@ -1737,7 +1737,7 @@ dodaje fikcyjnych zdarzeń do diagnostyki produkcyjnej.
 Strona wdrożenia pokazuje changelog najnowszej wersji oraz stan przygotowania,
 planowania i odzyskiwania. Aktualizacje wymagają świadomego włączenia: zainstaluj
 helper na pojedynczym hoście Linux/systemd z Compose i podłącz API oraz worker
-nakładką updatera. Zobacz [instrukcję operatora i odzyskiwania](https://github.com/Forks-inc/agenticos/tree/main/deploy/updater).
+nakładką updatera. Zobacz [instrukcję operatora i odzyskiwania](https://github.com/INERWORK/INERWORK/tree/main/deploy/updater).
 
 Po instalacji helpera ustaw `UPDATE_STATE_DIR=/run/agenticos-updater` w
 `backend/.env`: `make prod` i `scripts/deploy.sh` zachowają wtedy nakładkę przy

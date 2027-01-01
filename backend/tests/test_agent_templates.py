@@ -470,7 +470,7 @@ class TestTheShippedAgenticOSAgent:
             "correct_memory",
             "check_workflow_draft",
             "test_workflow_draft",
-            "https://github.com/Forks-inc/agenticos/blob/main/CHANGELOG.md",
+            "https://github.com/INERWORK/INERWORK/blob/main/CHANGELOG.md",
         ):
             assert text in template.instructions
 

@@ -639,9 +639,9 @@ jobs:
             # Authenticate metadata access separately from the optional tap token.
             GH_TOKEN="$GH_META_TOKEN" gh api meta --jq '.ssh_keys[] | "github.com " + .' > "$hosts"
             export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$hosts"
-            git clone git@github.com:Forks-inc/homebrew-inerwork.git "$RUNNER_TEMP/tap"
+            git clone git@github.com:INERWORK/homebrew-inerwork.git "$RUNNER_TEMP/tap"
           elif [ -n "$GH_TOKEN" ]; then
-            gh repo clone Forks-inc/homebrew-inerwork "$RUNNER_TEMP/tap"
+            gh repo clone INERWORK/homebrew-inerwork "$RUNNER_TEMP/tap"
           else
             echo "::warning::No Homebrew tap deploy key or token is configured; the cask remains attached to the release."
             exit 0

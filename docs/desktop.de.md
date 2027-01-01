@@ -1,5 +1,5 @@
 ---
-source_sha: "946e822ace01"
+source_sha: "7609b0f8e03a"
 ---
 
 # Die Desktop-App { #the-desktop-app }
@@ -45,10 +45,10 @@ Ein eingecheckter Publisher-Zertifikat-Pin erfordert passendes Signaturmaterial:
 
 ## Die App installieren { #installing-the-app }
 
-Lade das Paket für deinen Computer aus dem [GitHub-Release](https://github.com/Forks-inc/agenticos/releases/latest) herunter. Für die Installation eines Releases brauchst du weder Rust noch Entwicklungswerkzeuge.
+Lade das Paket für deinen Computer aus dem [GitHub-Release](https://github.com/INERWORK/INERWORK/releases/latest) herunter. Für die Installation eines Releases brauchst du weder Rust noch Entwicklungswerkzeuge.
 
 - **macOS:** Wähle Apple silicon oder Intel, öffne die `.dmg` und ziehe Inerwork entlang des Pfeils nach **Applications**. Starte die App aus Applications und wirf das Disk-Image aus.
-- **macOS über die Kommandozeile:** `curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/install_macos.sh | bash` lädt das Release herunter, prüft seine SHA-256 gegen die mitveröffentlichte, kopiert die App nach Applications und entfernt von dieser einen App die Download-Markierung. Das Skript lehnt außerdem eine App ab, die nicht mit dem Zertifikat signiert ist, das das Projekt in `scripts/macos_signing_identity.txt` festlegt.
+- **macOS über die Kommandozeile:** `curl -fsSL https://raw.githubusercontent.com/INERWORK/INERWORK/main/scripts/install_macos.sh | bash` lädt das Release herunter, prüft seine SHA-256 gegen die mitveröffentlichte, kopiert die App nach Applications und entfernt von dieser einen App die Download-Markierung. Das Skript lehnt außerdem eine App ab, die nicht mit dem Zertifikat signiert ist, das das Projekt in `scripts/macos_signing_identity.txt` festlegt.
 - **Windows:** Öffne den Installer `setup.exe`. Er verwendet die Systemsprache und installiert für deinen Benutzer ohne Administratorrechte. Starte Inerwork aus dem Startmenü. Für verwaltete Installationen steht auch `.msi` bereit.
 - **Linux:** Öffne `.deb` oder `.rpm` im Software-Installer deiner Distribution. Für eine portable Installation erlaube das Ausführen der `.AppImage` in ihren Dateieigenschaften und öffne sie.
 

@@ -49,7 +49,7 @@ def manifest(release_file: Path, signatures: Path) -> Manifest:
         url = asset.get("browser_download_url")
         if not isinstance(name, str) or Path(name).name != name or not isinstance(url, str):
             raise ValueError("Invalid release asset")
-        expected = f"https://github.com/Forks-inc/agenticos/releases/download/{tag}/{quote(name)}"
+        expected = f"https://github.com/INERWORK/INERWORK/releases/download/{tag}/{quote(name)}"
         if url != expected or name in downloads:
             raise ValueError(f"Invalid or duplicate download URL for {name}")
         downloads[name] = url

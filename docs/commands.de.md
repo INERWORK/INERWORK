@@ -1,5 +1,5 @@
 ---
-source_sha: "60a31f9dfaff"
+source_sha: "593785c23ac7"
 ---
 
 # Befehle { #commands }
@@ -486,7 +486,7 @@ Eine negative Ersparnis bedeutet, dass das Packen mehr gekostet als gespart hät
 
 ```bash
 # Docker, one downloaded compose file, four questions, and a running agent.
-curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/INERWORK/INERWORK/main/scripts/quickstart.sh | bash
 # Only report what this machine is missing.
 ./scripts/quickstart.sh --check
 # Print every command it would run, run none of them.

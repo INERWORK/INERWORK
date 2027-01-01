@@ -11,4 +11,4 @@ If you didn't request this, ignore this email.
 
 --
 You received this because a sign-in link was requested for this address on [[app_name]].
-Inerwork is open source: https://github.com/Forks-inc/agenticos
+Inerwork is open source: https://github.com/INERWORK/INERWORK

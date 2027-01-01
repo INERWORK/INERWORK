@@ -37,9 +37,9 @@ WORKFLOW = REPO_ROOT / ".github" / "workflows" / "images.yml"
 
 PUBLISHED = frozenset(
     {
-        "ghcr.io/forks-inc/agenticos-backend",
-        "ghcr.io/forks-inc/agenticos-frontend",
-        "ghcr.io/forks-inc/agenticos-browser",
+        "ghcr.io/inerwork/inerwork-backend",
+        "ghcr.io/inerwork/inerwork-frontend",
+        "ghcr.io/inerwork/inerwork-browser",
     }
 )
 
@@ -55,14 +55,14 @@ PULLING_COMPOSE_FILES = (
 )
 
 _IMAGE_LINE = re.compile(
-    r"^\s+image:\s*(ghcr\.io/forks-inc/agenticos-[a-z]+)(:\S+)?\s*$", re.MULTILINE
+    r"^\s+image:\s*(ghcr\.io/inerwork/inerwork-[a-z]+)(:\S+)?\s*$", re.MULTILINE
 )
 
 
 def _image_lines(text: str) -> list[tuple[str, str]]:
     return _IMAGE_LINE.findall(
         text.replace(
-            "${AGENTICOS_IMAGE_PREFIX:-ghcr.io/forks-inc/agenticos}", "ghcr.io/forks-inc/agenticos"
+            "${AGENTICOS_IMAGE_PREFIX:-ghcr.io/inerwork/inerwork}", "ghcr.io/inerwork/inerwork"
         )
     )
 
@@ -205,7 +205,7 @@ class TestTheComposeFilesPullWhatTheWorkflowPublishes:
     def test_the_workflow_names_every_published_image(self, workflow: dict[str, Any]) -> None:
         assert "github.repository" in workflow["env"]["IMAGE_PREFIX"]
         assert "vars.AGENTICOS_IMAGE_PREFIX" in workflow["env"]["IMAGE_PREFIX"]
-        prefix = "ghcr.io/forks-inc/agenticos"
+        prefix = "ghcr.io/inerwork/inerwork"
         images = workflow["jobs"]["publish"]["strategy"]["matrix"]["image"]
         assert {f"{prefix}-{image}" for image in images} == PUBLISHED
 
@@ -385,10 +385,10 @@ class TestPublishedImageSignatures:
             "PATH": str(tmp_path) + os.pathsep + os.environ["PATH"],
             "FAILURE": failure or "",
             "CALLS": str(calls),
-            "IMAGE": "ghcr.io/forks-inc/agenticos-backend",
+            "IMAGE": "ghcr.io/inerwork/inerwork-backend",
             "SHORT": "1234567",
             "SOURCE_SHA": "b" * 40,
-            "GITHUB_REPOSITORY": "Forks-inc/agenticos",
+            "GITHUB_REPOSITORY": "INERWORK/INERWORK",
             "GITHUB_REF": "refs/tags/v1.96.0",
         }
         result = subprocess.run(
@@ -403,7 +403,7 @@ class TestPublishedImageSignatures:
             recorded[0]
             == "sign --yes -a publication-commit="
             + "b" * 40
-            + " ghcr.io/forks-inc/agenticos-backend@"
+            + " ghcr.io/inerwork/inerwork-backend@"
             + digest
         )
         if failure == "sign":
@@ -415,10 +415,10 @@ class TestPublishedImageSignatures:
                 in recorded[1]
             )
             assert (
-                "--certificate-identity https://github.com/Forks-inc/agenticos/.github/workflows/images.yml@refs/tags/v1.96.0"
+                "--certificate-identity https://github.com/INERWORK/INERWORK/.github/workflows/images.yml@refs/tags/v1.96.0"
                 in recorded[1]
             )
-            assert recorded[1].endswith("ghcr.io/forks-inc/agenticos-backend@" + digest)
+            assert recorded[1].endswith("ghcr.io/inerwork/inerwork-backend@" + digest)
 
 
 def test_agenticos_team_owns_review_routing_for_every_path() -> None:

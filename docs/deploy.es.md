@@ -1,5 +1,5 @@
 ---
-source_sha: "34c09cca332e"
+source_sha: "6fb30495733f"
 ---
 
 # Despliega en un servidor { #deploy-to-a-server }
@@ -130,7 +130,7 @@ códigos de error, timeouts, límites RAM/CPU/PID efectivos y builds de runtimes
 La imagen workbench distribuida leyó/escribió XLSX, generó un gráfico y ejecutó
 Node y LibreOffice. El modelo fue un servidor de prueba determinista compatible
 con OpenAI; no se probaron el runtime desktop ni todas las distribuciones Linux.
-El [informe de pruebas](https://github.com/Forks-inc/agenticos/blob/main/docs/audits/podman-2026-11-03.md)
+El [informe de pruebas](https://github.com/INERWORK/INERWORK/blob/main/docs/audits/podman-2026-11-03.md)
 registra versiones, alcance y reproducción del fallo de migración.
 
 ## Dimensionar el host { #sizing-the-host }
@@ -219,7 +219,7 @@ dig +short app.example.com api.example.com
 
 ```bash
 sudo install -d -o "$USER" -g "$USER" /opt/agenticos
-git clone https://github.com/Forks-inc/agenticos.git /opt/agenticos
+git clone https://github.com/INERWORK/INERWORK.git /opt/agenticos
 cd /opt/agenticos
 bash scripts/server-init.sh
 ```
@@ -238,8 +238,8 @@ repositorio.
 
 | | |
 |---|---|
-| `ghcr.io/forks-inc/agenticos-backend` | La API, el worker y las migraciones - una imagen, tres comandos |
-| `ghcr.io/forks-inc/agenticos-frontend` | La consola |
+| `ghcr.io/inerwork/inerwork-backend` | La API, el worker y las migraciones - una imagen, tres comandos |
+| `ghcr.io/inerwork/inerwork-frontend` | La consola |
 
 Las dos se construyen para `linux/amd64` y `linux/arm64` en
 `.github/workflows/images.yml`. Una release (`v0.0.380`) publica `0.0.380` y
@@ -688,7 +688,7 @@ eso lleva.
 ### Retención de imágenes de versiones { #release-image-retention }
 
 Antes de descargar, el script elimina imágenes antiguas y sin uso únicamente de
-`ghcr.io/forks-inc/agenticos-backend`, `agenticos-frontend` y `agenticos-browser`.
+`ghcr.io/inerwork/inerwork-backend`, `agenticos-frontend` y `agenticos-browser`.
 Conserva dos identificadores adicionales de imágenes sin uso por repositorio,
 empezando por los más recientes. Varias etiquetas SHA o de versión del mismo ID
 cuentan como una imagen. Solo son elegibles las etiquetas `sha-<hex>` y las
@@ -844,7 +844,7 @@ al pasar.
 | **Código** | Despliega el commit anterior: `workflow_dispatch` con su sha, o `scripts/deploy.sh`. Las imágenes siguen en el registro, así que esto es una descarga y no una construcción. Un commit sin imágenes `sha-<short>` - más antiguo que `images.yml`, o con su ejecución perdida - se publica primero con `gh workflow run images.yml --ref main -f sha=<commit>`; el despliegue nombra ese comando cuando se rinde de esperar |
 | **Esquema** | `agenticos db downgrade --revision=-1`, y después despliega el código que le corresponde |
 | **Datos** | `pg_restore` del volcado, y después comprueba la migración que el código espera |
-| **Servicio de sandbox** | Vuelve con el código: los archivos compose de la release anterior nombran su `sandboxd`, así que despliega desde esa etiqueta, como hace `scripts/deploy.sh`. Los workspaces y perfiles de Browser conservados se quedan en `SANDBOX_WORKSPACE_ROOT`. Un host con el actualizador sigue su [guía del operador](https://github.com/Forks-inc/agenticos/tree/main/deploy/updater#returning-to-the-previous-sandboxd) |
+| **Servicio de sandbox** | Vuelve con el código: los archivos compose de la release anterior nombran su `sandboxd`, así que despliega desde esa etiqueta, como hace `scripts/deploy.sh`. Los workspaces y perfiles de Browser conservados se quedan en `SANDBOX_WORKSPACE_ROOT`. Un host con el actualizador sigue su [guía del operador](https://github.com/INERWORK/INERWORK/tree/main/deploy/updater#returning-to-the-previous-sandboxd) |
 
 Volver el código atrás **a través de una migración es una decisión, no un
 comando**. El código antiguo se encuentra con un esquema que nunca ha visto; si
@@ -867,7 +867,7 @@ eso funciona depende de la migración. Léela antes de dar nada por supuesto.
 ## Imágenes del fork y verificación local { #fork-images-and-local-verification }
 
 Compose y `scripts/deploy.sh` aceptan `AGENTICOS_IMAGE_PREFIX`, cuyo valor por
-defecto es `ghcr.io/forks-inc/agenticos`. Configure el prefijo de imágenes del fork
+defecto es `ghcr.io/inerwork/inerwork`. Configure el prefijo de imágenes del fork
 y su GitHub `owner/repository` en `AGENTICOS_SOURCE_REPOSITORY`. Backend, frontend
 y navegador usan ese prefijo; el daemon del sandbox, con versión independiente,
 sigue siendo una dependencia upstream. Images usa por defecto el prefijo GHCR

@@ -1,5 +1,5 @@
 ---
-source_sha: "b3c5364ffe04"
+source_sha: "89a256282629"
 ---
 
 # Konfiguration { #configuration }
@@ -1835,7 +1835,7 @@ Inerwork erzeugt keine fiktiven Produktionsereignisse.
 Die Bereitstellungsseite zeigt den Changelog sowie Vorbereitung, Zeitplanung und
 Wiederherstellung. Updates sind optional: Installieren Sie den Host-Helfer auf
 einem einzelnen Linux/systemd-Host mit Compose und verbinden Sie API und Worker
-über das Updater-Overlay. Siehe [Einrichtung und Wiederherstellung](https://github.com/Forks-inc/agenticos/tree/main/deploy/updater).
+über das Updater-Overlay. Siehe [Einrichtung und Wiederherstellung](https://github.com/INERWORK/INERWORK/tree/main/deploy/updater).
 
 Setzen Sie nach der Installation `UPDATE_STATE_DIR=/run/agenticos-updater` in
 `backend/.env`: `make prod` und `scripts/deploy.sh` behalten das Overlay dann bei

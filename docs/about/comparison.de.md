@@ -1,5 +1,5 @@
 ---
-source_sha: "a2b674aa4696"
+source_sha: "1ed4c40fc942"
 title: "Inerwork vergleichen"
 seo_title: "Inerwork im Vergleich: souveräne Schicht für KI-Agents"
 description: "Inerwork im Vergleich mit Claude, ChatGPT, Copilot Studio, Dify, n8n, Kortix, LobeHub, Onyx, Open WebUI, Langdock, Dust, deepset und Agents in Slack."
@@ -179,7 +179,7 @@ Beginnen Sie mit der Art von Produkt, die Sie abwägen: einer Assistenten-App, e
 
 ### Ist Inerwork dasselbe wie Agno AgentOS oder andere „Agent OS“-Produkte? { #is-inerwork-the-same-as-agno-agentos-or-other-agent-os-products }
 
-Nein. 2026 verwenden viele Anbieter „Agent OS“ und „agentic OS“, darunter Agno, Kortix und aiXplain. Inerwork ist die Apache-2.0-Plattform unter github.com/Forks-inc/agenticos. Siehe [Inerwork vs Agno AgentOS](agno.md).
+Nein. 2026 verwenden viele Anbieter „Agent OS“ und „agentic OS“, darunter Agno, Kortix und aiXplain. Inerwork ist die Apache-2.0-Plattform unter github.com/INERWORK/INERWORK. Siehe [Inerwork vs Agno AgentOS](agno.md).
 
 ### Welche Open-Source-Plattformen stehen Inerwork am nächsten? { #which-open-source-platforms-are-closest-to-inerwork }
 

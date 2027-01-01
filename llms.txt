@@ -6,7 +6,7 @@ Companies end up with agents in five places and cannot answer four questions: wh
 
 The person who knows what an agent should say is rarely the person with commit access. Because behaviour lives in a document rather than in Python, they do not need it: changing what an agent says is an edit and a publish, not a pull request, a review and a release.
 
-Repository: https://github.com/Forks-inc/agenticos
+Repository: https://github.com/INERWORK/INERWORK
 Documentation: https://inerwork-docs.vercel.app/
 Origin: a modified version of AgenticOS (https://github.com/vstorm-co/agenticos), Copyright 2026 Vstorm, under Apache-2.0.
 

@@ -1,5 +1,5 @@
 ---
-source_sha: "831f6128ad12"
+source_sha: "d8043e165165"
 ---
 
 # Instalacja { #install }
@@ -15,7 +15,7 @@ czy zadziałał.
 ## Jedna komenda { #one-command }
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/INERWORK/INERWORK/main/scripts/quickstart.sh | bash
 ```
 
 `scripts/quickstart.sh` potrzebuje Dockera i niczego więcej - wtyczki Compose w
@@ -69,15 +69,15 @@ obsługuje Dockera; `podman-compose` 1.6.0 nie jest wspierany.
 
 ## Uruchom z opublikowanych obrazów { #run-it-from-the-published-images }
 
-Produkt to dwa obrazy, `ghcr.io/forks-inc/agenticos-backend` i
-`ghcr.io/forks-inc/agenticos-frontend`, publikowane przez
-[każde wydanie](https://github.com/Forks-inc/agenticos/releases) dla amd64 i
+Produkt to dwa obrazy, `ghcr.io/inerwork/inerwork-backend` i
+`ghcr.io/inerwork/inerwork-frontend`, publikowane przez
+[każde wydanie](https://github.com/INERWORK/INERWORK/releases) dla amd64 i
 arm64. `docker-compose.yml` w korzeniu repozytorium ściąga je i uruchamia
 wszystko wokół nich, a działa samodzielnie:
 
 ```bash
 mkdir agenticos && cd agenticos
-curl -fsSLO https://raw.githubusercontent.com/Forks-inc/agenticos/main/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/INERWORK/INERWORK/main/docker-compose.yml
 docker compose up -d
 ```
 
@@ -102,7 +102,7 @@ flowchart LR
 
     | | |
     |---|---|
-    | `AGENTICOS_VERSION` | Które wydanie uruchomić. `latest`, gdy nieustawione; wersja taka jak `0.0.380`, żeby przypiąć jedną, `edge` dla tego, co `main` opublikował ostatnio. Przypinaj razem z `docker-compose.yml` tego wydania (`https://raw.githubusercontent.com/Forks-inc/agenticos/v<version>/docker-compose.yml`): ten plik przypina `sandboxd`, którym mówi backend tego wydania |
+    | `AGENTICOS_VERSION` | Które wydanie uruchomić. `latest`, gdy nieustawione; wersja taka jak `0.0.380`, żeby przypiąć jedną, `edge` dla tego, co `main` opublikował ostatnio. Przypinaj razem z `docker-compose.yml` tego wydania (`https://raw.githubusercontent.com/INERWORK/INERWORK/v<version>/docker-compose.yml`): ten plik przypina `sandboxd`, którym mówi backend tego wydania |
     | `PUBLIC_API_URL`, `PUBLIC_WS_URL`, `PUBLIC_SITE_URL` | To, co *przeglądarce* każe się wołać, gdy host jest osiągalny pod nazwą inną niż `localhost`. `FRONTEND_URL` i `CORS_ORIGINS` backendu to ten sam fakt z jego strony |
     | `OAUTH_PROVIDERS`, `CHAT_MAX_UPLOAD_SIZE_MB` | Przyciski logowania, które oferuje konsola, oraz to, co composer odrzuca przed wysłaniem |
     | `SECRET_KEY`, `VAULT_MASTER_KEY` | Opcjonalne na laptopie, gdzie wartościami domyślnymi są stała z repozytorium i vault zapieczętowany pod nią. `scripts/quickstart.sh` generuje oba; ręcznie - `openssl rand -hex 32` dla każdego. I zrób kopię klucza vaulta razem z bazą danych, bo zrzut odtworzony obok innego klucza jest nie do odczytania |
@@ -126,8 +126,8 @@ te rzeczy za ciebie.)
 ## Albo zbuduj z klona { #or-build-it-from-a-clone }
 
 ```bash
-git clone https://github.com/Forks-inc/agenticos
-cd agenticos
+git clone https://github.com/INERWORK/INERWORK
+cd INERWORK
 make dev
 ```
 
@@ -249,7 +249,7 @@ Każda linia nazywa brakującą część, zamiast informować cię, że coś zaw
 
 ```bash
 mkdir agenticos && cd agenticos
-curl -fsSLO https://raw.githubusercontent.com/Forks-inc/agenticos/main/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/INERWORK/INERWORK/main/docker-compose.yml
 docker compose up -d                                             # everything, from the published images
 docker compose exec -T -e BOOTSTRAP_API_KEY=sk-... app \
   agenticos cmd bootstrap                                       # an org, an owner, a model, an agent
@@ -266,7 +266,7 @@ tego zmieniać kod: `git clone`, `make dev`, `make dev-frontend`,
 | Ingestia rzuca 500 z `extension "vector" is not available` | Zwykły Postgres zamiast `pgvector/pgvector:pg16`. Zobacz niżej |
 | `uv run` raportuje Pythona innego niż 3.15 | `backend/.venv` rozwiązał się poza przypięcie. Usuń go i uruchom ponownie `uv sync` |
 | Frontend się ładuje, ale każde żądanie zawodzi | API wciąż się uruchamia - czeka na usługę `migrate` - albo przeglądarce podano zły host: `PUBLIC_API_URL` i `PUBLIC_WS_URL` muszą być osiągalne stamtąd, gdzie jest przeglądarka. `docker compose logs migrate app` |
-| `docker compose up` zawodzi z `unauthorized` na `ghcr.io/forks-inc/...` | Pakiet jest prywatny albo stare `docker login` do GHCR staje na drodze. Obrazy ściągają się anonimowo; zrób `docker logout ghcr.io` i spróbuj ponownie, a jeśli nadal odmawia, problemem jest widoczność pakietu, a nie twoja maszyna |
+| `docker compose up` zawodzi z `unauthorized` na `ghcr.io/inerwork/...` | Pakiet jest prywatny albo stare `docker login` do GHCR staje na drodze. Obrazy ściągają się anonimowo; zrób `docker logout ghcr.io` i spróbuj ponownie, a jeśli nadal odmawia, problemem jest widoczność pakietu, a nie twoja maszyna |
 | Usługa `app` jest `Up` i `unhealthy`, a każde żądanie wisi | Zaklinowana pętla zdarzeń. Worker sam się kładzie po 15 s i coś go zastępuje, we wszystkich trzech stackach — więc jeśli minutę później nadal wisi, `EVENT_LOOP_WEDGED_AFTER` jest gdzieś ustawione na `0`, czego potrzebuje debugger i nic poza nim. `docker inspect` pokazuje `137` z `OOMKilled=false`, a linia logu nad nim mówi, co to było |
 | Usługa `sandboxd` od razu kończy działanie | Brak `SANDBOXD_TOKEN` w `.env` albo `backend/.env`. `make sandbox-token` w klonie albo wpisz go ręcznie, a potem znowu `up -d` |
 | Files mówi `This host's files could not be read` i nazywa `workspace_root` | Usługa sandboksa wystartowała, zanim go miała. Utwórz ją ponownie — `docker compose --profile sandbox up -d sandboxd` — i zrób `docker rm` na pozostałych kontenerach `sandboxd-*`: utrwalony kontener jest podpinany z montowaniami, z którymi został utworzony, więc stara sesja dalej pisze tam, gdzie nic nie może czytać |

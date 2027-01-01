@@ -2,7 +2,7 @@
 source_sha: "d2293366e316"
 ---
 
-<!-- source_sha: 0ae5bd1ce229 -->
+<!-- source_sha: 892f1a05e8f9 -->
 
 # Código de conducta
 
@@ -34,7 +34,7 @@ sitio donde alguien represente al proyecto.
 
 ## Informar
 
-Abre un [informe privado](https://github.com/Forks-inc/agenticos/security/advisories/new). Los informes los lee un maintainer y
+Abre un [informe privado](https://github.com/INERWORK/INERWORK/security/advisories/new). Los informes los lee un maintainer y
 se mantienen confidenciales. Recibirás una respuesta; si en la situación hay un
 maintainer implicado, dilo y se ocupará otra persona.
 

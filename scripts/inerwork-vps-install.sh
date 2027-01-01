@@ -2,7 +2,7 @@
 #
 # Install Inerwork on a customer's own, otherwise empty, server.
 #
-#   git clone https://github.com/Forks-inc/agenticos.git /opt/inerwork
+#   git clone --branch inerwork/main https://github.com/INERWORK/INERWORK.git /opt/inerwork
 #   cd /opt/inerwork && bash scripts/inerwork-vps-install.sh
 #
 #   --imagenes PREFIJO   pull published images (PREFIJO-backend, PREFIJO-frontend)
@@ -161,7 +161,7 @@ configure() {
     SMTP_HOST= \
     "AGENTICOS_IMAGE_PREFIX=$IMAGE_PREFIX" \
     "AGENTICOS_VERSION=$VERSION" \
-    AGENTICOS_SOURCE_REPOSITORY=Forks-inc/agenticos \
+    AGENTICOS_SOURCE_REPOSITORY=INERWORK/INERWORK \
     DIAGNOSTICS_ENABLED=false \
     SUBSCRIPTION_GATEWAY_TOKEN= \
     CLAUDE_NATIVE_CONVERSATION_ENABLED=false \

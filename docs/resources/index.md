@@ -10,17 +10,17 @@ broke.
 
 <div class="grid cards" markdown>
 
-- :material-bug:{ .lg .middle } **[Report a bug](https://github.com/Forks-inc/agenticos/issues/new)**
+- :material-bug:{ .lg .middle } **[Report a bug](https://github.com/INERWORK/INERWORK/issues/new)**
 
     What breaks, the sequence that triggers it, and how you would know it was
     fixed. That third one is the part most issues are missing.
 
-- :material-lightbulb-on:{ .lg .middle } **[Suggest something](https://github.com/Forks-inc/agenticos/issues)**
+- :material-lightbulb-on:{ .lg .middle } **[Suggest something](https://github.com/INERWORK/INERWORK/issues)**
 
     Check [the issue map](https://github.com/vstorm-co/agenticos/issues/168)
     first — it says what is already planned and what has no scope yet.
 
-- :material-star:{ .lg .middle } **[Star the repository](https://github.com/Forks-inc/agenticos)**
+- :material-star:{ .lg .middle } **[Star the repository](https://github.com/INERWORK/INERWORK)**
 
     It is the cheapest signal that this is worth continuing.
 
@@ -82,4 +82,4 @@ and it stands on:
 ## Licence
 
 Apache 2.0. See
-[`LICENSE`](https://github.com/Forks-inc/agenticos/blob/main/LICENSE).
+[`LICENSE`](https://github.com/INERWORK/INERWORK/blob/main/LICENSE).

@@ -1,5 +1,5 @@
 ---
-source_sha: "507e4d3549ac"
+source_sha: "c1388dcc3eba"
 ---
 
 # La app del móvil { #the-phone-app }
@@ -55,7 +55,7 @@ La pantalla de bienvenida ofrece **Scan a code** y **Enter the address**, y deba
 **I don't have a server**. Esa pantalla explica que Inerwork se ejecuta en un
 servidor al que se conecta el teléfono, que una empresa puede tener ya uno y que la
 app de escritorio ejecuta Inerwork en un ordenador. **Get the desktop app** abre
-la [versión de GitHub](https://github.com/Forks-inc/agenticos/releases/latest) en
+la [versión de GitHub](https://github.com/INERWORK/INERWORK/releases/latest) en
 el navegador del sistema. El workspace local de la app de escritorio solo responde
 en el loopback de ese ordenador, así que la pantalla dice claramente que el
 teléfono necesita un servidor al que pueda llegar; el teléfono no puede conectarse

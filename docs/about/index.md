@@ -63,7 +63,7 @@ comparing it against.
 Monitoring is the weakest of the seven. Every run records a
 `logfire_trace_id` and nothing yet reads it, so what you get today is run
 history, cost and status rather than a trend you can act on. It is on
-[the roadmap](https://github.com/Forks-inc/agenticos/blob/main/docs/ROADMAP.md) as R11.
+[the roadmap](https://github.com/INERWORK/INERWORK/blob/main/docs/ROADMAP.md) as R11.
 
 Two more gaps worth knowing before you compare: there is no SAML or SCIM yet —
 sign-in is OIDC single sign-on, LDAP, Kerberos, Google and email, and a SAML-only
@@ -139,7 +139,7 @@ same bar buys a coverage number rather than confidence.
 The six decisions behind the shape of it — why an agent is a file, why the spec
 format only moves forward, why validation happens at publish — are written for
 contributors in
-[`docs/about/design.md`](https://github.com/Forks-inc/agenticos/blob/main/docs/about/design.md).
+[`docs/about/design.md`](https://github.com/INERWORK/INERWORK/blob/main/docs/about/design.md).
 
 ## Who builds it
 

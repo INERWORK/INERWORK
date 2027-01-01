@@ -1,5 +1,5 @@
 ---
-source_sha: "9a05cbef6451"
+source_sha: "60877c0b9826"
 ---
 
 # Katalog capability { #the-capability-catalog }
@@ -3960,7 +3960,7 @@ sprawdzane w chwili składania agenta:
 
     `DEFAULT_GRANTED_SCOPES` w `app/services/agent_registry.py`. Zarządzanie
     zakresami per organizacja jest pracą z
-    [roadmapy](https://github.com/Forks-inc/agenticos/blob/main/docs/ROADMAP.md);
+    [roadmapy](https://github.com/INERWORK/INERWORK/blob/main/docs/ROADMAP.md);
     sprawdzenie jest w międzyczasie żywe i uczciwe, a nie wyłączone i zapomniane.
 
 !!! warning "`agents:delegate` nie jest bramką na to, _do kogo_ można delegować"

@@ -1,4 +1,4 @@
-<!-- source_sha: f883e0cfee0d -->
+<!-- source_sha: 01f1995385ed -->
 
 <div align="center">
 
@@ -30,16 +30,16 @@
 
 <p>
   <b>App herunterladen</b><br>
-  <a href="https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_aarch64.dmg"><img src="https://img.shields.io/badge/macOS-Apple%20silicon-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Download für macOS, Apple silicon"></a>
-  <a href="https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64.dmg"><img src="https://img.shields.io/badge/macOS-Intel-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Download für macOS, Intel"></a>
-  <a href="https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge" alt="Download für Windows"></a>
+  <a href="https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_aarch64.dmg"><img src="https://img.shields.io/badge/macOS-Apple%20silicon-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Download für macOS, Apple silicon"></a>
+  <a href="https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_x64.dmg"><img src="https://img.shields.io/badge/macOS-Intel-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Download für macOS, Intel"></a>
+  <a href="https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge" alt="Download für Windows"></a>
   <a href="#die-desktop-app-installieren"><img src="https://img.shields.io/badge/Linux-DEB%20%C2%B7%20RPM%20%C2%B7%20AppImage-333333?style=for-the-badge&logo=linux&logoColor=white" alt="Linux-Pakete"></a><br>
   <sub>Installieren, öffnen und die Workspace-Adresse deines Teams eingeben. <a href="#die-desktop-app-installieren">Welche Datei brauche ich?</a></sub>
 </p>
 
 <p>
-  <a href="https://github.com/Forks-inc/agenticos/actions/workflows/ci.yml"><img src="https://github.com/Forks-inc/agenticos/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://github.com/Forks-inc/agenticos/releases"><img src="https://img.shields.io/github/v/release/Forks-inc/agenticos?label=release&color=blue" alt="Release"></a>
+  <a href="https://github.com/INERWORK/INERWORK/actions/workflows/ci.yml"><img src="https://github.com/INERWORK/INERWORK/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/INERWORK/INERWORK/releases"><img src="https://img.shields.io/github/v/release/INERWORK/INERWORK?label=release&color=blue" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-blue" alt="Apache-2.0"></a>
   <a href="https://ai.pydantic.dev"><img src="https://img.shields.io/badge/Powered%20by-Pydantic%20AI-E92063?logo=pydantic&logoColor=white" alt="Gebaut mit Pydantic AI"></a>
 </p>
@@ -69,7 +69,7 @@ Mit Inerwork auf deinen eigenen Servern kann dein Team Agenten im Browser erstel
 - **Discord ergänzt Slack, Teams, Telegram und Mattermost.** Antworten auf Erwähnungen, Direktnachrichten und `/ask`, mit Freigaben und Rückfragen im Kanal. [Kanal einrichten](https://inerwork-docs.vercel.app/de/channels/).
 - **Neue Visuals und Apps.** Länder, Punkte und Routen mit `AOWorldMap`, Präsentationen als App mit mitgelieferten Skills und die Ausgabe laufender Befehle wie Tests oder Logs beobachten.
 
-[Versionshinweise](https://github.com/Forks-inc/agenticos/releases) · [Desktop-Anleitung](https://inerwork-docs.vercel.app/de/desktop/)
+[Versionshinweise](https://github.com/INERWORK/INERWORK/releases) · [Desktop-Anleitung](https://inerwork-docs.vercel.app/de/desktop/)
 
 ## ⚡ Highlights
 
@@ -241,7 +241,7 @@ Es läuft mit Docker Compose auf deiner eigenen Infrastruktur und arbeitet mit 2
 Du brauchst Docker Compose und Zugang zu einem Modellanbieter. Unter macOS oder Linux:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/INERWORK/INERWORK/main/scripts/quickstart.sh | bash
 ```
 
 Unter Windows führst du denselben Befehl in WSL2 aus, mit eingeschalteter WSL2-Integration in Docker Desktop. Der Installer fragt nach Modellanbieter und Schlüssel, deinem Login und dem Namen der Organisation, lädt die veröffentlichten Images und startet eine Bereitstellung mit einem funktionierenden Agenten. Ein Host mit 4 vCPU und 8 GB RAM reicht dafür. Öffne dann **http://localhost:3000** und melde dich mit dem bei der Installation gewählten Login an.
@@ -254,7 +254,7 @@ Unter Windows führst du denselben Befehl in WSL2 aus, mit eingeschalteter WSL2-
 Lies den [Installer](scripts/quickstart.sh) vor dem Ausführen. So prüfst du die Voraussetzungen ohne Installation:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash -s -- --check
+curl -fsSL https://raw.githubusercontent.com/INERWORK/INERWORK/main/scripts/quickstart.sh | bash -s -- --check
 ```
 
 Manuelle Einrichtung mit Docker Compose, festgelegte Versionen und Fehlerbehebung beschreibt die [Installationsanleitung](https://inerwork-docs.vercel.app/de/install/). Für die Entwicklung am Quellcode siehe [Mitwirken](https://inerwork-docs.vercel.app/de/help/).
@@ -280,8 +280,8 @@ Verwende einen Linux-Host mit **4 vCPU und 8 GB RAM**, Docker Engine 24+, Compos
 
 ```bash
 # On the server. Start from a released version so code and images stay aligned.
-git clone --branch v1.38.2 --depth 1 https://github.com/Forks-inc/agenticos.git
-cd agenticos
+git clone --branch v1.38.2 --depth 1 https://github.com/INERWORK/INERWORK.git
+cd INERWORK
 bash scripts/server-init.sh
 ```
 
@@ -311,13 +311,13 @@ docker compose --env-file backend/.env -f docker-compose-prod.yml \
 
 ### Die Desktop-App installieren
 
-Lade das Installationspaket der [aktuellen Version](https://github.com/Forks-inc/agenticos/releases/latest). Die Links unten führen immer zur neuesten Version:
+Lade das Installationspaket der [aktuellen Version](https://github.com/INERWORK/INERWORK/releases/latest). Die Links unten führen immer zur neuesten Version:
 
 | System | Download | Installation |
 |---|---|---|
-| <img src="docs/assets/readme/platforms/apple.svg" width="18" height="18" alt="" /> **macOS** | [Apple silicon · DMG](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_aarch64.dmg) · [Intel · DMG](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64.dmg) | DMG öffnen und Inerwork nach Applications ziehen. |
-| <img src="docs/assets/readme/platforms/windows.svg" width="18" height="18" alt="" /> **Windows x64** | [EXE](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64-setup.exe) · [MSI](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64_en-US.msi) | EXE öffnen und dem Installer folgen. MSI ist für verwaltete IT-Installationen. |
-| <img src="docs/assets/readme/platforms/linux.svg" width="18" height="18" alt="" /> **Linux x64** | [DEB](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_amd64.deb) · [RPM](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork.x86_64.rpm) · [AppImage](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_amd64.AppImage) | DEB/RPM im Software-Installer öffnen. Bei AppImage die Ausführung in den Dateieigenschaften erlauben. |
+| <img src="docs/assets/readme/platforms/apple.svg" width="18" height="18" alt="" /> **macOS** | [Apple silicon · DMG](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_aarch64.dmg) · [Intel · DMG](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_x64.dmg) | DMG öffnen und Inerwork nach Applications ziehen. |
+| <img src="docs/assets/readme/platforms/windows.svg" width="18" height="18" alt="" /> **Windows x64** | [EXE](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_x64-setup.exe) · [MSI](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_x64_en-US.msi) | EXE öffnen und dem Installer folgen. MSI ist für verwaltete IT-Installationen. |
+| <img src="docs/assets/readme/platforms/linux.svg" width="18" height="18" alt="" /> **Linux x64** | [DEB](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_amd64.deb) · [RPM](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork.x86_64.rpm) · [AppImage](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_amd64.AppImage) | DEB/RPM im Software-Installer öffnen. Bei AppImage die Ausführung in den Dateieigenschaften erlauben. |
 
 Auf dem Mac: **Apple-Menü → Über diesen Mac**. „Chip“ bedeutet Apple silicon; „Prozessor: Intel“ bedeutet Intel-Mac.
 
@@ -592,8 +592,8 @@ Docker Compose auf einem Host. Eine Maschine mit 4 vCPU und 8 GB RAM reicht, und
 
 ## 💬 Community
 
-- **Fragen und Ideen:** [GitHub Discussions](https://github.com/Forks-inc/agenticos/discussions).
-- **Fehler und Wünsche:** [Issues](https://github.com/Forks-inc/agenticos/issues); geplante Arbeit ist in [Milestones](https://github.com/Forks-inc/agenticos/milestones) gruppiert.
+- **Fragen und Ideen:** [GitHub Discussions](https://github.com/INERWORK/INERWORK/discussions).
+- **Fehler und Wünsche:** [Issues](https://github.com/INERWORK/INERWORK/issues); geplante Arbeit ist in [Milestones](https://github.com/INERWORK/INERWORK/milestones) gruppiert.
 - **Mitwirken:** Lies den [Leitfaden zum Mitwirken](CONTRIBUTING.de.md) und den [Verhaltenskodex](CODE_OF_CONDUCT.de.md). Melde Sicherheitslücken vertraulich, wie [SECURITY.de.md](SECURITY.de.md) beschreibt.
 - **Releases:** Lies die [Release Notes](https://inerwork-docs.vercel.app/de/release-notes/) oder wähle auf GitHub **Watch → Custom → Releases**, um benachrichtigt zu werden.
 

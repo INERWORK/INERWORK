@@ -28,7 +28,7 @@ someone is representing the project.
 
 ## Reporting
 
-Open a [private report](https://github.com/Forks-inc/agenticos/security/advisories/new). Reports are read by a maintainer and kept
+Open a [private report](https://github.com/INERWORK/INERWORK/security/advisories/new). Reports are read by a maintainer and kept
 confidential. You will get a response; if the situation involves a maintainer,
 say so and it will be handled by someone else.
 

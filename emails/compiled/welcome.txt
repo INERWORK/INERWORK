@@ -7,4 +7,4 @@ Open [[app_name]]:
 
 --
 You received this because an account was created for this address on [[app_name]].
-Inerwork is open source: https://github.com/Forks-inc/agenticos
+Inerwork is open source: https://github.com/INERWORK/INERWORK

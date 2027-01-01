@@ -46,10 +46,7 @@ beforeEach(() => {
 
 it("applies the server preference to an opened app", () => {
   const { rerender } = render(<PublicArtifact artifact={artifact} publicKey="key" />);
-  expect(screen.getByRole("link")).toHaveAttribute(
-    "href",
-    "https://github.com/Forks-inc/agenticos",
-  );
+  expect(screen.getByRole("link")).toHaveAttribute("href", "https://github.com/INERWORK/INERWORK");
   rerender(
     <PublicArtifact
       artifact={{ ...artifact, show_agenticos_attribution: false }}

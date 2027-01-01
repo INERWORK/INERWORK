@@ -3,7 +3,7 @@ name = "agenticos-desktop"
 version = "0.2.0"
 description = "The Inerwork console in a window of its own"
 license = "Apache-2.0"
-repository = "https://github.com/Forks-inc/agenticos"
+repository = "https://github.com/INERWORK/INERWORK"
 edition = "2021"
 rust-version = "1.87.0"
 

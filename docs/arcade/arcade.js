@@ -13,7 +13,7 @@
   "use strict";
 
   var KEY = "agenticos.arcade.harness.v1";
-  var REPO = "https://github.com/Forks-inc/agenticos";
+  var REPO = "https://github.com/INERWORK/INERWORK";
 
   /* The harness catalogue. Each part is a real thing an Inerwork agent is
    * given - a capability, a skill, a context file, a memory, an MCP server -

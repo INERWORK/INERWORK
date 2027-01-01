@@ -7,11 +7,11 @@
 # app. `AGENTICOS_INSTALL_DIR` installs somewhere other than /Applications, for
 # example `~/Applications`. Nothing else on the system is touched.
 #
-#   curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/install_macos.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/INERWORK/INERWORK/main/scripts/install_macos.sh | bash
 #   ... | bash -s -- v1.33.2     # a specific release
 set -euo pipefail
 
-repo="Forks-inc/agenticos"
+repo="INERWORK/INERWORK"
 pin_url="${AGENTICOS_SIGNING_IDENTITY_URL:-https://raw.githubusercontent.com/$repo/main/scripts/macos_signing_identity.txt}"
 tag="${1:-}"
 dest="${AGENTICOS_INSTALL_DIR:-/Applications}"

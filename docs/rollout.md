@@ -26,7 +26,7 @@ Count model usage, infrastructure, external services, implementation and ongoing
 
 You can operate Inerwork yourself. The Inerwork team can separately help with deployment in client infrastructure, documentation, process creation and custom development. An ongoing maintenance service requires an agreed scope and responsibilities. No standard price, included support or SLA follows from installing the open-source project.
 
-For implementation help, contact [the Inerwork team](https://github.com/Forks-inc/agenticos/issues) with the task, source types, infrastructure constraints and operating owner. Private documents are not needed for the first conversation.
+For implementation help, contact [the Inerwork team](https://github.com/INERWORK/INERWORK/issues) with the task, source types, infrastructure constraints and operating owner. Private documents are not needed for the first conversation.
 
 <span id="what-your-security-review-will-ask"></span>
 

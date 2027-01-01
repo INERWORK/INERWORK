@@ -24,7 +24,7 @@ _ENV = {
     "GITHUB_SHA": "f" * 40,
     "GITHUB_REF": "refs/heads/main",
     "GITHUB_RUN_ID": "42",
-    "GITHUB_REPOSITORY": "Forks-inc/agenticos",
+    "GITHUB_REPOSITORY": "INERWORK/INERWORK",
 }
 
 _LOCK = """

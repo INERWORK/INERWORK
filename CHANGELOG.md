@@ -331,7 +331,7 @@ Two things are versioned separately from this file and worth knowing about:
 - Deployment diagnostics are off by default and no collector is built in. To keep
   reporting, set `DIAGNOSTICS_ENABLED=true`, `DIAGNOSTICS_COLLECTOR_URL` and
   `DIAGNOSTICS_PUBLIC_URL`.
-- Images come from `ghcr.io/forks-inc/agenticos`. Set `AGENTICOS_IMAGE_PREFIX` to
+- Images come from `ghcr.io/inerwork/inerwork`. Set `AGENTICOS_IMAGE_PREFIX` to
   use others.
 - Sign-in returns to the desktop app through the `inerwork` scheme. For an app
   that registers another, set `DESKTOP_DEEP_LINK_SCHEME`.

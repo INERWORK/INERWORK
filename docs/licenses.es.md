@@ -1,5 +1,5 @@
 ---
-source_sha: "fe9a8b918524"
+source_sha: "9c7eefddfa09"
 ---
 
 # Licencias y avisos de terceros { #licences-and-third-party-notices }
@@ -51,7 +51,7 @@ propias licencias.
 
 Lo llevan dos archivos, y un script los mantiene honestos.
 
-**[`THIRD_PARTY_NOTICES.md`](https://github.com/Forks-inc/agenticos/blob/main/THIRD_PARTY_NOTICES.md)**
+**[`THIRD_PARTY_NOTICES.md`](https://github.com/INERWORK/INERWORK/blob/main/THIRD_PARTY_NOTICES.md)**
 se genera y se versiona. Para cada distribución de cualquiera de las dos imágenes
 registra el nombre, la versión, la expresión de licencia SPDX, la URL del código
 fuente y la evidencia de la que se leyó la licencia: una cabecera

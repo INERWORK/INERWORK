@@ -9,4 +9,4 @@ Resubscribe anytime:
 
 --
 You received this because you manage billing on [[app_name]].
-Inerwork is open source: https://github.com/Forks-inc/agenticos
+Inerwork is open source: https://github.com/INERWORK/INERWORK

@@ -1,5 +1,5 @@
 ---
-source_sha: "873c986a3fd2"
+source_sha: "5092be1cd914"
 ---
 
 # La sandbox { #the-sandbox }
@@ -121,7 +121,7 @@ El actualizador del host lleva la nueva versión fijada junto con su release.
 Rechaza una imagen distinta de la del lock de la release, una release que cambia
 los volúmenes, los puertos o el usuario del servicio, y un exportador de archivos
 de proyecto en vivo que se queda en otra versión
-([guía del operador](https://github.com/Forks-inc/agenticos/tree/main/deploy/updater#sandbox-service-versions)).
+([guía del operador](https://github.com/INERWORK/INERWORK/tree/main/deploy/updater#sandbox-service-versions)).
 
 El estado conservado se queda en el host: pasar entre
 0.3.0 y 0.4.0 con contenedores conservados mantuvo los archivos de un workspace

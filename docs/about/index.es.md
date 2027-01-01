@@ -1,5 +1,5 @@
 ---
-source_sha: "5a7c9baadd6b"
+source_sha: "69c7cab6b7a0"
 ---
 
 # Acerca de Inerwork { #about-inerwork }
@@ -68,7 +68,7 @@ lo estés comparando.
 La monitorización es la más floja de las siete. Cada run registra un
 `logfire_trace_id` y todavía nadie lo lee, así que lo que obtienes hoy es
 historial de runs, coste y estado en lugar de una tendencia sobre la que actuar.
-Está en [la hoja de ruta](https://github.com/Forks-inc/agenticos/blob/main/docs/ROADMAP.md)
+Está en [la hoja de ruta](https://github.com/INERWORK/INERWORK/blob/main/docs/ROADMAP.md)
 como R11.
 
 Otras dos lagunas que conviene conocer antes de comparar: todavía no hay SAML ni
@@ -148,7 +148,7 @@ lugar de confianza.
 Las seis decisiones que hay detrás de su forma — por qué un agent es un fichero,
 por qué el formato del spec solo avanza hacia adelante, por qué la validación
 ocurre al publicar — están escritas para quien contribuye en
-[`docs/about/design.md`](https://github.com/Forks-inc/agenticos/blob/main/docs/about/design.md).
+[`docs/about/design.md`](https://github.com/INERWORK/INERWORK/blob/main/docs/about/design.md).
 
 ## Quién lo construye { #who-builds-it }
 

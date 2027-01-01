@@ -1,11 +1,11 @@
 ---
-source_sha: "0d58006ab1a5"
+source_sha: "e12a2f576cf0"
 ---
 
 # Notas de versión { #release-notes }
 
 Cada cambio destacable de Inerwork, el más reciente primero. Esta página *es*
-[`CHANGELOG.md`](https://github.com/Forks-inc/agenticos/blob/main/CHANGELOG.md)
+[`CHANGELOG.md`](https://github.com/INERWORK/INERWORK/blob/main/CHANGELOG.md)
 del repositorio — se lee en el momento del build en lugar de copiarse, así que
 el archivo y la página no pueden separarse. Las entradas en sí se quedan en
 inglés, porque son el historial de commits.

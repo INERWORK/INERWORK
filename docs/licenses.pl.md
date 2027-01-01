@@ -1,5 +1,5 @@
 ---
-source_sha: "fe9a8b918524"
+source_sha: "9c7eefddfa09"
 ---
 
 # Licencje i noty stron trzecich { #licences-and-third-party-notices }
@@ -49,7 +49,7 @@ dystrybuuje dodatkowe pakiety na ich własnych licencjach.
 
 Niosą go dwa pliki, a skrypt pilnuje, żeby były uczciwe.
 
-**[`THIRD_PARTY_NOTICES.md`](https://github.com/Forks-inc/agenticos/blob/main/THIRD_PARTY_NOTICES.md)**
+**[`THIRD_PARTY_NOTICES.md`](https://github.com/INERWORK/INERWORK/blob/main/THIRD_PARTY_NOTICES.md)**
 jest generowany i commitowany. Dla każdej dystrybucji w którymkolwiek z obrazów
 zapisuje nazwę, wersję, wyrażenie licencyjne SPDX, URL źródła oraz dowód, z
 którego odczytano licencję: nagłówek `License-Expression`, klasyfikator, treść

@@ -1,14 +1,14 @@
 ---
-source_sha: "532909df8d03"
+source_sha: "98ffc9e2b674"
 title: "Pomoc i współtworzenie"
 description: "Zgłoś odtwarzalny problem lub zaproponuj konkretną poprawkę."
 ---
 
 # Pomoc i współtworzenie { #get-help-and-contribute }
 
-Błędy odtwarzalne zgłaszaj przez [szablony issues](https://github.com/Forks-inc/agenticos/issues/new/choose), po sprawdzeniu istniejących zgłoszeń. Podaj wydanie lub commit, typ wdrożenia, model i narzędzia, oczekiwany i rzeczywisty wynik oraz minimalne syntetyczne wejście.
+Błędy odtwarzalne zgłaszaj przez [szablony issues](https://github.com/INERWORK/INERWORK/issues/new/choose), po sprawdzeniu istniejących zgłoszeń. Podaj wydanie lub commit, typ wdrożenia, model i narzędzia, oczekiwany i rzeczywisty wynik oraz minimalne syntetyczne wejście.
 
-Nie dołączaj kluczy ani prywatnych dokumentów. Podejrzenie podatności zgłoś prywatnie według [SECURITY.md](https://github.com/Forks-inc/agenticos/blob/main/SECURITY.md), zamiast publikować reprodukcję.
+Nie dołączaj kluczy ani prywatnych dokumentów. Podejrzenie podatności zgłoś prywatnie według [SECURITY.md](https://github.com/INERWORK/INERWORK/blob/main/SECURITY.md), zamiast publikować reprodukcję.
 
 ## Przed zgłoszeniem problemu instalacji { #before-reporting-an-installation-problem }
 
@@ -16,6 +16,6 @@ Sprawdź [instalację](install.md) i [konfigurację wdrożenia](deployment.md). 
 
 ## Wkład w projekt lub pomoc wdrożeniowa { #contribute-or-scope-implementation-help }
 
-Przed zmianą działania przeczytaj [CONTRIBUTING.md](https://github.com/Forks-inc/agenticos/blob/main/CONTRIBUTING.md), [architekturę](architecture.md) i właściwy poradnik. Konkretna poprawka dokumentacji lub odtwarzalny błąd to wartościowy wkład. Większe zmiany uzgodnij z maintainerami w repozytorium.
+Przed zmianą działania przeczytaj [CONTRIBUTING.md](https://github.com/INERWORK/INERWORK/blob/main/CONTRIBUTING.md), [architekturę](architecture.md) i właściwy poradnik. Konkretna poprawka dokumentacji lub odtwarzalny błąd to wartościowy wkład. Większe zmiany uzgodnij z maintainerami w repozytorium.
 
-W sprawie wdrożenia, dokumentacji, procesów i rozwoju customowego skontaktuj się z [zespołem Inerwork](https://github.com/Forks-inc/agenticos/issues). Zobowiązania wsparcia ustala się osobno. Publiczne issues nie są kontraktowym SLA.
+W sprawie wdrożenia, dokumentacji, procesów i rozwoju customowego skontaktuj się z [zespołem Inerwork](https://github.com/INERWORK/INERWORK/issues). Zobowiązania wsparcia ustala się osobno. Publiczne issues nie są kontraktowym SLA.

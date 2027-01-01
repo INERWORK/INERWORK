@@ -1,10 +1,10 @@
 ---
-source_sha: "348b5bb3269a"
+source_sha: "9a6aaacef17f"
 ---
 
 # Warum macOS eine Warnung zeigt { #why-macos-shows-a-warning }
 
-Eine Mac-App öffnet sich nur dann ohne den Dialog **Apple konnte diese App nicht überprüfen**, wenn sie mit einem Developer-ID-Zertifikat signiert und von Apple notarisiert ist. Die Notizen jedes [Releases](https://github.com/Forks-inc/agenticos/releases/latest) sagen, ob das der Fall ist. Das Öffnen der App gewährt ihr keinen Zugriff auf Bildschirm oder Mikrofon.
+Eine Mac-App öffnet sich nur dann ohne den Dialog **Apple konnte diese App nicht überprüfen**, wenn sie mit einem Developer-ID-Zertifikat signiert und von Apple notarisiert ist. Die Notizen jedes [Releases](https://github.com/INERWORK/INERWORK/releases/latest) sagen, ob das der Fall ist. Das Öffnen der App gewährt ihr keinen Zugriff auf Bildschirm oder Mikrofon.
 
 ## Wenn die Warnung trotzdem erscheint { #if-the-warning-still-appears }
 
@@ -14,7 +14,7 @@ Zeigt ein notarisiertes Release die Warnung weiterhin, wurde es nach dem Signier
 
 ## Installation über die Kommandozeile { #install-from-the-command-line }
 
-Der [Projekt-Installer](https://github.com/Forks-inc/agenticos/blob/main/scripts/install_macos.sh) installiert das passende Release für Ihren Mac. Das Skript prüft die Prüfsumme des Releases und den hinterlegten Herausgeber-Fingerprint. Es bricht bei fehlender oder fehlerhafter Pin-Antwort, abweichender Signatur oder falscher Prüfsumme ab. Vor dem Veröffentlichen der Homebrew-Prüfsumme bindet der Release-Workflow beide Mac-Images ein und prüft jede App gegen den hinterlegten Herausgeber-Fingerprint. Ein fehlender Pin, eine ungültige Signatur oder ein anderer Signierer stoppt die Veröffentlichung.
+Der [Projekt-Installer](https://github.com/INERWORK/INERWORK/blob/main/scripts/install_macos.sh) installiert das passende Release für Ihren Mac. Das Skript prüft die Prüfsumme des Releases und den hinterlegten Herausgeber-Fingerprint. Es bricht bei fehlender oder fehlerhafter Pin-Antwort, abweichender Signatur oder falscher Prüfsumme ab. Vor dem Veröffentlichen der Homebrew-Prüfsumme bindet der Release-Workflow beide Mac-Images ein und prüft jede App gegen den hinterlegten Herausgeber-Fingerprint. Ein fehlender Pin, eine ungültige Signatur oder ein anderer Signierer stoppt die Veröffentlichung.
 
 ## Berechtigungen über Updates behalten { #keep-permissions-across-updates }
 

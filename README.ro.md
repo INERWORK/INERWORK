@@ -1,4 +1,4 @@
-<!-- source_sha: f883e0cfee0d -->
+<!-- source_sha: 01f1995385ed -->
 
 <div align="center">
 
@@ -30,16 +30,16 @@
 
 <p>
   <b>Descarcă aplicația</b><br>
-  <a href="https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_aarch64.dmg"><img src="https://img.shields.io/badge/macOS-Apple%20silicon-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Descarcă pentru macOS, Apple silicon"></a>
-  <a href="https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64.dmg"><img src="https://img.shields.io/badge/macOS-Intel-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Descarcă pentru macOS, Intel"></a>
-  <a href="https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge" alt="Descarcă pentru Windows"></a>
+  <a href="https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_aarch64.dmg"><img src="https://img.shields.io/badge/macOS-Apple%20silicon-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Descarcă pentru macOS, Apple silicon"></a>
+  <a href="https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_x64.dmg"><img src="https://img.shields.io/badge/macOS-Intel-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Descarcă pentru macOS, Intel"></a>
+  <a href="https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge" alt="Descarcă pentru Windows"></a>
   <a href="#instalează-aplicația-desktop"><img src="https://img.shields.io/badge/Linux-DEB%20%C2%B7%20RPM%20%C2%B7%20AppImage-333333?style=for-the-badge&logo=linux&logoColor=white" alt="Pachete Linux"></a><br>
   <sub>Instaleaz-o, deschide-o și introdu adresa workspace-ului echipei tale. <a href="#instalează-aplicația-desktop">De ce fișier am nevoie?</a></sub>
 </p>
 
 <p>
-  <a href="https://github.com/Forks-inc/agenticos/actions/workflows/ci.yml"><img src="https://github.com/Forks-inc/agenticos/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://github.com/Forks-inc/agenticos/releases"><img src="https://img.shields.io/github/v/release/Forks-inc/agenticos?label=release&color=blue" alt="Versiune"></a>
+  <a href="https://github.com/INERWORK/INERWORK/actions/workflows/ci.yml"><img src="https://github.com/INERWORK/INERWORK/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/INERWORK/INERWORK/releases"><img src="https://img.shields.io/github/v/release/INERWORK/INERWORK?label=release&color=blue" alt="Versiune"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-blue" alt="Apache-2.0"></a>
   <a href="https://ai.pydantic.dev"><img src="https://img.shields.io/badge/Powered%20by-Pydantic%20AI-E92063?logo=pydantic&logoColor=white" alt="Construit cu Pydantic AI"></a>
 </p>
@@ -71,7 +71,7 @@ Cu Inerwork găzduit pe propriile servere, echipa ta poate construi și partaja 
 - **Discord se alătură canalelor Slack, Teams, Telegram și Mattermost.** Răspunde la mențiuni, mesaje directe și `/ask`; revizuiește aprobări și întrebări direct în canal. [Configurează un canal](https://inerwork-docs.vercel.app/channels/).
 - **Elemente vizuale și aplicații mai utile.** Desenează hărți de țări, pini și rute cu `AOWorldMap` inclus sau folosește skill-urile de prezentare pentru a construi o prezentare ca aplicație. Un monitor de comenzi poate urmări ieșirea testelor sau a logurilor în timp ce agentul lucrează.
 
-[Note de lansare](https://github.com/Forks-inc/agenticos/releases) · [Ghid desktop](https://inerwork-docs.vercel.app/desktop/)
+[Note de lansare](https://github.com/INERWORK/INERWORK/releases) · [Ghid desktop](https://inerwork-docs.vercel.app/desktop/)
 
 ## ⚡ Puncte-cheie
 
@@ -243,7 +243,7 @@ Rulează pe propria infrastructură cu Docker Compose și funcționează cu 28 d
 Pornește cu Docker Compose și acces la un provider de modele. Pe macOS sau Linux, rulează:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/INERWORK/INERWORK/main/scripts/quickstart.sh | bash
 ```
 
 Pe Windows, rulează aceeași comandă în WSL2 cu integrarea WSL2 din Docker Desktop activată. Scriptul de instalare îți cere un provider de modele și cheia aferentă, datele de autentificare și numele organizației, descarcă imaginile publicate și pornește o instanță cu un agent funcțional. O mașină cu 4 vCPU și 8 GB RAM este suficientă. Deschide apoi **http://localhost:3000** și autentifică-te cu contul ales în timpul instalării.
@@ -256,7 +256,7 @@ Pe Windows, rulează aceeași comandă în WSL2 cu integrarea WSL2 din Docker De
 Citește [scriptul de instalare](scripts/quickstart.sh) înainte de a-l rula. Pentru a verifica cerințele fără a instala:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash -s -- --check
+curl -fsSL https://raw.githubusercontent.com/INERWORK/INERWORK/main/scripts/quickstart.sh | bash -s -- --check
 ```
 
 Pentru configurare manuală cu Docker Compose, versiuni fixate și depanare, urmează [ghidul de instalare](https://inerwork-docs.vercel.app/install/). Pentru dezvoltare din codul sursă, vezi [Cum contribui](https://inerwork-docs.vercel.app/help/).
@@ -282,8 +282,8 @@ Folosește o mașină Linux cu **4 vCPU și 8 GB RAM**, Docker Engine 24+, Compo
 
 ```bash
 # Pe server. Pornește de la o versiune lansată pentru ca imaginile și codul să rămână aliniate.
-git clone --branch v1.38.2 --depth 1 https://github.com/Forks-inc/agenticos.git
-cd agenticos
+git clone --branch v1.38.2 --depth 1 https://github.com/INERWORK/INERWORK.git
+cd INERWORK
 bash scripts/server-init.sh
 ```
 
@@ -313,13 +313,13 @@ docker compose --env-file backend/.env -f docker-compose-prod.yml \
 
 ### Instalează aplicația desktop
 
-Descarcă un pachet de instalare din [cea mai recentă versiune](https://github.com/Forks-inc/agenticos/releases/latest). Linkurile de mai jos indică mereu cea mai nouă versiune:
+Descarcă un pachet de instalare din [cea mai recentă versiune](https://github.com/INERWORK/INERWORK/releases/latest). Linkurile de mai jos indică mereu cea mai nouă versiune:
 
 | Sistem | Descărcare | Ce trebuie să faci |
 |---|---|---|
-| <img src="docs/assets/readme/platforms/apple.svg" width="18" height="18" alt="" /> **macOS** | [Apple silicon · DMG](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_aarch64.dmg) · [Intel · DMG](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64.dmg) | Deschide fișierul DMG și trage Inerwork în Applications. |
-| <img src="docs/assets/readme/platforms/windows.svg" width="18" height="18" alt="" /> **Windows x64** | [EXE](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64-setup.exe) · [MSI](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64_en-US.msi) | Deschide fișierul EXE și urmează pașii instalării. MSI este destinat distribuției IT gestionate. |
-| <img src="docs/assets/readme/platforms/linux.svg" width="18" height="18" alt="" /> **Linux x64** | [DEB](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_amd64.deb) · [RPM](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork.x86_64.rpm) · [AppImage](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_amd64.AppImage) | Deschide DEB/RPM în gestionarul de pachete. Pentru AppImage, activează permisiunea de execuție în proprietățile fișierului. |
+| <img src="docs/assets/readme/platforms/apple.svg" width="18" height="18" alt="" /> **macOS** | [Apple silicon · DMG](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_aarch64.dmg) · [Intel · DMG](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_x64.dmg) | Deschide fișierul DMG și trage Inerwork în Applications. |
+| <img src="docs/assets/readme/platforms/windows.svg" width="18" height="18" alt="" /> **Windows x64** | [EXE](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_x64-setup.exe) · [MSI](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_x64_en-US.msi) | Deschide fișierul EXE și urmează pașii instalării. MSI este destinat distribuției IT gestionate. |
+| <img src="docs/assets/readme/platforms/linux.svg" width="18" height="18" alt="" /> **Linux x64** | [DEB](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_amd64.deb) · [RPM](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork.x86_64.rpm) · [AppImage](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_amd64.AppImage) | Deschide DEB/RPM în gestionarul de pachete. Pentru AppImage, activează permisiunea de execuție în proprietățile fișierului. |
 
 Pe Mac, alege **Meniul Apple → Despre acest Mac**: „Cip” indică Apple silicon; „Procesor: Intel” indică un Mac cu Intel.
 
@@ -594,8 +594,8 @@ Docker Compose pe o singură mașină gazdă. Un server cu 4 vCPU și 8 GB RAM �
 
 ## 💬 Comunitate
 
-- **Întrebări și idei:** [GitHub Discussions](https://github.com/Forks-inc/agenticos/discussions).
-- **Buguri și propuneri:** [issues](https://github.com/Forks-inc/agenticos/issues); activitatea planificată este grupată în [milestones](https://github.com/Forks-inc/agenticos/milestones).
+- **Întrebări și idei:** [GitHub Discussions](https://github.com/INERWORK/INERWORK/discussions).
+- **Buguri și propuneri:** [issues](https://github.com/INERWORK/INERWORK/issues); activitatea planificată este grupată în [milestones](https://github.com/INERWORK/INERWORK/milestones).
 - **Contribuții:** citește [ghidul de contribuție](CONTRIBUTING.md) și [codul de conduită](CODE_OF_CONDUCT.md). Raportează vulnerabilitățile în privat, așa cum descrie [SECURITY.md](SECURITY.md).
 - **Versiuni:** citește [notele de lansare](https://inerwork-docs.vercel.app/release-notes/) sau alege **Watch → Custom → Releases** pe GitHub pentru notificări.
 

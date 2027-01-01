@@ -1,5 +1,5 @@
 ---
-source_sha: "a5de387cdd18"
+source_sha: "d49709045303"
 ---
 
 # Automatyczny przegląd pull requestów { #automated-pull-request-review }
@@ -303,9 +303,9 @@ a `zizmor` uprawnienia i żadne z nich nie wykonuje skryptu.
 ## Przygotowanie { #setup }
 
 ```bash
-gh api --method PUT repos/Forks-inc/agenticos/environments/ai-review
-gh secret set OPENAI_API_KEY --repo Forks-inc/agenticos --env ai-review
-gh label create ai-review --repo Forks-inc/agenticos \
+gh api --method PUT repos/INERWORK/INERWORK/environments/ai-review
+gh secret set OPENAI_API_KEY --repo INERWORK/INERWORK --env ai-review
+gh label create ai-review --repo INERWORK/INERWORK \
   --description "Run the automated reviewer" --color 5319e7
 ```
 
@@ -322,9 +322,9 @@ repozytorium**, wszystkie wymagane — job odmawia uruchomienia, gdy którakolwi
 z nich nie jest ustawiona, zamiast sięgać po wartość domyślną.
 
 ```bash
-gh variable set AI_REVIEW_MODEL --repo Forks-inc/agenticos --body gpt-5.6-sol
-gh variable set AI_REVIEW_EFFORT --repo Forks-inc/agenticos --body high
-gh variable set AI_REVIEW_MAX_CHANGED_LINES --repo Forks-inc/agenticos --body 2000
+gh variable set AI_REVIEW_MODEL --repo INERWORK/INERWORK --body gpt-5.6-sol
+gh variable set AI_REVIEW_EFFORT --repo INERWORK/INERWORK --body high
+gh variable set AI_REVIEW_MAX_CHANGED_LINES --repo INERWORK/INERWORK --body 2000
 ```
 
 To jest kształt, a nie aktualne ustawienie. Odczytaj żywe wartości z ustawień

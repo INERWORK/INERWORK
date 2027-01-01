@@ -16,7 +16,7 @@ const noServerError = document.querySelector(
 );
 // The same release page the console's desktop install prompt and the docs link to.
 const DESKTOP_DOWNLOAD =
-  "https://github.com/Forks-inc/agenticos/releases/latest";
+  "https://github.com/INERWORK/INERWORK/releases/latest";
 // The hosted console, for somebody with no server of their own.
 const CLOUD = { url: "https://inerwork-thenoro.vercel.app", name: "Inerwork Cloud" };
 

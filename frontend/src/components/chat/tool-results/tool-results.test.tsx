@@ -1144,7 +1144,7 @@ it("renders Keenable search output as source cards", () => {
       results: [
         {
           title: "Inerwork source",
-          url: "https://github.com/Forks-inc/agenticos",
+          url: "https://github.com/INERWORK/INERWORK",
           content: "An open-source agent platform.",
         },
       ],
@@ -1154,7 +1154,7 @@ it("renders Keenable search output as source cards", () => {
   render(<WebSearchResults data={data} />);
   expect(screen.getByRole("link", { name: /Inerwork source/ })).toHaveAttribute(
     "href",
-    "https://github.com/Forks-inc/agenticos",
+    "https://github.com/INERWORK/INERWORK",
   );
   expect(screen.getByText("An open-source agent platform.")).toBeInTheDocument();
 });

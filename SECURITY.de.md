@@ -1,4 +1,4 @@
-<!-- source_sha: 1f42648a4d99 -->
+<!-- source_sha: 6d5086cc12f0 -->
 
 # Sicherheit
 
@@ -11,7 +11,7 @@
 
 ## Eine Schwachstelle melden
 
-Melden Sie Schwachstellen über ein [privates Security Advisory](https://github.com/Forks-inc/agenticos/security/advisories/new). Veröffentlichen Sie keine Exploit-Details in öffentlichen Issues. Bitte geben Sie an:
+Melden Sie Schwachstellen über ein [privates Security Advisory](https://github.com/INERWORK/INERWORK/security/advisories/new). Veröffentlichen Sie keine Exploit-Details in öffentlichen Issues. Bitte geben Sie an:
 
 - Betroffene Version / betroffener Commit
 - Schritte zur Reproduktion

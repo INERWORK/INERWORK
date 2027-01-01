@@ -166,7 +166,7 @@ def test_release_asset_upload_replaces_existing_assets_on_a_rerun(tmp_path: Path
         "PATH": f"{fake_bin}{os.pathsep}{os.environ['PATH']}",
         "ARCH_OUTPUT": str(source),
         "RELEASE_TAG": "v1.82.1",
-        "GITHUB_REPOSITORY": "Forks-inc/agenticos",
+        "GITHUB_REPOSITORY": "INERWORK/INERWORK",
         "TEST_RELEASE_ASSETS": str(published),
     }
     for revision in ("first", "second"):

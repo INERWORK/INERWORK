@@ -212,6 +212,6 @@ it("leads everyone signed in to the source and its licences", async () => {
 
   expect(screen.getByRole("menuitem", { name: "sourceAndLicences" })).toHaveAttribute(
     "href",
-    "https://github.com/Forks-inc/agenticos",
+    "https://github.com/INERWORK/INERWORK",
   );
 });

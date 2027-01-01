@@ -3,7 +3,7 @@ name = "agenticos-shell-core"
 version = "0.2.0"
 description = "What the Inerwork desktop and mobile shells share about reaching a deployment"
 license = "Apache-2.0"
-repository = "https://github.com/Forks-inc/agenticos"
+repository = "https://github.com/INERWORK/INERWORK"
 edition = "2021"
 rust-version = "1.77.2"
 

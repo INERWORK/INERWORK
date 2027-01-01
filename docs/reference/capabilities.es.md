@@ -1,5 +1,5 @@
 ---
-source_sha: "9a05cbef6451"
+source_sha: "60877c0b9826"
 ---
 
 # El catálogo de capabilities { #the-capability-catalog }
@@ -4075,7 +4075,7 @@ comprobados cuando se ensambla el agent:
 
     `DEFAULT_GRANTED_SCOPES` en `app/services/agent_registry.py`. La gestión de
     scopes por organización es trabajo de la
-    [hoja de ruta](https://github.com/Forks-inc/agenticos/blob/main/docs/ROADMAP.md);
+    [hoja de ruta](https://github.com/INERWORK/INERWORK/blob/main/docs/ROADMAP.md);
     mientras tanto la comprobación está viva y es honesta, en lugar de estar
     deshabilitada y olvidada.
 

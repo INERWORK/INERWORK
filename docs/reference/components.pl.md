@@ -1,5 +1,5 @@
 ---
-source_sha: "e1763b59f35b"
+source_sha: "ed47f154dc90"
 ---
 
 # Inwentarz komponentów { #the-component-inventory }
@@ -24,7 +24,7 @@ dokumenty [CycloneDX](https://cyclonedx.org/) — po jednym na obraz **na
 architekturę**, bo opublikowany tag jest listą manifestów, a oba warianty nie
 zawierają tych samych pakietów. Dowody licencyjne dla każdego
 komponentu znajdziesz w
-[`THIRD_PARTY_NOTICES.md`](https://github.com/Forks-inc/agenticos/blob/main/THIRD_PARTY_NOTICES.md),
+[`THIRD_PARTY_NOTICES.md`](https://github.com/INERWORK/INERWORK/blob/main/THIRD_PARTY_NOTICES.md),
 a przegląd tego, do czego te licencje zobowiązują — w [Licencjach i notach
 o oprogramowaniu firm trzecich](../licenses.md).
 
@@ -41,9 +41,9 @@ czytać oba z tego samego tagu, a nie z `main`.
 | `sbom-api-amd64.cdx.json`, `sbom-api-arm64.cdx.json` | zasoby wydania GitHub | tag `v*`, do którego są dołączone |
 | `sbom-frontend-amd64.cdx.json`, `sbom-frontend-arm64.cdx.json` | tam samo | tak samo |
 | `sbom-browser-amd64.cdx.json`, `sbom-browser-arm64.cdx.json` | tam samo | tak samo |
-| `ghcr.io/forks-inc/agenticos-backend` | GHCR | `<version>`, `latest`, `edge`, `sha-<short>` |
-| `ghcr.io/forks-inc/agenticos-frontend` | GHCR | tak samo |
-| `ghcr.io/forks-inc/agenticos-browser` | GHCR | tak samo |
+| `ghcr.io/inerwork/inerwork-backend` | GHCR | `<version>`, `latest`, `edge`, `sha-<short>` |
+| `ghcr.io/inerwork/inerwork-frontend` | GHCR | tak samo |
+| `ghcr.io/inerwork/inerwork-browser` | GHCR | tak samo |
 | `THIRD_PARTY_NOTICES.md` | repozytorium, na tym tagu | pliki lock w tym commicie |
 
 ## Komponenty pisane w tym projekcie { #components-this-project-writes }

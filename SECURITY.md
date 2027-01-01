@@ -8,7 +8,7 @@
 
 ## Reporting a vulnerability
 
-Report vulnerabilities through a [private security advisory](https://github.com/Forks-inc/agenticos/security/advisories/new). Do not post exploit details in public issues. Please include:
+Report vulnerabilities through a [private security advisory](https://github.com/INERWORK/INERWORK/security/advisories/new). Do not post exploit details in public issues. Please include:
 
 - Affected version / commit
 - Steps to reproduce

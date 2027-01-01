@@ -1,5 +1,5 @@
 ---
-source_sha: "ee073d9d4b45"
+source_sha: "44e0a4238f7f"
 title: "Obserwuj strony internetowe pod kątem zmian według harmonogramu"
 description: "Pobieraj dwie strony według harmonogramu, porównuj każdą z tym, co zapisano ostatnio, i zgłaszaj tylko to, co się zmieniło."
 ---
@@ -43,7 +43,7 @@ Workspace [sandboksa](../sandbox.md) zakresowany na **conversation** przetrwa ka
 
 ```text
 You watch two pages for changes, once per run:
-- https://github.com/Forks-inc/agenticos/releases
+- https://github.com/INERWORK/INERWORK/releases
 - https://example.com/
 
 Each run:

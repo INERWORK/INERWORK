@@ -1,5 +1,5 @@
 ---
-source_sha: "e1763b59f35b"
+source_sha: "ed47f154dc90"
 ---
 
 # El inventario de componentes { #the-component-inventory }
@@ -26,7 +26,7 @@ documentos [CycloneDX](https://cyclonedx.org/) — uno por imagen **por
 arquitectura**, porque una etiqueta publicada es una lista de manifiestos y las
 dos variantes no contienen los mismos paquetes. La evidencia de licencia de cada
 componente está en
-[`THIRD_PARTY_NOTICES.md`](https://github.com/Forks-inc/agenticos/blob/main/THIRD_PARTY_NOTICES.md),
+[`THIRD_PARTY_NOTICES.md`](https://github.com/INERWORK/INERWORK/blob/main/THIRD_PARTY_NOTICES.md),
 y la revisión de lo que esas licencias obligan está en [Licencias y avisos de
 terceros](../licenses.md).
 
@@ -43,9 +43,9 @@ versión que ejecuta debería leer ambos desde la misma etiqueta y no desde `mai
 | `sbom-api-amd64.cdx.json`, `sbom-api-arm64.cdx.json` | los recursos de la release de GitHub | la etiqueta `v*` a la que se adjuntan |
 | `sbom-frontend-amd64.cdx.json`, `sbom-frontend-arm64.cdx.json` | los mismos | lo mismo |
 | `sbom-browser-amd64.cdx.json`, `sbom-browser-arm64.cdx.json` | los mismos | lo mismo |
-| `ghcr.io/forks-inc/agenticos-backend` | GHCR | `<version>`, `latest`, `edge`, `sha-<short>` |
-| `ghcr.io/forks-inc/agenticos-frontend` | GHCR | lo mismo |
-| `ghcr.io/forks-inc/agenticos-browser` | GHCR | lo mismo |
+| `ghcr.io/inerwork/inerwork-backend` | GHCR | `<version>`, `latest`, `edge`, `sha-<short>` |
+| `ghcr.io/inerwork/inerwork-frontend` | GHCR | lo mismo |
+| `ghcr.io/inerwork/inerwork-browser` | GHCR | lo mismo |
 | `THIRD_PARTY_NOTICES.md` | el repositorio, en esa etiqueta | los ficheros lock en ese commit |
 
 ## Componentes que escribe este proyecto { #components-this-project-writes }

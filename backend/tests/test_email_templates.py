@@ -353,8 +353,8 @@ class TestTheSharedLayout:
     def test_the_footer_links_the_project_in_both_parts(self, key: EmailKey) -> None:
         html, text = _compiled(key)
 
-        assert 'href="https://github.com/Forks-inc/agenticos"' in html
-        assert "Inerwork is open source: https://github.com/Forks-inc/agenticos" in text
+        assert 'href="https://github.com/INERWORK/INERWORK"' in html
+        assert "Inerwork is open source: https://github.com/INERWORK/INERWORK" in text
 
     def test_a_workflows_message_carries_no_project_line(self) -> None:
         """It is its author's mail to their own recipient, often a customer."""

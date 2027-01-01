@@ -25,7 +25,7 @@ it.each([null, { is_app_admin: false, role: "member" }, { is_app_admin: false, r
   (user) => {
     state.user = user;
     state.data = {
-      latest: { version: next, url: "https://github.com/Forks-inc/agenticos/releases" },
+      latest: { version: next, url: "https://github.com/INERWORK/INERWORK/releases" },
     };
     const { container, rerender } = render(<ConsoleVersion />);
     expect(container).toBeEmptyDOMElement();
@@ -50,8 +50,8 @@ it("names the running version in the account menu, for an operator only", () => 
 });
 it.each([
   null,
-  { version, url: "https://github.com/Forks-inc/agenticos/releases" },
-  { version: "0.0.1", url: "https://github.com/Forks-inc/agenticos/releases" },
+  { version, url: "https://github.com/INERWORK/INERWORK/releases" },
+  { version: "0.0.1", url: "https://github.com/INERWORK/INERWORK/releases" },
 ])("does not flag an absent, equal or older release", (latest) => {
   state.data = { latest };
   render(<ConsoleVersion />);
@@ -63,7 +63,7 @@ it.each([false, true])(
     state.data = {
       latest: {
         version: next,
-        url: `https://github.com/Forks-inc/agenticos/releases/tag/v${next}`,
+        url: `https://github.com/INERWORK/INERWORK/releases/tag/v${next}`,
       },
     };
     render(<ConsoleVersion collapsed={collapsed} />);
@@ -79,7 +79,7 @@ it.each([false, true])(
     ).toBeVisible();
     expect(screen.getByRole("link", { name: "View release" })).toHaveAttribute(
       "href",
-      `https://github.com/Forks-inc/agenticos/releases/tag/v${next}`,
+      `https://github.com/INERWORK/INERWORK/releases/tag/v${next}`,
     );
     await userEvent.keyboard("{Escape}");
     expect(screen.queryByRole("link", { name: "View release" })).toBeNull();

@@ -1,5 +1,5 @@
 ---
-source_sha: "8af66a90a7a2"
+source_sha: "e00e6a85586b"
 title: "Inerwork vs Wonderful"
 seo_title: "Inerwork vs Wonderful: plataforma de IA empresarial propia"
 description: "Compara el AI OS empresarial entregado de Wonderful con Inerwork, plataforma de agents open source que posees y operas, con ayuda de implementación de Inerwork."
@@ -68,7 +68,7 @@ Haz las mismas preguntas a ambos proveedores.
 
 El equipo de Inerwork puede hablar de la instalación en la infraestructura del cliente, la documentación, el diseño de procesos y el desarrollo a medida. El soporte, el mantenimiento, las integraciones y los compromisos de respuesta se acuerdan para el proyecto; no vienen automáticamente con el repositorio.
 
-Define una tarea verificable usando el [ejemplo documental](../howto/first-document-agent.md) y la [guía de operación](../rollout.md). Para ayuda de implementación, contacta con [el equipo de Inerwork](https://github.com/Forks-inc/agenticos/issues). Compara el alcance de entrega acordado junto con los [criterios de software](comparison.md).
+Define una tarea verificable usando el [ejemplo documental](../howto/first-document-agent.md) y la [guía de operación](../rollout.md). Para ayuda de implementación, contacta con [el equipo de Inerwork](https://github.com/INERWORK/INERWORK/issues). Compara el alcance de entrega acordado junto con los [criterios de software](comparison.md).
 
 ## Preguntas frecuentes { #frequently-asked-questions }
 

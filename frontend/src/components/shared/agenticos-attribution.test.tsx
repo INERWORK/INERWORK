@@ -10,7 +10,7 @@ describe("shared Inerwork attribution", () => {
     expect(screen.getByText("Inerwork")).toBeVisible();
     expect(container.querySelector("img")).toHaveAttribute("src", LOGO_DATA_URI);
     const link = screen.getByRole("link");
-    expect(link).toHaveAttribute("href", "https://github.com/Forks-inc/agenticos");
+    expect(link).toHaveAttribute("href", "https://github.com/INERWORK/INERWORK");
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
     expect(link).toHaveAttribute("referrerpolicy", "no-referrer");

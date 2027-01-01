@@ -1,7 +1,7 @@
 ---
 title: Ewaluacja wyszukiwania
 description: Zestaw pytań o znanych odpowiedziach do dokumentacji Inerwork i harness mierzący na nim wyszukiwanie wiedzy według kategorii, top_k i rozszerzania zapytań.
-source_sha: "d4aff05203ee"
+source_sha: "c767085a340d"
 ---
 
 # Ewaluacja wyszukiwania { #retrieval-evaluation }
@@ -272,15 +272,15 @@ dodatkowych wywołań rozwijania. Zachowaj domyślne wartości platformy:
 `default_top_k: 5` i `query_analysis_mode: off`. Jeden korpus i jeden model nie
 uzasadniają globalnego zwiększania kontekstu ani kosztu.
 
-Niezmieniony [pierwotny przebieg](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna.json) zawiera każdą odpowiedź, znalezioną
+Niezmieniony [pierwotny przebieg](https://github.com/INERWORK/INERWORK/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna.json) zawiera każdą odpowiedź, znalezioną
 stronę, zapytanie, hash korpusu i ustawienia środowiska. Wykonał 272 żądania modelu,
 zużywając 872 567 tokenów wejściowych i 41 553 wyjściowych, poza embeddingami.
-[Pierwsza ponowna ocena](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored.json) zachowuje poprawki sformułowań;
-[druga ocena](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v2.json) zapisuje poprawione listy stron i kod
+[Pierwsza ponowna ocena](https://github.com/INERWORK/INERWORK/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored.json) zachowuje poprawki sformułowań;
+[druga ocena](https://github.com/INERWORK/INERWORK/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v2.json) zapisuje poprawione listy stron i kod
 oceny, hashe źródła, zestawu i kodu, wyniki kategorii oraz nowe werdykty wyszukiwania
 i odpowiedzi każdego pytania. Obie ponowne oceny wykonały zero żądań do providerów.
 
-[Korekta Redisa](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v3.json) akceptuje też „managed Redis instance” jako alternatywę bez klastra. Podnosi wynik `10/hyde` z 30/34 do 31/34 kontroli faktów; pozostałe werdykty i metryki wyszukiwania są bez zmian. Zapisuje hashe źródła i poprzedniej oceny, zmienioną grupę faktów i werdykt oraz podsumowania każdej kategorii. Nie wykonuje wywołań providera i zachowuje trzy wcześniejsze pliki.
+[Korekta Redisa](https://github.com/INERWORK/INERWORK/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v3.json) akceptuje też „managed Redis instance” jako alternatywę bez klastra. Podnosi wynik `10/hyde` z 30/34 do 31/34 kontroli faktów; pozostałe werdykty i metryki wyszukiwania są bez zmian. Zapisuje hashe źródła i poprzedniej oceny, zmienioną grupę faktów i werdykt oraz podsumowania każdej kategorii. Nie wykonuje wywołań providera i zachowuje trzy wcześniejsze pliki.
 
 To pomiary jednego przebiegu. Trafienie wskazuje oczekiwaną stronę; zwrócony chunk
 może nadal pomijać zdanie z odpowiedzią. Trzy odpowiedzi `10/hyde` nadal nie

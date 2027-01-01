@@ -1,5 +1,5 @@
 ---
-source_sha: "2b98b02fb8a2"
+source_sha: "ee1bc98effac"
 title: "Despliega y opera Inerwork"
 description: "Asigna responsabilidades, entiende los costes y acuerda ayuda de implementación."
 ---
@@ -27,7 +27,7 @@ Cuenta modelos, infraestructura, servicios externos, implementación y tiempo op
 
 Puedes operar Inerwork por tu cuenta. El equipo de Inerwork puede ayudar por separado con infraestructura del cliente, documentación, procesos y desarrollo personalizado. El mantenimiento continuo requiere acordar alcance y responsabilidades. Instalar el proyecto no incluye un precio de servicio, soporte ni SLA.
 
-Contacta con [el equipo de Inerwork](https://github.com/Forks-inc/agenticos/issues) indicando tarea, fuentes, restricciones y responsable operativo. No hacen falta documentos privados para la primera conversación.
+Contacta con [el equipo de Inerwork](https://github.com/INERWORK/INERWORK/issues) indicando tarea, fuentes, restricciones y responsable operativo. No hacen falta documentos privados para la primera conversación.
 
 <span id="what-your-security-review-will-ask"></span>
 

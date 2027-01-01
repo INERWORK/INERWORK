@@ -1,4 +1,4 @@
-<!-- source_sha: 1f42648a4d99 -->
+<!-- source_sha: 6d5086cc12f0 -->
 
 # Bezpieczeństwo
 
@@ -10,7 +10,7 @@
 
 ## Zgłaszanie podatności
 
-Zgłaszaj podatności przez [prywatne security advisory](https://github.com/Forks-inc/agenticos/security/advisories/new). Nie publikuj szczegółów exploita w publicznym issue. Dołącz:
+Zgłaszaj podatności przez [prywatne security advisory](https://github.com/INERWORK/INERWORK/security/advisories/new). Nie publikuj szczegółów exploita w publicznym issue. Dołącz:
 
 - Wersję / commit, którego to dotyczy
 - Kroki do odtworzenia

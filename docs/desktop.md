@@ -40,10 +40,10 @@ A committed publisher certificate pin requires the matching signing material: wi
 
 ## Installing the app
 
-Download the package for your computer from the [GitHub release](https://github.com/Forks-inc/agenticos/releases/latest). You do not need Rust or development tools to install a release.
+Download the package for your computer from the [GitHub release](https://github.com/INERWORK/INERWORK/releases/latest). You do not need Rust or development tools to install a release.
 
 - **macOS:** choose Apple silicon or Intel, open the `.dmg`, then drag Inerwork to **Applications** along the arrow. Launch it from Applications and eject the disk image.
-- **macOS from the command line:** `curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/install_macos.sh | bash` downloads the release, checks its SHA-256 against the one published with it, copies the app to Applications and clears the download flag from that one app. The script also refuses an app not signed by the certificate the project pins in `scripts/macos_signing_identity.txt`.
+- **macOS from the command line:** `curl -fsSL https://raw.githubusercontent.com/INERWORK/INERWORK/main/scripts/install_macos.sh | bash` downloads the release, checks its SHA-256 against the one published with it, copies the app to Applications and clears the download flag from that one app. The script also refuses an app not signed by the certificate the project pins in `scripts/macos_signing_identity.txt`.
 - **Windows:** open the `setup.exe` installer. It follows your system language and installs for your user without requiring administrator rights. Open Inerwork from the Start menu. An `.msi` package is also available for managed deployments.
 - **Linux:** open the `.deb` or `.rpm` package in your distribution's software installer. For a portable installation, mark the `.AppImage` executable in its file properties and open it.
 

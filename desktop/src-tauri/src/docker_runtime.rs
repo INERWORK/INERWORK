@@ -282,7 +282,7 @@ mod tests {
                 "manifest",
                 "inspect",
                 &format!(
-                    "ghcr.io/forks-inc/agenticos-backend:{}",
+                    "ghcr.io/inerwork/inerwork-backend:{}",
                     env!("AGENTICOS_PLATFORM_VERSION")
                 ),
             ])

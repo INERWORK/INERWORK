@@ -8,15 +8,15 @@ Open-source, self-hosted AI agent platform for your company's AI teammates. Buil
 </p>
 
 <p class="agenticos-hero__badges">
-<a href="https://github.com/Forks-inc/agenticos/actions"><img src="https://img.shields.io/github/actions/workflow/status/Forks-inc/agenticos/ci.yml?branch=main&label=tests" alt="Tests"></a>
-<a href="https://github.com/Forks-inc/agenticos/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Licence"></a>
-<a href="https://github.com/Forks-inc/agenticos"><img src="https://img.shields.io/github/stars/Forks-inc/agenticos?style=flat" alt="Stars"></a>
+<a href="https://github.com/INERWORK/INERWORK/actions"><img src="https://img.shields.io/github/actions/workflow/status/INERWORK/INERWORK/ci.yml?branch=main&label=tests" alt="Tests"></a>
+<a href="https://github.com/INERWORK/INERWORK/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Licence"></a>
+<a href="https://github.com/INERWORK/INERWORK"><img src="https://img.shields.io/github/stars/INERWORK/INERWORK?style=flat" alt="Stars"></a>
 <img src="https://img.shields.io/badge/python-3.15-blue" alt="Python 3.15">
 </p>
 
 <p class="agenticos-hero__links" markdown>
 **Documentation**: <a href="https://inerwork-docs.vercel.app/">inerwork-docs.vercel.app</a><br>
-**Source Code**: <a href="https://github.com/Forks-inc/agenticos">github.com/Forks-inc/agenticos</a>
+**Source Code**: <a href="https://github.com/INERWORK/INERWORK">github.com/INERWORK/INERWORK</a>
 </p>
 
 </div>
@@ -146,8 +146,8 @@ Running the services by hand instead? Python 3.15, Node with
 ## Installation
 
 ```bash
-git clone https://github.com/Forks-inc/agenticos.git
-cd agenticos
+git clone https://github.com/INERWORK/INERWORK.git
+cd INERWORK
 make dev
 ```
 
@@ -302,4 +302,4 @@ External destinations depend on model, parser, embedding, tool, channel, sandbox
 ## Licence
 
 Apache-2.0. See
-[`LICENSE`](https://github.com/Forks-inc/agenticos/blob/main/LICENSE).
+[`LICENSE`](https://github.com/INERWORK/INERWORK/blob/main/LICENSE).

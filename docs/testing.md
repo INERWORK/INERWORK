@@ -682,7 +682,7 @@ root with `RUN_ID` set to that run, then record its ID and commit SHA in the PR.
 
 ```bash
 reports=$(mktemp -d)
-gh run download "$RUN_ID" -R Forks-inc/agenticos --pattern 'backend-shard-*' --dir "$reports"
+gh run download "$RUN_ID" -R INERWORK/INERWORK --pattern 'backend-shard-*' --dir "$reports"
 (cd backend && uv run python ../scripts/ci_backend_shards.py refresh-timings --reports-dir "$reports")
 ```
 

@@ -8,7 +8,7 @@ Especificación corta. El cliente trae un VPS vacío y termina con su Inerwork i
 2. Instala Docker, descarga el repositorio y ejecuta un comando:
 
    ```bash
-   git clone https://github.com/Forks-inc/agenticos.git /opt/inerwork
+   git clone --branch inerwork/main https://github.com/INERWORK/INERWORK.git /opt/inerwork
    cd /opt/inerwork && bash scripts/inerwork-vps-install.sh
    ```
 
@@ -22,7 +22,7 @@ El rótulo de los menús está en inglés porque la consola aún no tiene españ
 
 | Paso | Cómo funciona | Dónde |
 |---|---|---|
-| Contenido del QR | `agenticos://pair?server=<dirección>&code=<código>`. Sin usuario, contraseña ni sesión | `frontend/src/lib/pairing-api.ts` |
+| Contenido del QR | `inerwork://pair?server=<dirección>&code=<código>`. Sin usuario, contraseña ni sesión | `frontend/src/lib/pairing-api.ts` |
 | Crear el código | `POST /api/v1/auth/pairing-codes`. 32 bytes al azar; pide confirmar identidad si la sesión no es reciente | `backend/app/api/routes/v1/auth.py:89`, `services/device_pairing.py:63` |
 | Vigencia | 60 segundos, un solo uso | `device_pairing.py:36`, `:118` |
 | Confirmar | El teléfono muestra nombre y correo, y no entra hasta que la persona acepta | `frontend/src/components/mobile/pair-device.tsx` |
@@ -42,7 +42,7 @@ La app de escritorio sí instala Inerwork, pero en la propia computadora y solo 
 | Generar claves y configuración | Ya existe: `scripts/server-init.sh` | - | - |
 | HTTPS automático | Ya existe: `docker-compose-traefik.yml` | - | Depende del DNS del cliente |
 | Instalador de un comando | **Hecho**: `scripts/inerwork-vps-install.sh`. Falta probarlo en un VPS real | S | Construir tarda y pide memoria |
-| Imágenes de Inerwork publicadas | Falta. Después: `--imagenes ghcr.io/forks-inc/agenticos --version sha-…` | S | `images.yml` solo publica desde `main` |
+| Imágenes de Inerwork publicadas | Falta. Después: `--imagenes ghcr.io/inerwork/inerwork --version sha-…` | S | `images.yml` solo publica desde `main` |
 | QR en la terminal con la dirección | Falta (fase 2) | S | Ninguno: no lleva secreto |
 | Actualizaciones | Falta. El actualizador incluido solo acepta versiones de Vstorm | M | Migraciones sin vuelta atrás automática |
 | Aviso de licencia | Falta (fase 3) | M | Privacidad y confianza |
@@ -75,7 +75,7 @@ Deja apagados los avisos de uso a Vstorm y las suscripciones personales ([saas.m
 
 ## Fase 2: QR en la terminal
 
-Al terminar, el instalador mostraría un QR **solo con la dirección**: `agenticos://pair?server=https://…`. La app lo abriría en la pantalla de acceso y el cliente entraría con su contraseña. Hoy la app exige un código (`desktop/core/src/lib.rs:114`), así que hay que aceptar el enlace sin él y agregar pruebas.
+Al terminar, el instalador mostraría un QR **solo con la dirección**: `inerwork://pair?server=https://…`. La app lo abriría en la pantalla de acceso y el cliente entraría con su contraseña. Hoy la app exige un código (`desktop/core/src/lib.rs:114`), así que hay que aceptar el enlace sin él y agregar pruebas.
 
 No recomiendo un QR de terminal que inicie sesión. El servidor rechaza códigos que no nacen de una sesión viva (`device_pairing.py:101`), y quitar esa regla dejaría un acceso de administrador en el historial de la terminal y en las capturas de pantalla.
 

@@ -1,5 +1,5 @@
 ---
-source_sha: "f80f804d5ab2"
+source_sha: "d8058cba8ec7"
 ---
 
 # Der Berechtigungskatalog { #the-permission-catalog }
@@ -26,5 +26,5 @@ wäre schlechter als eine, die sagt, wo man nachschauen muss.
 Die Formel und jede Ablehnung, die sie ausspricht, sind in
 [Berechtigungen](../permissions.md#how-the-layers-combine) dokumentiert. Die
 Quelle ist
-[`app/services/access.py`](https://github.com/Forks-inc/agenticos/blob/main/backend/app/services/access.py),
+[`app/services/access.py`](https://github.com/INERWORK/INERWORK/blob/main/backend/app/services/access.py),
 die die Begründung in ihren Docstrings trägt.

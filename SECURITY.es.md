@@ -1,4 +1,4 @@
-<!-- source_sha: 1f42648a4d99 -->
+<!-- source_sha: 6d5086cc12f0 -->
 
 # Seguridad
 
@@ -11,7 +11,7 @@
 
 ## Informar de una vulnerabilidad
 
-Informe de vulnerabilidades mediante un [aviso de seguridad privado](https://github.com/Forks-inc/agenticos/security/advisories/new). No publique detalles del exploit en issues públicos. Incluya:
+Informe de vulnerabilidades mediante un [aviso de seguridad privado](https://github.com/INERWORK/INERWORK/security/advisories/new). No publique detalles del exploit en issues públicos. Incluya:
 
 - La versión / el commit afectados
 - Los pasos para reproducirlo

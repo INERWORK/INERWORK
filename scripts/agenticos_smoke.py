@@ -165,7 +165,7 @@ def run(version: str, report: Path | None, api_port: int, site_port: int) -> Non
   frontend:
     ports: !override ["127.0.0.1:{site_port}:3000"]
   smoke-model:
-    image: ghcr.io/forks-inc/agenticos-backend:{version}
+    image: ghcr.io/inerwork/inerwork-backend:{version}
     entrypoint: ["python", "/smoke-model.py"]
     volumes: ["./smoke-model.py:/smoke-model.py:ro"]
     networks: [backend]

@@ -1,5 +1,5 @@
 ---
-source_sha: "5a7c9baadd6b"
+source_sha: "69c7cab6b7a0"
 ---
 
 # O Inerwork { #about-inerwork }
@@ -68,7 +68,7 @@ go porównujesz.
 Monitoring jest najsłabszym z tej siódemki. Każdy run zapisuje
 `logfire_trace_id` i nic jeszcze tego nie odczytuje, więc dziś dostajesz
 historię runów, koszt i status, a nie trend, na którym można działać. Jest to na
-[roadmapie](https://github.com/Forks-inc/agenticos/blob/main/docs/ROADMAP.md) jako R11.
+[roadmapie](https://github.com/INERWORK/INERWORK/blob/main/docs/ROADMAP.md) jako R11.
 
 Dwie kolejne luki warte poznania, zanim zaczniesz porównywać: nie ma jeszcze
 SAML ani SCIM — logowanie to OIDC SSO, LDAP, Kerberos, Google i e-mail, a dostawca
@@ -145,7 +145,7 @@ pokrycia, a nie pewność.
 Sześć decyzji stojących za kształtem tej rzeczy — dlaczego agent jest plikiem,
 dlaczego format speca porusza się tylko naprzód, dlaczego walidacja dzieje się
 przy publikacji — jest opisanych dla kontrybutorów w
-[`docs/about/design.md`](https://github.com/Forks-inc/agenticos/blob/main/docs/about/design.md).
+[`docs/about/design.md`](https://github.com/INERWORK/INERWORK/blob/main/docs/about/design.md).
 
 ## Kto to buduje { #who-builds-it }
 

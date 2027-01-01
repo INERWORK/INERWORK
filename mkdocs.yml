@@ -7,7 +7,7 @@
 site_name: Inerwork
 site_description: Open-source, self-hosted AI agent platform for your company's AI teammates.
 site_url: https://inerwork-docs.vercel.app/
-repo_url: https://github.com/Forks-inc/agenticos
+repo_url: https://github.com/INERWORK/INERWORK
 repo_name: Inerwork
 edit_uri: edit/main/docs/
 
@@ -424,4 +424,4 @@ nav:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/Forks-inc/agenticos
+      link: https://github.com/INERWORK/INERWORK

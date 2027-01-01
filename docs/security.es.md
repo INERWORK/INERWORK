@@ -1,5 +1,5 @@
 ---
-source_sha: "922257976257"
+source_sha: "e8849394af27"
 ---
 
 # Seguridad { #security }
@@ -12,7 +12,7 @@ el mecanismo de este código que lo satisface y el test que lo sostiene.
 Describe lo que **hay**, no lo que estaría bien tener. Una fila sin mecanismo lo
 dice y enlaza la issue que lo construiría. Para cómo informar de una
 vulnerabilidad y la lista de endurecimiento para producción, consulta
-[`SECURITY.md`](https://github.com/Forks-inc/agenticos/blob/main/SECURITY.md) en
+[`SECURITY.md`](https://github.com/INERWORK/INERWORK/blob/main/SECURITY.md) en
 la raíz del repositorio; esta página es todo lo demás, en una sola copia.
 
 Dos páginas vecinas responden a las preguntas que una revisión hace a
@@ -688,7 +688,7 @@ perfil y no una sugerencia.
   la misma frase — la evidencia de manipulación enlaza la issue que la
   construiría.
 - Informa de vulnerabilidades y ejecuta la lista de endurecimiento desde
-  [`SECURITY.md`](https://github.com/Forks-inc/agenticos/blob/main/SECURITY.md);
+  [`SECURITY.md`](https://github.com/INERWORK/INERWORK/blob/main/SECURITY.md);
   lee [Protección de datos](data-protection.md) y [Licencias](licenses.md) junto a
   esta página.
 
@@ -702,8 +702,8 @@ Verifique el digest que va a desplegar, el emisor GitHub y la identidad exacta d
 IMAGE_DIGEST=sha256:...
 cosign verify \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity https://github.com/Forks-inc/agenticos/.github/workflows/images.yml@refs/heads/main \
-  "ghcr.io/forks-inc/agenticos-backend@$IMAGE_DIGEST"
+  --certificate-identity https://github.com/INERWORK/INERWORK/.github/workflows/images.yml@refs/heads/main \
+  "ghcr.io/inerwork/inerwork-backend@$IMAGE_DIGEST"
 ```
 
 Compose y el script de despliegue no exigen automáticamente la verificación de firmas. Un fallo de verificación debe detener el despliegue controlado por el operador. Los SBOM de release siguen siendo inventarios separados.

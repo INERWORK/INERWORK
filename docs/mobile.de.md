@@ -1,5 +1,5 @@
 ---
-source_sha: "507e4d3549ac"
+source_sha: "c1388dcc3eba"
 ---
 
 # Die Telefon-App { #the-phone-app }
@@ -55,7 +55,7 @@ Der Begrüßungsbildschirm bietet **Scan a code** und **Enter the address**, dar
 Server läuft, mit dem sich das Telefon verbindet, dass eine Firma vielleicht schon
 einen betreibt und dass die Desktop-App Inerwork auf einem Computer ausführt.
 **Desktop-App herunterladen** (Get the desktop app) öffnet das
-[GitHub-Release](https://github.com/Forks-inc/agenticos/releases/latest) im
+[GitHub-Release](https://github.com/INERWORK/INERWORK/releases/latest) im
 Systembrowser. Der lokale Workspace der Desktop-App antwortet nur auf dem Loopback
 dieses Computers; deshalb sagt der Bildschirm klar, dass das Telefon einen Server
 braucht, den es erreichen kann. Mit dem lokalen Workspace kann sich das Telefon

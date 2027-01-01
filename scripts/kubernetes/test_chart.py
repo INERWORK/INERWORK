@@ -301,7 +301,7 @@ class ChartTest(unittest.TestCase):
                 if container["name"] != "frontend":
                     self.assertEqual(
                         container["image"],
-                        f"ghcr.io/forks-inc/agenticos-backend@{digest}",
+                        f"ghcr.io/inerwork/inerwork-backend@{digest}",
                     )
 
     def test_public_ingress_and_tls(self) -> None:

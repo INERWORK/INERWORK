@@ -1,10 +1,10 @@
 ---
-source_sha: "348b5bb3269a"
+source_sha: "9a6aaacef17f"
 ---
 
 # Por qué macOS muestra un aviso { #why-macos-shows-a-warning }
 
-Una app de Mac se abre sin el diálogo **Apple no ha podido verificar esta app** solo si está firmada con un certificado Developer ID y notarizada por Apple. Las notas de cada [versión](https://github.com/Forks-inc/agenticos/releases/latest) indican si lo está. Abrir la app no le concede acceso a la pantalla ni al micrófono.
+Una app de Mac se abre sin el diálogo **Apple no ha podido verificar esta app** solo si está firmada con un certificado Developer ID y notarizada por Apple. Las notas de cada [versión](https://github.com/INERWORK/INERWORK/releases/latest) indican si lo está. Abrir la app no le concede acceso a la pantalla ni al micrófono.
 
 ## Si el aviso sigue apareciendo { #if-the-warning-still-appears }
 
@@ -14,7 +14,7 @@ Una versión notarizada que sigue mostrando el aviso se modificó después de fi
 
 ## Instalar desde la línea de comandos { #install-from-the-command-line }
 
-El [instalador del proyecto](https://github.com/Forks-inc/agenticos/blob/main/scripts/install_macos.sh) instala la versión adecuada para tu Mac. El script comprueba el checksum de la versión y la huella del editor guardada en el repositorio. Se detiene si la respuesta del pin falta o está mal formada, si la firma no coincide o si falla el checksum. Antes de publicar el checksum de Homebrew, el workflow de publicación monta ambas imágenes de Mac y verifica cada app con la huella del editor guardada. Un pin ausente, una firma no válida o un firmante distinto detienen la publicación.
+El [instalador del proyecto](https://github.com/INERWORK/INERWORK/blob/main/scripts/install_macos.sh) instala la versión adecuada para tu Mac. El script comprueba el checksum de la versión y la huella del editor guardada en el repositorio. Se detiene si la respuesta del pin falta o está mal formada, si la firma no coincide o si falla el checksum. Antes de publicar el checksum de Homebrew, el workflow de publicación monta ambas imágenes de Mac y verifica cada app con la huella del editor guardada. Un pin ausente, una firma no válida o un firmante distinto detienen la publicación.
 
 ## Conservar los permisos entre actualizaciones { #keep-permissions-across-updates }
 

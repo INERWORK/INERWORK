@@ -1,5 +1,5 @@
 ---
-source_sha: "c11b9b500a69"
+source_sha: "8cb3ee06849d"
 ---
 
 # Gałęzie i to, co je chroni { #branches-and-what-protects-them }
@@ -15,7 +15,7 @@ tagi. Wszystko, co do niego trafia, trafia jako spłaszczony przez squash commit
 z krótko żyjącej gałęzi, po tym jak CI przebiegło na pull requeście.
 
 Push do `main` i tag `v*` publikują dodatkowo dwa obrazy kontenerów —
-`ghcr.io/forks-inc/agenticos-backend` i `-frontend`, `edge` oraz `sha-<short>`
+`ghcr.io/inerwork/inerwork-backend` i `-frontend`, `edge` oraz `sha-<short>`
 z gałęzi, wersję i `latest` z tagu — przez `.github/workflows/images.yml`. Ten
 workflow nie ma wyzwalacza na pull request, więc fork nie opublikuje niczego pod
 nazwą organizacji, i odrzuca commit, którego nie ma na `main`, więc tag
@@ -169,7 +169,7 @@ konfiguracji zaawansowanej, dopóki jest skonfigurowany, więc oba nie mogą dzi
 naraz:
 
 ```bash
-gh api -X DELETE repos/Forks-inc/agenticos/code-scanning/default-setup
+gh api -X DELETE repos/INERWORK/INERWORK/code-scanning/default-setup
 ```
 
 Drugie jest tym, co faktycznie odmawia scalenia. **Zielony job `analyze` znaczy, że
@@ -262,7 +262,7 @@ Odróżnienie ich zajmuje jedno spojrzenie:
 | Ostatnia linia logu | `The operation was canceled.` | ta sama linia, i to jest pułapka |
 
 Czas trwania jest wskazówką.
-`gh api repos/Forks-inc/agenticos/actions/runs/<id>/attempts/<n>/jobs` daje
+`gh api repos/INERWORK/INERWORK/actions/runs/<id>/attempts/<n>/jobs` daje
 `started_at`, `completed_at` i konkluzje poszczególnych kroków — **i musi to być
 forma `attempts/<n>`**, ponieważ ponowne uruchomienie nadpisuje to, co odpowiada
 zwykły endpoint `runs/<id>/jobs`, więc job przerobiony ponownym uruchomieniem na

@@ -67,7 +67,7 @@ Ask both vendors the same questions.
 
 The Inerwork team can discuss installation on client infrastructure, documentation, process design and custom development. Support, maintenance, integrations and response commitments are agreed for the project; they do not come automatically with the repository.
 
-Define one checkable task using the [document example](../howto/first-document-agent.md) and [operating guide](../rollout.md). For implementation help, contact [the Inerwork team](https://github.com/Forks-inc/agenticos/issues). Compare the agreed delivery scope alongside the [software criteria](comparison.md).
+Define one checkable task using the [document example](../howto/first-document-agent.md) and [operating guide](../rollout.md). For implementation help, contact [the Inerwork team](https://github.com/INERWORK/INERWORK/issues). Compare the agreed delivery scope alongside the [software criteria](comparison.md).
 
 ## Frequently asked questions
 

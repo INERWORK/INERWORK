@@ -24,15 +24,15 @@ def cask(folder: Path, tag: str) -> str:
   version "{tag[1:]}"
   on_arm do
     sha256 "{hashes["aarch64"]}"
-    url "https://github.com/Forks-inc/agenticos/releases/download/{tag}/{quote(files["aarch64"].name)}"
+    url "https://github.com/INERWORK/INERWORK/releases/download/{tag}/{quote(files["aarch64"].name)}"
   end
   on_intel do
     sha256 "{hashes["x64"]}"
-    url "https://github.com/Forks-inc/agenticos/releases/download/{tag}/{quote(files["x64"].name)}"
+    url "https://github.com/INERWORK/INERWORK/releases/download/{tag}/{quote(files["x64"].name)}"
   end
   name "Inerwork"
   desc "Build, run and govern your company's AI agents"
-  homepage "https://github.com/Forks-inc/agenticos"
+  homepage "https://github.com/INERWORK/INERWORK"
   app "Inerwork.app"
 
   # Until releases are notarized, Gatekeeper refuses an app that carries the

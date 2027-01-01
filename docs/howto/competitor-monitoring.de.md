@@ -1,5 +1,5 @@
 ---
-source_sha: "ee073d9d4b45"
+source_sha: "44e0a4238f7f"
 title: "Webseiten nach Zeitplan auf Änderungen prüfen"
 description: "Rufen Sie zwei Seiten nach Zeitplan ab, vergleichen Sie jede mit dem zuletzt festgehaltenen Stand, und melden Sie nur, was sich geändert hat."
 ---
@@ -43,7 +43,7 @@ Ein [Sandbox](../sandbox.md)-Workspace mit dem Scope **conversation** bleibt üb
 
 ```text
 You watch two pages for changes, once per run:
-- https://github.com/Forks-inc/agenticos/releases
+- https://github.com/INERWORK/INERWORK/releases
 - https://example.com/
 
 Each run:

@@ -1,5 +1,5 @@
 ---
-source_sha: "260718d8ddd3"
+source_sha: "2e4df80bff8b"
 ---
 
 # Recursos { #resources }
@@ -14,17 +14,17 @@ ha roto.
 
 <div class="grid cards" markdown>
 
-- :material-bug:{ .lg .middle } **[Informa de un fallo](https://github.com/Forks-inc/agenticos/issues/new)**
+- :material-bug:{ .lg .middle } **[Informa de un fallo](https://github.com/INERWORK/INERWORK/issues/new)**
 
     Qué se rompe, la secuencia que lo provoca y cómo sabrías que está arreglado.
     Esa tercera parte es la que le falta a la mayoría de los issues.
 
-- :material-lightbulb-on:{ .lg .middle } **[Sugiere algo](https://github.com/Forks-inc/agenticos/issues)**
+- :material-lightbulb-on:{ .lg .middle } **[Sugiere algo](https://github.com/INERWORK/INERWORK/issues)**
 
     Mira antes [el mapa de issues](https://github.com/vstorm-co/agenticos/issues/168):
     dice qué está ya planificado y qué no tiene aún alcance definido.
 
-- :material-star:{ .lg .middle } **[Dale una estrella al repositorio](https://github.com/Forks-inc/agenticos)**
+- :material-star:{ .lg .middle } **[Dale una estrella al repositorio](https://github.com/INERWORK/INERWORK)**
 
     Es la señal más barata de que vale la pena seguir con esto.
 
@@ -86,4 +86,4 @@ y se apoya en:
 ## Licencia { #licence }
 
 Apache 2.0. Consulta
-[`LICENSE`](https://github.com/Forks-inc/agenticos/blob/main/LICENSE).
+[`LICENSE`](https://github.com/INERWORK/INERWORK/blob/main/LICENSE).

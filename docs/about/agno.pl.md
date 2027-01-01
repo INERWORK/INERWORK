@@ -2,7 +2,7 @@
 title: "Inerwork vs Agno AgentOS"
 seo_title: "Inerwork vs Agno AgentOS: dwa produkty, podobne nazwy"
 description: "Inerwork i Agno AgentOS to różne produkty. Porównaj framework Pythona z hostowanym control plane z platformą agentów firmy na Apache-2.0."
-source_sha: "5b60e1dbcbaa"
+source_sha: "1ebac25208f6"
 ---
 
 # Inerwork vs Agno AgentOS { #inerwork-vs-agno-agentos }
@@ -48,7 +48,7 @@ Inerwork sprawdza [budżety](../governance.md#enforcement-is-before-the-request)
 
 ## To nie ten sam produkt { #not-the-same-product }
 
-Nazw „Agent OS” i „agentic OS” używa w 2026 wielu dostawców, więc sama nazwa niewiele mówi. Inerwork to platforma open source pod adresem [github.com/Forks-inc/agenticos](https://github.com/Forks-inc/agenticos). Agno AgentOS jest częścią frameworka Agno pod adresem [agno.com](https://www.agno.com). Nie mają wspólnego kodu.
+Nazw „Agent OS” i „agentic OS” używa w 2026 wielu dostawców, więc sama nazwa niewiele mówi. Inerwork to platforma open source pod adresem [github.com/INERWORK/INERWORK](https://github.com/INERWORK/INERWORK). Agno AgentOS jest częścią frameworka Agno pod adresem [agno.com](https://www.agno.com). Nie mają wspólnego kodu.
 
 ## Najczęściej zadawane pytania { #frequently-asked-questions }
 

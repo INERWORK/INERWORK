@@ -1,7 +1,7 @@
 ---
 title: "Evaluación de recuperación"
 description: "Un conjunto de preguntas sobre la documentación con respuestas conocidas, y el harness que mide la recuperación por categoría, top_k y expansión."
-source_sha: "d4aff05203ee"
+source_sha: "c767085a340d"
 ---
 
 # Evaluación de recuperación { #retrieval-evaluation }
@@ -282,16 +282,16 @@ evitar llamadas adicionales de ampliación. Conserva los valores por defecto de
 la plataforma, `default_top_k: 5` y `query_analysis_mode: off`: un corpus y un
 modelo no justifican un aumento global del contexto o coste.
 
-La [ejecución original](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna.json), sin cambios, conserva cada respuesta,
+La [ejecución original](https://github.com/INERWORK/INERWORK/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna.json), sin cambios, conserva cada respuesta,
 página recuperada, consulta, hashes del corpus y ajustes del entorno. Realizó
 272 solicitudes al modelo con 872.567 tokens de entrada y 41.553 de salida,
-además de los embeddings. La [primera reevaluación](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored.json) conserva
-las correcciones de expresiones; la [segunda reevaluación](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v2.json)
+además de los embeddings. La [primera reevaluación](https://github.com/INERWORK/INERWORK/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored.json) conserva
+las correcciones de expresiones; la [segunda reevaluación](https://github.com/INERWORK/INERWORK/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v2.json)
 registra páginas esperadas y evaluador corregidos, hashes de fuente, conjunto y
 código, resultados por categoría y cada nuevo veredicto de recuperación y
 respuesta. Ambas reevaluaciones hicieron cero solicitudes a providers.
 
-La [corrección de Redis](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v3.json) también acepta «managed Redis instance» como alternativa sin clúster. Eleva `10/hyde` de 30/34 a 31/34 comprobaciones de hechos; los demás veredictos y las métricas de recuperación no cambian. Registra los hashes de la fuente y evaluación anterior, el grupo de hechos y veredicto modificados, y los resúmenes de cada categoría. No hace llamadas a providers y conserva los tres archivos anteriores.
+La [corrección de Redis](https://github.com/INERWORK/INERWORK/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v3.json) también acepta «managed Redis instance» como alternativa sin clúster. Eleva `10/hyde` de 30/34 a 31/34 comprobaciones de hechos; los demás veredictos y las métricas de recuperación no cambian. Registra los hashes de la fuente y evaluación anterior, el grupo de hechos y veredicto modificados, y los resúmenes de cada categoría. No hace llamadas a providers y conserva los tres archivos anteriores.
 
 Son medidas de una sola ejecución. Un acierto nombra una página esperada; el
 fragmento devuelto aún puede omitir la frase que responde. Tres respuestas de

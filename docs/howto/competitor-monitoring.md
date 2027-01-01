@@ -67,7 +67,7 @@ no shell and no container.
 
 ```text
 You watch two pages for changes, once per run:
-- https://github.com/Forks-inc/agenticos/releases
+- https://github.com/INERWORK/INERWORK/releases
 - https://example.com/
 
 Each run:

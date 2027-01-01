@@ -108,14 +108,14 @@ describe("an address in the text", () => {
     render(
       <p>
         <RichText
-          text="see https://github.com/Forks-inc/agenticos and https://example.org/"
+          text="see https://github.com/INERWORK/INERWORK and https://example.org/"
           mentions={[]}
         />
       </p>,
     );
     const [github, example] = screen.getAllByRole("link");
-    expect(github).toHaveAttribute("href", "https://github.com/Forks-inc/agenticos");
-    expect(github).toHaveTextContent("github.com/Forks-inc/agenticos");
+    expect(github).toHaveAttribute("href", "https://github.com/INERWORK/INERWORK");
+    expect(github).toHaveTextContent("github.com/INERWORK/INERWORK");
     expect(github).toHaveAttribute("rel", "noopener noreferrer");
     // A site with no bundled mark asks the same-origin icon proxy, and shows a globe when it has none.
     const icon = example!.querySelector("img")!;

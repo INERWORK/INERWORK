@@ -1,14 +1,14 @@
 ---
-source_sha: "532909df8d03"
+source_sha: "98ffc9e2b674"
 title: "Ayuda y contribuciones"
 description: "Comunica un problema reproducible o aporta una corrección concreta."
 ---
 
 # Ayuda y contribuciones { #get-help-and-contribute }
 
-Comunica fallos reproducibles mediante las [plantillas de issues](https://github.com/Forks-inc/agenticos/issues/new/choose), tras buscar incidencias existentes. Incluye versión o commit, tipo de despliegue, modelo y herramientas, resultado esperado y real, y una entrada sintética mínima.
+Comunica fallos reproducibles mediante las [plantillas de issues](https://github.com/INERWORK/INERWORK/issues/new/choose), tras buscar incidencias existentes. Incluye versión o commit, tipo de despliegue, modelo y herramientas, resultado esperado y real, y una entrada sintética mínima.
 
-No incluyas credenciales ni documentos privados. Comunica vulnerabilidades en privado siguiendo [SECURITY.md](https://github.com/Forks-inc/agenticos/blob/main/SECURITY.md), no mediante una reproducción pública.
+No incluyas credenciales ni documentos privados. Comunica vulnerabilidades en privado siguiendo [SECURITY.md](https://github.com/INERWORK/INERWORK/blob/main/SECURITY.md), no mediante una reproducción pública.
 
 ## Antes de informar de un problema de instalación { #before-reporting-an-installation-problem }
 
@@ -16,6 +16,6 @@ Revisa [instalación](install.md) y [configuración](deployment.md). Guarda el c
 
 ## Contribuye o acuerda ayuda de implementación { #contribute-or-scope-implementation-help }
 
-Antes de cambiar comportamiento, lee [CONTRIBUTING.md](https://github.com/Forks-inc/agenticos/blob/main/CONTRIBUTING.md), [arquitectura](architecture.md) y la guía pertinente. Una corrección documental concreta o una incidencia reproducible son contribuciones útiles. Coordina cambios mayores con los maintainers en el repositorio.
+Antes de cambiar comportamiento, lee [CONTRIBUTING.md](https://github.com/INERWORK/INERWORK/blob/main/CONTRIBUTING.md), [arquitectura](architecture.md) y la guía pertinente. Una corrección documental concreta o una incidencia reproducible son contribuciones útiles. Coordina cambios mayores con los maintainers en el repositorio.
 
-Para infraestructura del cliente, documentación, procesos y desarrollo personalizado, contacta con [el equipo de Inerwork](https://github.com/Forks-inc/agenticos/issues). Los compromisos de soporte se acuerdan aparte. Los issues comunitarios no son un SLA contractual.
+Para infraestructura del cliente, documentación, procesos y desarrollo personalizado, contacta con [el equipo de Inerwork](https://github.com/INERWORK/INERWORK/issues). Los compromisos de soporte se acuerdan aparte. Los issues comunitarios no son un SLA contractual.

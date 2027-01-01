@@ -265,16 +265,16 @@ additional expansion calls. Retain platform defaults of `default_top_k: 5` and
 `query_analysis_mode: off`: one corpus and one model do not justify a global
 context or cost increase.
 
-The unchanged [original run](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna.json) holds every answer, retrieved page,
+The unchanged [original run](https://github.com/INERWORK/INERWORK/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna.json) holds every answer, retrieved page,
 query, corpus hash and environment setting. It made 272 model requests using
 872,567 input and 41,553 output tokens, plus embeddings. The
-[first rescoring](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored.json) preserves the answer-wording corrections;
-the [second rescoring](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v2.json) records the revised answer-page
+[first rescoring](https://github.com/INERWORK/INERWORK/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored.json) preserves the answer-wording corrections;
+the [second rescoring](https://github.com/INERWORK/INERWORK/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v2.json) records the revised answer-page
 lists and scorer, with source/dataset/scorer hashes, category scores and each
 question's new retrieval and answer verdicts. Both rescoring passes made zero
 provider requests.
 
-The [Redis correction](https://github.com/Forks-inc/agenticos/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v3.json) also accepts “managed Redis instance” as the non-cluster alternative. It raises `10/hyde` from 30/34 to 31/34 fact checks; all other answer verdicts and retrieval metrics are unchanged. This correction records source and previous-result hashes, the changed fact group and verdict, and every category summary. It makes zero provider calls and preserves all three earlier files.
+The [Redis correction](https://github.com/INERWORK/INERWORK/blob/main/evals/retrieval/results/2026-11-10-openrouter-gpt6-luna-rescored-v3.json) also accepts “managed Redis instance” as the non-cluster alternative. It raises `10/hyde` from 30/34 to 31/34 fact checks; all other answer verdicts and retrieval metrics are unchanged. This correction records source and previous-result hashes, the changed fact group and verdict, and every category summary. It makes zero provider calls and preserves all three earlier files.
 
 These are single-run measurements. A hit names an expected page; its returned
 chunk may still miss the answering sentence. Three `10/hyde` answers still fail

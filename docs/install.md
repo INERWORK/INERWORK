@@ -10,7 +10,7 @@ Every step is idempotent — re-run any of them whenever you are not sure it too
 ## One command
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/INERWORK/INERWORK/main/scripts/quickstart.sh | bash
 ```
 
 `scripts/quickstart.sh` needs Docker and nothing else - the Compose plugin at
@@ -62,15 +62,15 @@ quickstart supports Docker; `podman-compose` 1.6.0 is unsupported.
 
 ## Run it from the published images
 
-The product is two images, `ghcr.io/forks-inc/agenticos-backend` and
-`ghcr.io/forks-inc/agenticos-frontend`, published by
-[every release](https://github.com/Forks-inc/agenticos/releases) for amd64 and
+The product is two images, `ghcr.io/inerwork/inerwork-backend` and
+`ghcr.io/inerwork/inerwork-frontend`, published by
+[every release](https://github.com/INERWORK/INERWORK/releases) for amd64 and
 arm64. `docker-compose.yml` at the root of the repository pulls them and starts
 everything around them, and it works on its own:
 
 ```bash
 mkdir agenticos && cd agenticos
-curl -fsSLO https://raw.githubusercontent.com/Forks-inc/agenticos/main/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/INERWORK/INERWORK/main/docker-compose.yml
 docker compose up -d
 ```
 
@@ -95,7 +95,7 @@ flowchart LR
 
     | | |
     |---|---|
-    | `AGENTICOS_VERSION` | Which release to run. `latest` when unset; a version such as `0.0.380` to pin one, `edge` for whatever `main` last published. Pin with that release's `docker-compose.yml` beside it (`https://raw.githubusercontent.com/Forks-inc/agenticos/v<version>/docker-compose.yml`): the file pins the `sandboxd` that release's backend speaks |
+    | `AGENTICOS_VERSION` | Which release to run. `latest` when unset; a version such as `0.0.380` to pin one, `edge` for whatever `main` last published. Pin with that release's `docker-compose.yml` beside it (`https://raw.githubusercontent.com/INERWORK/INERWORK/v<version>/docker-compose.yml`): the file pins the `sandboxd` that release's backend speaks |
     | `PUBLIC_API_URL`, `PUBLIC_WS_URL`, `PUBLIC_SITE_URL` | What the *browser* is told to call, when the host is reached by a name other than `localhost`. The backend's `FRONTEND_URL` and `CORS_ORIGINS` are the same fact from its side |
     | `OAUTH_PROVIDERS`, `CHAT_MAX_UPLOAD_SIZE_MB` | The sign-in buttons the console offers, and what the composer refuses before uploading |
     | `SECRET_KEY`, `VAULT_MASTER_KEY` | Optional on a laptop, where the defaults are a constant from the repository and a vault sealed under it. `scripts/quickstart.sh` generates both; by hand, `openssl rand -hex 32` each - and back the vault key up with the database, because a dump restored beside a different key is unreadable |
@@ -120,8 +120,8 @@ for you.)
 ## Or build it from a clone
 
 ```bash
-git clone https://github.com/Forks-inc/agenticos
-cd agenticos
+git clone https://github.com/INERWORK/INERWORK
+cd INERWORK
 make dev
 ```
 
@@ -244,7 +244,7 @@ failed.
 
 ```bash
 mkdir agenticos && cd agenticos
-curl -fsSLO https://raw.githubusercontent.com/Forks-inc/agenticos/main/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/INERWORK/INERWORK/main/docker-compose.yml
 docker compose up -d                                             # everything, from the published images
 docker compose exec -T -e BOOTSTRAP_API_KEY=sk-... app \
   agenticos cmd bootstrap                                       # an org, an owner, a model, an agent
@@ -260,7 +260,7 @@ code instead: `git clone`, `make dev`, `make dev-frontend`, `make platform-boots
 | Ingestion 500s with `extension "vector" is not available` | Stock Postgres instead of `pgvector/pgvector:pg16`. See below |
 | `uv run` reports a Python other than 3.15 | `backend/.venv` resolved past the pin. Delete it and re-run `uv sync` |
 | The frontend loads but every request fails | The API is still starting - it waits for the `migrate` service - or the browser was told the wrong host: `PUBLIC_API_URL` and `PUBLIC_WS_URL` have to be reachable from where the browser is. `docker compose logs migrate app` |
-| `docker compose up` fails with `unauthorized` on `ghcr.io/forks-inc/...` | The package is private, or a stale `docker login` to GHCR is in the way. The images pull anonymously; `docker logout ghcr.io` and try again, and if it still refuses the package's visibility is the problem, not your machine |
+| `docker compose up` fails with `unauthorized` on `ghcr.io/inerwork/...` | The package is private, or a stale `docker login` to GHCR is in the way. The images pull anonymously; `docker logout ghcr.io` and try again, and if it still refuses the package's visibility is the problem, not your machine |
 | The `app` service is `Up` and `unhealthy`, and every request hangs | A wedged event loop. The worker takes itself down after 15s and something replaces it, in all three stacks — so if it is still hanging a minute later, `EVENT_LOOP_WEDGED_AFTER` is set to `0` somewhere, which is what a debugger needs and what nothing else should. `docker inspect` shows `137` with `OOMKilled=false`, and the log line above it says which |
 | The `sandboxd` service exits immediately | No `SANDBOXD_TOKEN` in `.env` or `backend/.env`. `make sandbox-token` in a clone, or write one, then `up -d` again |
 | Files says `This host's files could not be read` and names `workspace_root` | A sandbox service started before it had one. Recreate it — `docker compose --profile sandbox up -d sandboxd` — and `docker rm` the leftover `sandboxd-*` containers: a persisted container is reattached with the mounts it was created with, so an old session keeps writing where nothing can read it |

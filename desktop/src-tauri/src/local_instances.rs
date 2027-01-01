@@ -159,7 +159,7 @@ pub fn overrides(instance: &Instance) -> String {
 /// Only deployment keys are persisted. The owner's password and provider key are never written here.
 /// Where the images of a local workspace are published. Kept in its `.env`, which
 /// the compiled-in Compose file reads, so an operator can point at a mirror.
-const IMAGE_PREFIX: &str = "ghcr.io/forks-inc/agenticos";
+const IMAGE_PREFIX: &str = "ghcr.io/inerwork/inerwork";
 
 pub fn write_environment(dir: &Path, instance: &Instance) -> Result<(), String> {
     use std::io::Write;
@@ -255,7 +255,7 @@ mod tests {
         write_environment(&dir, &value).unwrap();
         assert_eq!(first, fs::read_to_string(dir.join(".env")).unwrap());
         assert!(first.contains("PUBLIC_API_URL=http://127.0.0.1:8100"));
-        assert!(first.contains("AGENTICOS_IMAGE_PREFIX=ghcr.io/forks-inc/agenticos\n"));
+        assert!(first.contains("AGENTICOS_IMAGE_PREFIX=ghcr.io/inerwork/inerwork\n"));
         // The Compose file reports to a collector unless it is told not to.
         assert!(first.contains("DIAGNOSTICS_ENABLED=false\n"));
         // The app never starts `sandboxd`; a token would advertise one, and the

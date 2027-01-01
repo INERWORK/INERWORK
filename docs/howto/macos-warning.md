@@ -1,6 +1,6 @@
 # Why macOS shows a warning
 
-A Mac app opens without the **Apple could not verify this app** dialog only when it is signed with a Developer ID certificate and notarized by Apple. The notes of each [release](https://github.com/Forks-inc/agenticos/releases/latest) say whether it is. Opening the app does not grant it screen or microphone access.
+A Mac app opens without the **Apple could not verify this app** dialog only when it is signed with a Developer ID certificate and notarized by Apple. The notes of each [release](https://github.com/INERWORK/INERWORK/releases/latest) say whether it is. Opening the app does not grant it screen or microphone access.
 
 ## If the warning still appears
 
@@ -10,7 +10,7 @@ A notarized release that still shows the warning was changed after signing. Dele
 
 ## Install from the command line
 
-The [project installer](https://github.com/Forks-inc/agenticos/blob/main/scripts/install_macos.sh) installs the release for your Mac. The script checks the release checksum and the committed publisher fingerprint. It stops on a missing or malformed pin response, a signature mismatch or a failed checksum. Before publishing the Homebrew checksum, the release workflow mounts both Mac images and verifies each app against the committed publisher fingerprint. A missing pin, invalid signature or different signer stops publication.
+The [project installer](https://github.com/INERWORK/INERWORK/blob/main/scripts/install_macos.sh) installs the release for your Mac. The script checks the release checksum and the committed publisher fingerprint. It stops on a missing or malformed pin response, a signature mismatch or a failed checksum. Before publishing the Homebrew checksum, the release workflow mounts both Mac images and verifies each app against the committed publisher fingerprint. A missing pin, invalid signature or different signer stops publication.
 
 ## Keep permissions across updates
 

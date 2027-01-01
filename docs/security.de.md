@@ -1,5 +1,5 @@
 ---
-source_sha: "922257976257"
+source_sha: "e8849394af27"
 ---
 
 # Sicherheit { #security }
@@ -13,7 +13,7 @@ Test, der sie hält.
 Sie beschreibt, was **ist**, nicht was schön wäre. Eine Zeile ohne Mechanismus
 sagt das und verlinkt das Issue, das ihn bauen würde. Wie man eine Schwachstelle
 meldet und wie die Härtungs-Checkliste für die Produktion aussieht, steht in
-[`SECURITY.md`](https://github.com/Forks-inc/agenticos/blob/main/SECURITY.md) im
+[`SECURITY.md`](https://github.com/INERWORK/INERWORK/blob/main/SECURITY.md) im
 Wurzelverzeichnis des Repositorys; diese Seite ist alles andere, in einer Kopie.
 
 Zwei benachbarte Seiten beantworten die Fragen, die eine Prüfung als Nächstes
@@ -715,7 +715,7 @@ und kein Vorschlag.
   selben Atemzug ihre Lücken: der Manipulationsnachweis verlinkt das Issue, das
   ihn bauen würde.
 - Schwachstellen meldest du und die Härtungs-Checkliste führst du aus über
-  [`SECURITY.md`](https://github.com/Forks-inc/agenticos/blob/main/SECURITY.md);
+  [`SECURITY.md`](https://github.com/INERWORK/INERWORK/blob/main/SECURITY.md);
   lies [Datenschutz](data-protection.md) und [Lizenzen](licenses.md) neben dieser
   Seite.
 
@@ -729,8 +729,8 @@ Prüfen Sie den vorgesehenen Digest, den GitHub-Aussteller und die genaue Workfl
 IMAGE_DIGEST=sha256:...
 cosign verify \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity https://github.com/Forks-inc/agenticos/.github/workflows/images.yml@refs/heads/main \
-  "ghcr.io/forks-inc/agenticos-backend@$IMAGE_DIGEST"
+  --certificate-identity https://github.com/INERWORK/INERWORK/.github/workflows/images.yml@refs/heads/main \
+  "ghcr.io/inerwork/inerwork-backend@$IMAGE_DIGEST"
 ```
 
 Compose und das Deployment-Skript erzwingen die Signaturprüfung nicht automatisch. Ein Verifikationsfehler muss die vom Betreiber gesteuerte Bereitstellung stoppen. Release-SBOMs bleiben separate Inventardokumente.

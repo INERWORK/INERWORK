@@ -13,4 +13,4 @@ If this was not you, ignore this email. Nothing changes without this link.
 
 --
 You received this because this address was entered as the new email of a [[app_name]] account.
-Inerwork is open source: https://github.com/Forks-inc/agenticos
+Inerwork is open source: https://github.com/INERWORK/INERWORK

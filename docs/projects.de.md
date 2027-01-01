@@ -2,7 +2,7 @@
 title: Projekte
 seo_title: Projekte - gemeinsame Dateien und Anweisungen
 description: Ein Projekt gibt laufender Arbeit einen Container mit Dateien und eine Reihe von Anweisungen, die jeder Chat darin teilt, egal welcher Agent antwortet.
-source_sha: "baa14bbfdb50"
+source_sha: "39da978e8bc4"
 ---
 
 # Projekte { #projects }
@@ -339,7 +339,7 @@ Einschränkungen:
 Die Prüfung läuft vor jeder Modellanfrage, ihre Zeit kommt also zu jedem
 Schritt eines Runs hinzu. Die Tabelle nennt die p95-Zeit pro Prüfung, gemessen
 mit dem Harness
-[`evals/stale_file_check`](https://github.com/Forks-inc/agenticos/tree/main/evals/stale_file_check):
+[`evals/stale_file_check`](https://github.com/INERWORK/INERWORK/tree/main/evals/stale_file_check):
 5 Serien mit je 200 Prüfungen auf einem Apple-M1-Pro-Laptop. Postgres und
 sandboxd 0.3.0 liefen in der virtuellen Maschine von Docker Desktop auf demselben
 Laptop, und die sandboxd-Prüfungen selbst hoben die Durchschnittslast über 6.
@@ -595,7 +595,7 @@ ersetzen Sie die Option vor dem Export oder kopieren Sie nur das Schema.
 
 ## Gemeinsame Arbeitsmappe mit privatem Skill { #private-skill-workbook }
 
-Das [Arbeitsmappenbeispiel](https://github.com/Forks-inc/agenticos/tree/main/examples/project-workbook)
+Das [Arbeitsmappenbeispiel](https://github.com/INERWORK/INERWORK/tree/main/examples/project-workbook)
 enthält einen importierbaren Skill mit Anweisungen, Python-Generator, Referenzen,
 Test und einer echten binären XLSX-Vorlage. Importiere `quote-builder`, lasse ihn
 privat und binde seine veröffentlichte Version an einen ausführbaren Agenten.

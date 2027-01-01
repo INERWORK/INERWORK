@@ -47,7 +47,7 @@ Inerwork checks [budgets](../governance.md#enforcement-is-before-the-request) be
 
 ## Not the same product
 
-"Agent OS" and "agentic OS" are used by many vendors in 2026, so the name alone tells you little. Inerwork is the open-source platform at [github.com/Forks-inc/agenticos](https://github.com/Forks-inc/agenticos). Agno AgentOS is part of the Agno framework at [agno.com](https://www.agno.com). They share no code.
+"Agent OS" and "agentic OS" are used by many vendors in 2026, so the name alone tells you little. Inerwork is the open-source platform at [github.com/INERWORK/INERWORK](https://github.com/INERWORK/INERWORK). Agno AgentOS is part of the Agno framework at [agno.com](https://www.agno.com). They share no code.
 
 ## Frequently asked questions
 

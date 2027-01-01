@@ -1,10 +1,10 @@
 ---
-source_sha: "348b5bb3269a"
+source_sha: "9a6aaacef17f"
 ---
 
 # Dlaczego macOS pokazuje ostrzeżenie { #why-macos-shows-a-warning }
 
-Aplikacja na Maca otwiera się bez okna **Apple nie może zweryfikować tej aplikacji** tylko wtedy, gdy jest podpisana certyfikatem Developer ID i notaryzowana przez Apple. Notatki każdego [wydania](https://github.com/Forks-inc/agenticos/releases/latest) mówią, czy tak jest. Otwarcie aplikacji nie przyznaje jej dostępu do ekranu ani mikrofonu.
+Aplikacja na Maca otwiera się bez okna **Apple nie może zweryfikować tej aplikacji** tylko wtedy, gdy jest podpisana certyfikatem Developer ID i notaryzowana przez Apple. Notatki każdego [wydania](https://github.com/INERWORK/INERWORK/releases/latest) mówią, czy tak jest. Otwarcie aplikacji nie przyznaje jej dostępu do ekranu ani mikrofonu.
 
 ## Jeśli ostrzeżenie nadal się pojawia { #if-the-warning-still-appears }
 
@@ -14,7 +14,7 @@ Notaryzowane wydanie, które nadal pokazuje ostrzeżenie, zmieniono po podpisani
 
 ## Instalacja z wiersza poleceń { #install-from-the-command-line }
 
-[Instalator projektu](https://github.com/Forks-inc/agenticos/blob/main/scripts/install_macos.sh) instaluje wydanie właściwe dla twojego Maca. Skrypt sprawdza checksumę i zapisany fingerprint wydawcy. Brak lub błędna odpowiedź pliku pin, niezgodny podpis albo checksuma zatrzymują instalację. Przed opublikowaniem checksumy Homebrew workflow wydania montuje oba obrazy Mac i weryfikuje każdą aplikację względem zapisanego fingerprintu wydawcy. Brak pinu, błędny podpis lub inny podpisujący zatrzymują publikację.
+[Instalator projektu](https://github.com/INERWORK/INERWORK/blob/main/scripts/install_macos.sh) instaluje wydanie właściwe dla twojego Maca. Skrypt sprawdza checksumę i zapisany fingerprint wydawcy. Brak lub błędna odpowiedź pliku pin, niezgodny podpis albo checksuma zatrzymują instalację. Przed opublikowaniem checksumy Homebrew workflow wydania montuje oba obrazy Mac i weryfikuje każdą aplikację względem zapisanego fingerprintu wydawcy. Brak pinu, błędny podpis lub inny podpisujący zatrzymują publikację.
 
 ## Zachowaj uprawnienia po aktualizacji { #keep-permissions-across-updates }
 

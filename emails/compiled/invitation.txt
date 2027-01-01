@@ -16,4 +16,4 @@ Don't know [[inviter_name]]? You can ignore this email. Nothing happens unless y
 
 --
 You received this because [[inviter_name]] invited this address to [[org_name]] on [[app_name]].
-Inerwork is open source: https://github.com/Forks-inc/agenticos
+Inerwork is open source: https://github.com/INERWORK/INERWORK

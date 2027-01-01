@@ -1,5 +1,5 @@
 ---
-source_sha: "c11b9b500a69"
+source_sha: "8cb3ee06849d"
 ---
 
 # Ramas y qué las protege { #branches-and-what-protects-them }
@@ -15,7 +15,7 @@ Todo lo que llega ahí lo hace como un commit aplastado desde una rama de vida
 corta, después de que la CI haya corrido sobre la pull request.
 
 Un push a `main` y un tag `v*` publican además, cada uno, las dos imágenes de
-contenedor - `ghcr.io/forks-inc/agenticos-backend` y `-frontend`, `edge` y
+contenedor - `ghcr.io/inerwork/inerwork-backend` y `-frontend`, `edge` y
 `sha-<short>` desde la rama, la versión y `latest` desde el tag - a través de
 `.github/workflows/images.yml`. No tiene disparador de pull request, así que un
 fork no puede publicar bajo el nombre de la organización, y rechaza un commit que
@@ -168,7 +168,7 @@ subida de una configuración avanzada mientras esté activa, así que las dos no
 convivir:
 
 ```bash
-gh api -X DELETE repos/Forks-inc/agenticos/code-scanning/default-setup
+gh api -X DELETE repos/INERWORK/INERWORK/code-scanning/default-setup
 ```
 
 El segundo es lo que de verdad rechaza un merge. **Un job `analyze` en verde
@@ -259,7 +259,7 @@ Distinguirlas cuesta una sola mirada:
 | Un push más nuevo en la rama | sí — esa es la causa | no |
 | La última línea del log | `The operation was canceled.` | la misma línea, que es la trampa |
 
-La duración es la señal. `gh api repos/Forks-inc/agenticos/actions/runs/<id>/attempts/<n>/jobs`
+La duración es la señal. `gh api repos/INERWORK/INERWORK/actions/runs/<id>/attempts/<n>/jobs`
 da `started_at`, `completed_at` y las conclusiones por paso — **y tiene que ser la
 forma `attempts/<n>`**, porque una reejecución reescribe lo que responde el
 endpoint `runs/<id>/jobs` a secas, de modo que un job reejecutado hasta ponerse

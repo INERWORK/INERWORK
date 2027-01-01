@@ -13,4 +13,4 @@ Somebody who may decide approvals in this organization has to answer it. Nothing
 
 --
 You received this because you get approval notices for this agent. Approval emails can be turned off in your [[app_name]] notification settings.
-Inerwork is open source: https://github.com/Forks-inc/agenticos
+Inerwork is open source: https://github.com/INERWORK/INERWORK

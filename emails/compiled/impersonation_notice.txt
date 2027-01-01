@@ -13,4 +13,4 @@ If you weren't expecting this, contact your administrator.
 
 --
 You received this because this deployment tells people when an administrator acts as them.
-Inerwork is open source: https://github.com/Forks-inc/agenticos
+Inerwork is open source: https://github.com/INERWORK/INERWORK

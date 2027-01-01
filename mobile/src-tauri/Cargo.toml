@@ -3,7 +3,7 @@ name = "agenticos-mobile"
 version = "0.1.0"
 description = "Inerwork on a phone: the console, paired by QR, behind Face ID"
 license = "Apache-2.0"
-repository = "https://github.com/Forks-inc/agenticos"
+repository = "https://github.com/INERWORK/INERWORK"
 edition = "2021"
 rust-version = "1.77.2"
 

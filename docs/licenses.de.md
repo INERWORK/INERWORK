@@ -1,5 +1,5 @@
 ---
-source_sha: "fe9a8b918524"
+source_sha: "9c7eefddfa09"
 ---
 
 # Lizenzen und Drittanbieter-Hinweise { #licences-and-third-party-notices }
@@ -52,7 +52,7 @@ eigenen Lizenzen aus.
 
 Zwei Dateien tragen es, und ein Skript hält sie ehrlich.
 
-**[`THIRD_PARTY_NOTICES.md`](https://github.com/Forks-inc/agenticos/blob/main/THIRD_PARTY_NOTICES.md)**
+**[`THIRD_PARTY_NOTICES.md`](https://github.com/INERWORK/INERWORK/blob/main/THIRD_PARTY_NOTICES.md)**
 wird generiert und eingecheckt. Für jede Distribution in einem der beiden Images
 hält die Datei Namen, Version, SPDX-Lizenzausdruck, Quell-URL und den Nachweis
 fest, aus dem die Lizenz gelesen wurde: einen `License-Expression`-Header, einen

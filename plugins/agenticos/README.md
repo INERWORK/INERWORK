@@ -42,7 +42,7 @@ claude plugin install agenticos@agenticos
 Or from GitHub:
 
 ```bash
-claude plugin marketplace add Forks-inc/agenticos
+claude plugin marketplace add INERWORK/INERWORK
 claude plugin install agenticos@agenticos
 ```
 

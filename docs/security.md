@@ -7,7 +7,7 @@ codebase that satisfies it and the test that holds it true.
 
 It describes what **is**, not what would be nice. A row with no mechanism says so,
 and links the issue that would build it. For how to report a vulnerability and the
-production hardening checklist, see [`SECURITY.md`](https://github.com/Forks-inc/agenticos/blob/main/SECURITY.md)
+production hardening checklist, see [`SECURITY.md`](https://github.com/INERWORK/INERWORK/blob/main/SECURITY.md)
 at the repository root; this page is everything else, in one copy.
 
 Two neighbouring pages answer the questions a review asks next and are not
@@ -652,7 +652,7 @@ rather than a suggestion.
 - Every control in the matrix names a mechanism and a test, and names its gaps in
   the same breath — tamper evidence links the issue that would build it.
 - Report vulnerabilities and run the hardening checklist from
-  [`SECURITY.md`](https://github.com/Forks-inc/agenticos/blob/main/SECURITY.md);
+  [`SECURITY.md`](https://github.com/INERWORK/INERWORK/blob/main/SECURITY.md);
   read [Data protection](data-protection.md) and [Licences](licenses.md) beside
   this page.
 
@@ -666,8 +666,8 @@ Verify the digest you intend to deploy, the GitHub issuer and the exact workflow
 IMAGE_DIGEST=sha256:...
 cosign verify \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity https://github.com/Forks-inc/agenticos/.github/workflows/images.yml@refs/heads/main \
-  "ghcr.io/forks-inc/agenticos-backend@$IMAGE_DIGEST"
+  --certificate-identity https://github.com/INERWORK/INERWORK/.github/workflows/images.yml@refs/heads/main \
+  "ghcr.io/inerwork/inerwork-backend@$IMAGE_DIGEST"
 ```
 
 Compose and the deployment script do not enforce signature verification automatically. Verification failure must stop your operator-controlled deployment. The existing release SBOMs remain separate inventory documents.

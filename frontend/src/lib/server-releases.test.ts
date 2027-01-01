@@ -31,11 +31,11 @@ it("checks only public stable metadata and builds the release URL on the fixed o
     ok: true,
     latest: {
       version: "1.29.0",
-      url: "https://github.com/Forks-inc/agenticos/releases/tag/v1.29.0",
+      url: "https://github.com/INERWORK/INERWORK/releases/tag/v1.29.0",
     },
   });
   expect(fetcher).toHaveBeenCalledWith(
-    "https://api.github.com/repos/Forks-inc/agenticos/releases/latest",
+    "https://api.github.com/repos/INERWORK/INERWORK/releases/latest",
     expect.objectContaining({
       credentials: "omit",
       cache: "no-store",
@@ -80,7 +80,7 @@ it("serves the public contract through the BFF", async () => {
   expect(await response.json()).toEqual({
     latest: {
       version: "1.29.0",
-      url: "https://github.com/Forks-inc/agenticos/releases/tag/v1.29.0",
+      url: "https://github.com/INERWORK/INERWORK/releases/tag/v1.29.0",
     },
   });
 });
@@ -99,12 +99,12 @@ it("loads notes for the installed release, never the latest uninstalled version"
     ok: true,
     release: {
       version,
-      url: `https://github.com/Forks-inc/agenticos/releases/tag/v${version}`,
+      url: `https://github.com/INERWORK/INERWORK/releases/tag/v${version}`,
       body: "## Added\nNew features",
     },
   });
   expect(fetcher.mock.calls[0]?.[0]).toBe(
-    `https://api.github.com/repos/Forks-inc/agenticos/releases/tags/v${version}`,
+    `https://api.github.com/repos/INERWORK/INERWORK/releases/tags/v${version}`,
   );
   expect((await currentGET()).status).toBe(200);
 });

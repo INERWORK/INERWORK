@@ -1,10 +1,10 @@
 ---
-source_sha: "f2b9a59fbdfe"
+source_sha: "f204323c8f7f"
 ---
 
 # Zarządzaj Inerwork przez klienta AI { #operate-inerwork-with-an-ai-client }
 
-[Plugin Inerwork](https://github.com/Forks-inc/agenticos/tree/main/plugins/agenticos)
+[Plugin Inerwork](https://github.com/INERWORK/INERWORK/tree/main/plugins/agenticos)
 dodaje procedury do narzędzi MCP: wybór sposobu wdrożenia, konfigurację zależności,
 budowę rozwiązań i wydawanie przetestowanych agentów. Działa z uprawnieniami
 podłączonego członka w jednej organizacji. Instalacja wymaga terminala lub CI.
@@ -12,7 +12,7 @@ podłączonego członka w jednej organizacji. Instalacja wymaga terminala lub CI
 ## Zainstaluj i połącz { #install-and-connect }
 
 ```bash
-claude plugin marketplace add Forks-inc/agenticos
+claude plugin marketplace add INERWORK/INERWORK
 claude plugin install agenticos@agenticos
 claude mcp add --transport http inerwork https://<api-host>/mcp
 ```

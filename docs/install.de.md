@@ -1,5 +1,5 @@
 ---
-source_sha: "831f6128ad12"
+source_sha: "d8043e165165"
 ---
 
 # Installation { #install }
@@ -16,7 +16,7 @@ nicht sicher sind, ob er gegriffen hat.
 ## Ein Kommando { #one-command }
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/INERWORK/INERWORK/main/scripts/quickstart.sh | bash
 ```
 
 `scripts/quickstart.sh` braucht Docker und sonst nichts - das Compose-Plugin ab
@@ -72,16 +72,16 @@ Quickstart unterstützt Docker; `podman-compose` 1.6.0 wird nicht unterstützt.
 
 ## Aus den veröffentlichten Images betreiben { #run-it-from-the-published-images }
 
-Das Produkt sind zwei Images, `ghcr.io/forks-inc/agenticos-backend` und
-`ghcr.io/forks-inc/agenticos-frontend`, von
-[jedem Release](https://github.com/Forks-inc/agenticos/releases) für amd64 und
+Das Produkt sind zwei Images, `ghcr.io/inerwork/inerwork-backend` und
+`ghcr.io/inerwork/inerwork-frontend`, von
+[jedem Release](https://github.com/INERWORK/INERWORK/releases) für amd64 und
 arm64 veröffentlicht. Die `docker-compose.yml` im Wurzelverzeichnis des
 Repositorys holt sie und startet alles darum herum, und sie funktioniert für
 sich allein:
 
 ```bash
 mkdir agenticos && cd agenticos
-curl -fsSLO https://raw.githubusercontent.com/Forks-inc/agenticos/main/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/INERWORK/INERWORK/main/docker-compose.yml
 docker compose up -d
 ```
 
@@ -106,7 +106,7 @@ flowchart LR
 
     | | |
     |---|---|
-    | `AGENTICOS_VERSION` | Welches Release laufen soll. `latest`, wenn nicht gesetzt; eine Version wie `0.0.380`, um eine zu pinnen, `edge` für das, was `main` zuletzt veröffentlicht hat. Gepinnt wird mit der `docker-compose.yml` dieses Releases daneben (`https://raw.githubusercontent.com/Forks-inc/agenticos/v<version>/docker-compose.yml`): die Datei pinnt das `sandboxd`, das das Backend dieses Releases spricht |
+    | `AGENTICOS_VERSION` | Welches Release laufen soll. `latest`, wenn nicht gesetzt; eine Version wie `0.0.380`, um eine zu pinnen, `edge` für das, was `main` zuletzt veröffentlicht hat. Gepinnt wird mit der `docker-compose.yml` dieses Releases daneben (`https://raw.githubusercontent.com/INERWORK/INERWORK/v<version>/docker-compose.yml`): die Datei pinnt das `sandboxd`, das das Backend dieses Releases spricht |
     | `PUBLIC_API_URL`, `PUBLIC_WS_URL`, `PUBLIC_SITE_URL` | Was dem *Browser* als aufzurufende Adresse genannt wird, wenn der Host unter einem anderen Namen als `localhost` erreicht wird. `FRONTEND_URL` und `CORS_ORIGINS` des Backends sind derselbe Sachverhalt von seiner Seite aus |
     | `OAUTH_PROVIDERS`, `CHAT_MAX_UPLOAD_SIZE_MB` | Welche Anmelde-Schaltflächen die Konsole anbietet, und was der Composer vor dem Hochladen ablehnt |
     | `SECRET_KEY`, `VAULT_MASTER_KEY` | Auf einem Laptop optional, wo die Standardwerte eine Konstante aus dem Repository sind und ein darunter versiegelter Vault. `scripts/quickstart.sh` erzeugt beide; von Hand je ein `openssl rand -hex 32` - und sichern Sie den Vault-Key zusammen mit der Datenbank, denn ein Dump, der neben einem anderen Key wiederhergestellt wird, ist unlesbar |
@@ -132,8 +132,8 @@ beides für Sie.)
 ## Oder aus einem Klon bauen { #or-build-it-from-a-clone }
 
 ```bash
-git clone https://github.com/Forks-inc/agenticos
-cd agenticos
+git clone https://github.com/INERWORK/INERWORK
+cd INERWORK
 make dev
 ```
 
@@ -265,7 +265,7 @@ fehlgeschlagen ist.
 
 ```bash
 mkdir agenticos && cd agenticos
-curl -fsSLO https://raw.githubusercontent.com/Forks-inc/agenticos/main/docker-compose.yml
+curl -fsSLO https://raw.githubusercontent.com/INERWORK/INERWORK/main/docker-compose.yml
 docker compose up -d                                             # everything, from the published images
 docker compose exec -T -e BOOTSTRAP_API_KEY=sk-... app \
   agenticos cmd bootstrap                                       # an org, an owner, a model, an agent
@@ -282,7 +282,7 @@ Code zu arbeiten: `git clone`, `make dev`, `make dev-frontend`,
 | Die Ingestion antwortet mit 500 und `extension "vector" is not available` | Standard-Postgres statt `pgvector/pgvector:pg16`. Siehe unten |
 | `uv run` meldet ein anderes Python als 3.15 | `backend/.venv` hat sich über den Pin hinweg aufgelöst. Löschen Sie es und führen Sie `uv sync` erneut aus |
 | Das Frontend lädt, aber jede Anfrage schlägt fehl | Die API startet noch - sie wartet auf den `migrate`-Dienst - oder dem Browser wurde der falsche Host genannt: `PUBLIC_API_URL` und `PUBLIC_WS_URL` müssen von dort erreichbar sein, wo der Browser läuft. `docker compose logs migrate app` |
-| `docker compose up` scheitert mit `unauthorized` an `ghcr.io/forks-inc/...` | Das Paket ist privat, oder ein veraltetes `docker login` bei GHCR steht im Weg. Die Images lassen sich anonym holen; `docker logout ghcr.io` und erneut versuchen, und wenn es sich weiter verweigert, ist die Sichtbarkeit des Pakets das Problem, nicht Ihre Maschine |
+| `docker compose up` scheitert mit `unauthorized` an `ghcr.io/inerwork/...` | Das Paket ist privat, oder ein veraltetes `docker login` bei GHCR steht im Weg. Die Images lassen sich anonym holen; `docker logout ghcr.io` und erneut versuchen, und wenn es sich weiter verweigert, ist die Sichtbarkeit des Pakets das Problem, nicht Ihre Maschine |
 | Der Dienst `app` ist `Up` und `unhealthy`, und jede Anfrage hängt | Eine festgefahrene Event Loop. Der Worker legt sich nach 15 s selbst still und etwas ersetzt ihn, in allen drei Stacks — hängt es eine Minute später also immer noch, ist `EVENT_LOOP_WEDGED_AFTER` irgendwo auf `0` gesetzt, was ein Debugger braucht und sonst nichts sollte. `docker inspect` zeigt `137` mit `OOMKilled=false`, und die Logzeile darüber sagt, welcher |
 | Der Dienst `sandboxd` beendet sich sofort | Kein `SANDBOXD_TOKEN` in `.env` oder `backend/.env`. `make sandbox-token` in einem Klon, oder eines schreiben, dann erneut `up -d` |
 | Files meldet `This host's files could not be read` und nennt `workspace_root` | Ein Sandbox-Dienst wurde gestartet, bevor er einen hatte. Erstellen Sie ihn neu — `docker compose --profile sandbox up -d sandboxd` — und entfernen Sie die übrig gebliebenen `sandboxd-*`-Container mit `docker rm`: ein persistierter Container wird mit den Mounts wieder angebunden, mit denen er erstellt wurde, eine alte Sitzung schreibt also weiter dorthin, wo nichts lesen kann |

@@ -1,5 +1,5 @@
 ---
-source_sha: "ee073d9d4b45"
+source_sha: "44e0a4238f7f"
 title: "Vigila páginas web en busca de cambios con una programación"
 description: "Consulta dos páginas según una programación, compara cada una con lo que se registró la última vez, e informa solo de lo que cambió."
 ---
@@ -74,7 +74,7 @@ sin contenedor.
 
 ```text
 You watch two pages for changes, once per run:
-- https://github.com/Forks-inc/agenticos/releases
+- https://github.com/INERWORK/INERWORK/releases
 - https://example.com/
 
 Each run:

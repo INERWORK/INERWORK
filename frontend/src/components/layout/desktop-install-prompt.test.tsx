@@ -9,7 +9,7 @@ it("opens the public release from the footer icon and delegates dismissal to the
   fireEvent.click(screen.getByRole("button", { name: "Get the desktop app" }));
   expect(screen.getByRole("link", { name: /Get the desktop app/ })).toHaveAttribute(
     "href",
-    "https://github.com/Forks-inc/agenticos/releases/latest",
+    "https://github.com/INERWORK/INERWORK/releases/latest",
   );
   fireEvent.click(screen.getByRole("button", { name: "Remind me in 14 days" }));
   expect(dismiss).toHaveBeenCalledOnce();

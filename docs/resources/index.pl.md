@@ -1,5 +1,5 @@
 ---
-source_sha: "260718d8ddd3"
+source_sha: "2e4df80bff8b"
 ---
 
 # Zasoby { #resources }
@@ -14,17 +14,17 @@ mówić, co się zepsuło.
 
 <div class="grid cards" markdown>
 
-- :material-bug:{ .lg .middle } **[Zgłoś błąd](https://github.com/Forks-inc/agenticos/issues/new)**
+- :material-bug:{ .lg .middle } **[Zgłoś błąd](https://github.com/INERWORK/INERWORK/issues/new)**
 
     Co się psuje, jaka sekwencja to wywołuje i po czym poznasz, że zostało
     naprawione. Tego trzeciego brakuje w większości zgłoszeń.
 
-- :material-lightbulb-on:{ .lg .middle } **[Zaproponuj coś](https://github.com/Forks-inc/agenticos/issues)**
+- :material-lightbulb-on:{ .lg .middle } **[Zaproponuj coś](https://github.com/INERWORK/INERWORK/issues)**
 
     Najpierw sprawdź [mapę zgłoszeń](https://github.com/vstorm-co/agenticos/issues/168)
     — mówi, co jest już zaplanowane, a co nie ma jeszcze zakresu.
 
-- :material-star:{ .lg .middle } **[Daj gwiazdkę repozytorium](https://github.com/Forks-inc/agenticos)**
+- :material-star:{ .lg .middle } **[Daj gwiazdkę repozytorium](https://github.com/INERWORK/INERWORK)**
 
     To najtańszy sygnał, że warto to ciągnąć dalej.
 
@@ -86,4 +86,4 @@ i stoi na:
 ## Licencja { #licence }
 
 Apache 2.0. Zobacz
-[`LICENSE`](https://github.com/Forks-inc/agenticos/blob/main/LICENSE).
+[`LICENSE`](https://github.com/INERWORK/INERWORK/blob/main/LICENSE).

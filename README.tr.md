@@ -1,4 +1,4 @@
-<!-- source_sha: f883e0cfee0d -->
+<!-- source_sha: 01f1995385ed -->
 
 <div align="center">
 
@@ -30,16 +30,16 @@
 
 <p>
   <b>Uygulamayı indirin</b><br>
-  <a href="https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_aarch64.dmg"><img src="https://img.shields.io/badge/macOS-Apple%20silicon-111111?style=for-the-badge&logo=apple&logoColor=white" alt="macOS için indir, Apple silicon"></a>
-  <a href="https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64.dmg"><img src="https://img.shields.io/badge/macOS-Intel-111111?style=for-the-badge&logo=apple&logoColor=white" alt="macOS için indir, Intel"></a>
-  <a href="https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge" alt="Windows için indir"></a>
+  <a href="https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_aarch64.dmg"><img src="https://img.shields.io/badge/macOS-Apple%20silicon-111111?style=for-the-badge&logo=apple&logoColor=white" alt="macOS için indir, Apple silicon"></a>
+  <a href="https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_x64.dmg"><img src="https://img.shields.io/badge/macOS-Intel-111111?style=for-the-badge&logo=apple&logoColor=white" alt="macOS için indir, Intel"></a>
+  <a href="https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_x64-setup.exe"><img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge" alt="Windows için indir"></a>
   <a href="#masaüstü-uygulamasını-yükleyin"><img src="https://img.shields.io/badge/Linux-DEB%20%C2%B7%20RPM%20%C2%B7%20AppImage-333333?style=for-the-badge&logo=linux&logoColor=white" alt="Linux paketleri"></a><br>
   <sub>Kurun, açın ve ekibinizin çalışma alanı adresini girin. <a href="#masaüstü-uygulamasını-yükleyin">Hangi dosya gerekli?</a></sub>
 </p>
 
 <p>
-  <a href="https://github.com/Forks-inc/agenticos/actions/workflows/ci.yml"><img src="https://github.com/Forks-inc/agenticos/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://github.com/Forks-inc/agenticos/releases"><img src="https://img.shields.io/github/v/release/Forks-inc/agenticos?label=release&color=blue" alt="Release"></a>
+  <a href="https://github.com/INERWORK/INERWORK/actions/workflows/ci.yml"><img src="https://github.com/INERWORK/INERWORK/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/INERWORK/INERWORK/releases"><img src="https://img.shields.io/github/v/release/INERWORK/INERWORK?label=release&color=blue" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-blue" alt="Apache-2.0"></a>
   <a href="https://ai.pydantic.dev"><img src="https://img.shields.io/badge/Powered%20by-Pydantic%20AI-E92063?logo=pydantic&logoColor=white" alt="Pydantic AI ile güçlendirildi"></a>
 </p>
@@ -71,7 +71,7 @@ Kendi sunucularınızda çalışan Inerwork ile ekibiniz tarayıcıda ajan oluş
 - **Discord; Slack, Teams, Telegram ve Mattermost'a katıldı.** Bahsetmeleri, doğrudan mesajları ve `/ask` komutlarını yanıtlayın; onayları ve soruları kanal içinde inceleyin. [Bir kanal kurun](https://inerwork-docs.vercel.app/channels/).
 - **Daha kullanışlı Visuals ve Apps.** Birlikte gelen `AOWorldMap` ile ülke haritaları, pinler ve rotalar çizin veya sunum skilllerini kullanarak bir App olarak sunum oluşturun. Bir komut izleyici, agent çalışırken test veya günlük çıktısını takip edebilir.
 
-[Sürüm notları](https://github.com/Forks-inc/agenticos/releases) · [Masaüstü kılavuzu](https://inerwork-docs.vercel.app/desktop/)
+[Sürüm notları](https://github.com/INERWORK/INERWORK/releases) · [Masaüstü kılavuzu](https://inerwork-docs.vercel.app/desktop/)
 
 ## ⚡ Öne çıkanlar
 
@@ -243,7 +243,7 @@ Docker Compose ile kendi altyapınızda çalışır ve ChatGPT aboneliğiniz ile
 Docker Compose ve bir model sağlayıcısına erişim ile başlayın. macOS veya Linux'ta şunu çalıştırın:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/INERWORK/INERWORK/main/scripts/quickstart.sh | bash
 ```
 
 Windows'ta aynı komutu, Docker Desktop'ın WSL2 entegrasyonu açıkken WSL2 içinde çalıştırın. Kurulum sihirbazı bir model sağlayıcısı ve anahtarı, oturum açma bilginizi ve bir kuruluş adı ister, yayınlanan imajları çeker ve içinde çalışan bir agent bulunan bir dağıtım başlatır. 4 vCPU ve 8 GB RAM'e sahip bir ana bilgisayar bunu çalıştırır. Ardından **http://localhost:3000** adresini açın ve kurulum sırasında seçtiğiniz oturum açma bilgileriyle giriş yapın.
@@ -256,7 +256,7 @@ Windows'ta aynı komutu, Docker Desktop'ın WSL2 entegrasyonu açıkken WSL2 iç
 Çalıştırmadan önce [kurulum betiğini](scripts/quickstart.sh) okuyun. Kurulum yapmadan ön koşulları kontrol etmek için:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash -s -- --check
+curl -fsSL https://raw.githubusercontent.com/INERWORK/INERWORK/main/scripts/quickstart.sh | bash -s -- --check
 ```
 
 Elle Docker Compose kurulumu, sabitlenmiş sürümler ve sorun giderme için [kurulum kılavuzunu](https://inerwork-docs.vercel.app/install/) izleyin. Kaynaktan geliştirme için [Katkıda Bulunma](https://inerwork-docs.vercel.app/help/) sayfasına bakın.
@@ -282,8 +282,8 @@ BT ekibiniz çalışma alanını bir kez kurar, ardından bir HTTPS adresi payla
 
 ```bash
 # Sunucuda. Kod ve imajların uyumlu kalması için yayınlanmış bir sürümden başlayın.
-git clone --branch v1.38.2 --depth 1 https://github.com/Forks-inc/agenticos.git
-cd agenticos
+git clone --branch v1.38.2 --depth 1 https://github.com/INERWORK/INERWORK.git
+cd INERWORK
 bash scripts/server-init.sh
 ```
 
@@ -313,13 +313,13 @@ docker compose --env-file backend/.env -f docker-compose-prod.yml \
 
 ### Masaüstü uygulamasını yükleyin
 
-[En son sürümden](https://github.com/Forks-inc/agenticos/releases/latest) bir yükleyici indirin. Aşağıdaki bağlantılar her zaman en yeni sürüme gider:
+[En son sürümden](https://github.com/INERWORK/INERWORK/releases/latest) bir yükleyici indirin. Aşağıdaki bağlantılar her zaman en yeni sürüme gider:
 
 | Sistem | İndir | Ne yapmalı |
 |---|---|---|
-| <img src="docs/assets/readme/platforms/apple.svg" width="18" height="18" alt="" /> **macOS** | [Apple silicon · DMG](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_aarch64.dmg) · [Intel · DMG](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64.dmg) | DMG'yi açın ve Inerwork'ü Uygulamalar'a sürükleyin. |
-| <img src="docs/assets/readme/platforms/windows.svg" width="18" height="18" alt="" /> **Windows x64** | [EXE](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64-setup.exe) · [MSI](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_x64_en-US.msi) | EXE'yi açın ve yükleyiciyi izleyin. MSI, yönetilen BT dağıtımı içindir. |
-| <img src="docs/assets/readme/platforms/linux.svg" width="18" height="18" alt="" /> **Linux x64** | [DEB](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_amd64.deb) · [RPM](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork.x86_64.rpm) · [AppImage](https://github.com/Forks-inc/agenticos/releases/latest/download/Inerwork_amd64.AppImage) | DEB/RPM'yi yazılım yükleyicinizde açın. AppImage için dosya özelliklerinden çalıştırmaya izin verin. |
+| <img src="docs/assets/readme/platforms/apple.svg" width="18" height="18" alt="" /> **macOS** | [Apple silicon · DMG](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_aarch64.dmg) · [Intel · DMG](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_x64.dmg) | DMG'yi açın ve Inerwork'ü Uygulamalar'a sürükleyin. |
+| <img src="docs/assets/readme/platforms/windows.svg" width="18" height="18" alt="" /> **Windows x64** | [EXE](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_x64-setup.exe) · [MSI](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_x64_en-US.msi) | EXE'yi açın ve yükleyiciyi izleyin. MSI, yönetilen BT dağıtımı içindir. |
+| <img src="docs/assets/readme/platforms/linux.svg" width="18" height="18" alt="" /> **Linux x64** | [DEB](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_amd64.deb) · [RPM](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork.x86_64.rpm) · [AppImage](https://github.com/INERWORK/INERWORK/releases/latest/download/Inerwork_amd64.AppImage) | DEB/RPM'yi yazılım yükleyicinizde açın. AppImage için dosya özelliklerinden çalıştırmaya izin verin. |
 
 Mac'te **Apple menüsü → Bu Mac Hakkında**'yı seçin: "Çip" Apple silicon'u; "İşlemci: Intel" bir Intel Mac'i belirtir.
 
@@ -594,8 +594,8 @@ Tek bir ana bilgisayarda Docker Compose. 4 vCPU ve 8 GB RAM'e sahip bir makine b
 
 ## 💬 Topluluk
 
-- **Sorular ve fikirler:** [GitHub Discussions](https://github.com/Forks-inc/agenticos/discussions).
-- **Hatalar ve istekler:** [issues](https://github.com/Forks-inc/agenticos/issues); planlanan işler [kilometre taşlarında (milestones)](https://github.com/Forks-inc/agenticos/milestones) gruplanmıştır.
+- **Sorular ve fikirler:** [GitHub Discussions](https://github.com/INERWORK/INERWORK/discussions).
+- **Hatalar ve istekler:** [issues](https://github.com/INERWORK/INERWORK/issues); planlanan işler [kilometre taşlarında (milestones)](https://github.com/INERWORK/INERWORK/milestones) gruplanmıştır.
 - **Katkıda bulunma:** [katkı kılavuzunu](CONTRIBUTING.md) ve [davranış kurallarını](CODE_OF_CONDUCT.md) okuyun. Güvenlik açıklarını [SECURITY.md](SECURITY.md) dosyasında açıklandığı şekilde gizlice bildirin.
 - **Sürümler:** [sürüm notlarını](https://inerwork-docs.vercel.app/release-notes/) okuyun veya bildirim almak için GitHub'da **Watch → Custom → Releases** seçeneğini seçin.
 

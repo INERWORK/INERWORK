@@ -17,7 +17,7 @@ it("checks again automatically while the app stays open and deduplicates consume
     .mockResolvedValue({
       latest: {
         version: "1.29.0",
-        url: "https://github.com/Forks-inc/agenticos/releases/tag/v1.29.0",
+        url: "https://github.com/INERWORK/INERWORK/releases/tag/v1.29.0",
       },
     });
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });

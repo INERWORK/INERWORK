@@ -2,7 +2,7 @@
 title: Proyectos
 seo_title: Proyectos - archivos e instrucciones compartidos
 description: Un proyecto da al trabajo en curso un contenedor de archivos y unas instrucciones que comparte cada chat iniciado en él, responda el agent que responda.
-source_sha: "baa14bbfdb50"
+source_sha: "39da978e8bc4"
 ---
 
 # Proyectos { #projects }
@@ -340,7 +340,7 @@ Limitaciones:
 La comprobación se ejecuta antes de cada solicitud al modelo, así que su tiempo
 se suma a cada paso de un run. La tabla da el tiempo p95 por comprobación,
 medido con el harness
-[`evals/stale_file_check`](https://github.com/Forks-inc/agenticos/tree/main/evals/stale_file_check):
+[`evals/stale_file_check`](https://github.com/INERWORK/INERWORK/tree/main/evals/stale_file_check):
 5 series de 200 comprobaciones en un portátil Apple M1 Pro. Postgres y sandboxd
 0.3.0 se ejecutaron en la máquina virtual de Docker Desktop en el mismo
 portátil, y las propias comprobaciones de sandboxd elevaron la carga media por
@@ -590,7 +590,7 @@ sustitúyala antes de exportar los registros o copie solo el esquema.
 
 ## Libro compartido con una habilidad privada { #private-skill-workbook }
 
-El [ejemplo de libro](https://github.com/Forks-inc/agenticos/tree/main/examples/project-workbook)
+El [ejemplo de libro](https://github.com/INERWORK/INERWORK/tree/main/examples/project-workbook)
 incluye una habilidad importable con instrucciones, generador Python, referencias,
 prueba y una plantilla XLSX binaria real. Importa `quote-builder`, mantenla privada
 y vincula su versión publicada a un agente que los usuarios puedan ejecutar. Usa

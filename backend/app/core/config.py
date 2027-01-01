@@ -38,7 +38,7 @@ Resolved through `DeploymentSettingsService.app_name_or`, which prefers the name
 under Admin -> Settings -> Identity.
 """
 
-PRODUCT_SOURCE_URL = "https://github.com/Forks-inc/agenticos"
+PRODUCT_SOURCE_URL = "https://github.com/INERWORK/INERWORK"
 """Where this deployment's source is, which its licences entitle every user to."""
 
 

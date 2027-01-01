@@ -44,7 +44,7 @@ with those `EXTRAS` distributes the additional packages under their own licences
 
 Two files carry it, and a script keeps them honest.
 
-**[`THIRD_PARTY_NOTICES.md`](https://github.com/Forks-inc/agenticos/blob/main/THIRD_PARTY_NOTICES.md)**
+**[`THIRD_PARTY_NOTICES.md`](https://github.com/INERWORK/INERWORK/blob/main/THIRD_PARTY_NOTICES.md)**
 is generated and committed. For every distribution in either image it records the
 name, version, SPDX licence expression, source URL and the evidence the licence was
 read from: a `License-Expression` header, a classifier, the licence file's own text,

@@ -10,7 +10,7 @@ test("release notes appear after sign-in and stay dismissed on this device", asy
       json: {
         release: {
           version,
-          url: `https://github.com/Forks-inc/agenticos/releases/tag/v${version}`,
+          url: `https://github.com/INERWORK/INERWORK/releases/tag/v${version}`,
           body: "## Release improvements\n\nA deterministic release for this journey.",
         },
       },

@@ -178,7 +178,7 @@ Start from the kind of product you are weighing: an assistant app, a builder in 
 
 ### Is Inerwork the same as Agno AgentOS or other "agent OS" products?
 
-No. In 2026 "agent OS" and "agentic OS" are used by many vendors, including Agno, Kortix, aiXplain and others. Inerwork is the Apache-2.0 platform at github.com/Forks-inc/agenticos. See [Inerwork vs Agno AgentOS](agno.md).
+No. In 2026 "agent OS" and "agentic OS" are used by many vendors, including Agno, Kortix, aiXplain and others. Inerwork is the Apache-2.0 platform at github.com/INERWORK/INERWORK. See [Inerwork vs Agno AgentOS](agno.md).
 
 ### Which open-source platforms are closest to Inerwork?
 

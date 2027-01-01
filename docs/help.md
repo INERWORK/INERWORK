@@ -5,9 +5,9 @@ description: "Report a reproducible problem or contribute a focused fix."
 
 # Get help and contribute
 
-For a reproducible bug, use the [issue templates](https://github.com/Forks-inc/agenticos/issues/new/choose). Search existing issues first. Include the release or commit, deployment type, relevant model and tool configuration, expected result, actual result and a minimal synthetic input.
+For a reproducible bug, use the [issue templates](https://github.com/INERWORK/INERWORK/issues/new/choose). Search existing issues first. Include the release or commit, deployment type, relevant model and tool configuration, expected result, actual result and a minimal synthetic input.
 
-Do not include credentials or private documents. For a suspected vulnerability, follow the private reporting instructions in [SECURITY.md](https://github.com/Forks-inc/agenticos/blob/main/SECURITY.md), rather than opening a public reproduction.
+Do not include credentials or private documents. For a suspected vulnerability, follow the private reporting instructions in [SECURITY.md](https://github.com/INERWORK/INERWORK/blob/main/SECURITY.md), rather than opening a public reproduction.
 
 ## Before reporting an installation problem
 
@@ -15,6 +15,6 @@ Check [installation](install.md) and the selected [deployment configuration](dep
 
 ## Contribute or scope implementation help
 
-Read [CONTRIBUTING.md](https://github.com/Forks-inc/agenticos/blob/main/CONTRIBUTING.md), [architecture](architecture.md) and the relevant how-to before changing behavior. A focused documentation fix or a reproducible issue is a useful contribution. Coordinate larger changes with maintainers through the repository.
+Read [CONTRIBUTING.md](https://github.com/INERWORK/INERWORK/blob/main/CONTRIBUTING.md), [architecture](architecture.md) and the relevant how-to before changing behavior. A focused documentation fix or a reproducible issue is a useful contribution. Coordinate larger changes with maintainers through the repository.
 
-For deployment in your infrastructure, documentation, process creation or custom development, contact [the Inerwork team](https://github.com/Forks-inc/agenticos/issues). Support commitments are scoped separately. Community issue reporting is not a contracted response SLA.
+For deployment in your infrastructure, documentation, process creation or custom development, contact [the Inerwork team](https://github.com/INERWORK/INERWORK/issues). Support commitments are scoped separately. Community issue reporting is not a contracted response SLA.

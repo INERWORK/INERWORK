@@ -1,5 +1,5 @@
 ---
-source_sha: "873c986a3fd2"
+source_sha: "5092be1cd914"
 ---
 
 # Sandbox { #the-sandbox }
@@ -116,7 +116,7 @@ tego `docker-compose.yml` tego wydania ([Instalacja](install.md)).
 Aktualizator hosta przenosi nowe przypięcie razem z wydaniem. Odmawia obrazu
 innego niż w locku wydania, wydania, które zmienia wolumeny, porty albo
 użytkownika usługi, oraz eksportera plików projektu na żywo pozostawionego na
-innej wersji ([przewodnik operatora](https://github.com/Forks-inc/agenticos/tree/main/deploy/updater#sandbox-service-versions)).
+innej wersji ([przewodnik operatora](https://github.com/INERWORK/INERWORK/tree/main/deploy/updater#sandbox-service-versions)).
 
 Zachowany stan zostaje na hoście:
 przejście między 0.3.0 a 0.4.0 z zachowanymi kontenerami zachowało pliki

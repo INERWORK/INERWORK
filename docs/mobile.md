@@ -50,7 +50,7 @@ The welcome screen offers **Scan a code** and **Enter the address**, and below
 them **I don't have a server**. That screen explains that Inerwork runs on a
 server the phone connects to, that a company may already run one, and that the
 desktop app runs Inerwork on a computer. **Get the desktop app** opens the
-[GitHub release](https://github.com/Forks-inc/agenticos/releases/latest) in the
+[GitHub release](https://github.com/INERWORK/INERWORK/releases/latest) in the
 system browser. A desktop app's local workspace answers on that computer's
 loopback only, so the screen says plainly that the phone needs a server it can
 reach; the phone cannot connect to the local workspace.

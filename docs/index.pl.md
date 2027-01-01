@@ -1,5 +1,5 @@
 ---
-source_sha: "6b8e29342d30"
+source_sha: "97772f6e7fe6"
 ---
 
 <div class="agenticos-hero" markdown>
@@ -12,15 +12,15 @@ Otwarta platforma agentów AI na własnej infrastrukturze — dla współpracown
 </p>
 
 <p class="agenticos-hero__badges">
-<a href="https://github.com/Forks-inc/agenticos/actions"><img src="https://img.shields.io/github/actions/workflow/status/Forks-inc/agenticos/ci.yml?branch=main&label=tests" alt="Tests"></a>
-<a href="https://github.com/Forks-inc/agenticos/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Licence"></a>
-<a href="https://github.com/Forks-inc/agenticos"><img src="https://img.shields.io/github/stars/Forks-inc/agenticos?style=flat" alt="Stars"></a>
+<a href="https://github.com/INERWORK/INERWORK/actions"><img src="https://img.shields.io/github/actions/workflow/status/INERWORK/INERWORK/ci.yml?branch=main&label=tests" alt="Tests"></a>
+<a href="https://github.com/INERWORK/INERWORK/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Licence"></a>
+<a href="https://github.com/INERWORK/INERWORK"><img src="https://img.shields.io/github/stars/INERWORK/INERWORK?style=flat" alt="Stars"></a>
 <img src="https://img.shields.io/badge/python-3.15-blue" alt="Python 3.15">
 </p>
 
 <p class="agenticos-hero__links" markdown>
 **Dokumentacja**: <a href="https://inerwork-docs.vercel.app/">inerwork-docs.vercel.app</a><br>
-**Kod źródłowy**: <a href="https://github.com/Forks-inc/agenticos">github.com/Forks-inc/agenticos</a>
+**Kod źródłowy**: <a href="https://github.com/INERWORK/INERWORK">github.com/INERWORK/INERWORK</a>
 </p>
 
 </div>
@@ -151,8 +151,8 @@ PostgreSQL 16 z [pgvector](https://github.com/pgvector/pgvector) oraz Redis.
 ## Instalacja { #installation }
 
 ```bash
-git clone https://github.com/Forks-inc/agenticos.git
-cd agenticos
+git clone https://github.com/INERWORK/INERWORK.git
+cd INERWORK
 make dev
 ```
 
@@ -305,4 +305,4 @@ Zewnętrzne miejsca przetwarzania zależą od konfiguracji modeli, parserów, em
 ## Licencja { #licence }
 
 Apache-2.0. Zobacz
-[`LICENSE`](https://github.com/Forks-inc/agenticos/blob/main/LICENSE).
+[`LICENSE`](https://github.com/INERWORK/INERWORK/blob/main/LICENSE).

@@ -1,5 +1,5 @@
 ---
-source_sha: "b3c5364ffe04"
+source_sha: "89a256282629"
 ---
 
 # Configuración { #configuration }
@@ -1769,7 +1769,7 @@ ficticios en producción.
 La página de despliegue muestra el changelog y el estado de preparación,
 programación y recuperación. Las actualizaciones son opcionales: instala el
 asistente en un único host Linux/systemd con Compose y conecta API y worker con
-la superposición del actualizador. Consulta la [guía de instalación y recuperación](https://github.com/Forks-inc/agenticos/tree/main/deploy/updater).
+la superposición del actualizador. Consulta la [guía de instalación y recuperación](https://github.com/INERWORK/INERWORK/tree/main/deploy/updater).
 
 Tras instalar el asistente, define `UPDATE_STATE_DIR=/run/agenticos-updater` en
 `backend/.env`: `make prod` y `scripts/deploy.sh` mantienen entonces la

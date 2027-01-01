@@ -49,8 +49,8 @@ PHASES: tuple[Phase, ...] = (
     "cancelled",
 )
 FINAL = {"succeeded", "failed", "cancelled"}
-REPO = "https://github.com/Forks-inc/agenticos.git"
-RELEASES = "/repos/Forks-inc/agenticos/releases/tags/"
+REPO = "https://github.com/INERWORK/INERWORK.git"
+RELEASES = "/repos/INERWORK/INERWORK/releases/tags/"
 VERSION = re.compile(r"^1\.(0|[1-9][0-9]{0,3})\.(0|[1-9][0-9]{0,3})$")
 ID = re.compile(r"^[a-f0-9]{32}$")
 # Releases version sandboxd together with the backend's sandbox client.
@@ -642,7 +642,7 @@ class Updater:
                     raise Refused("unsupported_configuration")
                 image = text(service.get("image", ""))
                 sandbox = not frontend and name == "sandboxd"
-                if sandbox or not image.startswith("ghcr.io/forks-inc/agenticos-"):
+                if sandbox or not image.startswith("ghcr.io/inerwork/inerwork-"):
                     previous = before.get(name)
                     if not isinstance(previous, dict):
                         raise Refused("infrastructure_change_requires_pipeline")
@@ -657,7 +657,7 @@ class Updater:
                     raise Refused("unsupported_configuration")
                 image = text(service.get("image", ""))
                 sandbox = not frontend and name == "sandboxd"
-                if sandbox or image.startswith("ghcr.io/forks-inc/agenticos-"):
+                if sandbox or image.startswith("ghcr.io/inerwork/inerwork-"):
                     digest = self.commands.run(
                         [
                             "docker",
@@ -671,7 +671,7 @@ class Updater:
                     )
                     repository = image.rsplit(":", 1)[0]
                     if not re.fullmatch(
-                        r"ghcr\.io/(?:forks-inc/agenticos-[a-z]+|vstorm-co/sandboxd)", repository
+                        r"ghcr\.io/(?:inerwork/inerwork-[a-z]+|vstorm-co/sandboxd)", repository
                     ) or not re.fullmatch(re.escape(repository) + r"@sha256:[a-f0-9]{64}", digest):
                         raise Refused("invalid_image")
                     operation.images[name] = digest

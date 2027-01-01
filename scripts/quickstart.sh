@@ -2,7 +2,7 @@
 #
 # Inerwork quickstart: from nothing to an agent you can talk to.
 #
-#   curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/quickstart.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/INERWORK/INERWORK/main/scripts/quickstart.sh | bash
 #   ./scripts/quickstart.sh                         # from a clone: builds from source
 #   ./scripts/quickstart.sh --check                 # only say what is missing
 #   ./scripts/quickstart.sh --dry-run               # print the plan, run nothing
@@ -11,7 +11,7 @@
 # It needs Docker and nothing else. Outside a clone it downloads one file -
 # `docker-compose.yml`, at the latest release so the file and the `latest`
 # images it pulls are the same release - into a directory of its own and pulls
-# the published images (`ghcr.io/forks-inc/agenticos-backend`, `-frontend`);
+# the published images (`ghcr.io/inerwork/inerwork-backend`, `-frontend`);
 # inside a clone it uses the clone's compose files, which build the same images
 # from the tree. Either way the stack, the migrations and the console are
 # containers, so there is no git, make, python, uv or bun to install first
@@ -23,7 +23,7 @@
 
 set -euo pipefail
 
-REPO="Forks-inc/agenticos"
+REPO="INERWORK/INERWORK"
 INSTALL_DIR_DEFAULT="agenticos"
 # `env_file: { path, required: false }` and `condition: service_completed_successfully`
 # in the compose file; older plugins refuse the schema with a message that names
@@ -374,7 +374,7 @@ ENV_FILE_CREATED=0
 # append a token to its `.env`, and `exec` into a service that is not ours. The
 # old script died here (`does not look like an Inerwork clone`); this one moves
 # on to `$INSTALL_DIR` instead.
-ours() { grep -Eq 'ghcr.io/forks-inc/agenticos(-|\})' "${1:-.}/docker-compose.yml" 2>/dev/null; }
+ours() { grep -Eq 'ghcr.io/inerwork/inerwork(-|\})' "${1:-.}/docker-compose.yml" 2>/dev/null; }
 
 # The compose file at the latest release, so that the file and the `latest`
 # images it pulls by default are the same release - the one on `main` can be
@@ -431,7 +431,7 @@ obtain_compose() {
     STACK_DIR="$(cd "$(dirname "$INSTALL_DIR")" && pwd -P)/$(basename "$INSTALL_DIR")"
   fi
   ok "compose file in $STACK_DIR"
-  note "The images come from ghcr.io/forks-inc - pin a release with AGENTICOS_VERSION=x.y.z in .env and that release's docker-compose.yml."
+  note "The images come from ghcr.io/inerwork - pin a release with AGENTICOS_VERSION=x.y.z in .env and that release's docker-compose.yml."
 }
 
 # Compose names a project after its directory, and nothing else tells two

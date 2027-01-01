@@ -1,5 +1,5 @@
 ---
-source_sha: "507e4d3549ac"
+source_sha: "c1388dcc3eba"
 ---
 
 # Aplikacja na telefon { #the-phone-app }
@@ -54,7 +54,7 @@ Ekran powitalny oferuje **Scan a code** i **Enter the address**, a pod nimi
 **I don't have a server**. Ten ekran wyjaśnia, że Inerwork działa na serwerze,
 z którym łączy się telefon, że firma może już mieć taki serwer i że aplikacja
 desktopowa uruchamia Inerwork na komputerze. **Get the desktop app** otwiera
-[wydanie na GitHubie](https://github.com/Forks-inc/agenticos/releases/latest) w
+[wydanie na GitHubie](https://github.com/INERWORK/INERWORK/releases/latest) w
 przeglądarce systemowej. Lokalny workspace aplikacji desktopowej odpowiada tylko
 na loopbacku tego komputera, więc ekran mówi wprost, że telefon potrzebuje
 serwera, do którego może dotrzeć; z lokalnym workspace'em telefon się nie połączy.

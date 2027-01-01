@@ -1,5 +1,5 @@
 ---
-source_sha: "922257976257"
+source_sha: "e8849394af27"
 ---
 
 # Bezpieczeństwo { #security }
@@ -11,7 +11,7 @@ mechanizm w tym kodzie, który ją realizuje, i test, który trzyma ją w mocy.
 
 Opisuje to, co **jest**, a nie to, co byłoby miłe. Wiersz bez mechanizmu mówi to
 wprost i linkuje issue, które by go zbudowało. Jak zgłosić podatność i jaka jest
-produkcyjna lista kontrolna hardeningu — zobacz [`SECURITY.md`](https://github.com/Forks-inc/agenticos/blob/main/SECURITY.md)
+produkcyjna lista kontrolna hardeningu — zobacz [`SECURITY.md`](https://github.com/INERWORK/INERWORK/blob/main/SECURITY.md)
 w korzeniu repozytorium; ta strona to cała reszta, w jednej kopii.
 
 Dwie sąsiednie strony odpowiadają na pytania, które przegląd zadaje zaraz potem,
@@ -669,7 +669,7 @@ nie sugestią.
 - Każda kontrola w macierzy nazywa mechanizm i test, i tym samym tchem nazywa
   swoje luki — dowód nienaruszalności linkuje issue, które by go zbudowało.
 - Podatności zgłaszaj i listę kontrolną hardeningu uruchamiaj z
-  [`SECURITY.md`](https://github.com/Forks-inc/agenticos/blob/main/SECURITY.md);
+  [`SECURITY.md`](https://github.com/INERWORK/INERWORK/blob/main/SECURITY.md);
   obok tej strony czytaj [Ochronę danych](data-protection.md) i
   [Licencje](licenses.md).
 
@@ -683,8 +683,8 @@ Zweryfikuj digest, który chcesz wdrożyć, wystawcę GitHub i dokładną tożsa
 IMAGE_DIGEST=sha256:...
 cosign verify \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity https://github.com/Forks-inc/agenticos/.github/workflows/images.yml@refs/heads/main \
-  "ghcr.io/forks-inc/agenticos-backend@$IMAGE_DIGEST"
+  --certificate-identity https://github.com/INERWORK/INERWORK/.github/workflows/images.yml@refs/heads/main \
+  "ghcr.io/inerwork/inerwork-backend@$IMAGE_DIGEST"
 ```
 
 Compose i skrypt wdrożenia nie wymuszają automatycznie weryfikacji podpisu. Błąd weryfikacji musi zatrzymać wdrożenie sterowane przez operatora. Dotychczasowe SBOM-y wydania pozostają osobnymi inwentarzami.

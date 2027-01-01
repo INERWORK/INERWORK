@@ -113,7 +113,7 @@ instead ([Install](https://inerwork-docs.vercel.app/install/)).
 The host updater carries a new pin with its release. It refuses an image that
 differs from the release's lock, a release that changes the service's volumes,
 ports or user, and a live project exporter left on another version
-([operator guide](https://github.com/Forks-inc/agenticos/tree/main/deploy/updater#sandbox-service-versions)).
+([operator guide](https://github.com/INERWORK/INERWORK/tree/main/deploy/updater#sandbox-service-versions)).
 
 Retained state stays on the host across the change:
 moving between 0.3.0 and 0.4.0 with retained containers kept a named

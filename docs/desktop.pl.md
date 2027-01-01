@@ -1,5 +1,5 @@
 ---
-source_sha: "946e822ace01"
+source_sha: "7609b0f8e03a"
 ---
 
 # Aplikacja desktopowa { #the-desktop-app }
@@ -45,10 +45,10 @@ Zapisany pin certyfikatu wydawcy wymaga właściwego materiału podpisu: przy w�
 
 ## Instalacja aplikacji { #installing-the-app }
 
-Pobierz paczkę dla swojego komputera z [wydania na GitHubie](https://github.com/Forks-inc/agenticos/releases/latest). Instalacja wydania nie wymaga Rusta ani narzędzi programistycznych.
+Pobierz paczkę dla swojego komputera z [wydania na GitHubie](https://github.com/INERWORK/INERWORK/releases/latest). Instalacja wydania nie wymaga Rusta ani narzędzi programistycznych.
 
 - **macOS:** wybierz Apple silicon lub Intel, otwórz `.dmg` i przeciągnij Inerwork do **Applications** zgodnie ze strzałką. Uruchom aplikację z Applications i wysuń obraz dysku.
-- **macOS z wiersza poleceń:** `curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/install_macos.sh | bash` pobiera wydanie, sprawdza jego SHA-256 z opublikowaną sumą, kopiuje aplikację do Applications i zdejmuje z tej jednej aplikacji flagę pobrania. Skrypt odmawia też instalacji aplikacji niepodpisanej certyfikatem, który projekt przypina w `scripts/macos_signing_identity.txt`.
+- **macOS z wiersza poleceń:** `curl -fsSL https://raw.githubusercontent.com/INERWORK/INERWORK/main/scripts/install_macos.sh | bash` pobiera wydanie, sprawdza jego SHA-256 z opublikowaną sumą, kopiuje aplikację do Applications i zdejmuje z tej jednej aplikacji flagę pobrania. Skrypt odmawia też instalacji aplikacji niepodpisanej certyfikatem, który projekt przypina w `scripts/macos_signing_identity.txt`.
 - **Windows:** otwórz instalator `setup.exe`. Wybierze język systemu i zainstaluje aplikację dla Twojego użytkownika bez uprawnień administratora. Uruchom Inerwork z menu Start. Pakiet `.msi` jest również dostępny dla zarządzanych wdrożeń.
 - **Linux:** otwórz `.deb` lub `.rpm` w instalatorze oprogramowania swojej dystrybucji. W wersji przenośnej nadaj plikowi `.AppImage` prawo wykonywania we właściwościach i otwórz go.
 

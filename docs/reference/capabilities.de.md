@@ -1,5 +1,5 @@
 ---
-source_sha: "9a05cbef6451"
+source_sha: "60877c0b9826"
 ---
 
 # Der Capability-Katalog { #the-capability-catalog }
@@ -4249,7 +4249,7 @@ geprüft wird, wenn der Agent zusammengebaut wird:
 !!! note "Alle zwölf werden heute standardmäßig gewährt"
 
     `DEFAULT_GRANTED_SCOPES` in `app/services/agent_registry.py`. Die Verwaltung
-    von Scopes pro Organisation ist [Roadmap](https://github.com/Forks-inc/agenticos/blob/main/docs/ROADMAP.md)-Arbeit;
+    von Scopes pro Organisation ist [Roadmap](https://github.com/INERWORK/INERWORK/blob/main/docs/ROADMAP.md)-Arbeit;
     die Prüfung ist in der Zwischenzeit aktiv und ehrlich statt abgeschaltet und
     vergessen.
 

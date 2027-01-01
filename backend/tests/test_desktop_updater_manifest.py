@@ -28,7 +28,7 @@ def test_manifest_is_complete_or_fails(tmp_path: Path, broken: str | None) -> No
     assets = [
         {
             "name": name + suffix,
-            "browser_download_url": f"https://github.com/Forks-inc/agenticos/releases/download/v1.8.3/{quote(name + suffix)}",
+            "browser_download_url": f"https://github.com/INERWORK/INERWORK/releases/download/v1.8.3/{quote(name + suffix)}",
         }
         for name in names
         for suffix in ("", ".sig")

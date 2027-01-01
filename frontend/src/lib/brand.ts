@@ -15,7 +15,7 @@
 export const APP_NAME = "Inerwork";
 
 /** The `owner/name` the source, the releases and the update check are read from. */
-export const SOURCE_REPOSITORY = "Forks-inc/agenticos";
+export const SOURCE_REPOSITORY = "INERWORK/INERWORK";
 
 /** This deployment's source, which its licences entitle every user to. */
 export const SOURCE_URL = `https://github.com/${SOURCE_REPOSITORY}`;

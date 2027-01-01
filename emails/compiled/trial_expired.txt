@@ -9,4 +9,4 @@ Upgrade your plan:
 
 --
 You received this because you started a [[app_name]] trial.
-Inerwork is open source: https://github.com/Forks-inc/agenticos
+Inerwork is open source: https://github.com/INERWORK/INERWORK

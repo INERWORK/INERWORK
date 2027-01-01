@@ -1706,7 +1706,7 @@ map with synthetic data; Inerwork never seeds diagnostic production records.
 The Deployment page links the newest release's changelog and shows update preparation,
 scheduling and recovery status. Updates are opt-in: install the host helper once
 on a supported single-host Linux/systemd Compose deployment, then connect API and
-worker with the updater overlay. See the [operator setup and recovery guide](https://github.com/Forks-inc/agenticos/tree/main/deploy/updater).
+worker with the updater overlay. See the [operator setup and recovery guide](https://github.com/INERWORK/INERWORK/tree/main/deploy/updater).
 
 Set `UPDATE_STATE_DIR=/run/agenticos-updater` in `backend/.env` once the helper
 is installed: `make prod` and `scripts/deploy.sh` then keep the overlay on every

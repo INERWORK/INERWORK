@@ -1,5 +1,5 @@
 ---
-source_sha: "2b98b02fb8a2"
+source_sha: "ee1bc98effac"
 title: "Wdrożenie i utrzymanie Inerwork"
 description: "Przypisz odpowiedzialność, poznaj koszty utrzymania i określ zakres pomocy wdrożeniowej."
 ---
@@ -27,7 +27,7 @@ Uwzględnij modele, infrastrukturę, usługi zewnętrzne, wdrożenie i czas utrz
 
 Możesz utrzymywać Inerwork samodzielnie. Zespół Inerwork osobno pomaga we wdrożeniu w infrastrukturze klienta, dokumentacji, tworzeniu procesów i rozwoju customowym. Stałe utrzymanie wymaga uzgodnienia zakresu. Instalacja projektu nie obejmuje automatycznie ceny usługi, wsparcia ani SLA.
 
-Skontaktuj się z [zespołem Inerwork](https://github.com/Forks-inc/agenticos/issues), opisując zadanie, źródła, ograniczenia infrastruktury i właściciela utrzymania. Prywatne dokumenty nie są potrzebne na pierwszą rozmowę.
+Skontaktuj się z [zespołem Inerwork](https://github.com/INERWORK/INERWORK/issues), opisując zadanie, źródła, ograniczenia infrastruktury i właściciela utrzymania. Prywatne dokumenty nie są potrzebne na pierwszą rozmowę.
 
 <span id="what-your-security-review-will-ask"></span>
 

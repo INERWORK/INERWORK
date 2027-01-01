@@ -1,5 +1,5 @@
 ---
-source_sha: "2b98b02fb8a2"
+source_sha: "ee1bc98effac"
 title: "Inerwork bereitstellen und betreiben"
 description: "Verantwortung zuweisen, Betriebskosten verstehen und Implementierungshilfe vereinbaren."
 ---
@@ -27,7 +27,7 @@ Berücksichtigen Sie Modelle, Infrastruktur, externe Dienste, Implementierung un
 
 Sie können Inerwork selbst betreiben. Das Inerwork-Team kann separat bei Kundeninfrastruktur, Dokumentation, Prozessgestaltung und individueller Entwicklung helfen. Laufende Wartung erfordert einen vereinbarten Umfang. Installation beinhaltet keinen Standardpreis, Support oder SLA.
 
-Kontaktieren Sie [das Inerwork-Team](https://github.com/Forks-inc/agenticos/issues) mit Aufgabe, Quellentypen, Infrastrukturvorgaben und Betriebsverantwortung. Private Dokumente sind für das erste Gespräch nicht nötig.
+Kontaktieren Sie [das Inerwork-Team](https://github.com/INERWORK/INERWORK/issues) mit Aufgabe, Quellentypen, Infrastrukturvorgaben und Betriebsverantwortung. Private Dokumente sind für das erste Gespräch nicht nötig.
 
 <span id="what-your-security-review-will-ask"></span>
 

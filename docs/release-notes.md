@@ -1,7 +1,7 @@
 # Release Notes
 
 Every notable change to Inerwork, newest first. This page *is*
-[`CHANGELOG.md`](https://github.com/Forks-inc/agenticos/blob/main/CHANGELOG.md)
+[`CHANGELOG.md`](https://github.com/INERWORK/INERWORK/blob/main/CHANGELOG.md)
 from the repository — read at build time rather than copied, so the file and the
 page cannot drift apart.
 

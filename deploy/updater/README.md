@@ -157,7 +157,7 @@ joins its services there. Deploy that step with `scripts/deploy.sh`.
 3. Under `### Upgrading` in the changelog, name the new version. Tell hosts with
    live project files to set `SANDBOXD_FILESYSTEM_EXPORT_IMAGE` to it before they
    prepare, and hosts with a remote sandbox host to upgrade that host first
-   ([Run sandboxes on another host](https://github.com/Forks-inc/agenticos/blob/main/docs/howto/remote-sandbox.md#upgrade-with-the-deployment)).
+   ([Run sandboxes on another host](https://github.com/INERWORK/INERWORK/blob/main/docs/howto/remote-sandbox.md#upgrade-with-the-deployment)).
 
 ### Returning to the previous sandboxd
 

@@ -16,9 +16,9 @@ from tests.deploy_image_engine import Container, Engine, Image
 ROOT = Path(__file__).resolve().parents[2]
 DEPLOY = ROOT / "scripts/deploy.sh"
 BASH = shutil.which("bash") or "/bin/bash"
-BACKEND = "ghcr.io/forks-inc/agenticos-backend"
-FRONTEND = "ghcr.io/forks-inc/agenticos-frontend"
-BROWSER = "ghcr.io/forks-inc/agenticos-browser"
+BACKEND = "ghcr.io/inerwork/inerwork-backend"
+FRONTEND = "ghcr.io/inerwork/inerwork-frontend"
+BROWSER = "ghcr.io/inerwork/inerwork-browser"
 TARGET = "a" * 40
 FUNCTIONS = (
     "release_repository",

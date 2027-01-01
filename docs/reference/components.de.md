@@ -1,5 +1,5 @@
 ---
-source_sha: "e1763b59f35b"
+source_sha: "ed47f154dc90"
 ---
 
 # Das Komponenteninventar { #the-component-inventory }
@@ -26,7 +26,7 @@ Das maschinenlesbare Inventar hängt an jedem Release als sechs
 Architektur**, denn ein veröffentlichter Tag ist eine Manifest-Liste, und die
 beiden Varianten enthalten nicht dieselben Pakete. Die
 Lizenznachweise für jede Komponente stehen in
-[`THIRD_PARTY_NOTICES.md`](https://github.com/Forks-inc/agenticos/blob/main/THIRD_PARTY_NOTICES.md),
+[`THIRD_PARTY_NOTICES.md`](https://github.com/INERWORK/INERWORK/blob/main/THIRD_PARTY_NOTICES.md),
 und die Prüfung dessen, wozu diese Lizenzen verpflichten, in [Lizenzen und
 Drittanbieter-Hinweise](../licenses.md).
 
@@ -43,9 +43,9 @@ liest, sollte beides aus demselben Tag lesen und nicht aus `main`.
 | `sbom-api-amd64.cdx.json`, `sbom-api-arm64.cdx.json` | die Assets des GitHub-Releases | der `v*`-Tag, an dem sie hängen |
 | `sbom-frontend-amd64.cdx.json`, `sbom-frontend-arm64.cdx.json` | dieselben | dasselbe |
 | `sbom-browser-amd64.cdx.json`, `sbom-browser-arm64.cdx.json` | dieselben | dasselbe |
-| `ghcr.io/forks-inc/agenticos-backend` | GHCR | `<version>`, `latest`, `edge`, `sha-<short>` |
-| `ghcr.io/forks-inc/agenticos-frontend` | GHCR | dasselbe |
-| `ghcr.io/forks-inc/agenticos-browser` | GHCR | dasselbe |
+| `ghcr.io/inerwork/inerwork-backend` | GHCR | `<version>`, `latest`, `edge`, `sha-<short>` |
+| `ghcr.io/inerwork/inerwork-frontend` | GHCR | dasselbe |
+| `ghcr.io/inerwork/inerwork-browser` | GHCR | dasselbe |
 | `THIRD_PARTY_NOTICES.md` | das Repository, an diesem Tag | die Lockfiles in diesem Commit |
 
 ## Komponenten, die dieses Projekt schreibt { #components-this-project-writes }

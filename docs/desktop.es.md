@@ -1,5 +1,5 @@
 ---
-source_sha: "946e822ace01"
+source_sha: "7609b0f8e03a"
 ---
 
 # La app de escritorio { #the-desktop-app }
@@ -45,10 +45,10 @@ Un pin del certificado del editor registrado exige el material de firma correspo
 
 ## Instalar la aplicación { #installing-the-app }
 
-Descarga el paquete para tu ordenador desde la [versión en GitHub](https://github.com/Forks-inc/agenticos/releases/latest). Instalar una versión no requiere Rust ni herramientas de desarrollo.
+Descarga el paquete para tu ordenador desde la [versión en GitHub](https://github.com/INERWORK/INERWORK/releases/latest). Instalar una versión no requiere Rust ni herramientas de desarrollo.
 
 - **macOS:** elige Apple silicon o Intel, abre el `.dmg` y arrastra Inerwork a **Applications** siguiendo la flecha. Inícialo desde Applications y expulsa la imagen de disco.
-- **macOS desde la línea de comandos:** `curl -fsSL https://raw.githubusercontent.com/Forks-inc/agenticos/main/scripts/install_macos.sh | bash` descarga la versión, comprueba su SHA-256 con el publicado junto a ella, copia la aplicación a Applications y quita la marca de descarga de esa sola aplicación. El script también rechaza una aplicación que no esté firmada con el certificado que el proyecto fija en `scripts/macos_signing_identity.txt`.
+- **macOS desde la línea de comandos:** `curl -fsSL https://raw.githubusercontent.com/INERWORK/INERWORK/main/scripts/install_macos.sh | bash` descarga la versión, comprueba su SHA-256 con el publicado junto a ella, copia la aplicación a Applications y quita la marca de descarga de esa sola aplicación. El script también rechaza una aplicación que no esté firmada con el certificado que el proyecto fija en `scripts/macos_signing_identity.txt`.
 - **Windows:** abre el instalador `setup.exe`. Utiliza el idioma del sistema e instala para tu usuario sin permisos de administrador. Abre Inerwork desde el menú Inicio. También hay un paquete `.msi` para instalaciones administradas.
 - **Linux:** abre `.deb` o `.rpm` en el instalador de software de tu distribución. Para una instalación portátil, permite ejecutar el `.AppImage` en sus propiedades y ábrelo.
 

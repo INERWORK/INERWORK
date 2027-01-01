@@ -114,12 +114,12 @@ def instance(host, tmp_path, monkeypatch):
                 frontend = "agenticos-frontend" in args
                 tag = (env or {}).get("AGENTICOS_VERSION", "1.32.0")
                 services = (
-                    {"frontend": {"image": f"ghcr.io/forks-inc/agenticos-frontend:{tag}"}}
+                    {"frontend": {"image": f"ghcr.io/inerwork/inerwork-frontend:{tag}"}}
                     if frontend
                     else {
-                        "app": {"image": f"ghcr.io/forks-inc/agenticos-backend:{tag}"},
-                        "worker": {"image": f"ghcr.io/forks-inc/agenticos-backend:{tag}"},
-                        "migrate": {"image": f"ghcr.io/forks-inc/agenticos-backend:{tag}"},
+                        "app": {"image": f"ghcr.io/inerwork/inerwork-backend:{tag}"},
+                        "worker": {"image": f"ghcr.io/inerwork/inerwork-backend:{tag}"},
+                        "migrate": {"image": f"ghcr.io/inerwork/inerwork-backend:{tag}"},
                         "db": {"image": "postgres:16"},
                         "browser": {"image": "optional:1", "profiles": ["browser"]},
                     }
@@ -186,7 +186,7 @@ REFUSED = "infrastructure_change_requires_pipeline"
         ("sandboxd", None, f"{SANDBOXD}:0.3.0", REFUSED),
         ("sandboxd", f"{SANDBOXD}:0.2.40", f"{SANDBOXD}:latest", REFUSED),
         ("sandboxd", f"{SANDBOXD}:0.2.40", "ghcr.io/elsewhere/sandboxd:0.3.0", REFUSED),
-        ("sandboxd", f"{SANDBOXD}:0.2.40", "ghcr.io/forks-inc/agenticos-backend:1.33.0", REFUSED),
+        ("sandboxd", f"{SANDBOXD}:0.2.40", "ghcr.io/inerwork/inerwork-backend:1.33.0", REFUSED),
         ("sandboxd", f"{SANDBOXD}:0.3.0", f"{SANDBOXD}:0.3.1", REFUSED),
         ("sandboxd", f"{SANDBOXD}:0.3.0", f"{SANDBOXD}:0.2.40", REFUSED),
     ],
@@ -366,7 +366,7 @@ def test_prepare_only_pins_sandboxd_and_apply_uses_that_digest(instance, live_fi
 
 @pytest.mark.parametrize(
     "digest",
-    ["", f"{SANDBOXD}@sha256:abc", "ghcr.io/forks-inc/agenticos-backend@sha256:" + "a" * 64],
+    ["", f"{SANDBOXD}@sha256:abc", "ghcr.io/inerwork/inerwork-backend@sha256:" + "a" * 64],
 )
 def test_prepare_refuses_a_missing_malformed_or_unrelated_sandbox_digest(
     instance, digest: str
