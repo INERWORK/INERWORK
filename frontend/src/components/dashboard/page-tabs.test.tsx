@@ -179,7 +179,7 @@ describe("PageTabs", () => {
         <PageTabs tabs={tabs} />
       </NextIntlClientProvider>,
     );
-    expect(screen.queryByRole("link", { name: "Blobby" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Iner" })).toBeNull();
     unmount();
 
     window.__AGENTICOS_SHELL__ = {
@@ -193,7 +193,7 @@ describe("PageTabs", () => {
         <PageTabs tabs={tabs} />
       </NextIntlClientProvider>,
     );
-    expect(screen.getByRole("link", { name: "Blobby" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Iner" })).toBeInTheDocument();
     delete window.__AGENTICOS_SHELL__;
   });
 
@@ -211,7 +211,7 @@ describe("PageTabs", () => {
         />
       </NextIntlClientProvider>,
     );
-    expect(screen.queryByRole("link", { name: "Blobby" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Iner" })).toBeNull();
     delete window.__AGENTICOS_SHELL__;
   });
 });

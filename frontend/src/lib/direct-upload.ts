@@ -31,17 +31,20 @@ export interface UploadTarget {
   headers: Record<string, string>;
 }
 
+/** The console's own route prefix, which the API serves with a version after it. */
+const CONSOLE_API = "/api";
+
 /** Where a request to `/api/<path>` goes, given what it carries and who is signed in. */
 export function uploadTarget(url: string, body: unknown, accessToken: string | null): UploadTarget {
   if (
     apiOrigin === undefined ||
     accessToken === null ||
-    !url.startsWith("/api/") ||
+    !url.startsWith(`${CONSOLE_API}/`) ||
     bodyBytes(body) <= DIRECT_UPLOAD_THRESHOLD_BYTES
   )
     return { url, headers: {} };
   return {
-    url: `${apiOrigin}/api/v1${url.slice("/api".length)}`,
+    url: `${apiOrigin}/api/v1${url.slice(CONSOLE_API.length)}`,
     headers: { Authorization: `Bearer ${accessToken}` },
   };
 }

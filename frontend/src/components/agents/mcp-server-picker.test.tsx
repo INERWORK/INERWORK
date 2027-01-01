@@ -379,7 +379,7 @@ describe("McpServerPicker", () => {
     }
     render(<Editor />);
     const user = userEvent.setup();
-    await user.click(screen.getByRole("switch", { name: /use agenticos in this agent/i }));
+    await user.click(screen.getByRole("switch", { name: /use inerwork in this agent/i }));
     expect(onChange).toHaveBeenLastCalledWith([account]);
 
     await user.click(screen.getByText(/This platform's own tools:/));
