@@ -23,7 +23,12 @@ COPY . .
 # environment, read on every request, so one image serves every deployment
 # (see src/lib/public-config.ts).
 
-# Build the application
+# Build the application, on Node rather than on bun's stand-in for it. Next reads
+# the output of `tsc --showConfig` through a pipe, and bun drops what is past the
+# first 128 KB when a process exits; this project's is over twice that, so the
+# build stopped with "Could not parse output from TypeScript's --showConfig".
+# The image still runs on bun: this stage is not in it.
+COPY --from=node:24-bookworm-slim /usr/local/bin/node /usr/local/bin/node
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN bun run build
 
