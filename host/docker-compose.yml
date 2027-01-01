@@ -1,0 +1,27 @@
+# Inerwork Host on its own machine (a VPS, a server at your site), next to or
+# far from the Inerwork server it pairs with. From the repository root:
+#
+#   docker compose -f host/docker-compose.yml up -d --build
+#   docker compose -f host/docker-compose.yml exec host inerwork-host login claude
+#   docker compose -f host/docker-compose.yml exec host inerwork-host pair https://inerwork.example.com
+#
+# Nothing here listens on a port: the host dials out to its server.
+name: inerwork-host
+
+services:
+  host:
+    build:
+      context: ..
+      dockerfile: host/Dockerfile
+    image: ${INERWORK_HOST_IMAGE:-inerwork-local/inerwork-host}:${INERWORK_HOST_VERSION:-local}
+    restart: unless-stopped
+    init: false
+    environment:
+      INERWORK_HOST_SHARES: ${INERWORK_HOST_SHARES:-/work:full_access}
+    volumes:
+      - host_home:/home/inerwork
+      - ${INERWORK_HOST_WORK:-host_work}:/work
+
+volumes:
+  host_home:
+  host_work:

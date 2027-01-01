@@ -1255,6 +1255,10 @@ export const qk = {
   preConfirmation: {
     mine: () => ["pre-confirmation"] as const,
   },
+  computers: {
+    /** The person's computers and Inerwork hosts connected to this server now. */
+    connected: () => ["computers", "connected"] as const,
+  },
   accountActivity: {
     mine: () => ["account-activity", "mine"] as const,
     members: (organizationId: string, memberId?: string) =>

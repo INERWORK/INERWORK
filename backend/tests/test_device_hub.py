@@ -441,3 +441,51 @@ async def test_the_call_deadline_also_bounds_connection_setup(monkeypatch, phase
         pubsub.aclose.assert_not_awaited()
     else:
         pubsub.aclose.assert_awaited_once()
+
+
+class TestConnectedComputers:
+    """`GET /devices/connected` lists the caller's own connected computers and hosts."""
+
+    async def test_a_host_lists_its_shared_folders_and_agents(self, monkeypatch) -> None:
+        user = MagicMock(id=uuid4())
+        host = device_hub.Device(
+            session_id=uuid4(),
+            user_id=user.id,
+            platform="linux",
+            version="0.1.0",
+            capabilities=device_hub.Capabilities.model_validate(
+                {
+                    "sandbox_modes": ["full_access"],
+                    "host": {
+                        "name": "vps-1",
+                        "folders": [{"path": "/srv/work", "mode": "full_access"}],
+                        "agents": ["claude_code", "codex"],
+                        "future_field": True,
+                    },
+                }
+            ),
+            connected_at=datetime.now(UTC),
+        )
+        desktop = device_hub.Device(session_id=uuid4(), user_id=user.id, platform="macos")
+        connected = AsyncMock(return_value=[host, desktop])
+        monkeypatch.setattr(route.device_hub, "connected", connected)
+
+        listed = await route.connected_computers(user, uuid4())
+
+        connected.assert_awaited_once_with(user.id)
+        first, second = listed.items
+        assert first.id == host.session_id
+        assert first.sandbox_modes == ["full_access"]
+        assert first.host is not None and first.host.name == "vps-1"
+        assert [folder.path for folder in first.host.folders] == ["/srv/work"]
+        assert first.host.agents == ["claude_code", "codex"]
+        assert second.host is None
+
+    @pytest.mark.security
+    async def test_an_api_key_has_no_computers(self, monkeypatch) -> None:
+        connected = AsyncMock()
+        monkeypatch.setattr(route.device_hub, "connected", connected)
+
+        with pytest.raises(AuthorizationError):
+            await route.connected_computers(MagicMock(id=uuid4()), None)
+        connected.assert_not_awaited()

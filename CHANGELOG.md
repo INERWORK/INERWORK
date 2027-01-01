@@ -22,6 +22,18 @@ Two things are versioned separately from this file and worth knowing about:
 
 ### Added
 
+- Work on your own server from a browser or the phone. **Inerwork Host**
+  (`host/`, `inerwork-host`) makes a VPS, a server or another computer one of
+  your computers: pair it with a code from **Settings > Mobile app**, share
+  folders on it, and sign in to Claude Code or Codex there yourself. Chats then
+  offer **Work on a server**, and a full-access folder can hand the conversation
+  to that machine's Claude Agent or Codex. The host checks every operation
+  against its own shares, keeps agents running through a five-minute
+  disconnect, and stops when its session is signed out under **Active
+  sessions**. `GET /api/v1/devices/connected` lists the caller's connected
+  computers; runs as a systemd user service, a LaunchAgent or the Docker image
+  in `host/Dockerfile`.
+
 - See what the platform's own work costs, apart from what agents did for people.
   Nightly suggestions, memory maintenance, follow-up suggestions, deciding
   whether to answer in a channel and a watch's checks that found nothing are now

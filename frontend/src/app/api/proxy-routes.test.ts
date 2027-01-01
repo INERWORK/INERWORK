@@ -106,6 +106,7 @@ import * as sandboxWorkspaces from "./sandbox-workspaces/[[...path]]/route";
 import * as secrets from "./secrets/[[...path]]/route";
 import * as push from "./push/[[...path]]/route";
 import * as sessions from "./sessions/[[...path]]/route";
+import * as devices from "./devices/[[...path]]/route";
 import * as skillChanges from "./skill-changes/[[...path]]/route";
 import * as skillChecks from "./skill-checks/[[...path]]/route";
 import * as skillImprovements from "./skill-improvements/[[...path]]/route";
@@ -231,6 +232,7 @@ const MOUNTED: [string, Record<string, unknown>][] = [
   ["secrets", secrets],
   ["push", push],
   ["sessions", sessions],
+  ["devices", devices],
   ["skill-changes", skillChanges],
   ["skill-checks", skillChecks],
   ["skill-improvements", skillImprovements],

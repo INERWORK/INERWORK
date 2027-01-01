@@ -38,7 +38,8 @@ Usage: inerwork-host <command> [options]
   share list                The shared folders.
   setup [--from DIR]        Install the pinned Claude Code and Codex adapters.
   login claude|codex        Sign in to Claude Code or Codex on this machine, as you.
-  serve                     Stay connected and do the work the server asks for.
+  serve [--wait]            Stay connected and do the work the server asks for.
+                            --wait keeps waiting for a pairing (for Docker and services).
   status                    The server, account, shared folders and agents.
   service install|uninstall|status
                             Keep \`serve\` running (systemd user unit or LaunchAgent).
@@ -213,29 +214,63 @@ function status(store) {
   }
 }
 
-async function serve(store) {
-  const host = store.host();
-  if (!store.session()) throw new Error("Pair this host first: inerwork-host pair <server>");
-  const shares = resolveShares(host.shares);
-  if (shares.length === 0) console.log("No folder is shared yet; agents can do nothing here until you share one.");
-  const agents = new Agents({
-    configured: host.adapters,
-    connection: host.connection ?? "unpaired",
-    resume: () => store.resume(),
-    saveResume: (entries) => store.saveResume(entries),
-  });
-  const context = { shares, agents };
-  const hello = () => ({
-    type: "hello",
-    version: VERSION,
-    capabilities: capabilities(host.name, shares, availableAgents(host.adapters)),
-  });
+/** `INERWORK_HOST_SHARES=/work:full_access,/docs:read_only` shares folders at start, for images and provisioning. */
+function shareFromEnvironment(store) {
+  const spec = process.env.INERWORK_HOST_SHARES;
+  if (!spec) return;
+  const wanted = [];
+  for (const item of spec.split(",").map((part) => part.trim()).filter(Boolean)) {
+    const at = item.lastIndexOf(":");
+    const path = at > 0 ? item.slice(0, at) : item;
+    const mode = at > 0 ? item.slice(at + 1) : "full_access";
+    if (!MODES.includes(mode)) throw new Error(`INERWORK_HOST_SHARES: unknown mode ${mode} for ${path}`);
+    mkdirSync(path, { recursive: true });
+    wanted.push({ path: realpathSync(path), mode });
+  }
+  store.updateHost((host) => ({
+    ...host,
+    shares: [...host.shares.filter((item) => !wanted.some((w) => w.path === item.path)), ...wanted],
+  }));
+}
+
+async function serve(store, args) {
+  const wait = flag(args, "--wait") || process.env.INERWORK_HOST_WAIT === "1";
   const stop = new AbortController();
   for (const signal of ["SIGINT", "SIGTERM"]) process.once(signal, () => stop.abort());
   const log = (message) => console.log(`${new Date().toISOString()} ${message}`);
-  log(`Serving ${shares.length} folder(s) for ${host.server} as "${host.name}".`);
-  const ended = await run({ store, context, hello, log, stop: stop.signal });
-  process.exitCode = ended === "revoked" ? 3 : 0;
+  shareFromEnvironment(store);
+  let told = false;
+  while (!stop.signal.aborted) {
+    if (!store.session()) {
+      if (!wait) throw new Error("Pair this host first: inerwork-host pair <server>");
+      if (!told) log("Not paired yet. Pair it with: inerwork-host pair <server> --code <code>");
+      told = true;
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+      continue;
+    }
+    told = false;
+    const host = store.host();
+    const shares = resolveShares(host.shares);
+    if (shares.length === 0) log("No folder is shared yet; agents can do nothing here until you share one.");
+    const agents = new Agents({
+      configured: host.adapters,
+      connection: host.connection ?? "unpaired",
+      resume: () => store.resume(),
+      saveResume: (entries) => store.saveResume(entries),
+    });
+    const context = { shares, agents };
+    const hello = () => ({
+      type: "hello",
+      version: VERSION,
+      capabilities: capabilities(host.name, shares, availableAgents(host.adapters)),
+    });
+    log(`Serving ${shares.length} folder(s) for ${host.server} as "${host.name}".`);
+    const ended = await run({ store, context, hello, log, stop: stop.signal });
+    if (ended !== "revoked" || !wait) {
+      process.exitCode = ended === "revoked" ? 3 : 0;
+      return;
+    }
+  }
 }
 
 async function unpair(store) {
@@ -268,7 +303,7 @@ async function main(argv) {
       return;
     }
     case "serve":
-      return serve(store);
+      return serve(store, args);
     case "status":
       return status(store);
     case "service": {

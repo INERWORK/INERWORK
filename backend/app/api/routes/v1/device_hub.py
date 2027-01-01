@@ -1,10 +1,13 @@
 """The desktop app's socket: the person's computer, reachable by their own runs (#2305)."""
 
+from typing import Any
+
 from fastapi import APIRouter, WebSocket, WebSocketException
 
-from app.api.deps import CurrentUserWS
+from app.api.deps import CurrentSessionId, CurrentUser, CurrentUserWS
 from app.core.exceptions import AuthorizationError
 from app.db.session import get_db_context
+from app.schemas.device_hub import ConnectedComputer, ConnectedComputerList
 from app.services import device_hub
 
 router = APIRouter()
@@ -31,3 +34,29 @@ async def device_socket(websocket: WebSocket, user: CurrentUserWS) -> None:
             raise WebSocketException(code=4403, reason=exc.message) from None
     await websocket.accept(subprotocol=websocket.state.accept_subprotocol)
     await device_hub.serve(websocket, user_id=user.id, session_id=session_id, platform=platform)
+
+
+@router.get("/devices/connected", response_model=ConnectedComputerList)
+async def connected_computers(current_user: CurrentUser, session_id: CurrentSessionId) -> Any:
+    """The caller's computers with an Inerwork app or host connected now, newest first.
+
+    What a console outside the desktop app offers under **Work on**: a headless host
+    lists the folders its owner shared on it and the coding agents set up there.
+    Only a signed-in person's own session may ask; an API key has no computers.
+    """
+    if session_id is None:
+        raise AuthorizationError(message="Only a signed-in session can list its computers")
+    devices = await device_hub.connected(current_user.id)
+    return ConnectedComputerList(
+        items=[
+            ConnectedComputer(
+                id=device.session_id,
+                platform=device.platform,
+                version=device.version,
+                connected_at=device.connected_at,
+                sandbox_modes=list(device.capabilities.sandbox_modes),
+                host=device.capabilities.host,
+            )
+            for device in devices
+        ]
+    )

@@ -1,0 +1,18 @@
+# The host on the same machine as the Inerwork server it pairs with: it joins the
+# server's edge network and talks to the API directly, without leaving the
+# machine. Add it to the host's own file:
+#
+#   docker compose -f host/docker-compose.yml -f host/docker-compose.same-server.yml up -d --build
+#   docker compose -f host/docker-compose.yml -f host/docker-compose.same-server.yml exec host \
+#     inerwork-host pair https://inerwork.example.com --api-url http://app:8000 --allow-plain-http
+#
+# `--allow-plain-http` is only for this: a Docker network on one machine.
+services:
+  host:
+    networks:
+      - edge
+
+networks:
+  edge:
+    name: ${AGENTICOS_EDGE_NETWORK:-agenticos_edge}
+    external: true

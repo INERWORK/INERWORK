@@ -15,7 +15,7 @@ from app.services.device_hub._hub import (
     serve,
     wait_for,
 )
-from app.services.device_hub._protocol import Capabilities
+from app.services.device_hub._protocol import Capabilities, HostInfo, SharedFolder
 from app.services.device_hub.exceptions import (
     DeviceCallFailed,
     DeviceCallTimedOut,
@@ -35,9 +35,11 @@ __all__ = [
     "DeviceCallTimedOut",
     "DeviceUnavailable",
     "DeviceWorkspace",
+    "HostInfo",
     "LocalContext",
     "LocalMode",
     "LocalTarget",
+    "SharedFolder",
     "admit",
     "call",
     "configure",

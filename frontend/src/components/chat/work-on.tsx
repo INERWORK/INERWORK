@@ -34,6 +34,7 @@ import { useWorkOnStore, type LocalTarget } from "@/stores/work-on-store";
 import { ProjectExecutionControl } from "./project-execution-control";
 import { LocalSkillsControl } from "./local-skills-control";
 import { LocalCodingControl } from "./local-coding-control";
+import { RemoteComputerWorkOn } from "./remote-computer-work-on";
 import { useProviderCatalog } from "@/hooks/use-model-providers";
 import {
   conversationRegistrations,
@@ -81,6 +82,7 @@ export function WorkOn({
           <LocalSkillsControl />
         </>
       )}
+      {!isDesktopShell(shell) && !scoped && <RemoteComputerWorkOn />}
     </>
   );
 }

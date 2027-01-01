@@ -16,6 +16,30 @@ MAX_FRAME_BYTES = 16 * 2**20
 """The largest frame either side sends or accepts - a screenshot or a file read."""
 
 
+class SharedFolder(BaseModel):
+    """A folder the owner of a headless host shared, with the furthest mode it allows."""
+
+    model_config = ConfigDict(extra="ignore")
+
+    path: str = Field(min_length=1, max_length=1024)
+    mode: Literal["read_only", "workspace_write", "full_access"]
+
+
+class HostInfo(BaseModel):
+    """What a headless Inerwork Host announces: its name, shared folders and coding agents.
+
+    A server or VPS has no native folder picker, so its owner shares folders on the
+    machine itself (`inerwork-host share add`) and the console offers only those. The
+    host still checks every operation against its own shares, whatever this says.
+    """
+
+    model_config = ConfigDict(extra="ignore")
+
+    name: str = Field(min_length=1, max_length=64)
+    folders: list[SharedFolder] = Field(default_factory=list, max_length=64)
+    agents: list[Literal["claude_code", "codex"]] = Field(default_factory=list, max_length=4)
+
+
 class Capabilities(BaseModel):
     """What the app on this computer can do, as it announces it."""
 
@@ -31,6 +55,9 @@ class Capabilities(BaseModel):
 
     routine_grants: bool = False
     """Explicit local work contexts and persistent per-routine operation grants."""
+
+    host: HostInfo | None = None
+    """Set by a headless Inerwork Host; a desktop app, which picks folders natively, sends none."""
 
 
 class Hello(BaseModel):
