@@ -688,3 +688,10 @@ main:has(> [data-screen="permissions"]:not([hidden])) > .app-icon {
 .language-choice select {
   width: auto;
 }
+
+[data-progress-detail] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}

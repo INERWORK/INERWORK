@@ -159,7 +159,7 @@ pub fn overrides(instance: &Instance) -> String {
 /// Only deployment keys are persisted. The owner's password and provider key are never written here.
 /// Where the images of a local workspace are published. Kept in its `.env`, which
 /// the compiled-in Compose file reads, so an operator can point at a mirror.
-const IMAGE_PREFIX: &str = "ghcr.io/inerwork/inerwork";
+pub(crate) const IMAGE_PREFIX: &str = "ghcr.io/inerwork/inerwork";
 
 pub fn write_environment(dir: &Path, instance: &Instance) -> Result<(), String> {
     use std::io::Write;

@@ -149,7 +149,14 @@ localForm.addEventListener("submit", async (event) => {
     await invoke("set_up_local", { owner });
   } catch (message) {
     markSteps(currentStep, true);
-    showError(progress, message);
+    const [summary, ...rest] = String(message).split("\n\nDetails:\n");
+    showError(progress, summary);
+    if (rest.length) {
+      const detail = document.querySelector("[data-progress-detail]");
+      detail.textContent = rest.join("\n");
+      detail.hidden = false;
+      detail.closest("details").open = true;
+    }
     document.querySelector("[data-progress-actions]").hidden = false;
   }
 });

@@ -202,6 +202,11 @@ fn command_failure(action: &str, stderr: &str, exit_code: Option<i32>) -> String
             "credential_helper",
             "The local runtime could not find its sign-in helper. Retry preparing this computer.",
         )
+    } else if text.contains("manifest unknown") || text.contains("not found") || text.contains("denied") {
+        (
+            "image_unavailable",
+            "The registry does not offer these Inerwork images yet. Retry later, or use Help → Export Diagnostics to share a report. Your workspace data is kept.",
+        )
     } else if text.contains("unauthorized") || text.contains("authentication required") {
         (
             "registry_access",
@@ -226,6 +231,77 @@ fn command_failure(action: &str, stderr: &str, exit_code: Option<i32>) -> String
         });
     }
     format!("Could not {action}. {help}")
+}
+
+/// Separates a failure's message from what the setup screen's Details shows.
+pub const DETAILS_MARKER: &str = "\n\nDetails:\n";
+
+/// What Details shows when the image download fails: the images asked for and
+/// the registry's own error lines, with paths and anything secret-looking removed.
+fn pull_detail(stderr: &str) -> String {
+    const SIGNS: [&str; 10] = [
+        "error",
+        "denied",
+        "not found",
+        "manifest unknown",
+        "unauthorized",
+        "failed",
+        "refused",
+        "timeout",
+        "no such host",
+        "tls",
+    ];
+    let version = env!("AGENTICOS_PLATFORM_VERSION");
+    let prefix = local_instances::IMAGE_PREFIX;
+    let mut errors: Vec<String> = Vec::new();
+    for line in stderr.lines().map(str::trim).filter(|line| !line.is_empty()) {
+        let lower = line.to_ascii_lowercase();
+        if SIGNS.iter().any(|sign| lower.contains(sign)) {
+            let clean = redact(line);
+            if !errors.contains(&clean) {
+                errors.push(clean);
+            }
+        }
+    }
+    let skip = errors.len().saturating_sub(6);
+    let mut lines = vec![format!(
+        "Images: {prefix}-backend:{version}, {prefix}-frontend:{version}"
+    )];
+    lines.extend(errors.into_iter().skip(skip));
+    lines.join("\n")
+}
+
+/// One diagnostic line with local paths and credential-like words replaced.
+fn redact(line: &str) -> String {
+    let mut hide_next = false;
+    let words: Vec<String> = line
+        .split_whitespace()
+        .map(|word| {
+            let lower = word.to_ascii_lowercase();
+            let registry = lower.contains("ghcr.io") || lower.contains("docker.io") || lower.contains("://");
+            let secret = ["sk-", "token", "bearer", "password", "secret", "key=", "auth="]
+                .iter()
+                .any(|sign| lower.contains(sign));
+            let path = !registry
+                && (word.starts_with('/')
+                    || word.starts_with("\"/")
+                    || word.starts_with('~')
+                    || word.contains(":\\")
+                    || word.contains("/Users/")
+                    || word.contains("/home/"));
+            let shown = if hide_next || secret {
+                "[hidden]".to_owned()
+            } else if path {
+                "[path]".to_owned()
+            } else {
+                word.to_owned()
+            };
+            hide_next = lower == "bearer" || lower.ends_with("token:") || lower.ends_with("password:");
+            shown
+        })
+        .collect();
+    let joined = words.join(" ");
+    joined.chars().take(300).collect()
 }
 
 fn download_detail(text: &str) -> Option<String> {
@@ -309,7 +385,11 @@ async fn run_async(
             return Ok(output);
         }
         let said = String::from_utf8_lossy(&output.stderr);
-        Err(command_failure(what, &said, output.status.code()))
+        let failure = command_failure(what, &said, output.status.code());
+        if matches!(progress, Some((_, Step::Download))) {
+            return Err(format!("{failure}{DETAILS_MARKER}{}", pull_detail(&said)));
+        }
+        Err(failure)
     };
     match tokio::time::timeout(deadline, finished).await {
         Ok(result) => result,
@@ -738,6 +818,26 @@ mod tests {
             assert!(!shown.contains("sk-secret"));
             assert!(!shown.contains("/private/home"));
         }
+    }
+
+    #[test]
+    fn pull_details_name_the_images_and_keep_the_registry_error_without_secrets() {
+        let raw = "backend Pulling\n\
+            backend Error failed to resolve reference \"ghcr.io/inerwork/inerwork-backend:1.0.0\": denied\n\
+            Error response from daemon: config /Users/arturo/.docker/config.json token: sk-secret\n";
+        let shown = super::pull_detail(raw);
+        assert!(shown.starts_with("Images: ghcr.io/inerwork/inerwork-backend:"));
+        assert!(shown.contains("ghcr.io/inerwork/inerwork-backend:1.0.0"));
+        assert!(shown.contains("denied"));
+        assert!(!shown.contains("sk-secret"));
+        assert!(!shown.contains("/Users/arturo"));
+        assert!(!shown.contains("Pulling"));
+    }
+
+    #[test]
+    fn a_missing_image_is_named_as_such() {
+        let shown = super::command_failure("download Inerwork", "manifest unknown", Some(1));
+        assert!(shown.contains("does not offer these Inerwork images"));
     }
 
     #[cfg(unix)]
