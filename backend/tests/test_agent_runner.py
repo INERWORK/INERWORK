@@ -12366,18 +12366,25 @@ class TestPerRunLocalServices:
 
     @pytest.mark.anyio
     @pytest.mark.parametrize(
-        "harness,enabled,refusal",
+        "harness,enabled,refusal,modelled",
         [
-            ("codex", True, None),
-            ("claude_code", True, None),
-            ("external", True, None),
-            ("external", False, "has not enabled"),
-            ("codex", True, "plain text output"),
+            ("codex", True, None, True),
+            ("claude_code", True, None, True),
+            ("claude_code", True, None, False),
+            ("external", True, None, True),
+            ("external", False, "has not enabled", True),
+            ("codex", True, "plain text output", True),
         ],
     )
     async def test_a_native_primary_runtime_replaces_the_model_without_a_cloud_credential(
-        self, monkeypatch: pytest.MonkeyPatch, harness: str, enabled: bool, refusal: str | None
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+        harness: str,
+        enabled: bool,
+        refusal: str | None,
+        modelled: bool,
     ):
+        """What only a platform model could follow is left out, not refused; no model is needed."""
         from app.agents.native_model_spec import NativeModelSpec
         from app.core.config import settings
         from app.schemas.local_target import LocalTarget, NativeConversationTarget
@@ -12408,7 +12415,9 @@ class TestPerRunLocalServices:
         agent = MagicMock(id=uuid.uuid4(), current_version_id=uuid.uuid4(), kind="agent")
         spec = AgentSpec(
             name="Native",
-            model_profile_id=uuid.uuid4(),
+            model_profile_id=uuid.uuid4() if modelled else None,
+            model_settings={"temperature": 0.0},
+            capabilities=[{"id": "compaction"}, {"id": "subagents"}],
             output_schema={"type": "object"} if refusal == "plain text output" else None,
         )
         with (
@@ -12452,6 +12461,11 @@ class TestPerRunLocalServices:
         assert model.provider == f"native-{harness}"
         assert model.label.endswith("(native conversation)")
         assert model.credential.routing["native_model"] == "account-model"
+        ran = build.call_args.args[0]
+        assert ran.model_settings.model_dump() == {}
+        bound = {binding.id for binding in ran.capabilities}
+        assert "compaction" not in bound
+        assert ("subagents" in bound) == modelled
         assert "The primary conversation runs in" in build.call_args.args[0].instructions
 
     @pytest.mark.anyio

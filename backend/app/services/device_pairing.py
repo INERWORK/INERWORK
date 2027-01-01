@@ -34,6 +34,11 @@ if TYPE_CHECKING:
 
 _KEY = "auth:pairing:{code}"
 PAIRING_TTL_SECONDS = 60
+"""A QR shown on a screen: whoever sees it in that minute can use it."""
+
+SERVER_PAIRING_TTL_SECONDS = 600
+"""A code inside a command copied to another machine's terminal, which takes longer than
+pointing a camera. It is never drawn for a passer-by to scan, and is as single-use."""
 
 
 @dataclass(frozen=True)
@@ -57,7 +62,12 @@ class DevicePairingService:
         self.sessions = sessions
 
     async def issue(
-        self, user: User, *, issuer_session_id: UUID | None, mfa_method: MfaMethod | None = None
+        self,
+        user: User,
+        *,
+        issuer_session_id: UUID | None,
+        mfa_method: MfaMethod | None = None,
+        ttl_seconds: int = PAIRING_TTL_SECONDS,
     ) -> PairingCode:
         """Issue a one-use code carrying MFA proof, bound to the session showing it."""
         code = secrets.token_urlsafe(32)
@@ -69,12 +79,12 @@ class DevicePairingService:
                 "session_id": None if issuer_session_id is None else str(issuer_session_id),
             }
         )
-        await self.redis.set(_KEY.format(code=code), grant, ttl=PAIRING_TTL_SECONDS)
+        await self.redis.set(_KEY.format(code=code), grant, ttl=ttl_seconds)
         if issuer_session_id is not None:
             await self.sessions.record_pairing(
                 user.id, action="session.pairing_code_issued", session_id=issuer_session_id
             )
-        return PairingCode(code=code, expires_in=PAIRING_TTL_SECONDS)
+        return PairingCode(code=code, expires_in=ttl_seconds)
 
     async def preview(self, code: str) -> User:
         """Identify the target account without consuming its code or creating a session."""

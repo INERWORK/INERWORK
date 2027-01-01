@@ -61,10 +61,18 @@ class OAuthExchangeRequest(BaseSchema):
     )
 
 
-class PairingCodeRead(BaseSchema):
-    """A single-use code that signs one phone in as the caller (#2097).
+class PairingCodeCreate(BaseSchema):
+    """What the code is for, which decides how long it waits to be used."""
 
-    The console draws it as a QR; it expires after `expires_in` seconds.
+    purpose: Literal["phone", "server"] = "phone"
+    """`phone` is a QR on a screen. `server` is a command pasted in another machine's terminal."""
+
+
+class PairingCodeRead(BaseSchema):
+    """A single-use code that signs one device in as the caller (#2097).
+
+    The console draws it as a QR, or puts it in the command that links a server;
+    it expires after `expires_in` seconds.
     """
 
     code: str

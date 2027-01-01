@@ -278,7 +278,7 @@ from app.agents.mcp_apps import McpAppRecord
 from app.agents.member_assertion import MemberSource
 from app.agents.model_context import ModelContextCheck, checking_model_context
 from app.agents.model_resolver import ModelRequestSpec, ResolvedCredential
-from app.agents.native_model_spec import NATIVE_RUNTIME_LABELS, NativeModelSpec
+from app.agents.native_model_spec import NATIVE_RUNTIME_LABELS, NO_MODEL_PROFILE, NativeModelSpec
 from app.agents.observability import current_trace_id, current_traceparent, run_span
 from app.agents.person_briefing import Person, person_briefing
 from app.agents.room_poll import RoomPollTool
@@ -300,6 +300,7 @@ from app.agents.spec import (
     CapabilityBindingSpec,
     ExternalAgentRef,
     McpServerRef,
+    ModelSettingsSpec,
     ObservabilitySpec,
     OrgMcpServerRef,
     PersonalMcpServerRef,
@@ -5899,22 +5900,41 @@ class AgentRunnerService:
                 or spec.approval_reviewer is not None
                 or spec.tool_call_judge is not None
                 or spec.code_mode.enabled
-                or bool(spec.model_settings.model_dump())
-                or any(
-                    binding.id == "compaction" and binding.enabled for binding in spec.capabilities
-                )
             ):
                 raise BadRequestError(
-                    message="Native primary conversations require private text web chat, plain text output and native context management; disable model setting overrides, reviewers, Code Mode and platform compaction for this run"
+                    message="Native primary conversations require private text web chat and plain text output; disable reviewers and Code Mode for this run"
                 )
-            profile = await self.models.profile_for_organization(
-                models_ctx.organization_id, profile_id=model_profile_id or spec.model_profile_id
+            # The CLI sets its own model up and keeps its own context, so what the
+            # spec says to a platform model has nobody to reach. Left out of this
+            # run rather than refused: the shipped agent sets a temperature, and
+            # refusing it meant no new organization could work on its own computer.
+            chosen_profile = model_profile_id or spec.model_profile_id
+            # An organization may have no model of its own: its people bring the
+            # coding agent they already pay for. The profile is only attribution
+            # here, except to specialists, who inherit it - so none are offered.
+            unreachable = {"compaction"} if chosen_profile else {"compaction", "subagents"}
+            spec = spec.model_copy(
+                update={
+                    "model_settings": ModelSettingsSpec(),
+                    "capabilities": [
+                        binding for binding in spec.capabilities if binding.id not in unreachable
+                    ],
+                }
+            )
+            native_profile_id = (
+                NO_MODEL_PROFILE
+                if chosen_profile is None
+                else (
+                    await self.models.profile_for_organization(
+                        models_ctx.organization_id, profile_id=chosen_profile
+                    )
+                ).id
             )
             from app.core.secret_kinds import NoSecret
 
             native_provider = f"native-{local.conversation_runtime.harness}"
             model_spec = NativeModelSpec(
-                profile_id=profile.id,
+                profile_id=native_profile_id,
                 label=f"{NATIVE_RUNTIME_LABELS[local.conversation_runtime.harness]} (native conversation)",
                 provider=native_provider,
                 model=native_provider,

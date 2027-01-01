@@ -4,6 +4,7 @@ import contextlib
 from collections.abc import Mapping
 from contextvars import ContextVar
 from dataclasses import dataclass
+from uuid import UUID
 
 from pydantic_ai import RunContext
 from pydantic_ai.capabilities import AbstractCapability, WrapModelRequestHandler
@@ -22,6 +23,9 @@ NATIVE_RUNTIME_LABELS: Mapping[NativeHarness, str] = {
     "external": "External agent",
 }
 """Display names; "Claude Agent" is the name the SDK branding rules permit."""
+
+NO_MODEL_PROFILE = UUID(int=0)
+"""What a native run is attributed to in an organization that has no model profile."""
 
 _BOUND: ContextVar[RunContext[AgentDeps] | None] = ContextVar(
     "native_conversation_context", default=None

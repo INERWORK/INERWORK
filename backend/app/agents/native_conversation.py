@@ -1,7 +1,9 @@
 """A Desktop-owned ACP conversation as the run's primary Pydantic AI model."""
 
+import asyncio
 import hashlib
 import json
+from collections import Counter
 from collections.abc import AsyncGenerator, AsyncIterator, Awaitable, Callable, Mapping
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field, replace
@@ -9,7 +11,6 @@ from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
 import anyio
-from anyio.abc import TaskStatus
 from anyio.streams.memory import MemoryObjectReceiveStream
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, ValidationError
 from pydantic_ai import RunContext
@@ -118,6 +119,16 @@ def history_rows(messages: list[ModelMessage]) -> list[JsonValue]:
     return rows
 
 
+def _user_texts(messages: list[ModelMessage]) -> list[str]:
+    return [
+        part.content
+        for message in messages
+        if isinstance(message, ModelRequest)
+        for part in message.parts
+        if isinstance(part, UserPromptPart) and isinstance(part.content, str)
+    ]
+
+
 def _digest(rows: list[JsonValue]) -> str:
     return hashlib.sha256(
         json.dumps(
@@ -163,6 +174,59 @@ class NativeConversationModel(Model):
     def system(self) -> str:
         return self.model_name
 
+    def prepare_messages(
+        self,
+        messages: list[ModelMessage],
+        model_request_parameters: ModelRequestParameters | None = None,
+    ) -> list[ModelMessage]:
+        """Keep instruction updates in the system context, apart from what was said.
+
+        The framework renders an update, such as a loaded skill's instructions, as text
+        in the user's turn for a model without inline system prompts. Every run states
+        its own and none is stored, so a receipt that counted one could never match the
+        conversation the next turn replays.
+        """
+        prepared = super().prepare_messages(messages, model_request_parameters)
+        said = [
+            replace(
+                message,
+                parts=[
+                    part
+                    for part in message.parts
+                    if not isinstance(part, (InstructionBaselinePart, InstructionDeltaPart))
+                ],
+            )
+            if isinstance(message, ModelRequest)
+            else message
+            for message in messages
+        ]
+        if said == messages:
+            return prepared
+        evidence = super().prepare_messages(said, model_request_parameters)
+        counted = Counter(_user_texts(evidence))
+        updates: list[SystemPromptPart] = []
+        for content in _user_texts(prepared):
+            if counted[content] > 0:
+                counted[content] -= 1
+            else:
+                updates.append(SystemPromptPart(content))
+        for index in range(len(evidence) - 1, -1, -1):
+            message = evidence[index]
+            if updates and isinstance(message, ModelRequest):
+                evidence[index] = replace(message, parts=[*message.parts, *updates])
+                break
+        return evidence
+
+    def _platform_parameters(self, parameters: ModelRequestParameters) -> ModelRequestParameters:
+        """Resolve a provider's own optional tools, such as tool search, to their platform form.
+
+        The CLI has none of them, so one left in place would refuse the whole run.
+        """
+        if parameters.output_mode != "text":
+            return parameters
+        _, prepared = self.prepare_request(None, parameters)
+        return prepared
+
     async def request(
         self,
         messages: list[ModelMessage],
@@ -172,6 +236,7 @@ class NativeConversationModel(Model):
         ctx = current_native_context()
         if ctx is None:
             raise AcpError("A native primary conversation requires its owned run context")
+        model_request_parameters = self._platform_parameters(model_request_parameters)
 
         async def discard(_text: str) -> None:
             return None
@@ -189,15 +254,18 @@ class NativeConversationModel(Model):
         ctx = run_context or current_native_context()
         if ctx is None:
             raise AcpError("A native primary conversation requires its owned run context")
+        model_request_parameters = self._platform_parameters(model_request_parameters)
         sender, receiver = anyio.create_memory_object_stream[str](16)
         stream = NativeStream(
             model_request_parameters=model_request_parameters, native=self, receiver=receiver
         )
 
-        async def produce(*, task_status: TaskStatus[None]) -> None:
-            with anyio.CancelScope() as scope:
-                stream.cancel_scope = scope
-                task_status.started()
+        # A framework stream may open this one inside the scope of a single pull, so
+        # no task group or cancel scope may stay open across the yield below.
+        scope = stream.cancel_scope = anyio.CancelScope()
+
+        async def produce() -> None:
+            with scope:
                 try:
                     stream.response = await self._run(
                         ctx, messages, model_request_parameters, sender.send
@@ -209,18 +277,14 @@ class NativeConversationModel(Model):
                         await sender.aclose()
                         stream.closed.set()
 
+        task = asyncio.create_task(produce(), name=f"native-conversation-{self.harness}")
         try:
-            async with anyio.create_task_group() as group:
-                await group.start(produce)
-                try:
-                    yield stream
-                finally:
-                    group.cancel_scope.cancel()
-                    await receiver.aclose()
-        except BaseExceptionGroup as errors:
-            if len(errors.exceptions) == 1:
-                raise errors.exceptions[0] from None
-            raise
+            yield stream
+        finally:
+            scope.cancel()
+            with anyio.CancelScope(shield=True):
+                await asyncio.wait([task])
+                await receiver.aclose()
 
     async def _run(
         self,

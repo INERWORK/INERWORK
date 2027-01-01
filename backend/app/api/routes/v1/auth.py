@@ -44,6 +44,7 @@ from app.schemas.password_reset import (
 )
 from app.schemas.token import (
     MagicLinkToken,
+    PairingCodeCreate,
     PairingCodeRead,
     PairingIdentityRead,
     PairingRedeem,
@@ -51,6 +52,7 @@ from app.schemas.token import (
     Token,
 )
 from app.schemas.user import MeRead, UserCreate, UserRead
+from app.services.device_pairing import PAIRING_TTL_SECONDS, SERVER_PAIRING_TTL_SECONDS
 from app.services.email.service import get_email_service
 from app.services.session import refresh_expiry, successor_refresh_token
 
@@ -97,13 +99,17 @@ async def create_pairing_code(
     pairing: DevicePairingSvc,
     mfa: MfaSvc,
     session_id: CurrentSessionId,
+    body: PairingCodeCreate | None = None,
 ) -> Any:
-    """A single-use code that signs a phone in as the caller, drawn as a QR (#2097).
+    """A single-use code that signs a phone or a server in as the caller (#2097).
 
-    Valid for a minute and redeemed once; the session is created at redemption,
-    under the phone's address and user agent. Needs a recent sign-in, or the
-    password typed again, and stops working if this session ends first.
+    For a phone it is drawn as a QR and valid for a minute; for a server it goes
+    in the command that links it and is valid for ten. Redeemed once; the session
+    is created at redemption, under the device's address and user agent. Needs a
+    recent sign-in, or the password typed again, and stops working if this session
+    ends first.
     """
+    purpose = body.purpose if body is not None else "phone"
     await enforce_auth_limit(request, surface="auth_pairing", identifier=str(current_user.id))
     # Enrollment retires preceding sessions. Recheck under the account lock before pairing.
     if current_user.totp_secret is not None:
@@ -113,6 +119,7 @@ async def create_pairing_code(
         current_user,
         issuer_session_id=session_id,
         mfa_method=getattr(request.state, "mfa_method", None),
+        ttl_seconds=SERVER_PAIRING_TTL_SECONDS if purpose == "server" else PAIRING_TTL_SECONDS,
     )
     return PairingCodeRead(code=issued.code, expires_in=issued.expires_in)
 

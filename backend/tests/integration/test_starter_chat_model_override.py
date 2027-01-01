@@ -106,6 +106,19 @@ async def test_selected_personal_model_publishes_only_canonical_baseline_once(
         await registry.publish(ctx, starter.id)
 
 
+async def test_an_organization_with_no_model_publishes_the_starter_for_a_local_coding_agent(
+    db: AsyncSession,
+) -> None:
+    ctx = await _owner(db)
+    starter = await ShippedAgentService(db).starter(ctx)
+    registry = AgentRegistryService(db)
+
+    assert await registry.publish_starter_for_model(ctx, starter.id, None)
+    version = await db.get(AgentVersion, starter.current_version_id)
+    assert version is not None
+    assert AgentSpec.model_validate(version.spec).model_profile_id is None
+
+
 @pytest.mark.security
 async def test_run_only_member_can_bootstrap_without_triggering_publication_evaluations(
     db: AsyncSession, monkeypatch: pytest.MonkeyPatch

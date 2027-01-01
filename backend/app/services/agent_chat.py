@@ -363,6 +363,7 @@ _CONSOLE_ROUTES = frozenset(
         "routines",
         "runs",
         "sandboxes",
+        "servers",
         "settings",
         "shared",
         "shortcuts",

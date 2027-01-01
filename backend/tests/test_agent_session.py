@@ -5821,6 +5821,48 @@ async def test_explicit_model_bypasses_setup_only_for_trusted_starter(
         assert "model_setup_required" in _frame_types(session)
 
 
+async def test_a_local_coding_agent_needs_no_organization_model() -> None:
+    session = _session()
+    session.organization_id = uuid4()
+    agent_id = uuid4()
+    ctx = AuthContext(
+        user_id=session.user.id, organization_id=session.organization_id, role=OrgRoleName.OWNER
+    )
+    run = AsyncMock(return_value=_finished_turn())
+    runtime = {"harness": "claude_code", "session_epoch": str(uuid4()), "access": "edit"}
+    with (
+        _chat(run),
+        patch.object(session, "_chat_context", AsyncMock(return_value=ctx)),
+        patch(
+            "app.services.agent_session.ShippedAgentService.setup_candidate",
+            AsyncMock(return_value=SimpleNamespace(id=agent_id, name="Inerwork")),
+        ),
+        patch(
+            "app.services.agent_session.OnboardingService.member_chat_model",
+            AsyncMock(return_value=None),
+        ),
+        patch(
+            "app.services.agent_session.AgentRegistryService.publish_starter_for_model",
+            AsyncMock(return_value=True),
+        ) as bootstrap,
+    ):
+        await session.process_message(
+            _message(
+                agent_id=str(agent_id),
+                allow_setup_reply=True,
+                local={
+                    "device_id": str(uuid4()),
+                    "folder": "/home/me/inerwork",
+                    "mode": "full_access",
+                    "conversation_runtime": runtime,
+                },
+            )
+        )
+    bootstrap.assert_awaited_once_with(ctx, agent_id, None)
+    run.assert_awaited_once()
+    assert "model_setup_required" not in _frame_types(session)
+
+
 class TestAskingAnAgentInARoom:
     """A member names an agent with `@` in a room, and that agent answers (#3902)."""
 

@@ -17,7 +17,11 @@ from app.core.config import settings
 from app.core.exceptions import AuthenticationError
 from app.core.security import verify_token
 from app.main import app
-from app.services.device_pairing import PAIRING_TTL_SECONDS, DevicePairingService
+from app.services.device_pairing import (
+    PAIRING_TTL_SECONDS,
+    SERVER_PAIRING_TTL_SECONDS,
+    DevicePairingService,
+)
 
 pytestmark = pytest.mark.anyio
 
@@ -157,10 +161,44 @@ async def test_the_routes_issue_for_the_caller_and_redeem_for_the_phone(
 
     assert issued.status_code == 201
     assert issued.json() == {"code": "c0de", "expires_in": 60}
-    pairing.issue.assert_awaited_once_with(caller, issuer_session_id=None, mfa_method=None)
+    pairing.issue.assert_awaited_once_with(
+        caller, issuer_session_id=None, mfa_method=None, ttl_seconds=PAIRING_TTL_SECONDS
+    )
     assert redeemed.status_code == 200
     assert redeemed.json()["access_token"] == "acc"
     assert pairing.redeem.await_args.kwargs["user_agent"] == "Inerwork iOS"
+
+
+async def test_a_code_for_a_server_waits_ten_minutes_and_is_still_single_use() -> None:
+    redis = _FakeRedis()
+    user = _user()
+    service, _ = _service(user, redis)
+
+    issued = await service.issue(
+        user, issuer_session_id=uuid4(), ttl_seconds=SERVER_PAIRING_TTL_SECONDS
+    )
+
+    assert issued.expires_in == SERVER_PAIRING_TTL_SECONDS == 600
+    assert list(redis.ttls.values()) == [600]
+    await service.redeem(issued.code, ip_address=None, user_agent=None)
+    with pytest.raises(AuthenticationError):
+        await service.redeem(issued.code, ip_address=None, user_agent=None)
+
+
+async def test_the_console_says_what_the_code_is_for(client: AsyncClient) -> None:
+    caller = _user()
+    pairing = MagicMock(issue=AsyncMock(return_value=SimpleNamespace(code="c0de", expires_in=600)))
+    app.dependency_overrides[deps.get_current_user] = lambda: caller
+    app.dependency_overrides[deps.get_device_pairing_service] = lambda: pairing
+    app.dependency_overrides[deps.require_recent_sign_in] = lambda: None
+
+    issued = await client.post(_ISSUE, json={"purpose": "server"})
+    unknown = await client.post(_ISSUE, json={"purpose": "anything"})
+
+    assert issued.status_code == 201
+    assert pairing.issue.await_args.kwargs["ttl_seconds"] == SERVER_PAIRING_TTL_SECONDS
+    assert unknown.status_code == 422
+    pairing.issue.assert_awaited_once()
 
 
 async def test_issuing_needs_a_signed_in_caller_and_a_bad_code_answers_401(

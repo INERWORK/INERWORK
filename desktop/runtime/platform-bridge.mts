@@ -491,6 +491,25 @@ async function main(): Promise<void> {
   // Paths and native credential diagnostics never enter the RPC or saved trace.
   child.stderr.resume();
   const completion = once(child, "exit");
+  // The catalog's own answer arrives on stdin after the prompt may have: a prompt
+  // waiting for the catalog must hold back what follows it, never the reading.
+  let waiting = 0;
+  let fail: (error: unknown) => void = () => {};
+  const failed = new Promise<never>((_, reject) => {
+    fail = reject;
+  });
+  let outgoing: Promise<void> = Promise.resolve();
+  const forward = (frame: ObjectValue): void => {
+    if (++waiting > 256) throw new Error("Native input limit");
+    outgoing = outgoing
+      .then(async () => {
+        if (mode === "acp" && frame.method === "session/prompt")
+          await bridge.waitReady();
+        await write(child.stdin, frame);
+        waiting -= 1;
+      })
+      .catch(fail);
+  };
   const input = lines(process.stdin, async (frame) => {
     if (bridge.accept(frame)) return;
     if (
@@ -505,10 +524,8 @@ async function main(): Promise<void> {
         throw new Error("Unadmitted native MCP config");
       frame.params.mcpServers = [bridge.serverDefinition()];
     }
-    if (mode === "acp" && frame.method === "session/prompt")
-      await bridge.waitReady();
-    await write(child.stdin, frame);
-  });
+    forward(frame);
+  }).then(() => outgoing);
   const output = lines(child.stdout, (frame) => {
     if (
       (typeof frame.method === "string" &&
@@ -521,7 +538,7 @@ async function main(): Promise<void> {
     return write(process.stdout, frame);
   });
   try {
-    await Promise.race([input, output, completion]);
+    await Promise.race([input, output, completion, failed]);
   } finally {
     child.kill();
     const kill = setTimeout(() => child.kill("SIGKILL"), 2000);

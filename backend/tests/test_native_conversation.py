@@ -1,10 +1,13 @@
 """Primary native conversations own their model request, receipt and process lifetime."""
 
 import json
+from dataclasses import replace
 from typing import Literal
 from unittest.mock import AsyncMock, MagicMock
 from uuid import uuid4
 
+import anyio
+import anyio.lowlevel
 import pytest
 from pydantic import ValidationError
 from pydantic_ai.messages import ModelRequest, ModelResponse, TextPart
@@ -629,28 +632,67 @@ async def test_the_non_streaming_signature_uses_the_bound_context_and_discards_d
     assert seen == [context] and response.parts == [TextPart("whole")]
 
 
-async def test_several_concurrent_stream_failures_are_not_reduced_to_one(
+async def test_a_stream_opened_inside_one_pull_can_be_read_after_it(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    class Group:
-        cancel_scope = MagicMock()
-
-        async def __aenter__(self):
-            return self
-
-        async def start(self, _function) -> None:
-            return None
-
-        async def __aexit__(self, *_exc) -> None:
-            raise BaseExceptionGroup("both", [ValueError("one"), KeyError("two")])
-
-    monkeypatch.setattr(native.anyio, "create_task_group", Group)
+    """Pydantic AI opens a stream lazily, inside the cancel scope of its first pull."""
     context = await _private_context()
+    monkeypatch.setattr(native, "DevicePipe", _fake_pipe())
+
+    async def run(_pipe, **options) -> CodingReport:
+        await options["shown"]([Said("one")])
+        await anyio.lowlevel.checkpoint()
+        await options["shown"]([Said(" two")])
+        return CodingReport(
+            harness="codex", access="edit", outcome="completed", answer="one two", session_id="n1"
+        )
+
+    monkeypatch.setattr(native, "run_task", run)
     model = NativeConversationModel(harness="codex", epoch=str(uuid4()), access="edit")
-    with pytest.raises(BaseExceptionGroup) as raised:
-        async with model.request_stream([], None, ModelRequestParameters(), context):
-            pass
-    assert len(raised.value.exceptions) == 2
+
+    async def lazily():
+        async with model.request_stream(
+            [ModelRequest.user_text_prompt("hi")], None, ModelRequestParameters(), context
+        ) as stream:
+            async for event in stream:
+                yield event
+
+    events = lazily()
+    seen = 0
+    while True:
+        with anyio.CancelScope():
+            try:
+                await anext(events)
+            except StopAsyncIteration:
+                break
+        seen += 1
+    assert seen >= 2
+
+
+def test_instruction_updates_are_system_context_and_never_part_of_what_was_said() -> None:
+    from pydantic_ai.messages import (
+        CapabilityInstructionSource,
+        InstructionDeltaPart,
+        InstructionId,
+    )
+
+    model = NativeConversationModel(harness="claude_code", epoch=str(uuid4()), access="edit")
+    asked = ModelRequest.user_text_prompt("hola")
+    update = InstructionDeltaPart(
+        id=InstructionId(CapabilityInstructionSource("skills")), content="Skill catalog"
+    )
+    told = replace(asked, parts=[*asked.parts, update])
+    prepared = model.prepare_messages([told], ModelRequestParameters())
+    # The next turn replays the conversation without the update, and must digest alike.
+    assert native.history_rows(prepared) == native.history_rows([asked])
+    system = [
+        part.content
+        for message in prepared
+        for part in message.parts
+        if isinstance(part, native.SystemPromptPart)
+    ]
+    assert any("Skill catalog" in content for content in system)
+    assert model.prepare_messages([asked], ModelRequestParameters()) == [asked]
 
 
 async def test_structured_output_is_refused_before_any_native_process(

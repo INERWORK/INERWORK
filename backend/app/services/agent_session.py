@@ -1612,7 +1612,11 @@ class AgentSession:
                     if setup_agent is not None:
                         default = await OnboardingService(db).member_chat_model(ctx, setup_agent)
                         model_profile_id = default or model_profile_id
-                    if setup_agent is not None and model_profile_id is not None:
+                    # A coding agent on the person's own computer needs no model of
+                    # the organization's, so there is nothing to set up first.
+                    local = requested_local(data)
+                    native = local is not None and local.conversation_runtime is not None
+                    if setup_agent is not None and (model_profile_id is not None or native):
                         agent_id = setup_agent.id
                         if await AgentRegistryService(db).publish_starter_for_model(
                             ctx, agent_id, model_profile_id

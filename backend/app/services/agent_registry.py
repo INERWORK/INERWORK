@@ -2782,6 +2782,7 @@ class AgentRegistryService:
         *,
         agent_id: UUID | None = None,
         decision_model: bool = False,
+        model_required: bool = True,
     ) -> None:
         """Check every reference a spec makes, and report all problems at once.
 
@@ -2805,6 +2806,8 @@ class AgentRegistryService:
             spec: The spec to check. Its inline specialists are walked with the
                 same helpers as the spec itself.
             agent_id: The agent this spec belongs to, when there is one.
+            model_required: `False` only for the shipped starter's model-independent
+                version, whose callers each bring the model it runs on.
 
         Raises:
             BadRequestError: With a `problems` list naming each broken
@@ -2873,7 +2876,8 @@ class AgentRegistryService:
         # organization's only model when it has one (`_only_model`), which is
         # still a named model in the spec.
         if spec.model_profile_id is None:
-            problems.merge(_SpecProblems.at("model_profile_id", NO_MODEL))
+            if model_required:
+                problems.merge(_SpecProblems.at("model_profile_id", NO_MODEL))
         else:
             problems.add(
                 await self.model_profile_problems(
@@ -4395,12 +4399,14 @@ class AgentRegistryService:
         return problems
 
     async def publish_starter_for_model(
-        self, ctx: AuthContext, agent_id: UUID, model_profile_id: UUID
+        self, ctx: AuthContext, agent_id: UUID, model_profile_id: UUID | None
     ) -> bool:
         """Bootstrap only the installed starter's canonical, model-independent version.
 
         The selected model is validated for this signed-in caller but is never
-        written into the shared version. Manual draft edits are left untouched.
+        written into the shared version. `None` is a caller who brings no model of
+        the organization's: the coding agent signed in on their own computer
+        answers. Manual draft edits are left untouched.
         Generic draft publication still requires a named model and publish access.
         """
         from app.agents.model_resolver import get_provider
@@ -4440,16 +4446,19 @@ class AgentRegistryService:
             else await ShippedAgentService(self.db).canonical_starter_spec(ctx)
         )
         effective = canonical.model_copy(update={"model_profile_id": model_profile_id})
-        await self.validate_spec(ctx, effective, agent_id=agent.id)
-        resolved = await ModelProfileService(self.db).resolve(ctx, profile_id=model_profile_id)
-        if get_provider(
-            resolved.provider
-        ).personal_gateway and resolved.model not in await SubscriptionAccountService(
-            self.db
-        ).models(ctx):
-            raise BadRequestError(
-                message="Choose a model available on your own connected subscription account"
-            )
+        await self.validate_spec(
+            ctx, effective, agent_id=agent.id, model_required=model_profile_id is not None
+        )
+        if model_profile_id is not None:
+            resolved = await ModelProfileService(self.db).resolve(ctx, profile_id=model_profile_id)
+            if get_provider(
+                resolved.provider
+            ).personal_gateway and resolved.model not in await SubscriptionAccountService(
+                self.db
+            ).models(ctx):
+                raise BadRequestError(
+                    message="Choose a model available on your own connected subscription account"
+                )
         if published is None:
             await self._freeze(
                 ctx,
