@@ -6,9 +6,24 @@ Una instalación puede tener una licencia que dice cuántas personas caben. Es o
 
 Una cuenta de persona activa, en cualquier organización de la instalación. Los agentes y los contactos de WhatsApp, Slack o el sitio no cuentan. Suspender una cuenta libera su asiento.
 
+## Qué puede y qué no puede hacer la licencia
+
+Inerwork es código abierto con licencia Apache-2.0. Cualquiera puede leerlo, cambiarlo y ejecutarlo, también sin pagar y sin el límite de asientos. La licencia por asiento no lo impide ni pretende hacerlo: paga el servicio de Inerwork.
+
+Cuando se suspende o se cancela:
+
+| Se detiene | Sigue igual |
+|---|---|
+| Descargar las imágenes de Inerwork | La versión instalada, sin fecha límite |
+| Versiones nuevas con `--actualizar` | Las personas que ya están y su acceso |
+| Soporte | Los agentes, las conversaciones y los archivos |
+| Agregar o reactivar personas | Los datos, que siguen en el servidor del cliente |
+
 ## Activarla
 
-En `backend/.env`, con los datos que entrega Inerwork. Reinicia la API y el trabajador después.
+En un servidor nuevo, el instalador la pide y escribe estos datos: [Instalar con licencia](vincular-vps.md#instalar-con-licencia).
+
+En una instalación que ya existe, agrégalos a `backend/.env` con lo que entrega Inerwork y reinicia la API y el trabajador. Desde entonces también sirve [`--actualizar`](vincular-vps.md#actualizar), que cambia a las imágenes de la licencia. `INERWORK_INSTALLATION_ID` se crea una vez, por ejemplo con `uuidgen`, y no se cambia: la licencia queda unida a él.
 
 | Variable | Qué es |
 |---|---|
@@ -26,7 +41,7 @@ Con la clave puesta, las tres siguientes son obligatorias: si falta una o está 
 |---|---|---|
 | Quedan asientos, aunque haya un pago atrasado | Sí | Siguen igual |
 | Asientos llenos | No | Siguen igual |
-| Licencia suspendida o cancelada | No | Siguen igual |
+| Licencia suspendida o cancelada | No, y tampoco versiones nuevas | Siguen igual |
 | El servicio de cobro no responde | Sí, hasta 14 días desde la última confirmación | Siguen igual |
 | Licencia vencida o nunca confirmada | No | Siguen igual |
 

@@ -124,6 +124,9 @@ site/
 # Written by the CI security job (uv export) and never committed.
 backend/requirements-audit.txt
 
+# Database dumps that `inerwork-vps-install.sh --actualizar` takes on a server.
+/respaldos/
+
 # Audit notes are working documents about unfixed vulnerabilities. They stay local.
 docs/audits/
 

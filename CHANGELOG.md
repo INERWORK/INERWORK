@@ -113,6 +113,12 @@ Two things are versioned separately from this file and worth knowing about:
   with the page where seats are added. Administrators read it at
   `GET /admin/license`. `agenticos cmd provision-owner` sets an empty
   installation up for its owner without choosing their password.
+- `scripts/inerwork-vps-install.sh --licencia-url` installs with that licence. It
+  asks for the key without showing it and takes the images and the version from
+  the billing service. `--actualizar` moves such a server to the current version:
+  it backs the database up first and says how to go back. A lapsed licence stops
+  new versions, never the one installed. The guide is
+  `docs/inerwork/vincular-vps.md`, in Spanish.
 
 ### Changed
 
