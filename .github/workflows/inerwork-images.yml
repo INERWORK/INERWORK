@@ -1,0 +1,181 @@
+# Publish the Inerwork images the desktop app and the compose files pull:
+#
+#   ghcr.io/inerwork/inerwork-backend    the API, the background worker, the migrations
+#   ghcr.io/inerwork/inerwork-frontend   the console
+#   ghcr.io/inerwork/inerwork-browser    the browser `browser_use` drives (`browser` profile)
+#
+# From `inerwork/main`, the branch Inerwork ships from. `images.yml` publishes
+# only commits on `main`, which Inerwork does not use. Each push publishes
+# `sha-<short>`, the platform version from `backend/pyproject.toml` (the tag the
+# desktop app asks for) and `latest`. Each image is built for amd64 and arm64 on
+# a runner of that architecture and joined into one manifest list per tag.
+#
+# GHCR creates a new package private. After the first run, each package has to
+# be made public in its settings once, or a machine that is not signed in (the
+# desktop app) cannot pull it.
+name: Inerwork images
+
+on:
+  push:
+    branches: [inerwork/main]
+    paths:
+      - "backend/**"
+      - "frontend/**"
+      - "docker/browser/**"
+      - ".github/workflows/inerwork-images.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: inerwork-images-${{ github.sha }}
+  cancel-in-progress: false
+
+env:
+  IMAGE_PREFIX: ghcr.io/inerwork/inerwork
+
+jobs:
+  resolve:
+    name: Resolve the tags
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      short: ${{ steps.pin.outputs.short }}
+      tags: ${{ steps.pin.outputs.tags }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Pin it
+        id: pin
+        run: |
+          set -euo pipefail
+          version="$(sed -n 's/^version = "\(.*\)"$/\1/p' backend/pyproject.toml | head -n 1 | tr -d '\r')"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::backend/pyproject.toml has no plain x.y.z version" >&2
+            exit 1
+          fi
+          short=${GITHUB_SHA:0:7}
+          echo "short=$short" >> "$GITHUB_OUTPUT"
+          echo "tags=sha-$short $version latest" >> "$GITHUB_OUTPUT"
+          echo "Publishing $short as: sha-$short $version latest"
+
+  build:
+    name: build ${{ matrix.image }} for ${{ matrix.arch }}
+    needs: resolve
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [backend, frontend, browser]
+        arch: [amd64, arm64]
+        include:
+          - arch: amd64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Sign in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Read the image's labels
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ env.IMAGE_PREFIX }}-${{ matrix.image }}
+
+      - name: Build and push by digest
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ${{ matrix.image == 'backend' && '.' || matrix.image == 'frontend' && './frontend' || './docker/browser' }}
+          file: ${{ matrix.image == 'backend' && 'backend/Dockerfile' || matrix.image == 'frontend' && 'frontend/Dockerfile' || 'docker/browser/Dockerfile' }}
+          platforms: linux/${{ matrix.arch }}
+          build-args: |
+            ${{ matrix.image == 'backend' && 'EXTRAS=--extra browser' || '' }}
+          labels: ${{ steps.meta.outputs.labels }}
+          tags: ${{ env.IMAGE_PREFIX }}-${{ matrix.image }}
+          outputs: type=image,push-by-digest=true,name-canonical=true,push=true
+          cache-from: type=gha,scope=inerwork-${{ matrix.image }}-${{ matrix.arch }}
+          cache-to: type=gha,mode=max,scope=inerwork-${{ matrix.image }}-${{ matrix.arch }}
+
+      - name: Record the digest
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/digests"
+          touch "$RUNNER_TEMP/digests/${DIGEST#sha256:}"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: digest-${{ matrix.image }}-${{ matrix.arch }}
+          path: ${{ runner.temp }}/digests/*
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: publish ${{ matrix.image }}
+    needs: [resolve, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: backend
+            description: "Inerwork API, background worker and migrations. Source: https://github.com/INERWORK/INERWORK"
+          - image: frontend
+            description: "Inerwork console. Source: https://github.com/INERWORK/INERWORK"
+          - image: browser
+            description: "The Chromium that Inerwork agents drive with browser_use. Source: https://github.com/INERWORK/INERWORK"
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: ${{ runner.temp }}/digests
+          pattern: digest-${{ matrix.image }}-*
+          merge-multiple: true
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Sign in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Join the digests into one manifest list per tag
+        env:
+          IMAGE: ${{ env.IMAGE_PREFIX }}-${{ matrix.image }}
+          TAGS: ${{ needs.resolve.outputs.tags }}
+          DESCRIPTION: ${{ matrix.description }}
+        run: |
+          set -euo pipefail
+          tags=()
+          for tag in $TAGS; do tags+=(-t "$IMAGE:$tag"); done
+          refs=()
+          for digest in "$RUNNER_TEMP"/digests/*; do refs+=("$IMAGE@sha256:$(basename "$digest")"); done
+          docker buildx imagetools create "${tags[@]}" \
+            --annotation "index:org.opencontainers.image.description=$DESCRIPTION" \
+            "${refs[@]}"
+          docker buildx imagetools inspect "$IMAGE:sha-${{ needs.resolve.outputs.short }}"
